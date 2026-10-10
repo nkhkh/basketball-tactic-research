@@ -34,11 +34,13 @@ The existing raw-data folder and documentation stay in place. Import/inspection/
 2. Click **Run all** to execute the starter cells.
 3. Read the explanation next to each section's code and output.
 4. Choose a game. The default is game 114099.
-5. Run the stale cells to refresh dependent results after changing the game.
+5. Changing the game or window automatically refreshes dependent exploration results after the first run.
 6. Examine the event counts, first pick annotation, and its corresponding player-coordinate table.
 7. Expand **Original frame dictionary** to compare the original nested record with the readable table.
+8. In **5. Explore multiple two-second windows**, select a labeled event or choose **Starting frame** and enter any nonnegative frame index. Previous/Next moves the window by the selected step; a 25-frame step gives a one-second overlap. Changing event/start resets navigation.
+9. Use Play/Pause or the viewer's frame slider. Blue markers are home players, red away players, and orange is the ball. Trails follow IDs; jersey numbers label players. Hollow markers indicate extrapolated positions. The table and ball height update without rerunning Python. The quality summary reports incomplete snapshots, absent source frames, lineup changes among complete snapshots, and period boundaries. Missing coordinates are not interpolated; trails break at gaps. All event centers in the window are listed, including overlapping annotations.
 
-Runtime settings are deliberately manual: `auto_instantiate = false` prevents startup execution in the editor, and `on_cell_change = "lazy"` marks dependent cells stale rather than automatically running them. A stale output means it needs refreshing after an input changed. Run the needed cell or all stale cells to get current results. See the official [runtime configuration](https://docs.marimo.io/guides/configuration/runtime_configuration/).
+Runtime settings keep the first execution manual: `auto_instantiate = false` prevents startup execution in the editor. `on_cell_change = "autorun"` then refreshes dependent exploration cells when controls change. This was changed from lazy mode to make multi-window browsing interactive. Restart an already-running server to load the updated project configuration. Any future training cells must have explicit execution gates. See the official [runtime configuration](https://docs.marimo.io/guides/configuration/runtime_configuration/).
 
 ## What each starter section does
 
@@ -49,8 +51,16 @@ Runtime settings are deliberately manual: `auto_instantiate = false` prevents st
 - Counts event records for a table.
 - Selects the first pick and reads tracking only until its referenced frame is reached.
 - Displays player positions, ball position, and the original frame record.
+- Reads 51 frame slots spanning two seconds around the chosen annotation or from an entered starting frame. Exposes incomplete frames, source gaps, and lineup changes for preprocessing exploration instead of rejecting these windows. Streaming late windows may take longer because gzip must be read from the start.
+- Embeds `notebooks/assets/tracking_viewer.html`, a small browser viewer with no external libraries. Python supplies the window; HTML/JavaScript draws and animates it. This asset is loaded by the notebook, not a separate script to run.
 
 There is no whole-game audit, trajectory tensor construction, training, or automatic download in this notebook. The methodology remains open. We will add sections gradually, with explanations and code walkthroughs.
+
+## Inventory and split exploration
+
+Section **6. How much usable data do we have?** reads the saved all-game two-second half-court audit. It does not rescan tracking on startup or on game/window changes. **Recompute inventory — all ten games** explicitly runs the reusable streaming function in `src/data/window_audit.py`; the output is `outputs/data_inspection/two_second_halfcourt_audit.json`. Read `TWO_SECOND_HALFCOURT_AUDIT.md` there for definitions and interpretation.
+
+The split preview assigns whole games to Training/Validation/Testing and recomputes candidate counts. The default sorted-ID 6/2/2 example is not a frozen split. These controls neither save partitions nor start training. Labeled counts still need a class policy and overlap handling; movement windows are not automatically assigned 'other'. Restart a non-watching presentation server to load the newly added notebook section.
 
 ## Presentation view
 

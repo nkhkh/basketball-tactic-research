@@ -23,9 +23,10 @@ def _(mo):
     This notebook is our place to understand the dataset and develop the idea.
     Each section pairs an explanation with readable Python and its result.
 
-    **Start:** click **Run al l** to execute these exploration cells. Execution
-    is set to **lazy**: after changing a selection, run the stale cells to update
-    their outputs. This notebook reads existing local files.
+    **Start:** click **Run all** to execute these exploration cells. Execution
+    begins manually in the editor; after the first run, changing a selection
+    automatically refreshes its dependent exploration cells. This notebook reads
+    existing local files.
 
     The methodology is still evolving. The current notebook explores data;
     representation building, PyTorch, and experiments will be added as we
@@ -192,12 +193,228 @@ def _(mo, target_frame):
 
 
 @app.cell
+def _(events, first_pick, mo):
+    # Include any event family with a single integer frame reference.
+    framed_events = [
+        {"family": _family, "frame": _event["frame"], "id": _event.get("id"),
+         "period": _event.get("period"), "combined": _event.get("handoffPick", False)}
+        for _family, _records in events.items() for _event in _records
+        if isinstance(_event.get("frame"), int)
+    ]
+    framed_events.sort(key=lambda e: (e["frame"], e["family"], str(e["id"])))
+    _options = {
+        f"{e['family']} · frame {e['frame']} · ID {e['id']}" + (" · combined handoff/pick" if e["combined"] else ""): _i
+        for _i, e in enumerate(framed_events)
+    }
+    _default = next(k for k, i in _options.items()
+                    if framed_events[i]["family"] == "picks" and framed_events[i]["id"] == first_pick["id"])
+    window_mode = mo.ui.radio(["Around a labeled event", "Starting frame"], value="Around a labeled event", inline=True, label="Window selection")
+    event_selector = mo.ui.dropdown(_options, value=_default, searchable=True, allow_select_none=False, label="Event", full_width=True)
+    manual_start = mo.ui.number(start=0, step=1, value=max(0, first_pick["frame"] - 25), label="Starting frame")
+    mo.vstack([
+        mo.md("""
+        ## 5. Explore multiple two-second windows
+
+        Choose any labeled event, or enter a starting frame to inspect arbitrary movement.
+        Overlapping windows are allowed. Event names are provider annotations, not finalized
+        training classes. Missing positions remain visible as missing; nothing is interpolated.
+        After the initial run, selecting a window automatically refreshes the viewer.
+        """), window_mode, event_selector, manual_start,
+    ])
+    return event_selector, framed_events, manual_start, window_mode
+
+
+@app.cell
+def _(event_selector, manual_start, mo, window_mode):
+    # Recreate navigation when the event/start/mode changes, resetting the offset.
+    _ = (event_selector.value, manual_start.value, window_mode.value)
+    window_step = mo.ui.dropdown({"1 frame (0.04 s)": 1, "12 frames (0.48 s)": 12,
+                                  "25 frames (1 s)": 25, "50 frames (2 s)": 50},
+                                 value="25 frames (1 s)", allow_select_none=False, label="Navigation step")
+    previous_window = mo.ui.button(value=0, on_click=lambda value: value + 1, label="← Previous window")
+    next_window = mo.ui.button(value=0, on_click=lambda value: value + 1, label="Next window →")
+    mo.vstack([window_step, mo.hstack([previous_window, next_window]),
+               mo.md("A one-second step gives a one-second overlap. Navigation resets when you change the event or starting frame.")])
+    return next_window, previous_window, window_step
+
+
+@app.cell
+def _(event_selector, framed_events, game_folder, gzip, json, manual_start,
+      next_window, previous_window, selected_game, window_mode, window_step):
+    selected_event = framed_events[event_selector.value] if window_mode.value == "Around a labeled event" else None
+    _base_start = selected_event["frame"] - 25 if selected_event else int(manual_start.value or 0)
+    window_start = max(0, _base_start + (next_window.value - previous_window.value) * window_step.value)
+    window_end = window_start + 50
+    # Stream only until the requested window ends. Do not load the whole game.
+    _found = {}
+    with gzip.open(game_folder / f"{selected_game}_tracking_data.jsonl.gz", "rt") as _stream:
+        for _line in _stream:
+            _frame = json.loads(_line)
+            if _frame["frameIdx"] > window_end:
+                break
+            if _frame["frameIdx"] >= window_start:
+                _found[_frame["frameIdx"]] = _frame
+    # Empty placeholders expose source gaps/end-of-file without inventing coordinates.
+    tracking_window = [
+        _found.get(_index, {"frameIdx": _index, "missingFrame": True,
+                           "homePlayers": [], "awayPlayers": [], "ball": {}})
+        for _index in range(window_start, window_end + 1)
+    ]
+    window_events = [e for e in framed_events if window_start <= e["frame"] <= window_end]
+    return selected_event, tracking_window, window_end, window_events, window_start
+
+
+@app.cell
+def _(Path, game_info, json, mo, selected_event, selected_game, tracking_window,
+      window_end, window_events, window_start):
+    # The viewer follows player IDs, even if a source list changes order.
+    _payload = {
+        "game": selected_game,
+        "eventFrame": selected_event["frame"] if selected_event else None,
+        "eventFamily": selected_event["family"] if selected_event else None,
+        "events": window_events,
+        "home": game_info["homeTeam"]["teamName"],
+        "away": game_info["awayTeam"]["teamName"],
+        "frames": tracking_window,
+    }
+    _template = (Path(mo.notebook_dir()) / "assets" / "tracking_viewer.html").read_text()
+    # Escape '<' so a data string cannot terminate the JSON script element.
+    _viewer = _template.replace("__TRACKING_DATA__", json.dumps(_payload, allow_nan=False).replace("<", "\\u003c"))
+    mo.vstack([
+        mo.md("""
+        ### Selected window
+
+        At 25 fps, 51 snapshots include 50 intervals: exactly two seconds.
+        Move the slider or press **Play**. Trails connect each player's x/y positions
+        by ID; the orange trail follows the ball. The table shows the current snapshot.
+        Hollow markers indicate extrapolated positions. This is a top-down coordinate
+        view, not video; ball height is shown separately. Slider/play controls update
+        inside the viewer immediately without rereading the tracking file.
+        """),
+        mo.md(f"**Requested frames: {window_start}–{window_end}**. Annotation table includes every event center in this range; overlapping annotations are retained. No annotation in a window does not prove that no tactic occurred."),
+        mo.ui.table(window_events, selection=None, page_size=6) if window_events else mo.md("No supplied event centers in this window."),
+        mo.iframe(_viewer, height="980px"),
+    ])
+    return
+
+
+@app.cell
+def _(dataset_root, mo):
+    inventory_path = dataset_root.parents[2] / "outputs" / "data_inspection" / "two_second_halfcourt_audit.json"
+    recount_button = mo.ui.run_button(label="Recompute inventory — all ten games")
+    mo.vstack([
+        mo.md("""
+        ## 6. How much usable data do we have?
+
+        The saved inventory applies our current rules to all ten games: complete
+        player/ball coordinates, detected or extrapolated accepted, the same ten IDs,
+        consecutive frames, one period and possession, and all ten players in the
+        offensive half throughout two seconds. Offense is oriented toward negative x.
+        **Opening this section reads the saved counts, not the full dataset.**
+        Use the button only when you intentionally want to recompute the inventory.
+        """), recount_button,
+    ])
+    return inventory_path, recount_button
+
+
+@app.cell
+def _(Path, dataset_root, inventory_path, json, mo, recount_button):
+    if recount_button.value:
+        # Keep reusable processing behind the notebook; no separate script to run.
+        import sys as _sys
+        _root = str(Path(mo.notebook_dir()).parent)
+        if _root not in _sys.path:
+            _sys.path.insert(0, _root)
+        from src.data.window_audit import audit_dataset as _audit_dataset
+        with mo.status.spinner(title="Reading all ten tracking files…"):
+            _audit_dataset(dataset_root, inventory_path)
+    mo.stop(not inventory_path.exists(), mo.md("No saved inventory. Press Recompute inventory above."))
+    inventory_report = json.loads(inventory_path.read_text())
+    _totals = inventory_report["totals"]
+    _picks, _handoffs = (_totals["target_events"][k] for k in ["picks", "handoffs"])
+    mo.vstack([
+        mo.md(f"""
+        **Covered tracking:** {_totals['covered_seconds'] / 60:,.1f} minutes in runs
+        long enough for a two-second window.
+
+        | Candidate inventory | Count |
+        |---|---:|
+        | Windows without shared snapshots (51-frame step) | {_totals['windows_disjoint_samples_stride_51']:,} |
+        | Windows stepped by one second (25 frames) | {_totals['windows_stride_25']:,} |
+        | Pick-centered windows meeting spatial/continuity rules | {_picks['eligible_event_centered_windows']:,} |
+        | Handoff-centered windows meeting spatial/continuity rules | {_handoffs['eligible_event_centered_windows']:,} |
+        | Picks without a combined flag or handoff center in the window | {_picks['without_combined_flag_or_other_target_center']:,} |
+        | Handoffs without a combined flag or pick center in the window | {_handoffs['without_combined_flag_or_other_target_center']:,} |
+
+        Overlapping windows are **not independent examples**. Event-centered windows
+        are counted separately from regularly sampled windows and must not be added
+        to them as unique data. “Pick” includes the provider's broader pick category;
+        these checks do not establish strict pick-and-roll or label correctness.
+        No “other” labels have been assigned. Training tensors are not yet built.
+        """),
+        mo.ui.table([{
+            "Game": g["game_id"], "Teams": f"{g['home']} vs {g['away']}",
+            "Minutes": round(g["covered_seconds"] / 60, 1),
+            "Disjoint windows": g["windows_disjoint_samples_stride_51"],
+            "1-second step windows": g["windows_stride_25"],
+            "Pick candidates": g["target_events"]["picks"]["without_combined_flag_or_other_target_center"],
+            "Handoff candidates": g["target_events"]["handoffs"]["without_combined_flag_or_other_target_center"],
+            "Direction check supported": g["direction_supported_by_shots"],
+        } for g in inventory_report["games"]], selection=None, page_size=10),
+    ])
+    return (inventory_report,)
+
+
+@app.cell
+def _(inventory_report, mo):
+    _games = inventory_report["games"]
+    _options = {f"{g['game_id']}: {g['home']} vs {g['away']}": g["game_id"] for g in _games}
+    split_controls = mo.ui.dictionary({
+        _label: mo.ui.dropdown(["Training", "Validation", "Testing"],
+                               value="Training" if _i < 6 else "Validation" if _i < 8 else "Testing")
+        for _i, _label in enumerate(_options)
+    })
+    mo.vstack([
+        mo.md("""
+        ### Explore a game-level split
+
+        This initial **6 / 2 / 2** allocation follows sorted game IDs as an example,
+        not an optimized or frozen split. Assign each whole game to one partition.
+        The table updates to show the available candidate counts. Training learns
+        weights; validation guides choices; testing is reserved for final evaluation.
+        All overlapping windows from a game stay together. Players/teams may recur
+        across games; this evaluates held-out games, not necessarily unseen teams.
+        """), split_controls,
+    ])
+    return (split_controls,)
+
+
+@app.cell
+def _(inventory_report, mo, split_controls):
+    _groups = {k: [] for k in ["Training", "Validation", "Testing"]}
+    for _game in inventory_report["games"]:
+        _label = f"{_game['game_id']}: {_game['home']} vs {_game['away']}"
+        _groups[split_controls.value[_label]].append(_game)
+    mo.vstack([
+        mo.ui.table([{
+            "Partition": _partition, "Games": ", ".join(g["game_id"] for g in _members),
+            "Game count": len(_members),
+            "Disjoint movement windows": sum(g["windows_disjoint_samples_stride_51"] for g in _members),
+            "Pick candidates": sum(g["target_events"]["picks"]["without_combined_flag_or_other_target_center"] for g in _members),
+            "Handoff candidates": sum(g["target_events"]["handoffs"]["without_combined_flag_or_other_target_center"] for g in _members),
+        } for _partition, _members in _groups.items()], selection=None),
+        mo.md("This preview does not save a split or start training. Settle class mapping, overlap handling and 'other' sampling before freezing partitions and label budgets. Fit any learned scaling and language alignment only on training games."),
+    ])
+    return
+
+
+@app.cell
 def _(import_manifest, mo):
     mo.md(f"""
     ## What comes next?
 
-    Once this frame structure is clear, we can follow one player over time,
-    examine a complete activity window, and agree on its numerical representation.
+    We can now follow all eleven objects over a two-second window. Next, agree on
+    the features, sampling, and learning objective for the LSTM representation.
 
     The proposed `[time steps, objects, coordinates]` representation is explained
     in **DATA_REPRESENTATION.md**. It has not been implemented here.

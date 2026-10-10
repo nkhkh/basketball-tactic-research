@@ -118,6 +118,14 @@ Information needed before sizing the implementation: course deadline, existing P
 
 Decision log, 10 October 2026:
 
+- User agreed to all ten players remaining in the offensive half and asked for usable data/split counts. Implemented a streaming two-second inventory, recorded attack-direction evidence and required rotations, and added marimo inventory/recompute/split-preview controls. Results: 9,575 disjoint movement windows; 1,268/388 eligible pick/handoff windows, or 1,185/309 after the disclosed combined/cross-target-center exclusions. See TWO_SECOND_HALFCOURT_AUDIT.md. No final label policy, split, normalized tensors or training pairs have been frozen.
+
+- User requested browsing multiple labeled/arbitrary and overlapping windows for preprocessing decisions. Added searchable event selection, manual start, navigation step and Previous/Next controls, retained overlapping annotations, and exposed incomplete/gapped tracking. Verified window selection and real app navigation/event/manual controls. Changed exploration updates to autorun after manual editor startup; future training remains explicitly gated. No preprocessing label policy or model was implemented.
+
+- User authorized visualizing all ten players and the ball over two seconds. Added notebook section 5 and an embedded HTML viewer asset. Verified 51 samples spanning 2.00 seconds, stable IDs, current coordinates, slider midpoint/end, and playback. This is visualization only; LSTM inputs and window duration remain open.
+
+- Reviewed the user's supplied NETS v1 and SensorLLM v4 PDFs to guide feature selection. NETS starts from x/y histories and uses 10 time steps at 0.12-second spacing; our 125-frame window is an open adaptation. SensorLLM aligns frozen Chronos embeddings with automatically generated numerical-trend QA text; replacing Chronos with a basketball encoder requires a new design. Next learning milestone: agree on an LSTM input specification and its learning objective before implementing tensors or models.
+
 - User requested creating and pushing a GitHub repository, then clarified the owner must be `nkhkh`. Created private `nkhkh/basketball-tactic-research`; prepared the initial project snapshot with data and environment exclusions. This records the existing exploratory workspace, with no model implementation added.
 
 - User chose marimo and explicitly authorized setup. Installed marimo 0.25.1 in a Python 3.11 project-local environment, recorded exact dependencies, and created an explanatory starter notebook. Verified that it executes using the imported dataset. No training or model implementation was added. Next: walk through the notebook together before adding representation or modeling code.

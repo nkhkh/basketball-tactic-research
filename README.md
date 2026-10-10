@@ -23,3 +23,5 @@ The user is still shaping the idea. Methodologies are expected to change; these 
 Read [DATA_REPRESENTATION.md](DATA_REPRESENTATION.md) for a learning-first explanation of frames, trajectories, event labels, Python structures, and a proposed numerical representation. This is a plan, not implemented preprocessing.
 
 All ten games have been structurally audited, and a five-second example window is saved. The next milestone is understanding the starter notebook, exploring trajectories, and refining the research idea and sample/label policy.
+
+Marimo now includes multi-window trajectory browsing and a saved [two-second half-court inventory](outputs/data_inspection/TWO_SECOND_HALFCOURT_AUDIT.md). Section 6 shows usable counts per game and lets you explore a whole-game training/validation/test split. No split, class policy, or training tensors have been finalized.

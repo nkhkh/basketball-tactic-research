@@ -163,6 +163,12 @@ If we use descriptions for alignment, construct them from the trajectory informa
 
 Proposed starting choices are 125-frame complete windows, horizontal coordinates, stable home/away slots, and separate labels/metadata. They have not been implemented or finalized. All raw source files remain unchanged.
 
+## Updated two-second eligibility decision
+
+The user subsequently agreed to complete two-second windows with the same ten players and ball coordinates at every frame, accepting both detected and extrapolated positions. All ten players must remain strictly in the offensive half, within one period and unambiguous possession. This uses 51 snapshots spanning 50 intervals at 25 fps. It supersedes the five-second window as the current inventory choice, without permanently fixing the future model duration.
+
+The streaming audit records the rotation required to make offense attack negative x, using possession `leftHoop` and checked against shooter positions at shot starts. It does not yet save normalized model tensors. Counts and run/event-window manifests are in `outputs/data_inspection/two_second_halfcourt_audit.json`; interpretation is in `TWO_SECOND_HALFCOURT_AUDIT.md` there. Marimo section 6 exposes this inventory and a revisable game-level split preview. Class mapping, other-window sampling, overlapping-label handling, and future-prediction horizon remain open.
+
 ## Sources and examples
 
 Field meanings come from the imported provider documentation under `data/raw/skillcorner/docs/data_dictionary/`, specifically `game_data.md`, `tracking_data.md`, `README.md`, `possessions.md`, and `chances.md`. Observed numbers come from the existing `outputs/data_inspection/114099_inspection.json`. The dataset reference remains https://github.com/SkillCorner/opendata-basketball.

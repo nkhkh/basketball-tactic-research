@@ -7,4 +7,4 @@ dependencies = ["marimo==0.25.1"]
 
 [tool.marimo.runtime]
 auto_instantiate = false
-on_cell_change = "lazy"
+on_cell_change = "autorun"
