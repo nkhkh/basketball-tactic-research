@@ -82,3 +82,19 @@ python3.11 -m venv .venv
 ```
 
 The pinned versions reflect this installation on macOS with Python 3.11. Recheck dependency compatibility when changing the Python version or platform.
+
+## Valid prepared data
+
+Sections 7–8 now save and browse normalized valid-only samples. Read
+DATA_PREPARATION.md for the rules and output structure. Existing exports load
+without recomputation. Section 7's run button rebuilds them using section 6's
+preview assignments; it does not start model training. Section 8 colors attackers
+blue and defenders red and always puts the attacking basket to the left.
+
+## Movement-learning preparation notebook
+
+Keep `notebooks/research.py` for exploration. Open the separate first-trial
+notebook with `.venv/bin/marimo edit notebooks/movement_pretraining.py`. It uses
+NETS's ten-position input, .12s spacing and H=10 default future velocity targets.
+Read MOVEMENT_PRETRAINING.md. Cached data already exist; no rebuild is needed
+for browsing. No PyTorch models or training are implemented yet.

@@ -155,3 +155,55 @@ Completed: document review, dataset documentation checks, proposed architecture,
 Marimo setup completed with explicit user authorization on 10 October 2026: Python 3.11 project-local `.venv`, marimo 0.25.1, pinned dependencies, and `notebooks/research.py`. The starter notebook explains loading metadata/events and reading one tracking frame; it successfully executed against the existing dataset. It does not invoke import or audit utilities. Read MARIMO_GUIDE.md for launch instructions and manual execution settings. Use this notebook as the primary interface and expand it gradually after explaining each step.
 
 Not started: model-library installation, training-dataset preprocessing, model code, training, evaluation, or manuscript revisions. The import and inspection scripts use Python's standard library. Marimo and its dependencies are installed; PyTorch and additional data/plotting libraries are not yet installed.
+
+## Data preparation update — 11 October 2026
+
+User authorized valid-only visualization and actual preparation. Implemented
+`src/data/preparation.py`, marimo sections 7–8, and `DATA_PREPARATION.md`. Exported
+normalized x/y windows under `data/processed/two_second_v1/` with shape [51,11,2],
+stable sorted offense/defense IDs and ball, canonical attack toward negative x.
+All ten players remain in the attacking half; user explicitly reconfirmed ball
+coordinates must be complete but ball may cross midcourt. Height/speed/detection
+remain separate; no interpolation or fitted scaling. Provider possessions supply
+roles/direction, an assumption to disclose. Raw files preserved.
+
+Saved provisional sorted-game 6/2/2 allocation in the prepared manifest and
+`configs/data_preparation.json`; compact report in preparation_summary.json.
+Verified zero source games/frames/possessions/events shared across partitions.
+9,575 disjoint movement windows and 1,268 pick/388 handoff candidates exported
+as separate overlapping collections (11,231 records, not independent samples).
+Combined/cross-target flags retained; no final labels or other class. No future
+prediction pairs, PyTorch models or training. Preparation reruns only through
+an explicit notebook button; browsing reads saved exports. All exported records
+and full notebook execution verified. Earlier statements that normalized samples
+or saved splits do not exist are superseded by this update; the split is still
+revisable and not frozen for evaluation.
+
+## NETS-style movement pairs — 11 October 2026
+
+User authorized a separate first-trial notebook for preparing movement-learning
+data with NETS sampling and beginner explanations. Added
+`notebooks/movement_pretraining.py` (exploration notebook preserved), reusable
+`src/data/movement_pairs.py`, and MOVEMENT_PRETRAINING.md. L=10 input positions,
+every third 25-fps raw frame (dt=.12s); nominal 1.2s segments have 1.08s
+first-to-last position spans, history stride 30 raw frames. H=10 default with
+H=20/40 alternatives exported. Future targets are stepwise x/y velocities,
+not scalar speed. Full raw history+future interval is complete, stable-ID,
+same possession/period and all-ten-player attacking-half; ball can cross midcourt.
+Provider possessions with endpoint span under 3 s excluded. All objects rotated
+together; no fitted scaling, smoothing or tactic-label-based sampling.
+NETS adaptations include provider possession boundaries, ACB data, additional
+continuity checks and per-run downsampling anchoring. Not a full reproduction.
+
+Saved pairs under ignored `data/processed/nets_movement_v1/` with manifest
+source intervals, audit/split hashes and provisional existing whole-game split.
+Counts train/val/test: H10=9324/2879/2881; H20=8106/2486/2499;
+H40=5912/1798/1812. Inputs are disjoint within each horizon; futures can overlap
+other examples inside a game, never across partitions. Horizon collections reuse
+movements and are not additive independent examples. Five meaningful unit tests
+and validation of all 37,697 records passed, including velocity integration.
+Notebook explains selection, shows arrays and true past/future, calculates
+velocity and optionally converts to tensors only if PyTorch is installed.
+No PyTorch installation, models or training yet. Rebuild explicitly gated;
+ordinary browsing reads cached exports. Earlier claims that future pairs do
+not exist are superseded. Methodology and split remain revisable.

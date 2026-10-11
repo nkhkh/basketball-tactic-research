@@ -172,3 +172,10 @@ The streaming audit records the rotation required to make offense attack negativ
 ## Sources and examples
 
 Field meanings come from the imported provider documentation under `data/raw/skillcorner/docs/data_dictionary/`, specifically `game_data.md`, `tracking_data.md`, `README.md`, `possessions.md`, and `chances.md`. Observed numbers come from the existing `outputs/data_inspection/114099_inspection.json`. The dataset reference remains https://github.com/SkillCorner/opendata-basketball.
+
+## Implemented update — 11 October 2026
+
+The initial 125-frame proposal remains historical. Current preparation exports
+51-snapshot two-second x/y samples with stable offense/defense/ball slots and
+canonical left attack. See DATA_PREPARATION.md for actual rules and measured
+counts; models, label policy and future prediction targets remain open.

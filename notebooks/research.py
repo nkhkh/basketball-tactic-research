@@ -28,9 +28,8 @@ def _(mo):
     automatically refreshes its dependent exploration cells. This notebook reads
     existing local files.
 
-    The methodology is still evolving. The current notebook explores data;
-    representation building, PyTorch, and experiments will be added as we
-    understand and agree on each step.
+    The methodology is still evolving. The notebook explores data and prepares valid normalized windows.
+    PyTorch and experiments will be added as we understand and agree on each step.
     """)
     return
 
@@ -225,22 +224,19 @@ def _(events, first_pick, mo):
 
 
 @app.cell
-def _(event_selector, manual_start, mo, window_mode):
-    # Recreate navigation when the event/start/mode changes, resetting the offset.
-    _ = (event_selector.value, manual_start.value, window_mode.value)
-    window_step = mo.ui.dropdown({"1 frame (0.04 s)": 1, "12 frames (0.48 s)": 12,
-                                  "25 frames (1 s)": 25, "50 frames (2 s)": 50},
-                                 value="25 frames (1 s)", allow_select_none=False, label="Navigation step")
-    previous_window = mo.ui.button(value=0, on_click=lambda value: value + 1, label="← Previous window")
-    next_window = mo.ui.button(value=0, on_click=lambda value: value + 1, label="Next window →")
-    mo.vstack([window_step, mo.hstack([previous_window, next_window]),
-               mo.md("A one-second step gives a one-second overlap. Navigation resets when you change the event or starting frame.")])
-    return next_window, previous_window, window_step
-
-
-@app.cell
-def _(event_selector, framed_events, game_folder, gzip, json, manual_start,
-      next_window, previous_window, selected_game, window_mode, window_step):
+def _(
+    event_selector,
+    framed_events,
+    game_folder,
+    gzip,
+    json,
+    manual_start,
+    next_window,
+    previous_window,
+    selected_game,
+    window_mode,
+    window_step,
+):
     selected_event = framed_events[event_selector.value] if window_mode.value == "Around a labeled event" else None
     _base_start = selected_event["frame"] - 25 if selected_event else int(manual_start.value or 0)
     window_start = max(0, _base_start + (next_window.value - previous_window.value) * window_step.value)
@@ -261,12 +257,28 @@ def _(event_selector, framed_events, game_folder, gzip, json, manual_start,
         for _index in range(window_start, window_end + 1)
     ]
     window_events = [e for e in framed_events if window_start <= e["frame"] <= window_end]
-    return selected_event, tracking_window, window_end, window_events, window_start
+    return (
+        selected_event,
+        tracking_window,
+        window_end,
+        window_events,
+        window_start,
+    )
 
 
 @app.cell
-def _(Path, game_info, json, mo, selected_event, selected_game, tracking_window,
-      window_end, window_events, window_start):
+def _(
+    Path,
+    game_info,
+    json,
+    mo,
+    selected_event,
+    selected_game,
+    tracking_window,
+    window_end,
+    window_events,
+    window_start,
+):
     # The viewer follows player IDs, even if a source list changes order.
     _payload = {
         "game": selected_game,
@@ -296,6 +308,20 @@ def _(Path, game_info, json, mo, selected_event, selected_game, tracking_window,
         mo.iframe(_viewer, height="980px"),
     ])
     return
+
+
+@app.cell
+def _(event_selector, manual_start, mo, window_mode):
+    # Recreate navigation when the event/start/mode changes, resetting the offset.
+    _ = (event_selector.value, manual_start.value, window_mode.value)
+    window_step = mo.ui.dropdown({"1 frame (0.04 s)": 1, "12 frames (0.48 s)": 12,
+                                  "25 frames (1 s)": 25, "50 frames (2 s)": 50},
+                                 value="25 frames (1 s)", allow_select_none=False, label="Navigation step")
+    previous_window = mo.ui.button(value=0, on_click=lambda value: value + 1, label="← Previous window")
+    next_window = mo.ui.button(value=0, on_click=lambda value: value + 1, label="Next window →")
+    mo.vstack([window_step, mo.hstack([previous_window, next_window]),
+               mo.md("A one-second step gives a one-second overlap. Navigation resets when you change the event or starting frame.")])
+    return next_window, previous_window, window_step
 
 
 @app.cell
@@ -350,7 +376,8 @@ def _(Path, dataset_root, inventory_path, json, mo, recount_button):
         are counted separately from regularly sampled windows and must not be added
         to them as unique data. “Pick” includes the provider's broader pick category;
         these checks do not establish strict pick-and-roll or label correctness.
-        No “other” labels have been assigned. Training tensors are not yet built.
+        No “other” labels have been assigned. Section 7 saves numerical windows;
+        PyTorch tensors and training are not implemented.
         """),
         mo.ui.table([{
             "Game": g["game_id"], "Teams": f"{g['home']} vs {g['away']}",
@@ -409,6 +436,111 @@ def _(inventory_report, mo, split_controls):
 
 
 @app.cell
+def _(mo):
+    prepare_button = mo.ui.run_button(label="Prepare / rebuild normalized windows and save split")
+    mo.vstack([mo.md("""
+    ## 7. Prepare valid windows
+
+    This cell reads the saved valid-run audit and exports **51 × 11 × 2** x/y
+    samples: five attackers, five defenders, then the ball. IDs are sorted within
+    each team and held stable for the entire window. Every player remains in the
+    attacking half; the ball must be complete but may cross midcourt.
+
+    A 180° rotation of **all** objects makes the attacking basket always lie at
+    negative x. Height and scalar speed do not change. Coordinates remain in feet;
+    no means, standard deviations, interpolation or smoothing are fitted.
+
+    The button saves the game assignments from section 6, after checking that all
+    three partitions have data. Saved preparation is loaded without recomputing on
+    startup. Changing the preview alone does not change the saved split.
+    The initial sorted-game 6/2/2 split remains **provisional**.
+    """), prepare_button])
+    return (prepare_button,)
+
+
+@app.cell
+def _(Path, inventory_report, json, mo, prepare_button, split_controls):
+    import sys as _prep_sys
+    _prep_root = Path(mo.notebook_dir()).parent
+    if str(_prep_root) not in _prep_sys.path:
+        _prep_sys.path.insert(0, str(_prep_root))
+    from src.data.preparation import prepare_dataset as _prepare, load_viewer_window
+    _manifest_path = _prep_root / "data/processed/two_second_v1/manifest.json"
+    if prepare_button.value:
+        _assignments = {
+            g["game_id"]: split_controls.value[f"{g['game_id']}: {g['home']} vs {g['away']}"]
+            for g in inventory_report["games"]
+        }
+        with mo.status.spinner(title="Validating and exporting normalized windows…"):
+            _prepare(_prep_root, _assignments)
+    mo.stop(not _manifest_path.exists(), mo.md("Press Prepare above to create the local prepared data."))
+    prepared_manifest = json.loads(_manifest_path.read_text())
+    mo.vstack([
+        mo.ui.table([{"Saved partition": p, "Games": ", ".join(g for g, s in prepared_manifest["assignments"].items() if s == p),
+                      "Movement windows": c.get("movement", 0), "Pick candidates": c.get("picks", 0),
+                      "Handoff candidates": c.get("handoffs", 0)} for p, c in prepared_manifest["counts"].items()], selection=None),
+        mo.md("""
+        **Split check passed:** zero source games, frames, possessions or event IDs
+        shared between partitions. Movement windows use a 51-snapshot step and
+        share no snapshots with neighboring movement windows. Event windows can
+        overlap each other and movement windows **inside the same partition**;
+        the three columns are separate collections, not additive unique samples.
+
+        Pick/handoff candidates retain combined-event and other-target flags;
+        they are not finalized class labels. No “other” class is assigned.
+        Provider possession metadata supplies offense/defense and orientation;
+        this input assumption must be disclosed in experiments.
+        """),
+    ])
+    return load_viewer_window, prepared_manifest
+
+
+@app.cell
+def _(mo, prepared_manifest):
+    prepared_game = mo.ui.dropdown(
+        {f"{g['game_id']} · {prepared_manifest['assignments'][g['game_id']]}": g['game_id'] for g in prepared_manifest['games']},
+        value=next(f"{g['game_id']} · {prepared_manifest['assignments'][g['game_id']]}" for g in prepared_manifest['games'] if g['game_id'] == '114099'),
+        label="Prepared game")
+    prepared_kind = mo.ui.dropdown({"Disjoint movement windows": "movement", "Pick-centered candidates": "picks", "Handoff-centered candidates": "handoffs"},
+                                  value="Disjoint movement windows", label="Window collection")
+    mo.vstack([mo.md("""
+    ## 8. View only valid, normalized windows
+
+    Select a prepared game and collection. The window selector contains only
+    exported windows that passed every spatial and continuity check. Blue now
+    means **attackers** and red means **defenders**, regardless of home/away.
+    The slider moves through the 51 snapshots of the selected window.
+    Section 5 remains useful for comparing these with the original raw data.
+    """), mo.hstack([prepared_game, prepared_kind])])
+    return prepared_game, prepared_kind
+
+
+@app.cell
+def _(mo, prepared_game, prepared_kind, prepared_manifest):
+    _eligible = [w for w in prepared_manifest["windows"] if w["game_id"] == prepared_game.value and w["kind"] == prepared_kind.value]
+    mo.stop(not _eligible, mo.md("This game has no prepared windows in that collection."))
+    _options = {f"Frames {w['start_frame']}–{w['end_frame']} · P{w['period']} · possession {w['possession_id']}" +
+                (f" · event {w['event_id']}" if 'event_id' in w else ''): w for w in _eligible}
+    prepared_window = mo.ui.dropdown(_options, value=next(iter(_options)), searchable=True, label=f"Valid window ({len(_eligible):,} available)")
+    prepared_window
+    return (prepared_window,)
+
+
+@app.cell
+def _(Path, json, load_viewer_window, mo, prepared_manifest, prepared_window):
+    _root = Path(mo.notebook_dir()).parent
+    _selected = prepared_window.value
+    _payload = load_viewer_window(_root, prepared_manifest, _selected)
+    _html = (_root / "notebooks/assets/tracking_viewer.html").read_text().replace("__TRACKING_DATA__", json.dumps(_payload).replace("<", "\\u003c"))
+    _flags = ""
+    if "event_id" in _selected:
+        _flags = f"Provider candidate: {_selected['kind']} · combined flag: {_selected['combined']} · other target center inside window: {_selected['other_target_center_in_window']}. No final class assigned."
+    mo.vstack([mo.md(f"**Saved partition:** {_selected['partition']} · **Source rotation:** {_selected['xy_rotation_multiplier']:+d} · **Input shape:** `[51, 11, 2]`\n\n{_flags}"),
+               mo.iframe(_html, width="100%", height="1100px")])
+    return
+
+
+@app.cell
 def _(import_manifest, mo):
     mo.md(f"""
     ## What comes next?
@@ -416,8 +548,9 @@ def _(import_manifest, mo):
     We can now follow all eleven objects over a two-second window. Next, agree on
     the features, sampling, and learning objective for the LSTM representation.
 
-    The proposed `[time steps, objects, coordinates]` representation is explained
-    in **DATA_REPRESENTATION.md**. It has not been implemented here.
+    The prepared `[51 time steps, 11 objects, 2 coordinates]` representation and
+    provisional game split are documented in **DATA_PREPARATION.md**. Class policy,
+    future prediction targets and model training remain open.
 
     **Source version:** `{import_manifest['commit']}`.
     The existing importer and audit scripts remain available; this notebook does

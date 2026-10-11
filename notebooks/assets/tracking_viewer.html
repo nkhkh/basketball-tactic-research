@@ -23,7 +23,7 @@ caption{text-align:left;font-weight:600;margin-bottom:6px}#status{font-variant-n
 <p id="status" aria-live="off"></p>
 <p id="annotations"></p>
 <svg id="court" viewBox="0 0 800 420" role="img" aria-label="Top-down player and ball positions with movement trails"></svg>
-<p class="muted">Court plane with center and reference grid. Raw orientation is preserved. Trails break at missing coordinates and period changes; missing positions are not filled in.</p>
+<p class="muted" id="orientation">Court plane with center and reference grid. Raw orientation is preserved. Trails break at missing coordinates and period changes; missing positions are not filled in.</p>
 <p id="height"></p>
 <table><caption>Current frame coordinates</caption><thead><tr><th>Object</th><th>ID</th><th>x (ft)</th><th>y (ft)</th><th>z (ft)</th><th>Speed (ft/s)</th><th>Detected</th></tr></thead><tbody id="positions"></tbody></table>
 <script id="tracking-data" type="application/json">__TRACKING_DATA__</script>
@@ -34,6 +34,12 @@ const frames=data.frames, slider=document.getElementById('frame'), svg=document.
 const NS='http://www.w3.org/2000/svg', colors={homePlayers:'#2563eb',awayPlayers:'#dc2626',ball:'#d58a08'};
 document.getElementById('teams').textContent=`${data.home} vs ${data.away}`;
 document.getElementById('game').textContent=`Game ${data.game}`;
+if(data.prepared){
+ document.querySelector('.legend .home').textContent='● Attackers';
+ document.querySelector('.legend .away').textContent='● Defenders';
+ document.getElementById('game').textContent+=` · ${data.partition}`;
+ document.getElementById('orientation').textContent='Prepared coordinates: attack always toward the left (negative x). All ten players stay in this half for all 51 snapshots. Ball coordinates are complete; the ball may cross midcourt. Blue = offense, red = defense. No interpolation or fitted scaling.';
+}
 slider.max=frames.length-1;
 // Equal scale on both axes; increase bounds if any sample is outside this viewport.
 const valid=p=>Array.isArray(p?.xyz)&&p.xyz.length===3&&p.xyz.every(Number.isFinite);
@@ -61,6 +67,7 @@ function grid(){
   node('rect',{x:sx(-halfX),y:sy(halfY),width:2*halfX*scale,height:2*halfY*scale,fill:'none',stroke:'#c7d1df'});
   node('circle',{cx:sx(0),cy:sy(0),r:6*scale,fill:'none',stroke:'#d5dde8','stroke-dasharray':'4 3'});
   text(775,408,'x →');text(8,14,'y ↑');
+  if(data.prepared){text(sx(-43),sy(22),'← Attacking basket',{'font-size':13,fill:'#2563eb'});node('circle',{cx:sx(-43),cy:sy(0),r:5,fill:'none',stroke:'#2563eb','stroke-width':2});}
 }
 function draw(){
  const i=Number(slider.value),frame=frames[i];svg.replaceChildren();grid();
@@ -68,13 +75,13 @@ function draw(){
  const relative=data.eventFrame==null?'':` · ${((frame.frameIdx-data.eventFrame)/25).toFixed(2)} s from selected ${data.eventFamily||'event'}`;
  document.getElementById('status').textContent=`${elapsed.toFixed(2)} / 2.00 s · Frame ${frame.frameIdx}${relative} · ${frame.missingFrame?'source frame absent':`Period ${frame.period}`}`;
  const labels=(data.events||[]).filter(e=>e.frame===frame.frameIdx).map(e=>`${e.family} (ID ${e.id})${e.combined?' [combined handoff/pick]':''}`);
- document.getElementById('annotations').textContent=labels.length?`Annotations at this frame: ${labels.join(' · ')}`:'No supplied event center at this frame.';
- document.getElementById('height').textContent=`Ball height: ${valid(frame.ball)?frame.ball.xyz[2].toFixed(2)+' ft':'missing'} · Game clock: ${Number.isFinite(frame.gameClock)?frame.gameClock.toFixed(2)+' s remaining':'unavailable'} · Home ${objects(frame,'homePlayers').length}/5, away ${objects(frame,'awayPlayers').length}/5`;
+ document.getElementById('annotations').textContent=labels.length?`Annotations at this frame: ${labels.join(' · ')}`:data.prepared?'This view shows the selected candidate center only; absence of a displayed annotation is not an “other” label.':'No supplied event center at this frame.';
+ document.getElementById('height').textContent=`Ball height: ${valid(frame.ball)?frame.ball.xyz[2].toFixed(2)+' ft':'missing'} · Game clock: ${Number.isFinite(frame.gameClock)?frame.gameClock.toFixed(2)+' s remaining':'unavailable'} · ${data.prepared?'Attackers':'Home'} ${objects(frame,'homePlayers').length}/5, ${data.prepared?'defenders':'away'} ${objects(frame,'awayPlayers').length}/5`;
  const rows=[];
  for(const key of ['homePlayers','awayPlayers','ball']){
   for(const p of objects(frame,key)){
    const ball=key==='ball',detected=Boolean(p.isDetected),r=ball?5:9;
-   rows.push([ball?'Ball':`${key==='homePlayers'?'Home':'Away'} #${p.jersey}`,ball?'—':p.playerId,...(valid(p)?p.xyz.map(v=>v.toFixed(2)):['missing','missing','missing']),Number.isFinite(p.speed)?p.speed.toFixed(2):'—',valid(p)?(detected?'Yes':'No'):'—']);
+   rows.push([ball?'Ball':`${key==='homePlayers'?(data.prepared?'Attacker':'Home'):(data.prepared?'Defender':'Away')} #${p.jersey}`,ball?'—':p.playerId,...(valid(p)?p.xyz.map(v=>v.toFixed(2)):['missing','missing','missing']),Number.isFinite(p.speed)?p.speed.toFixed(2):'—',valid(p)?(detected?'Yes':'No'):'—']);
    if(!valid(p))continue;
    // Find the same ID at every earlier instant; raw list order is irrelevant.
    if(document.getElementById('trails').checked){
