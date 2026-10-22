@@ -1,6 +1,6 @@
 # Project understanding and proposed technology
 
-Last reviewed: 22 October 2026. Owner: Nadim Khamis. Current status: epoch-277 encoder saved; frozen-feature diagnostic completed without a demonstrated pretraining advantage for tactic classification. Language alignment remains pending. See the dated updates below.
+Last reviewed: 22 October 2026. Owner: Nadim Khamis. Current status: epoch-277 encoder saved; frozen-feature diagnostic completed without a demonstrated pretraining advantage for tactic classification. Local Qwen3-0.6B setup and GPU embedding/gradient checks are complete; language alignment remains untrained. See the dated updates below.
 
 ## Working status: the idea is still being shaped
 
@@ -462,3 +462,148 @@ Pooled/object feature choice, factual description rules, model/hardware and the
 alignment experiment remain open. No new implementation, training, audit,
 Testing evaluation or language alignment was authorized by this documentation
 request. Continue at the user's learning-first pace.
+
+
+## One real trajectory–text example — 22 October 2026
+
+User authorized generating a representation example inside the running experiment
+notebook. Added read-only section20 in notebooks/movement_pretraining.py. It
+selects the first Training H10 history (114086:614:h10), frames614–641, ten
+samples every.12s, first-to-last1.08s; independent of browsing controls and tactic
+labels. Loads the saved epoch277 encoder with hash/source-manifest verification
+and inference only. Uses input_xy exclusively, not future_xy or target_velocity.
+
+Displays source/frame traceability, A1 positions and distances, eleven actual
+96-value Transformer-context vectors (six-value previews; full vectors/xy in an
+expandable record), three proposed QA targets and their numerical evidence,
+formulas/code explanation, and a schematic identified-object-prefix interface.
+A1..A5/D1..D5 are window-local slot names. Object-level11x96 features are a proposed
+starting point for alignment, not a finalized choice or demonstrated improvement.
+No projector, LLM, optimizer, loss or alignment collection implemented; no training
+or Testing evaluation. Ordinary example display computes one frozen inference
+and elementary observed-coordinate facts; it performs no writes/rebuild/audit.
+
+Actual example: A1 dx=-6.98ft,dy=1.72ft,path7.20ft,average6.66ft/s; A1–A2
+separation32.53/31.76/31.49ft at0/.48/1.08s; ball–A1 sampled distance.86–2.09ft.
+Targets use fixed wording and rounded measurements, not unreviewed near/stationary
+thresholds. Bounds apply to sampled planar distances only, not intermediate times
+or possession inference. Three questions reuse one observed movement; not three
+independent samples. Audit facts are not intended as language-model input hints.
+Full notebook execution/static check and actual sample shapes/answers verified.
+Future text generation rules, model/hardware and training remain to discuss.
+
+
+## Complete eleven-object alignment example — 22 October 2026
+
+User requested expanding notebook section20 beyond A1 to cover A1–A5, D1–D5
+and Ball. Same fixed Training source114086:614:h10 and frozen epoch277; same
+observed inputs only. Replaced the three-question preview with full-scene coverage:
+11 movement QA records,55 unique unordered-pair relationship QA records
+(10 offense–offense,10 defense–defense,25 offense–defense,10 player–ball), and
+one whole-scene summary explicitly naming all eleven objects:67 QA records
+about ONE history, not67 independent movements.
+
+Displays all11 movement summaries/QA,110 observed positions,11 actual96-value
+context vectors with explicit slot/name bindings, all55 relationship measurements
+and expandable QA, full-scene target and complete auditable record. The proposed
+prefix lists every identified object vector explicitly; every focused/scene
+question uses the same full11-vector scene. Text markers are extra language
+tokens, not additional measured movement vectors. Projector/LLM remain schematic,
+not instantiated. All-text targets derive from coordinate formulas, never from
+LLM output, target labels or future positions. No training, Testing, raw audit,
+new packages or full alignment-collection generation.
+
+Verified67 unique questions,all11 object bindings and finite96-value vectors,
+all pair-family counts,all path lengths/speeds and550 pair distances independently
+with math.dist. Full notebook execution and static check passed. Guide updated.
+This exhaustive demonstration does not fix training expansion at67 questions:
+future sampling should balance object/question families. Anonymous names are
+local to each window. Sampled distances/paths are planar; nearest player is not
+possession or a defensive assignment. Prior A1-only example description is
+superseded by this full-scene example.
+
+
+## Apple GPU compatibility confirmed — 22 October 2026
+
+User asked how to confirm GPU compatibility. Hardware screenshot confirms Apple
+M4 Pro MacBook Pro14-inch(Nov2024),24GB memory,macOS27.0.1; do not retain serial.
+Project Python3.11.15/torch2.14.1 on arm64 reports MPS built=True. Availability
+is False inside the restricted execution sandbox but True outside it. Escalated
+compatibility check allocated a float32 matrix on mps:0, performed matrix
+multiplication and a scalar loss, backpropagated and synchronized successfully.
+Loss223.0; finite gradients exactly matched the expected [[38,54],[86,122]].
+Basic GPU computation/autograd is confirmed; this does not establish that every
+LLM operation, dtype or memory/batch configuration is supported or fits. A real
+selected-LLM forward/backward check remains necessary before alignment training.
+No installs, model downloads, optimizer updates or research training occurred.
+Future GPU commands may require the same host access; do not interpret a
+sandbox-only mps_available=False as incompatible hardware.
+
+
+## Local LLM setup completed — 22 October 2026
+
+User explicitly authorized setting up the LLM. Installed/pinned Transformers4.57.6,
+huggingface_hub0.36.2,safetensors0.8.0 plus locked dependencies; existing torch2.14.1
+unchanged. Downloaded public Qwen/Qwen3-0.6B at exact revision
+c1899de289a04d12100db370d81485cdf75e47ca under ignored outputs/checkpoints/llm/.
+Apache-2.0 model card; token=False download and trust_remote_code=False loading.
+configs/language_model.json records revision/cache/settings. Loader is local-only;
+explicit CLI download restoration is available, never automatic on notebook open.
+Read LLM_GUIDE.md and outputs/llm/setup_verification.json.
+
+Added src/models/language.py: frozen local backbone/tokenizer loading, greedy
+text-only generation through inputs_embeds, proposed shared96→512→1024 projector,
+and explicit11-object prefix/answer-mask assembly. Only marker text identifies
+A1–A5,D1–D5,Ball; no team pooling. src/evaluation/language_setup.py verifies the
+interfaces with no optimizer. Disposable random projector was NOT trained/saved.
+This is setup scaffolding, not an implemented alignment training procedure or
+an automatically generated QA collection. No new Testing evaluation occurred.
+
+Actual M4 Pro MPS check used float32/eager attention. 596,049,920 frozen LLM
+parameters; input vectors1024. Ordinary IDs versus embedding-table input logits
+matched exactly(maxdelta0). Real Training history114086:614:h10 context[1,11,96]
+was projected to[1,11,1024]; all4 projector parameter tensors and all11 object
+vectors received finite nonzero gradients through the frozen LLM. Answer tokens
+only supervised; prefix masked-100. Projector values unchanged, LLM parameter
+versions unchanged/no parameter grads, epoch277 artifact checksum unchanged.
+Optimizer updates0. No learned alignment checkpoint exists. The movement encoder
+ran on CPU for this check; projector/LLM forward/backward ran on MPS.
+
+Observed text generation correctly defined trajectory; worded arithmetic,
+France-capital and repeat-ready responses worked. Numeric 'What is 2 + 2? Answer
+with only the number.' returned '2'; retain this failure. CPU/MPS and ID/embedding
+diagnostics agreed, while 'What is two plus two?' returned four. These are simple
+sanity checks, not a model benchmark. Treat0.6B as an integration candidate,
+not a proven final research backbone. Explicit use_model_defaults=False and
+do_sample=False prevent Transformers from substituting model sampling defaults.
+
+Final warm-cache timing: load1.70s, five text previews together1.11s, one full
+forward/backward.277s, whole check3.80s including file hashes. End-of-check MPS
+allocated2.24GiB/driver4.02GiB, not peak or a full-training/batch capacity guarantee.
+19 unit checks, pip dependency check, marimo static/full notebook execution passed.
+Notebook21 reads saved checks/guide; a run-button-gated text-only preview loads
+cached weights and frees model references after generation. Preview receives no
+movement data and is not an aligned basketball interpreter. Opening/browsing
+never loads the LLM automatically or starts training. No additional packages
+or model downloads are needed merely to read saved results.
+
+
+## Prompt wording and preview lifecycle clarified — 22 October 2026
+
+User requested documentation updates and a GitHub push of current changes.
+Recorded the completed paired inference check in outputs/llm/prompt_wording_check.json
+without rerunning inference: same pinned Qwen3-0.6B, MPS, greedy settings.
+'What is 2 + 2? Answer with only the number.' returned '2'; user-suggested
+'What is 2 + 2? Answer only with the sum of the numbers.' returned
+'The sum of 2 + 2 is 4.' New wording fixes this arithmetic instance but not
+answer-only formatting. Original prompt remains valid; do not claim wording
+fully explains/remedies model reliability. Preserve original setup report.
+
+LLM_GUIDE.md/notebook21 now explain this result and lifecycle: preview is one
+standalone question, no retained conversation or movement input; explicit button
+loads cached weights, then deletes model reference, collects Python garbage and
+clears unused MPS cache. Framework/driver allocations may remain visible; do not
+promise every byte is immediately released. Marimo server/kernel can remain
+running independently; closing a browser tab does not necessarily stop them.
+No persistent LLM service or login/boot service was configured. Model files stay
+on disk. No new downloads, training or optimizer updates for this documentation.

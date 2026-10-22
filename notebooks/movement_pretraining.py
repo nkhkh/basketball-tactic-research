@@ -32,6 +32,10 @@ def _(mo):
     and section 15 compares seed repeats and the longer continuation.
     **Section 19 is our current research progress and interpretation log:** it
     summarizes what we completed, what we can claim, and the proposed next step.
+    Section 20 works through one complete real scene with all eleven object
+    embeddings, individual/relationship QA pairs and a whole-scene text target.
+    Section 21 explains the local LLM setup and offers an explicitly gated,
+    text-only preview. It does not start alignment training.
     Section 10 preserves the earlier short pilot. Section 8 is deliberately an
     **untrained model preview** to inspect shapes; it does not load the trained checkpoint.
     `research.py` remains our exploration notebook. Sections 1–6 explain how we
@@ -1018,6 +1022,348 @@ def _(mo):
     before choosing the alignment setup. No further NETS reproduction or
     classification training has been scheduled by this progress log.
     """)
+    return
+
+
+@app.cell
+def _(file_hash, json, load_pair, mo, pair_manifest, trial_root):
+    import torch as _alignment_torch
+    from src.models.frozen_encoder import load_frozen_encoder as _load_alignment_encoder
+
+    # A fixed Training example, independent of the earlier browsing controls.
+    # Selection uses no event label, participant annotation or prediction score.
+    _index = next(_s for _s in pair_manifest["samples"]
+                  if _s["partition"] == "Training" and _s["horizon"] == 10)
+    _record = load_pair(trial_root, _index)
+    _xy = _alignment_torch.tensor(_record["input_xy"], dtype=_alignment_torch.float32)
+    _receipt = json.loads((trial_root / "outputs/training/frozen_encoder_manifest.json").read_text())
+    _encoder_path = trial_root / _receipt["artifact_path"]
+    if file_hash(_encoder_path) != _receipt["artifact_sha256"]:
+        raise ValueError("Saved encoder differs from its recorded export")
+    if file_hash(trial_root / "data/processed/nets_movement_v1/manifest.json") != _receipt["pair_manifest_sha256"]:
+        raise ValueError("Movement manifest differs from the saved encoder's source")
+    _encoder = _load_alignment_encoder(_encoder_path)
+    # Inference only: no optimizer, backward call, target velocities or weight update.
+    _features = _encoder(_xy.unsqueeze(0))["context"][0]
+    _names = [f"A{_i+1}" for _i in range(5)] + [f"D{_i+1}" for _i in range(5)] + ["Ball"]
+    _dt, _span = .12, 9 * .12
+    _displacement = _xy[-1] - _xy[0]
+    _path_length = (_xy[1:] - _xy[:-1]).norm(dim=-1).sum(0)
+    _roles = ["attacker"] * 5 + ["defender"] * 5 + ["ball"]
+    _movement_questions, _movement_rows = [], []
+    for _i, _name in enumerate(_names):
+        _evidence = {"start_xy_feet": _xy[0,_i].tolist(), "end_xy_feet": _xy[-1,_i].tolist(),
+                     "net_dx_feet": _displacement[_i,0].item(), "net_dy_feet": _displacement[_i,1].item(),
+                     "path_length_feet": _path_length[_i].item(),
+                     "average_path_speed_ft_s": (_path_length[_i]/_span).item(), "duration_seconds": _span}
+        _answer = (f"Over {_span:.2f} seconds, {_name} moved from "
+                   f"({_xy[0,_i,0].item():.2f}, {_xy[0,_i,1].item():.2f}) to "
+                   f"({_xy[-1,_i,0].item():.2f}, {_xy[-1,_i,1].item():.2f}) feet. "
+                   f"Its net x change was {_displacement[_i,0].item():+.2f} feet and net y change was "
+                   f"{_displacement[_i,1].item():+.2f} feet. Its sampled path length was "
+                   f"{_path_length[_i].item():.2f} feet and average path speed was "
+                   f"{(_path_length[_i]/_span).item():.2f} feet per second.")
+        _movement_questions.append({"kind": "object_movement", "objects": [_name],
+            "question": f"Describe {_name}'s observed movement and average path speed.",
+            "answer": _answer, "evidence": _evidence})
+        _movement_rows.append({"Object": _name, "Role": _roles[_i],
+            "Start x/y (ft)": f"{_xy[0,_i,0].item():.2f}, {_xy[0,_i,1].item():.2f}",
+            "End x/y (ft)": f"{_xy[-1,_i,0].item():.2f}, {_xy[-1,_i,1].item():.2f}",
+            "Net dx (ft)": round(_evidence["net_dx_feet"], 2),
+            "Net dy (ft)": round(_evidence["net_dy_feet"], 2),
+            "Path (ft)": round(_evidence["path_length_feet"], 2),
+            "Average path speed (ft/s)": round(_evidence["average_path_speed_ft_s"], 2)})
+
+    # All unordered pairs, including every player's relationship with the ball.
+    # Names always refer to the same slots in xy and the context matrix.
+    _relationship_questions, _relationship_rows = [], []
+    for _i in range(11):
+        for _j in range(_i + 1, 11):
+            _distance = (_xy[:,_i] - _xy[:,_j]).norm(dim=-1)
+            _family = ("player–ball" if _j == 10 else "attacker–defender" if _i < 5 <= _j
+                       else "attacker–attacker" if _j < 5 else "defender–defender")
+            _answer = (f"The planar separation between {_names[_i]} and {_names[_j]} was "
+                       f"{_distance[0].item():.2f} feet at 0.00 seconds, {_distance[4].item():.2f} feet "
+                       f"at 0.48 seconds, and {_distance[-1].item():.2f} feet at {_span:.2f} seconds. "
+                       f"The net change was {(_distance[-1]-_distance[0]).item():+.2f} feet. "
+                       f"Across the ten sampled positions, separation ranged from "
+                       f"{_distance.min().item():.2f} to {_distance.max().item():.2f} feet.")
+            _question = f"How did the separation between {_names[_i]} and {_names[_j]} change during the observed window?"
+            _relationship_questions.append({"kind": "pair_relationship", "family": _family,
+                "objects": [_names[_i],_names[_j]], "question": _question, "answer": _answer,
+                "evidence": {"times_seconds": [round(_t*_dt,2) for _t in range(10)],
+                    "sampled_distances_feet": _distance.tolist(),
+                    "net_change_feet": (_distance[-1]-_distance[0]).item(),
+                    "sampled_min_feet": _distance.min().item(), "sampled_max_feet": _distance.max().item()}})
+            _relationship_rows.append({"Objects": f"{_names[_i]} ↔ {_names[_j]}", "Family": _family,
+                "Start (ft)": round(_distance[0].item(),2), "At 0.48 s (ft)": round(_distance[4].item(),2),
+                "End (ft)": round(_distance[-1].item(),2),
+                "Net change (ft)": round((_distance[-1]-_distance[0]).item(),2)})
+
+    _summary_lines = [f"Observed duration: {_span:.2f} seconds; attack is normalized toward negative x."]
+    for _i, _name in enumerate(_names):
+        _summary_lines.append(f"{_name} ({_roles[_i]}): net displacement "
+            f"({_displacement[_i,0].item():+.2f}, {_displacement[_i,1].item():+.2f}) feet, "
+            f"sampled path {_path_length[_i].item():.2f} feet, average path speed "
+            f"{(_path_length[_i]/_span).item():.2f} feet per second.")
+    _ball_to_players = (_xy[:,:10] - _xy[:,10:11]).norm(dim=-1)
+    _nearest_start = int(_ball_to_players[0].argmin())
+    _nearest_end = int(_ball_to_players[-1].argmin())
+    _summary_lines.append(f"The nearest player to the ball at the first observation was {_names[_nearest_start]} "
+        f"({_ball_to_players[0,_nearest_start].item():.2f} feet); at the final observation it was "
+        f"{_names[_nearest_end]} ({_ball_to_players[-1,_nearest_end].item():.2f} feet). "
+        "These distances do not establish possession.")
+    _summary_question = {"kind": "whole_scene", "objects": _names,
+        "question": "Summarize the observed movements of A1–A5, D1–D5 and the ball, including the ball's nearest player at the start and end.",
+        "answer": "\n".join(_summary_lines),
+        "evidence": {"object_movement_evidence": {_q["objects"][0]:_q["evidence"] for _q in _movement_questions},
+                     "nearest_player_to_ball_start": _names[_nearest_start],
+                     "nearest_player_to_ball_end": _names[_nearest_end],
+                     "sampled_ball_to_player_distances_feet": _ball_to_players.tolist()}}
+    _questions = _movement_questions + _relationship_questions + [_summary_question]
+    alignment_example = {
+        "status": "Complete single-scene proposal; no projector or language model trained",
+        "source": {"sample_id": _index["sample_id"], "game_id": _index["game_id"], "partition": "Training",
+                   "period": _index["period"], "first_observed_frame": _index["start_frame"],
+                   "last_observed_frame": _index["last_input_frame"],
+                   "selection": "First saved Training H10 history; no tactic-label-based selection"},
+        "encoder_epoch": _receipt["selected_epoch"], "encoder_sha256": _receipt["artifact_sha256"],
+        "input_shape": list(_xy.shape), "context_shape": list(_features.shape),
+        "sample_interval_seconds": _dt, "first_to_last_span_seconds": _span,
+        "object_names": _names, "observed_xy_feet": _xy.tolist(), "context_embeddings": _features.tolist(),
+        "input_binding": [{"object_name":_name, "role":_roles[_i], "context_row":_i,
+                           "input_coordinate_slot":_i} for _i,_name in enumerate(_names)],
+        "qa_counts": {"object_movement":11, "pair_relationship":55, "whole_scene":1, "total":67},
+        "qa_pairs": _questions,
+        "training_note": "Each QA uses the same full identified eleven-vector scene plus its question. Answer is the target. Measurements are audit evidence, not prompt hints. 67 QA examples share one movement and are not independent scenes."
+    }
+    _embedding_rows = [{"Object / proposed marker": _name, "Role": _roles[_i], "Matrix row (zero-based)":_i,
+                        "Vector length":96, "First six actual context features":
+                        ", ".join(f"{_v:.4f}" for _v in _features[_i,:6].tolist()) + ", …"}
+                       for _i,_name in enumerate(_names)]
+    _coordinate_rows = [{"Object":_name, "Role":_roles[_i], "Time (s)":round(_t*_dt,2),
+                         "Raw frame":_index["start_frame"]+3*_t,
+                         "x (ft)":round(_xy[_t,_i,0].item(),3), "y (ft)":round(_xy[_t,_i,1].item(),3)}
+                        for _i,_name in enumerate(_names) for _t in range(10)]
+    _prefix = "\n".join(f"{_name}: [projector(context[{_i}]), a vector with the LLM input dimension]"
+                          for _i,_name in enumerate(_names))
+    _panels = [mo.md(f"""## 20. A complete scene: A1–A5, D1–D5 and the ball
+
+    **Real observed data and real frozen embeddings; proposed text targets calculated
+    from coordinates. These answers are not language-model predictions.**
+
+    **Source:** `{_index['sample_id']}`, Training game {_index['game_id']}, period
+    {_index['period']}, observed frames {_index['start_frame']}–{_index['last_input_frame']}.
+    Ten samples at 0.12-second spacing span **1.08 seconds first to last**. Selection
+    uses no tactic labels. Only `input_xy` contributes to features and targets;
+    future positions/velocities and earlier notebook browsing choices are not used.
+    The frozen encoder performs inference only; no training occurs.
+
+    ### A. All eleven objects in the same observation window
+
+    A1–A5 = five attackers; D1–D5 = five defenders; Ball = ball. Names refer to
+    fixed slots throughout this window. They do not designate the same person
+    across different windows. Original player IDs are not numerical model inputs.
+    Coordinates and distances below are in feet, with attack toward negative x.
+    All eleven objects use exactly the same ten timestamps.
+    """), mo.ui.table(_movement_rows,selection=None,page_size=11),
+        mo.accordion({"All 110 observed object/time positions (11 objects × 10 times)":
+                       mo.ui.table(_coordinate_rows,selection=None,page_size=20)}),
+        mo.md("""### B. One named embedding per object — all eleven are model inputs
+
+        `[1,10,11,2] positions → frozen LSTM + Transformer → [1,11,96] context features`
+
+        Row 0 corresponds to A1, row 1 to A2, through row 10 for Ball. Each vector
+        summarizes that object's history with scene context, not just its endpoint.
+        This is the actual eleven-vector output; the six-value previews below are
+        readable excerpts. All 96 values per object are in the complete record.
+        These are learned, unitless features, not coordinates or named words.
+        """), mo.ui.table(_embedding_rows,selection=None,page_size=11),
+        mo.md("""### C. How the full scene would enter the language model
+
+        A shared trainable projector would map **every** object vector from 96
+        features to the language model's input dimension. Explicit text markers
+        bind A1, A2, …, D5 and Ball to the corresponding projected vectors. The
+        proposed order below is identical for every question about this window:
+        """), mo.md("```text\n"+_prefix+"\nQuestion: [one question about this scene]\n```"),
+        mo.md("""These placeholders stand for continuous numerical vectors inserted
+        into the model's input embeddings; we would not print the vector numbers
+        as text. Markers such as A1 are text tokens, so eleven object vectors do
+        not mean the entire prompt has only eleven tokens. No projector or language
+        model is instantiated here; this is the proposed interface.
+
+        **Even a question about A3 receives the complete eleven-object prefix.**
+        A whole-scene question uses that same prefix and asks about everyone.
+        Targets and audit measurements are kept outside the input question.
+
+        ### D. Eleven individual movement question–answer pairs
+
+        The same calculation is applied to every attacker, every defender and the
+        ball. Each row below is an actual proposed QA record, not an A1-only rule.
+        """), mo.ui.table([{"Object":_q["objects"][0],"Question":_q["question"],"Target answer":_q["answer"]}
+                            for _q in _movement_questions],selection=None,page_size=11),
+        mo.md("""### E. Relationships across the whole scene
+
+        Eleven objects have `11 × 10 / 2 = 55` unique unordered pairs:
+        **10 attacker–attacker, 10 defender–defender, 25 attacker–defender and
+        10 player–ball pairs.** We calculate all of them, without using event
+        participants or guessing who is screening or defending whom. Positive net
+        change means farther apart at the end; negative means closer. It does
+        not assert a monotonic change between endpoints.
+        """), mo.ui.table(_relationship_rows,selection=None,page_size=15),
+        mo.accordion({"All 55 relationship questions and target answers":
+            mo.ui.table([{"Objects":" ↔ ".join(_q["objects"]),"Family":_q["family"],
+                          "Question":_q["question"],"Target answer":_q["answer"]}
+                         for _q in _relationship_questions],selection=None,page_size=10)}),
+        mo.md("""### F. One target describing all eleven objects together
+
+        An alternative to a focused question is a **whole-scene question**. The
+        target below explicitly covers A1–A5, D1–D5 and Ball, using the same scene
+        embeddings. This is a complete factual target for inspection, not our
+        final choice of caption length or a generated tactical interpretation.
+        """), mo.md("**Question:** "+_summary_question["question"]),
+        mo.md("**Target answer:**\n\n"+"\n\n".join(_summary_lines)),
+        mo.md("""### G. What one saved scene–text record contains
+
+        **One scene, eleven vectors, 67 proposed question–answer records**:
+        11 movement questions + 55 relationship questions + 1 whole-scene question.
+        All records reference the same observed window and named vector layout.
+        They are multiple learning tasks about one movement, not 67 independent
+        scenes. We would keep all derived questions in their source game's split.
+
+        This exhaustive expansion demonstrates coverage. It does not commit us
+        to training on all 67 questions per window: relationship questions could
+        dominate, so future sampling should balance object and question families.
+        There is no alignment collection or training run yet. Exact numerical
+        recovery from the frozen features is also not established by these targets.
+
+        ### H. Calculations and limits
+
+        `context = encoder(input_xy.unsqueeze(0))["context"][0]` obtains all eleven
+        96-value vectors; `unsqueeze(0)` adds the one-example batch dimension.
+        Python loops apply the same formulas to every object and every pair:
+
+        - Net displacement = final observed position − first observed position.
+        - Sampled path length = sum of consecutive observed position distances.
+        - Average path speed = sampled path length / 1.08 seconds.
+        - Pair distance = square root of `(x_i-x_j)² + (y_i-y_j)²` at each sample.
+        - Nearest player to the ball = minimum planar player–ball distance at that timestamp.
+
+        These are planar x/y calculations. Sampled path length is not a measurement
+        of unobserved motion between samples. Speed is calculated from the observed
+        positions, not copied from provider speed. Distance bounds apply only to
+        sampled positions. Nearest players are not inferred ball holders or assigned
+        defenders; tied minima use the first slot. No tactic label or intention is
+        inferred. Rounded values are for display, not a claim of tracking accuracy.
+        No "near" or "stationary" thresholds have been introduced.
+
+        Full evidence below lets us audit every answer. The code performs frozen
+        inference and elementary calculations only: no optimizer, `backward()`,
+        weight update, future-target use, LLM call or Testing evaluation.
+        """), mo.accordion({"Complete record: all coordinates, all 11 × 96 features, slot bindings, all 67 QA pairs and evidence":
+                             mo.json(alignment_example)})]
+    mo.vstack(_panels)
+    return (alignment_example,)
+
+
+@app.cell
+def _(json, mo, trial_root):
+    _llm_report_path = trial_root / "outputs/llm/setup_verification.json"
+    mo.stop(not _llm_report_path.exists(), mo.md("Local LLM setup checks have not completed yet."))
+    _llm_report = json.loads(_llm_report_path.read_text())
+    _llm_rows = [{"Check": "Model", "Result": _llm_report["model_id"]},
+                 {"Check": "Device / precision", "Result": _llm_report["device"] + " / " + _llm_report["dtype"]},
+                 {"Check": "LLM input vector size", "Result": str(_llm_report["llm_input_dimension"])},
+                 {"Check": "Eleven movement vectors after projector", "Result": str(_llm_report["projected_shape"])},
+                 {"Check": "Token-ID versus embedding-input maximum logit difference", "Result": str(_llm_report["input_ids_vs_embeddings_max_logit_difference"])},
+                 {"Check": "LLM frozen", "Result": str(_llm_report["llm_all_parameters_frozen"])},
+                 {"Check": "Movement encoder frozen", "Result": str(_llm_report["movement_encoder_frozen"])},
+                 {"Check": "Projector optimizer updates", "Result": str(_llm_report["optimizer_updates"])},
+                 {"Check": "Alignment trained", "Result": str(_llm_report["alignment_trained"])}]
+    _text_rows = [{"Question": _r["question"], "Actual response": _r["answer"],
+                   "Simple text check passed": _r["simple_text_check_passed"]}
+                  for _r in _llm_report.get("basic_text_checks", [])]
+    mo.vstack([
+        mo.md("""## 21. Our local LLM and access to its embedding inputs
+
+        **Qwen3-0.6B is downloaded and checked locally.** The table reads saved
+        results; this cell does not load a language model or train anything.
+
+        We verified text generation, ordinary-token/direct-embedding equivalence,
+        and one forward/backward pass through the frozen LLM to a **random,
+        disposable projector**. All eleven projected object vectors and every
+        projector parameter received finite, nonzero gradients. This confirms
+        the technical connection, not that movement vectors already mean anything
+        to the LLM. No optimizer was created, no weights were updated and no
+        alignment connector was trained or saved.
+        """), mo.ui.table(_llm_rows, selection=None),
+        mo.md("**Actual text-only preview from setup:** " + _llm_report["generation"]["answer"]),
+        mo.md("""### Small-model response limitations
+
+        We keep the actual basic checks below, including a failed arithmetic
+        wording. The spelled-out version worked. CPU/GPU and token/vector
+        diagnostics agreed on the failure, so a compatible interface does not
+        guarantee accurate language output. These few substring checks are not a
+        model-quality benchmark. This small backbone is an integration candidate;
+        larger-model choice and alignment quality remain research decisions.
+
+        In a later check suggested by the user, **"What is 2 + 2? Answer only
+        with the sum of the numbers."** returned **"The sum of 2 + 2 is 4."**
+        The original prompt still returned `2` with the same model and greedy
+        settings. The new wording fixes this arithmetic example but not the
+        answer-only format; it does not establish reliable arithmetic generally.
+        """), mo.ui.table(_text_rows, selection=None),
+        mo.accordion({"Beginner guide: packages, embedding space, projector, freezing, masking and limits":
+                      mo.md((trial_root / "LLM_GUIDE.md").read_text()),
+                      "Full saved verification report (includes timing, memory and file hashes)": mo.json(_llm_report)})
+    ])
+    return
+
+
+@app.cell
+def _(mo):
+    llm_preview_question = mo.ui.text(value="Explain in one short sentence what a trajectory is.",
+                                     label="Text-only question (the LLM does not receive tracking data here)", full_width=True)
+    llm_preview_device = mo.ui.dropdown({"Apple GPU (MPS)": "mps", "CPU (explicit fallback)": "cpu"},
+                                       value="Apple GPU (MPS)", label="Device")
+    llm_preview_run = mo.ui.run_button(label="Run text-only LLM preview — no training")
+    mo.vstack([mo.md("""### Optional live text-only preview
+
+    Clicking the button loads the cached model and generates at most 48 new tokens.
+    It does not download weights, receive movement features or train a connector.
+    Generation can take several seconds and uses memory. Model memory is released
+    after the preview. The saved setup results above do not require this button.
+
+    **Each request is standalone:** previous questions/answers are not included.
+    The LLM is loaded only for a clicked request, then its reference and unused
+    GPU cache are released. Framework/driver memory may not disappear immediately.
+    The marimo server/kernel remains running independently; it is not a persistent
+    LLM service. No automatic startup service was installed.
+    """), llm_preview_question, mo.hstack([llm_preview_device, llm_preview_run])])
+    return llm_preview_question, llm_preview_device, llm_preview_run
+
+
+@app.cell
+def _(llm_preview_device, llm_preview_question, llm_preview_run, mo, trial_root):
+    mo.stop(not llm_preview_run.value, mo.md("Click the preview button above to run local text inference. No training is performed."))
+    import gc as _llm_gc
+    import torch as _llm_torch
+    from src.models.language import generate_preview as _llm_generate, load_frozen_language as _llm_load
+
+    _preview_model = None
+    try:
+        _preview_tokenizer, _preview_model, _preview_config = _llm_load(trial_root, llm_preview_device.value)
+        _preview_result = _llm_generate(_preview_tokenizer, _preview_model, llm_preview_question.value, 48)
+        _preview_output = mo.vstack([mo.md("**LLM response (text-only):** " + _preview_result["answer"]),
+                                     mo.json(_preview_result)])
+    except (RuntimeError, ValueError, OSError) as _preview_error:
+        _preview_output = mo.md("**Preview could not run:** " + str(_preview_error))
+    finally:
+        del _preview_model
+        _llm_gc.collect()
+        if _llm_torch.backends.mps.is_available():
+            _llm_torch.mps.empty_cache()
+    _preview_output
     return
 
 

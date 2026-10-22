@@ -1,0 +1,40 @@
+{
+  "recorded_date": "2026-10-22",
+  "provenance": "Recorded from the completed manual local inference check; documentation update did not rerun inference.",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "device": "mps:0",
+  "do_sample": false,
+  "use_model_defaults": false,
+  "source_sha256": "f06ed3e8a9ebfc5c8ef6ae8408f209ed35d0250c0c305dd66d62f8badc3fa1c0",
+  "comparisons": [
+    {
+      "question": "What is 2 + 2? Answer with only the number.",
+      "answer": "2",
+      "input_tokens": 41,
+      "input_embedding_shape": [
+        1,
+        41,
+        1024
+      ],
+      "generated_tokens": 2,
+      "arithmetic_observation": "Incorrect sum",
+      "requested_answer_only_format_met": true
+    },
+    {
+      "question": "What is 2 + 2? Answer only with the sum of the numbers.",
+      "answer": "The sum of 2 + 2 is 4.",
+      "input_tokens": 44,
+      "input_embedding_shape": [
+        1,
+        44,
+        1024
+      ],
+      "generated_tokens": 13,
+      "arithmetic_observation": "Correct sum",
+      "requested_answer_only_format_met": false
+    }
+  ],
+  "optimizer_updates": 0,
+  "interpretation": "The user-suggested wording corrected this arithmetic example but not answer-only formatting. Both prompts are valid; this demonstrates wording sensitivity, not general arithmetic reliability or an embedding/GPU failure."
+}

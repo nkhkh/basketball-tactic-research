@@ -38,3 +38,8 @@ Frozen-feature inspection and the first pick/handoff diagnostic are documented i
 [EMBEDDING_PROBE.md](EMBEDDING_PROBE.md), with saved results/figures in movement
 notebook sections17–18. This is a fully labeled Validation diagnostic, not a
 low-label result or a demonstrated advantage from movement pretraining.
+
+
+Local LLM setup: [LLM_GUIDE.md](LLM_GUIDE.md) describes pinned Qwen3-0.6B, Apple
+GPU generation and direct-embedding/gradient checks. Notebook section21 shows
+saved results and a gated text-only preview. No language alignment is trained.

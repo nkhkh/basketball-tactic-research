@@ -130,3 +130,28 @@ what forecasting and the frozen probe establish, the distinction from NETS
 classification fine-tuning, and the proposed language-alignment experiment. It
 clarifies that reproducing NETS or further classification work is not required
 before exploring alignment. This is explanatory documentation only.
+
+
+Section20 presents one real Training-history example of the proposed alignment
+pairs covering all eleven objects. It shows all movement summaries,110 observed
+positions,eleven context vectors and explicit name/slot bindings. The full-scene
+demo contains11 individual,55 pairwise and1 whole-scene QA targets, with complete
+evidence. Every question shares the full eleven-vector input;67 questions reuse
+one movement. No LLM, projector or training is run, and no future targets or
+Testing examples are used.
+
+
+Section21 documents the pinned local Qwen3-0.6B setup, actual Apple GPU/interface
+checks and the retained small-model arithmetic limitation. Saved results load
+without loading the LLM. An explicit Run text-only LLM preview button loads the
+local cache for a short question; it never downloads/trains or receives basketball
+features. Read LLM_GUIDE.md. Projector code exists as setup scaffolding only;
+no alignment connector has been trained.
+
+
+The section21 LLM preview is stateless: edit the question, keep MPS selected and
+click Run text-only LLM preview. Each request loads cached weights and releases
+its model reference/unused GPU cache afterward; framework memory may remain.
+The notebook server/kernel continues separately and was not installed as a boot
+service. The guide records that the user's sum-specific arithmetic wording
+produced the correct sum but still an extra sentence; the original failure remains.
