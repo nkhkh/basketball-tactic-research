@@ -1,0 +1,99 @@
+{
+  "selected_epoch": 277,
+  "seed": 42,
+  "artifact_path": "outputs/checkpoints/encoders/movement-epoch-277-v1/encoder.pt",
+  "source_checkpoint": "outputs/checkpoints/movement/validation-extension-seed-42-2026-10-22/best.pt",
+  "selection_rule": "Lowest Validation velocity MSE among evaluated movement checkpoints; no new Testing evaluation.",
+  "validation": {
+    "velocity_mse": 7.1814619919864455,
+    "ade_feet": 1.1309248209383584,
+    "fde_feet": 2.5097890607731537
+  },
+  "original_epoch_198_validation": {
+    "velocity_mse": 7.320552769096948,
+    "ade_feet": 1.1666405969387452,
+    "fde_feet": 2.5633448576949016
+  },
+  "testing_evaluated_for_this_checkpoint": false,
+  "source_resume_mode": "legacy_warm_restart",
+  "input_contract": {
+    "shape": [
+      "batch",
+      10,
+      11,
+      2
+    ],
+    "coordinates": "x/y feet; canonical attack toward negative x",
+    "sampling_interval_seconds": 0.12,
+    "slots": "five stable sorted attackers, five stable sorted defenders, ball",
+    "eligibility": "Complete stable same-period/possession history and future; ten players in attacking half; ball complete but may cross midcourt",
+    "scaling": "No fitted scaling"
+  },
+  "future_use": "Fixed movement baseline and candidate features for later language alignment; alignment not started.",
+  "limitation": "Movement Validation selection does not establish best tactical or language representations. Original epoch-198 Testing scores do not apply to this artifact.",
+  "config": {
+    "horizon": 10,
+    "seed": 42,
+    "device": "cpu",
+    "batch_size": 32,
+    "learning_rate": 5e-05,
+    "epochs": 200,
+    "early_stopping_patience": 15,
+    "min_delta": 0.001,
+    "lr_scheduler_patience": 5,
+    "run_smoke_step": false,
+    "model": {
+      "lstm_hidden": 64,
+      "model_dim": 96,
+      "attention_heads": 4,
+      "transformer_layers": 2,
+      "dropout": 0.1
+    }
+  },
+  "source_checkpoint_sha256": "98a8c15fccd692de2def3e682e47ebdc13ad6e04fb05d82a2d0d06351fc46a0a",
+  "pair_manifest_sha256": "da9307ac53283fbd0759d5285486abf581de78e591b5b67ecd972cd839170ed2",
+  "encoder_code_sha256": "bb1123d7a86a2118825efbdfb7816b2bc3c03ae7deb6ffe31000fa6eacee5d21",
+  "movement_code_sha256": "ff09defa3550444969a9abda4e01a84aa6627c263f0f63ece7d18bcf5ef9f90d",
+  "torch_version": "2.14.1",
+  "parameter_count": 173504,
+  "output_shapes": {
+    "individual": [
+      "batch",
+      11,
+      64
+    ],
+    "context": [
+      "batch",
+      11,
+      96
+    ],
+    "pooled": [
+      "batch",
+      288
+    ]
+  },
+  "artifact_sha256": "134329d275eec9ff872a0a9b648f64c410d543087f3348e7da3aebcf522b784a",
+  "verification": {
+    "sample_id": "114086:614:h10",
+    "partition": "Training",
+    "outputs_identical_to_source": true,
+    "all_parameters_frozen": true,
+    "testing_read": false,
+    "shapes": {
+      "individual": [
+        1,
+        11,
+        64
+      ],
+      "context": [
+        1,
+        11,
+        96
+      ],
+      "pooled": [
+        1,
+        288
+      ]
+    }
+  }
+}

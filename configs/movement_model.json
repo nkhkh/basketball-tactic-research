@@ -1,0 +1,15 @@
+{
+  "horizon": 10,
+  "seed": 42,
+  "device": "cpu",
+  "batch_size": 32,
+  "learning_rate": 0.00005,
+  "epochs": 5,
+  "model": {
+    "lstm_hidden": 64,
+    "model_dim": 96,
+    "attention_heads": 4,
+    "transformer_layers": 2,
+    "dropout": 0.1
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "partition": "Validation",
+  "testing_evaluated": false,
+  "source_checkpoint": "outputs/checkpoints/movement/full-training-2026-10-22/best.pt",
+  "checkpoint_sha256": "262d6408a457b52d3fb34684a3f17d29f9e2f298f8fce66f7b43ed3cb9421821",
+  "samples": 2879,
+  "best_epoch": 198,
+  "model": {
+    "all": {
+      "velocity_mse": 7.320552742221039,
+      "ade_feet": 1.166640593203732,
+      "fde_feet": 2.5633448582600944
+    },
+    "attackers": {
+      "velocity_mse": 3.99250978111267,
+      "ade_feet": 0.973569601483809,
+      "fde_feet": 2.2557394624334157
+    },
+    "defenders": {
+      "velocity_mse": 3.5664555930092465,
+      "ade_feet": 0.943123738471745,
+      "fde_feet": 2.1479587884184417
+    },
+    "ball": {
+      "velocity_mse": 42.73125329382183,
+      "ade_feet": 3.2495798254632815,
+      "fde_feet": 6.178302186601751
+    }
+  },
+  "constant_velocity": {
+    "all": {
+      "velocity_mse": 15.344335047218062,
+      "ade_feet": 1.666009515514148,
+      "fde_feet": 3.794931681547364
+    },
+    "attackers": {
+      "velocity_mse": 7.770454604120289,
+      "ade_feet": 1.3492550621906303,
+      "fde_feet": 3.1781810160331654
+    },
+    "defenders": {
+      "velocity_mse": 7.484635110203113,
+      "ade_feet": 1.3328401330415058,
+      "fde_feet": 3.107338504934151
+    },
+    "ball": {
+      "velocity_mse": 92.51223694778164,
+      "ade_feet": 4.9156286944949485,
+      "fde_feet": 10.316650892184422
+    }
+  },
+  "by_game": {
+    "179612": {
+      "samples": 1596,
+      "model": {
+        "all": {
+          "velocity_mse": 7.4911940680885785,
+          "ade_feet": 1.1683806030931263,
+          "fde_feet": 2.5574417629420942
+        },
+        "attackers": {
+          "velocity_mse": 3.9149258999763212,
+          "ade_feet": 0.9651958419974255,
+          "fde_feet": 2.2290543087151247
+        },
+        "defenders": {
+          "velocity_mse": 3.5911972282142597,
+          "ade_feet": 0.9460942516516997,
+          "fde_feet": 2.1430340355897046
+        },
+        "ball": {
+          "velocity_mse": 44.872519108021464,
+          "ade_feet": 3.2957361657787634,
+          "fde_feet": 6.27141767083889
+        }
+      },
+      "constant_velocity": {
+        "all": {
+          "velocity_mse": 15.450699354162733,
+          "ade_feet": 1.6382739482801933,
+          "fde_feet": 3.719763712861961
+        },
+        "attackers": {
+          "velocity_mse": 7.292553582897779,
+          "ade_feet": 1.2975376079543794,
+          "fde_feet": 3.0504540817135184
+        },
+        "defenders": {
+          "velocity_mse": 7.283785655965326,
+          "ade_feet": 1.3083139152322718,
+          "fde_feet": 3.0409235979342846
+        },
+        "ball": {
+          "velocity_mse": 97.0759967014745,
+          "ade_feet": 4.991755815148867,
+          "fde_feet": 10.460512443242553
+        }
+      }
+    },
+    "184439": {
+      "samples": 1283,
+      "model": {
+        "all": {
+          "velocity_mse": 7.108281848936084,
+          "ade_feet": 1.1644760914239398,
+          "fde_feet": 2.5706880695831877
+        },
+        "attackers": {
+          "velocity_mse": 4.089020984770982,
+          "ade_feet": 0.9839862188963328,
+          "fde_feet": 2.288934712109482
+        },
+        "defenders": {
+          "velocity_mse": 3.5356780015928777,
+          "ade_feet": 0.9394285404708037,
+          "fde_feet": 2.15408498133712
+        },
+        "ball": {
+          "velocity_mse": 40.06760540647762,
+          "ade_feet": 3.192163208827655,
+          "fde_feet": 6.0624702981820535
+        }
+      },
+      "constant_velocity": {
+        "all": {
+          "velocity_mse": 15.212022160325079,
+          "ade_feet": 1.7005114370304322,
+          "fde_feet": 3.8884375880336486
+        },
+        "attackers": {
+          "velocity_mse": 8.364944105188979,
+          "ade_feet": 1.4135894791517032,
+          "fde_feet": 3.337068145553163
+        },
+        "defenders": {
+          "velocity_mse": 7.734483690844978,
+          "ade_feet": 1.3633497539483939,
+          "fde_feet": 3.189955957445286
+        },
+        "ball": {
+          "velocity_mse": 86.83510478340608,
+          "ade_feet": 4.820929641834266,
+          "fde_feet": 10.137692953377892
+        }
+      }
+    }
+  },
+  "window_ade_quantiles_feet": {
+    "0.1": 0.660134494304657,
+    "0.5": 1.1240134239196777,
+    "0.9": 1.695440411567688,
+    "0.95": 1.9192124605178833
+  },
+  "plot_selection": "10th, 50th, 90th percentile of model all-object window ADE; slots 0/5/10 within each window",
+  "examples": [
+    {
+      "quantile": 0.1,
+      "sample_id": "179612:66177:h10",
+      "metadata": {
+        "sample_id": "179612:66177:h10",
+        "game_id": "179612",
+        "partition": "Validation",
+        "horizon": 10,
+        "start_frame": 66177,
+        "last_input_frame": 66204,
+        "first_future_frame": 66207,
+        "end_frame": 66234,
+        "period": 3,
+        "possession_id": "possession-179612-3-84",
+        "xy_rotation_multiplier": 1
+      },
+      "window_ade_feet": 0.6603895425796509,
+      "plots": {
+        "attacker": "outputs/training/validation_diagnostics/q10_attacker.png",
+        "defender": "outputs/training/validation_diagnostics/q10_defender.png",
+        "ball": "outputs/training/validation_diagnostics/q10_ball.png"
+      }
+    },
+    {
+      "quantile": 0.5,
+      "sample_id": "184439:51203:h10",
+      "metadata": {
+        "sample_id": "184439:51203:h10",
+        "game_id": "184439",
+        "partition": "Validation",
+        "horizon": 10,
+        "start_frame": 51203,
+        "last_input_frame": 51230,
+        "first_future_frame": 51233,
+        "end_frame": 51260,
+        "period": 2,
+        "possession_id": "possession-184439-2-65",
+        "xy_rotation_multiplier": 1
+      },
+      "window_ade_feet": 1.1240134239196777,
+      "plots": {
+        "attacker": "outputs/training/validation_diagnostics/q50_attacker.png",
+        "defender": "outputs/training/validation_diagnostics/q50_defender.png",
+        "ball": "outputs/training/validation_diagnostics/q50_ball.png"
+      }
+    },
+    {
+      "quantile": 0.9,
+      "sample_id": "184439:43137:h10",
+      "metadata": {
+        "sample_id": "184439:43137:h10",
+        "game_id": "184439",
+        "partition": "Validation",
+        "horizon": 10,
+        "start_frame": 43137,
+        "last_input_frame": 43164,
+        "first_future_frame": 43167,
+        "end_frame": 43194,
+        "period": 2,
+        "possession_id": "possession-184439-2-56",
+        "xy_rotation_multiplier": -1
+      },
+      "window_ade_feet": 1.6954268217086792,
+      "plots": {
+        "attacker": "outputs/training/validation_diagnostics/q90_attacker.png",
+        "defender": "outputs/training/validation_diagnostics/q90_defender.png",
+        "ball": "outputs/training/validation_diagnostics/q90_ball.png"
+      }
+    }
+  ],
+  "encoder_lesson": {
+    "sample_id": "184439:51203:h10",
+    "focal_slot": 0,
+    "shifted_defender_slot": 6,
+    "input_history_xy": [
+      [
+        -40.60039520263672,
+        -23.49132537841797
+      ],
+      [
+        -40.90797424316406,
+        -23.409305572509766
+      ],
+      [
+        -41.200172424316406,
+        -23.317031860351562
+      ],
+      [
+        -41.45648956298828,
+        -23.204252243041992
+      ],
+      [
+        -41.676918029785156,
+        -23.094038009643555
+      ],
+      [
+        -41.85633850097656,
+        -22.98894691467285
+      ],
+      [
+        -41.9793701171875,
+        -22.89667320251465
+      ],
+      [
+        -42.04088592529297,
+        -22.812089920043945
+      ],
+      [
+        -42.06139373779297,
+        -22.73519515991211
+      ],
+      [
+        -42.035762786865234,
+        -22.683931350708008
+      ]
+    ],
+    "individual_embedding_first_eight": [
+      -0.003807265777140856,
+      -0.5574265718460083,
+      -0.35010915994644165,
+      -0.8516225814819336,
+      -0.2018624246120453,
+      0.34016260504722595,
+      0.34942322969436646,
+      0.0824131965637207
+    ],
+    "context_embedding_first_eight": [
+      1.8733210563659668,
+      0.6733012795448303,
+      -1.7120168209075928,
+      -0.46462300419807434,
+      -0.16202817857265472,
+      1.3313593864440918,
+      0.1710749715566635,
+      -1.7836487293243408
+    ],
+    "individual_shape": [
+      1,
+      11,
+      64
+    ],
+    "context_shape": [
+      1,
+      11,
+      96
+    ],
+    "pooled_shape": [
+      1,
+      288
+    ],
+    "stationary_history_individual_change_norm": 0.014968959614634514,
+    "other_player_shift_individual_change_norm": 0.0,
+    "other_player_shift_context_change_norm": 0.11801725625991821,
+    "other_player_shift_forecast_change_norm": 0.15780137479305267,
+    "perturbations_are_artificial": true,
+    "explanation": "Focal history held fixed when one defender is translated 3 feet in y; an architecture demonstration, not causal validation of basketball understanding."
+  }
+}

@@ -1,7 +1,7 @@
 import marimo
 
 __generated_with = "0.25.1"
-app = marimo.App(width="medium", app_title="Movement learning — prepare NETS-style examples")
+app = marimo.App(width="medium", app_title="Movement learning — data, code and training results")
 
 
 @app.cell
@@ -22,12 +22,20 @@ def _():
 @app.cell
 def _(mo):
     mo.md("""
-    # First movement-learning trial: prepare the examples
+    # Basketball movement learning: data, code and training results
 
-    **This notebook prepares data; it does not train an LSTM or Transformer.**
-    `research.py` remains our exploration notebook. Here we build the examples
-    that a future PyTorch model will receive, understand their numbers, and verify
-    their answers. In the editor, click **Run all** once; selections then refresh
+    **This notebook explains our data and model and displays completed training results.
+    Opening it never starts training.**
+    **New to AI? Start with section 11**, which explains terms and code from the
+    beginning, then section 14 for worked LSTM/Transformer examples. Section 12
+    shows the full run's results, section 13 shows Validation paths/role errors,
+    and section 15 compares seed repeats and the longer continuation.
+    **Section 19 is our current research progress and interpretation log:** it
+    summarizes what we completed, what we can claim, and the proposed next step.
+    Section 10 preserves the earlier short pilot. Section 8 is deliberately an
+    **untrained model preview** to inspect shapes; it does not load the trained checkpoint.
+    `research.py` remains our exploration notebook. Sections 1–6 explain how we
+    build examples and calculate their answers. In the editor, click **Run all** once; selections then refresh
     dependent cells automatically. Expensive preparation has its own button.
 
     Our task follows **NETS sections 3.1 and 4.1**:
@@ -150,7 +158,7 @@ def _(mo):
     trial_horizon = mo.ui.dropdown({"10 steps · 1.2 seconds": 10, "20 steps · 2.4 seconds": 20, "40 steps · 4.8 seconds": 40},
                                    value="10 steps · 1.2 seconds", label="Future horizon")
     trial_partition = mo.ui.dropdown(["Training", "Validation", "Testing"], value="Training", label="Partition")
-    mo.vstack([mo.md("## 4. Inspect one example, before writing a model"), mo.hstack([trial_horizon, trial_partition])])
+    mo.vstack([mo.md("## 4. Inspect one prepared example"), mo.hstack([trial_horizon, trial_partition])])
     return trial_horizon, trial_partition
 
 
@@ -295,19 +303,19 @@ def _(mo, trial_object, trial_pair):
 
 @app.cell
 def _(mo):
-    tensor_button = mo.ui.run_button(label="Convert this example to PyTorch tensors (if installed)")
+    tensor_button = mo.ui.run_button(label="Convert this example to PyTorch tensors")
     mo.vstack([mo.md("""
-    ## 7. Where PyTorch enters next
+    ## 7. Convert an example into PyTorch tensors
 
     The saved arrays are plain numerical data. PyTorch will represent them as
     **tensors**—arrays used by the neural network. One example has input shape
     `[10, 11, 2]` and target shape `[H, 11, 2]`. A batch of B examples adds a first
     axis: `[B, 10, 11, 2]` and `[B, H, 11, 2]`.
 
-    The code below demonstrates conversion only if PyTorch is already installed;
-    this notebook does not install packages. No LSTM, Transformer, optimizer or
-    training loop is implemented. A future training cell will require its own
-    explicit run button and use Training examples only.
+    PyTorch is now installed in the project environment. This button converts the
+    selected example; it does not train on it. Section 8 introduces the data loader
+    and model code. Training utilities are prepared separately and are not called
+    by opening this notebook or changing exploration selectors.
     """), tensor_button])
     return (tensor_button,)
 
@@ -316,12 +324,700 @@ def _(mo):
 def _(mo, tensor_button, trial_pair):
     import importlib.util as _module_util
     mo.stop(_module_util.find_spec("torch") is None,
-            mo.md("**PyTorch is not installed in this environment yet.** Data preparation and inspection work without it. Installing PyTorch and implementing the encoder are the next separate step."))
+            mo.md("PyTorch is unavailable in this interpreter. Start marimo using the project's `.venv/bin/marimo`."))
     mo.stop(not tensor_button.value, mo.md("Use the button to inspect tensor shapes; no training will run."))
     import torch as _torch
     _x = _torch.tensor(trial_pair["input_xy"], dtype=_torch.float32)
     _y = _torch.tensor(trial_pair["target_velocity"], dtype=_torch.float32)
     mo.md(f"Input tensor: `{list(_x.shape)}` · target tensor: `{list(_y.shape)}` · dtype: `{_x.dtype}` · device: `{_x.device}`. No weights were trained.")
+    return
+
+
+@app.cell
+def _(json, mo, trial_root):
+    import torch as trial_torch
+    trial_model_config = json.loads((trial_root / "configs/movement_model.json").read_text())
+    model_setup_button = mo.ui.run_button(label="Load training batch and inspect untrained model — no weight updates")
+    mo.vstack([mo.md(f"""
+    ## 8. Connect the prepared data to the model
+
+    **Installed PyTorch:** `{trial_torch.__version__}`. Trial device: **CPU**.
+    Saved model configuration: `configs/movement_model.json`.
+
+    `saved pairs → Dataset → DataLoader → LSTM → roles → Transformer → velocity heads`
+
+    **Dataset** (`src/data/torch_dataset.py`) loads only the requested saved
+    partition and horizon, checks provenance and shapes, and holds compact float32
+    inputs/targets in memory. IDs remain traceability metadata; the model receives
+    only the input tensor. **DataLoader** groups examples into batches of
+    {trial_model_config['batch_size']}; only training order is shuffled.
+
+    **Model** (`src/models/movement.py`) reshapes a batch of eleven histories into
+    individual sequences. One shared LSTM encodes each history into
+    {trial_model_config['model']['lstm_hidden']} numbers. We join a three-value role
+    indicator to each embedding, project to {trial_model_config['model']['model_dim']}
+    values, then pass the eleven objects together through the Transformer.
+    Separate attacker/defender/ball heads predict future vx/vy; players of the same
+    role share their head. `encode()` exposes individual, interaction-aware and
+    team-pooled embeddings for later use. These are **untrained embeddings** now.
+
+    This small CPU trial uses {trial_model_config['model']['transformer_layers']}
+    Transformer layers and {trial_model_config['model']['attention_heads']} attention
+    heads, rather than the paper's larger setup. The role projection and standard
+    PyTorch Transformer block are implementation adaptations; not a NETS reproduction.
+
+    The button below always uses the saved **Training** partition with
+    **H={trial_model_config['horizon']}**, regardless of section 4's inspection
+    selectors. It builds a random model, predicts one batch, and calculates MSE.
+    It uses `no_grad()` and **never calls backward or optimizer.step**.
+    """), model_setup_button])
+    return model_setup_button, trial_model_config, trial_torch
+
+
+@app.cell
+def _(mo, model_setup_button, trial_model_config, trial_root, trial_torch):
+    mo.stop(not model_setup_button.value, mo.md("Press Load training batch above to inspect model dimensions. No weight updates will occur."))
+    from src.data.torch_dataset import MovementDataset as _MovementDataset, make_loader as _make_loader
+    from src.models.movement import MovementModel as _MovementModel
+    with mo.status.spinner(title="Loading cached training pairs into tensors…"):
+        _dataset = _MovementDataset(trial_root, "Training", trial_model_config["horizon"])
+        _loader = _make_loader(_dataset, trial_model_config["batch_size"], trial_model_config["seed"])
+        _batch = next(iter(_loader))
+    with trial_torch.random.fork_rng(devices=[]):
+        trial_torch.manual_seed(trial_model_config["seed"])
+        _model = _MovementModel(horizon=trial_model_config["horizon"], **trial_model_config["model"])
+    _model.eval()
+    with trial_torch.no_grad():
+        _embeddings = _model.encode(_batch["input"])
+        _prediction = _model(_batch["input"])
+        _loss = trial_torch.nn.functional.mse_loss(_prediction, _batch["target"]).item()
+    mo.vstack([mo.ui.table([
+        {"Stage": "Batch of past positions", "Shape": str(list(_batch["input"].shape))},
+        {"Stage": "Individual LSTM embeddings", "Shape": str(list(_embeddings["individual"].shape))},
+        {"Stage": "Interaction-aware Transformer embeddings", "Shape": str(list(_embeddings["context"].shape))},
+        {"Stage": "Team-pooled representation", "Shape": str(list(_embeddings["pooled"].shape))},
+        {"Stage": "Predicted future velocities", "Shape": str(list(_prediction.shape))},
+        {"Stage": "Actual target velocities", "Shape": str(list(_batch["target"].shape))},
+    ], selection=None), mo.md(f"""
+    Loaded **{len(_dataset):,} training examples**. Model parameters:
+    **{sum(p.numel() for p in _model.parameters()):,}**.
+    One-batch untrained velocity MSE: **{_loss:.4f} (ft/s)²**.
+    This verifies the wiring, not learned performance. Weight updates: **zero**.
+
+    Example source IDs in this batch: `{', '.join(_batch['sample_id'][:3])}`.
+    Future targets are passed to the loss calculation, never to the model.
+    """)])
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    ## 9. What happens during training
+
+    `src/training/movement.py` contains `run_epoch()` and `train_movement()`.
+    A training epoch loops through batches, predicts velocities, calculates mean
+    squared error, calls `loss.backward()`, clips gradients and performs an Adam
+    optimizer update. Validation uses no gradients or weight updates.
+
+    The entry point refuses to run unless `allow_weight_updates=True` is explicitly
+    supplied. **No cell here calls it.** Opening this notebook never restarts
+    training. Weight updates and checkpoint selection use Training/Validation only;
+    the full run has a separately authorized final Testing evaluation after selection.
+    Run outputs include the exact config, data
+    manifest hash, epoch losses and the checkpoint with lowest validation MSE.
+
+    An **epoch** is one pass through all training examples. The config currently
+    records a five-epoch pilot, not a claim that five epochs are sufficient.
+    The first pilot was completed on 22 October 2026; results appear below.
+    That short pilot is preserved below. **Section 11 explains all the terms and
+    code for beginners; section 12 displays the longer run and final evaluation.**
+    Read **FIRST_TRAINING.md** and **PYTORCH_GUIDE.md** for the earlier setup.
+    Activity classification and language alignment remain subsequent work.
+    """)
+    return
+
+
+@app.cell
+def _(json, mo, trial_root):
+    _report_path = trial_root / "outputs/training/first_training_2026_10_22.json"
+    mo.stop(not _report_path.exists(), mo.md("No saved first-training report is available locally."))
+    _report = json.loads(_report_path.read_text())
+    _results = _report["results"]
+    _smoke = _report["smoke_step"]
+    _initial = _results["initial_validation"]["model"]
+    _best = _results["best_validation"]["model"]
+    _baseline = _results["best_validation"]["constant_velocity"]
+    mo.vstack([mo.md(f"""
+    ## 10. Our first completed training — 22 October 2026
+
+    This section reads a saved report; **it does not run training**.
+    The single real Training-batch update changed the LSTM, Transformer and heads.
+    Same-batch evaluation MSE: **{_smoke['before_eval_mse']:.4f} → {_smoke['after_eval_mse']:.4f}**.
+    That diagnostic model was discarded; full training began from fresh weights.
+
+    The full small model trained for **{_results['completed_epochs']} epochs** on
+    **{_report['run']['training_samples']:,}** examples, with
+    **{_report['run']['validation_samples']:,}** Validation examples.
+    Best checkpoint: **epoch {_results['best_epoch']}**.
+    Epoch loop plus final evaluation took **{_results['training_seconds']:.1f} seconds**
+    on CPU (data loading and initial checks excluded). Testing games were not evaluated.
+    """), mo.ui.table(_report["history"], selection=None),
+    mo.ui.table([
+        {"Validation method": name, **metrics}
+        for name, metrics in [("Untrained model", _initial),
+                              ("Trained model — best checkpoint", _best),
+                              ("Constant last observed velocity", _baseline)]
+    ], selection=None), mo.md("""
+    **Lower is better.** Velocity MSE averages squared vx/vy errors in (ft/s)².
+    ADE is average future position distance in feet; FDE is the distance at the
+    final future step, 1.2 s after the last input. Positions are reconstructed by
+    accumulating predicted velocities from the last input, with 0.12 s per step.
+    All metrics average across all eleven objects and Validation examples.
+
+    The model learned: validation error fell relative to random weights. It
+    slightly beats constant velocity on velocity MSE, but **constant velocity
+    still predicts positions better on ADE and FDE**. This is a first trained
+    movement encoder, not evidence of superior trajectory forecasting or tactic
+    recognition. Five epochs do not establish convergence; losses are still falling.
+    The split remains a provisional six/two/two whole-game split.
+
+    Saved checkpoint: `outputs/checkpoints/movement/first-training-2026-10-22/best.pt`.
+    Read **FIRST_TRAINING.md** for the code, interpretation and reproduction command.
+    """)])
+    return
+
+
+@app.cell
+def _(mo, trial_root):
+    mo.md((trial_root / "TRAINING_WALKTHROUGH.md").read_text())
+    return
+
+
+@app.cell
+def _(mo):
+    full_refresh = mo.ui.run_button(label="Refresh saved full-run results — does not start training")
+    mo.vstack([mo.md("## 12. Full movement training and final evaluation\n\nThis section reads saved files. Refreshing never updates weights or repeats Testing evaluation."), full_refresh])
+    return (full_refresh,)
+
+
+@app.cell
+def _(full_refresh, json, mo, trial_root):
+    _refresh_requested = full_refresh.value
+    _compact = trial_root / "outputs/training/full_training_2026_10_22.json"
+    _run_path = trial_root / "outputs/checkpoints/movement/full-training-2026-10-22"
+    if _compact.exists():
+        _saved = json.loads(_compact.read_text())
+        _history, _run = _saved["history"], _saved["run"]
+        _result = _saved["results"]
+    else:
+        mo.stop(not (_run_path / "history.json").exists(), mo.md("The full run has not yet written its first epoch."))
+        _history = json.loads((_run_path / "history.json").read_text())
+        _run = json.loads((_run_path / "run.json").read_text())
+        _result = json.loads((_run_path / "results.json").read_text()) if (_run_path / "results.json").exists() else None
+
+    # A plot of saved numbers: no model inference or training happens here.
+    _values = [r[k] for r in _history for k in ("training_velocity_mse", "validation_velocity_mse")]
+    _low, _high = min(_values) * .95, max(_values) * 1.05
+    _span = max(_high - _low, 1e-6)
+    _lines = []
+    for _key, _color in [("training_velocity_mse", "#2563eb"), ("validation_velocity_mse", "#dc2626")]:
+        _points = " ".join(f"{65 + i * 660 / max(len(_history)-1, 1):.2f},{270 - (r[_key]-_low)*225/_span:.2f}" for i, r in enumerate(_history))
+        _lines.append(f'<polyline points="{_points}" fill="none" stroke="{_color}" stroke-width="2"/>')
+    _plot = mo.Html(f'''<svg viewBox="0 0 780 330" role="img" aria-label="Training and validation velocity error by epoch" style="width:100%;background:white;color:#111">
+      <text x="65" y="22" font-size="15" fill="#111">Velocity MSE (ft/s)² — lower is better</text>
+      <path d="M65 40V270H725" fill="none" stroke="#555"/>
+      <text x="12" y="50" font-size="12" fill="#111">{_high:.2f}</text><text x="12" y="273" font-size="12" fill="#111">{_low:.2f}</text>
+      {''.join(_lines)}
+      <text x="65" y="291" font-size="12" fill="#111">Epoch 1</text><text x="640" y="291" font-size="12" fill="#111">Epoch {len(_history)}</text>
+      <text x="65" y="316" font-size="13" fill="#2563eb">Blue: Training</text><text x="245" y="316" font-size="13" fill="#dc2626">Red: Validation</text></svg>''')
+    _overview = mo.md(f"""
+    **Data:** {_run['training_samples']:,} Training examples / {_run['validation_samples']:,}
+    Validation examples; H={_run['config']['horizon']}. Each epoch uses all Training examples.
+    **Completed epochs:** {len(_history)}. **Maximum allowed:** {_run['config']['epochs']}.
+    **Architecture:** shared LSTM + role indicators + Transformer + future-velocity heads,
+    trained jointly. **No tactic labels or language model are used.**
+
+    The plot's horizontal axis is epoch number; its vertical axis is prediction
+    error. A falling red line means improvement on separate Validation games.
+    The bottom table shows exact losses, learning rates and times. See section 11
+    for what these terms mean. This is the full run, separate from the five-epoch pilot.
+    """)
+    _panels = [_overview, _plot]
+    if _result is None:
+        _panels.append(mo.md("**Run is still in progress.** Use Refresh above to reread saved progress. Testing results appear only after training and checkpoint selection are finished."))
+    else:
+        _reason = ("Validation stopped improving enough for 15 epochs (early stopping)."
+                   if _result["stopping_reason"] == "validation_early_stopping"
+                   else "The predefined maximum epoch count was reached. This does not establish a validation plateau or global convergence.")
+        _panels.append(mo.md(f"""
+        **Run completed.** {_reason}
+        **Selected checkpoint:** epoch {_result['best_epoch']} (lowest Validation velocity MSE).
+        **Training updates:** {_result['optimizer_updates']:,}.
+        **Elapsed epoch loop/final Validation evaluation:** {_result['training_seconds']/60:.2f} minutes
+        (initial loading/checks and final Testing time are excluded).
+
+        Testing evaluated: **{_result['testing_evaluated']}**. Testing was opened only
+        after training/stopping/selection; no Testing examples updated weights.
+        After seeing these results, Testing must be treated as an exposed benchmark
+        in future experiments, not reused as if it had never been inspected.
+        """))
+        for _partition, _measurements in [("Validation", _result["best_validation"]),
+                                         ("Testing", _result.get("final_testing", {}))]:
+            if _measurements:
+                _m, _b = _measurements["model"], _measurements["constant_velocity"]
+                _panels.append(mo.md(f"""
+                ### {_partition}: trained model versus baseline
+
+                | Error — lower is better | Trained model | Baseline |
+                |---|---:|---:|
+                | Velocity MSE, (ft/s)² | {_m['velocity_mse']:.4f} | {_b['velocity_mse']:.4f} |
+                | Average position error, feet | {_m['ade_feet']:.4f} | {_b['ade_feet']:.4f} |
+                | Final position error, feet | {_m['fde_feet']:.4f} | {_b['fde_feet']:.4f} |
+                """))
+        _panels.append(mo.md("""
+        All three metrics are errors, so lower is better. Compare the two methods
+        within the same partition. The baseline repeats each object's last
+        observed velocity. Metrics average across all eleven objects, not across
+        independent games; these are single-run descriptive scores, not uncertainty
+        intervals or evidence of tactic-classification accuracy. Read **FULL_TRAINING.md**
+        for the measured interpretation and saved checkpoint location.
+        """))
+    _panels.append(mo.ui.table(_history, selection=None))
+    mo.vstack(_panels)
+    return
+
+
+@app.cell
+def _(json, mo, trial_root):
+    _path = trial_root / "outputs/training/validation_diagnostics/report.json"
+    mo.stop(not _path.exists(), mo.md("Validation diagnostics have not been saved yet."))
+    validation_diagnostics = json.loads(_path.read_text())
+    _panels = [mo.md("""
+    ## 13. What does the trained model predict well?
+
+    **These are Validation results for the original seed-42 checkpoint, epoch 198.**
+    We have not rerun Testing. Every comparison uses the same saved examples and
+    future interval. Lower errors are better. Model and baseline both use past
+    positions only; the baseline repeats each object's last observed velocity.
+    """)]
+    for _role, _label in [("all", "All eleven objects"), ("attackers", "Five attackers"),
+                          ("defenders", "Five defenders"), ("ball", "Ball")]:
+        _m = validation_diagnostics["model"][_role]
+        _b = validation_diagnostics["constant_velocity"][_role]
+        _panels.append(mo.md(f"""
+        ### {_label}
+
+        | Error | Model | Baseline |
+        |---|---:|---:|
+        | Velocity MSE, (ft/s)² | {_m['velocity_mse']:.4f} | {_b['velocity_mse']:.4f} |
+        | Average position error, feet | {_m['ade_feet']:.4f} | {_b['ade_feet']:.4f} |
+        | Final position error, feet | {_m['fde_feet']:.4f} | {_b['fde_feet']:.4f} |
+        """))
+    _panels.append(mo.md("""
+    The model improves all three metrics for each role group. Ball errors are
+    larger than player errors; the previous all-object average hid this difference.
+    The report also confirms improvements on both individual Validation games.
+    Attacker-only metrics are closer to the *definition* of NETS's trajectory
+    comparison, but our Validation data/split differ from its NBA test data.
+    These numbers do not demonstrate that our model beats NETS.
+
+    **Inspect actual paths below.** We selected windows at the 10th, 50th and
+    90th percentiles of all-object average position error. A percentile orders
+    windows by error; 50th means roughly half have lower error and half higher.
+    Within each selected window we show attacker slot 0, defender slot 5 and
+    the ball. This is a disclosed example-selection rule, not nine random plays
+    or the distribution of every player's errors. Some individual paths can be
+    worse than the baseline even when aggregate metrics improve.
+    """))
+    _options = {f"{int(e['quantile']*100)}th-percentile window · {role} · {e['sample_id']}": path
+                for e in validation_diagnostics["examples"] for role, path in e["plots"].items()}
+    diagnostic_plot = mo.ui.dropdown(_options, value=next(iter(_options)), label="Validation trajectory to inspect")
+    _panels.append(diagnostic_plot)
+    mo.vstack(_panels)
+    return diagnostic_plot, validation_diagnostics
+
+
+@app.cell
+def _(diagnostic_plot, mo, trial_root):
+    mo.vstack([mo.image(src=str(trial_root / diagnostic_plot.value)), mo.md("""
+    **Blue:** observed past. **Black:** actual recorded future. **Green dashed:**
+    model forecast. **Orange dotted:** constant-velocity forecast. The open blue
+    circle is the last observation, where all forecasts start; crosses mark the
+    end 1.2 seconds later. Axes are normalized court coordinates in feet, shown
+    at equal x/y scale and zoomed to this object's paths. This is a tracking plot,
+    not a camera image. The model never receives the black future line as input.
+    """)])
+    return
+
+
+@app.cell
+def _(mo, validation_diagnostics):
+    _lesson = validation_diagnostics["encoder_lesson"]
+    _history_rows = [{"Time before final input (s)": round((i-9)*.12, 2),
+                      "Attacker x (feet)": round(xy[0], 4), "Attacker y (feet)": round(xy[1], 4)}
+                     for i, xy in enumerate(_lesson["input_history_xy"])]
+    _lstm_values = ", ".join(f"{v:.4f}" for v in _lesson["individual_embedding_first_eight"])
+    _context_values = ", ".join(f"{v:.4f}" for v in _lesson["context_embedding_first_eight"])
+    mo.vstack([mo.md(f"""
+    ## 14. What exactly did our LSTM and Transformer produce?
+
+    These are **actual saved outputs from our trained seed-42 model** on the
+    median-error Validation example `{_lesson['sample_id']}`. They are separate
+    from section 8's random-model preview. No model is trained by reading this section.
+
+    ### Example A — LSTM: summarize one object's movement through time
+
+    Follow attacker slot 0. Its observed x changes from about -40.60 to -42.04 feet,
+    and y from -23.49 to -22.68 feet. The ten positions below, in chronological
+    order, are the only information this object's shared LSTM receives. It does
+    not see defenders or future positions in this step.
+    """), mo.ui.table(_history_rows, selection=None, page_size=10), mo.md(f"""
+    The LSTM reads one x/y pair at a time, updating an internal memory after each.
+    `_, (hidden, _) = self.lstm(histories)` runs that operation; `hidden[-1]`
+    keeps its final hidden state. The LSTM also maintains a separate internal cell
+    memory; we use the final hidden state as the embedding and discard the cell
+    memory after this independent history. The result for this attacker is **64 numbers**.
+    The first eight actual values are:
+
+    `[{_lstm_values}, …]`
+
+    This is an **individual embedding**, a learned numerical summary, not 64
+    future coordinates or 64 tactic names. We cannot label individual entries
+    as "speed", "screen" or "handoff" without additional evidence.
+
+    **Controlled illustration:** replace this attacker's entire past history with
+    ten copies of its last position. The last position stays exactly the same,
+    but the earlier movement disappears. Its 64-value LSTM embedding changes by
+    **{_lesson['stationary_history_individual_change_norm']:.6f}** in vector distance.
+    This shows that the representation depends on history, not just the endpoint.
+    It does not measure tactic understanding. Both the real and artificial inputs
+    were passed through the same frozen trained model in evaluation mode.
+
+    ### Example B — Transformer: put that movement in the other players' context
+
+    We repeat the LSTM operation for all eleven objects, yielding
+    `{_lesson['individual_shape']}` = one example × eleven objects × 64 features.
+    We append each object's attacker/defender/ball indicator, map 67 features to
+    96, and let two Transformer layers combine information across the eleven objects:
+
+    `context = self.transformer(self.role_projection(torch.cat([individual, roles], dim=-1)))`
+
+    Now each object has 96 **context features**, including information combined
+    from other object histories. This attacker's first eight values become:
+
+    `[{_context_values}, …]`
+
+    **Controlled illustration:** keep this attacker's history identical, but move
+    the nearest defender (slot {_lesson['shifted_defender_slot']}) by +3 feet in y
+    throughout its observed history. This is an artificial input change, not a
+    second recorded play. The attacker's own LSTM embedding changes by
+    **{_lesson['other_player_shift_individual_change_norm']:.6f}**—zero, because its
+    input did not change. Its Transformer embedding changes by
+    **{_lesson['other_player_shift_context_change_norm']:.6f}**, and its predicted
+    velocity sequence changes by **{_lesson['other_player_shift_forecast_change_norm']:.6f}**.
+
+    Here "change" is Euclidean vector distance (a norm), not a percentage or
+    accuracy score. The context-feature distance has no court-distance unit;
+    the forecast distance combines velocity components. The values have different
+    dimensions, so their magnitudes are not directly comparable.
+    The result demonstrates cross-object dependence through our trained Transformer;
+    it does not identify a specific attention head as a defender tracker, prove
+    a causal basketball relationship, or establish improved tactical reasoning.
+
+    ### What we have at this point
+
+    | Produced by the trained model | Shape for one example | Purpose |
+    |---|---|---|
+    | Individual LSTM embeddings | `[1,11,64]` | Summarize each object's observed history |
+    | Transformer context embeddings | `[1,11,96]` | Represent each object together with the scene |
+    | Team-pooled embedding | `[1,288]` | Sum attackers, sum defenders, append ball features |
+    | Predicted future velocities | `[1,10,11,2]` | Provide the movement-prediction training task |
+
+    Attention heads inside the Transformer combine object information; prediction
+    heads are the final networks that output velocities. They are different uses
+    of the word "head".
+
+    We trained these weights **together** by penalizing errors in future velocities.
+    Heads turn context features into ten vx/vy predictions per object. The
+    288-value pooled vector is available for later work, but it is not itself
+    a sentence or a tactic label. A projector would be a trainable mapping into
+    a language model's input space; alignment would train that connection using
+    paired movement/language information. We have not yet trained a projector to an LLM,
+    aligned numerical features with language, or trained an activity classifier
+    at this movement-pretraining stage. Section 17 below now adds a separate
+    diagnostic classifier on fixed features.
+    The next design decision is whether language alignment uses the eleven object
+    embeddings, the pooled group embedding, or another representation. It is
+    not automatically solved by having the right number of vector dimensions.
+    """)])
+    return
+
+
+@app.cell
+def _(mo):
+    followup_refresh = mo.ui.run_button(label="Refresh Validation follow-up results — no training")
+    mo.vstack([mo.md("## 15. Seed repeats and the longer Validation-only run"), followup_refresh])
+    return (followup_refresh,)
+
+
+@app.cell
+def _(followup_refresh, json, mo, trial_root):
+    _refresh_requested = followup_refresh.value
+    _path = trial_root / "outputs/training/validation_followup.json"
+    if not _path.exists():
+        _progress = []
+        for _label, _name in [("Seed 7", "validation-seed-7-2026-10-22"),
+                               ("Seed 123", "validation-seed-123-2026-10-22"),
+                               ("Longer seed 42", "validation-extension-seed-42-2026-10-22")]:
+            _folder = trial_root / "outputs/checkpoints/movement" / _name
+            try:
+                _history = json.loads((_folder / "history.json").read_text())
+            except (FileNotFoundError, json.JSONDecodeError):
+                _history = []
+            _progress.append({"Run": _label, "Epoch": _history[-1]["epoch"] if _history else "Not yet saved",
+                              "Best MSE": round(min(r["validation_velocity_mse"] for r in _history), 4) if _history else "—",
+                              "State": "Complete" if (_folder / "results.json").exists() else "In progress / queued"})
+        mo.stop(True, mo.vstack([mo.md("Follow-up training is underway. Refresh rereads saved progress only; it never starts training or repeats Testing. The final three-seed summary will replace this progress table when all runs finish."),
+                                mo.ui.table(_progress, selection=None)]))
+    _summary = json.loads(_path.read_text())
+    _panels = [mo.md(_summary["notebook_explanation"]), mo.ui.table(_summary["seed_rows"], selection=None),
+               mo.image(src=str(trial_root / _summary["seed_curve"])),
+               mo.md(_summary["extension_explanation"]), mo.ui.table(_summary["extension_rows"], selection=None),
+               mo.image(src=str(trial_root / _summary["extension_curve"]))]
+    mo.vstack(_panels)
+    return
+
+
+@app.cell
+def _(json, mo, trial_root):
+    _encoder_manifest_path = trial_root / "outputs/training/frozen_encoder_manifest.json"
+    mo.stop(not _encoder_manifest_path.exists(), mo.md("The frozen encoder has not been exported yet."))
+    _encoder_receipt = json.loads(_encoder_manifest_path.read_text())
+    mo.vstack([
+        mo.md("## 16. Our saved frozen encoder — epoch 277\n\nThis section reads documentation and the saved export receipt. It does not train, export again, or evaluate Testing."),
+        mo.md((trial_root / "FROZEN_ENCODER.md").read_text()),
+        mo.md(f"**Saved artifact verified:** epoch {_encoder_receipt['selected_epoch']}; "
+              f"{_encoder_receipt['parameter_count']:,} frozen parameters. "
+              f"Exact source-feature match: {_encoder_receipt['verification']['outputs_identical_to_source']}.\n\n"
+              f"Artifact SHA-256: `{_encoder_receipt['artifact_sha256']}`")
+    ])
+    return
+
+
+@app.cell
+def _(json, mo, trial_root):
+    _probe_path = trial_root / "outputs/training/embedding_probe_v2/report.json"
+    mo.stop(not _probe_path.exists(), mo.md("The embedding probe has not completed yet."))
+    probe_report = json.loads(_probe_path.read_text())
+    _names = {"trained": "Trained epoch-277 embeddings", "geometry": "Simple coordinate features",
+              "random_42": "Untrained encoder — seed 42", "random_7": "Untrained encoder — seed 7",
+              "random_123": "Untrained encoder — seed 123", "shuffled_42": "Shuffled Training labels — seed 42",
+              "shuffled_7": "Shuffled Training labels — seed 7", "shuffled_123": "Shuffled Training labels — seed 123",
+              "majority": "Always predict pick"}
+    _rows = [{"Features / control": _label,
+              "Balanced accuracy (%)": round(100 * probe_report["results"][_key]["validation"]["balanced_accuracy"], 1),
+              "Macro F1 (%)": round(100 * probe_report["results"][_key]["validation"]["macro_f1"], 1)}
+             for _key, _label in _names.items()]
+    _game_rows = [{"Validation game": _g,
+                   "Trained embedding balanced accuracy (%)": round(100 * _v["balanced_accuracy"], 1),
+                   "Coordinate features balanced accuracy (%)": round(100 * probe_report["results"]["geometry"]["by_game"][_g]["balanced_accuracy"], 1)}
+                  for _g, _v in probe_report["results"]["trained"]["by_game"].items()]
+    mo.vstack([
+        mo.md("""## 17. Do our embeddings contain useful activity information?
+
+        **We built and ran a small pick-versus-handoff classifier on frozen features.**
+        This is called a **linear probe**: it learns weighted sums of the features
+        to predict the class. Only that small classifier changes; our saved
+        movement encoder stays fixed. The runs use 565 labeled Training events
+        and 184 Validation events, with one selected event per possession.
+        No Testing games are evaluated here. Opening this section never trains.
+
+        **Final finding:** trained pooled embeddings score 70.3% balanced accuracy,
+        within the untrained encoders' 70.2–73.3% range. Simple coordinate features
+        score 78.8%. These data carry label information, but we have not demonstrated
+        a tactic-classification benefit from movement pretraining.
+
+        **Balanced accuracy** averages how often we correctly recognize each class,
+        giving picks and handoffs equal importance. Always guessing pick scores
+        73.4% ordinary accuracy but only 50% balanced accuracy. **Macro F1** averages
+        each class's F1, which combines precision (how trustworthy its predictions
+        are) and recall (how many real examples of that class it finds).
+        """),
+        mo.ui.table(_rows, selection=None),
+        mo.md("""### What mistakes does the trained-embedding classifier make?
+
+        | Actual class | Predicted pick | Predicted handoff |
+        |---|---:|---:|
+        | Pick | 110 | 25 |
+        | Handoff | 20 | 29 |
+
+        It recognizes 29 of 49 handoffs. Twenty are missed, while 25 picks are
+        incorrectly called handoffs. Training balanced accuracy is 94.7%, compared
+        with 70.3% on Validation: fitting known examples is easier than generalizing.
+        The Validation-game breakdown below also shows substantial variation.
+        """),
+        mo.ui.table(_game_rows, selection=None),
+        mo.md("""### What does this say about data quality?
+
+        The selected coordinates are complete and finite; all ten players satisfy
+        the attacking-half rule, and ball coordinates exist. We excluded saved
+        combined/cross-family windows. Coordinate features predict the labels,
+        suggesting useful information is present. This does not independently
+        verify the provider's annotations or prove the embeddings understand tactics.
+
+        Our current representation and short observation interval deserve further
+        investigation. Team-sum pooling may lose local interaction details, but
+        this result alone does not establish the cause. We should keep this honest
+        baseline before deciding whether to alter the representation or try language.
+        """),
+        mo.accordion({"Read the full beginner explanation, extraction rules, code flow and controls":
+                      mo.md((trial_root / "EMBEDDING_PROBE.md").read_text())})
+    ])
+    return (probe_report,)
+
+
+@app.cell
+def _(mo, probe_report):
+    _inspection_options = {f"Game {_e['query']['game_id']} · {_e['query']['kind']} · event {_e['query']['event_id']}": _e["plot"]
+                           for _e in probe_report["inspection_examples"]}
+    probe_inspection_selector = mo.ui.dropdown(_inspection_options, value=next(iter(_inspection_options)),
+                                               label="Validation scene to inspect")
+    mo.vstack([mo.md("""## 18. Inspect similar embeddings through their actual trajectories
+
+    Pick a scene below. The left plot is the Validation query; the next three
+    are its nearest Training neighbors. Top row: trained embeddings. Bottom row:
+    untrained seed-42 embeddings. These four query scenes were selected by event
+    time, not by whether their results looked good.
+
+    **Blue:** attackers. **Red:** defenders. **Black:** ball. A circle marks the
+    first position and a cross the last. All paths contain ten observed positions
+    spanning 1.08 seconds. These are observed paths, not predicted futures.
+
+    Look for similar court arrangements and movement, then check whether event
+    labels also match. Similar embeddings may reflect similar locations without
+    distinguishing the local interaction that separates a pick and a handoff.
+    Changing this selector reads saved figures; it never runs training.
+    """), probe_inspection_selector])
+    return (probe_inspection_selector,)
+
+
+@app.cell
+def _(mo, probe_inspection_selector, trial_root):
+    mo.image(src=str(trial_root / "outputs/training/embedding_probe_v2" / probe_inspection_selector.value))
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    ## 19. Research progress log — what we did and what it means
+
+    **Updated 22 October 2026.** Our research idea and methodology are still
+    evolving. This section records our current interpretation; it does not
+    start training, repeat evaluation or implement the next stage.
+
+    ### Work completed
+
+    | Step | What we did | Why we did it |
+    |---|---|---|
+    | Data preparation | Imported ten basketball games; selected complete, stable-player windows; normalized attack direction; separated whole games into Training, Validation and Testing | Give the model consistent coordinates and prevent shared games between partitions |
+    | Movement training | Jointly trained an LSTM, Transformer and velocity-prediction heads on 9,324 Training examples | Learn features useful for predicting future movement without using tactic labels |
+    | Validation checks | Inspected player/ball errors and predicted paths; repeated the 200-epoch protocol with three seeds | Check forecasting behavior and repeatability on our split |
+    | Longer run | Continued seed 42 with a disclosed legacy warm restart; selected epoch 277 by lowest Validation velocity MSE | Keep our best observed forecasting checkpoint |
+    | Frozen export | Saved the LSTM, role projection and Transformer; verified identical features after loading | Preserve the learned encoder for subsequent experiments |
+    | Representation inspection | Retrieved Training neighbors for Validation embeddings and visualized observed paths | See what similar embeddings correspond to on the court |
+    | Diagnostic classification | Trained small classifiers on fixed features, with untrained, coordinate and shuffled-label controls | Test whether picks and handoffs are already distinguishable from our representation |
+
+    The original run evaluated Testing once. The seed repeats, longer run,
+    encoder export and probe did not evaluate Testing again. Original Testing
+    scores belong to epoch 198, not the saved epoch-277 encoder. The probe used
+    565 Training tactic labels and 184 Validation labels; that supervision is
+    recorded and must be counted in later research reporting.
+
+    ### Two abilities that must be distinguished
+
+    **Movement prediction:** our selected model beats the constant-velocity
+    baseline, which assumes objects keep their latest speed and direction.
+
+    | Epoch-277 Validation measure | Our model | Constant velocity |
+    |---|---:|---:|
+    | Average position error across the future (ADE) | 1.131 feet | 1.666 feet |
+    | Position error after 1.2 seconds (FDE) | 2.510 feet | 3.795 feet |
+
+    These improvements support the claim that the encoder captures information
+    useful for forecasting movement. The full forecasting model uses each
+    object's Transformer features; the later team-sum pooled vector is a separate
+    way of combining those features. Forecasting success does not establish
+    that pooling preserves every detail or that tactics are easy to read from it.
+
+    **Activity recognition:** the frozen pooled-feature probe achieved 70.3%
+    balanced accuracy, compared with 70.2–73.3% for untrained encoders and 78.8%
+    for calculated coordinate features. We therefore did not demonstrate a
+    classification advantage from movement pretraining in this particular test.
+    That does not erase the forecasting result or establish that pretraining
+    cannot help a different downstream training procedure.
+
+    ### Why this is not the same experiment as NETS
+
+    Our probe keeps the encoder fixed and trains only a small linear classifier.
+    NETS transfers movement-pretrained weights and then **fine-tunes the model
+    using activity labels**: the encoder can change to distinguish activities.
+    Its reported downstream improvement concerns that training procedure.
+
+    NETS section 7 also describes indistinct activity clusters after movement
+    pretraining alone, with clearer separation after classification fine-tuning.
+    It does not establish that a frozen forecasting encoder must already make
+    picks and handoffs linearly separable. Dataset, model, label and metric
+    differences also prevent a direct comparison of our classification scores.
+    See [NETS sections 6–7 and Figure 6](https://arxiv.org/pdf/2209.00451).
+
+    We have not tested pretrained-versus-random **encoder fine-tuning** for
+    classification. That is an optional additional experiment, not a prerequisite
+    for investigating our language-informed research idea. The probe's negative
+    transfer finding should remain in the record; it is not a reason to claim
+    the data are unusable or to keep tuning until we obtain a favorable result.
+
+    ### Current supported research statement
+
+    > Movement pretraining produced representations that support short-term
+    > trajectory prediction beyond a constant-velocity baseline. A frozen-feature
+    > probe found activity-related information, but did not demonstrate a
+    > classification advantage over untrained encoder features.
+
+    "Captures movement information" means information useful for that measured
+    task. It does not mean every trajectory detail is preserved, each embedding
+    number has a named basketball meaning, or activity recognition has succeeded.
+
+    ### Proposed next stage: connecting movement to language
+
+    **We have sufficient evidence to try language alignment as an exploratory
+    experiment. Reproducing NETS or demonstrating classification transfer first
+    is not required.** Alignment remains proposed; this notebook section does
+    not implement or start it.
+
+    Our proposed flow is:
+
+    `observed positions → frozen movement encoder → trainable projector → frozen language model`
+
+    A **projector** is a small learned mapping from movement features into vectors
+    the language model can use. We would pair observed trajectories with factual
+    descriptions calculated from those same observed coordinates, excluding future
+    positions and tactic-label metadata. For example: "The distance between
+    attacker A and attacker B decreases during this window."
+
+    The proposed alignment task trains that connector to help the language model
+    predict the paired descriptions, initially keeping both existing models fixed.
+    The choice of pooled versus object-level features, description rules, language
+    model and hardware remains open. Alignment has **not** been implemented or run.
+
+    Later we must compare activity recognition with and without language under
+    matched label budgets and evaluation conditions. Accurate descriptions or a
+    lower alignment loss alone would not prove improved label efficiency.
+    Our next discussion can focus on a few factual trajectory–description examples
+    before choosing the alignment setup. No further NETS reproduction or
+    classification training has been scheduled by this progress log.
+    """)
     return
 
 

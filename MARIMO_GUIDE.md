@@ -24,7 +24,7 @@ The Python file `notebooks/research.py` is the notebook. Marimo presents its fun
 | `notebooks/research.py` | The main interactive research notebook |
 | `MARIMO_GUIDE.md` | These starting instructions |
 
-The environment contains marimo and its dependencies. PyTorch and plotting/data libraries will be selected and added when their corresponding steps are understood and authorized.
+The environment contains marimo and PyTorch 2.14.1, authorized on 11 October 2026. See PYTORCH_GUIDE.md for the model preview and training safeguards.
 
 The existing raw-data folder and documentation stay in place. Import/inspection/audit scripts remain as earlier utilities. The notebook is the main user-facing entry point and does not invoke those utilities.
 
@@ -97,4 +97,36 @@ Keep `notebooks/research.py` for exploration. Open the separate first-trial
 notebook with `.venv/bin/marimo edit notebooks/movement_pretraining.py`. It uses
 NETS's ten-position input, .12s spacing and H=10 default future velocity targets.
 Read MOVEMENT_PRETRAINING.md. Cached data already exist; no rebuild is needed
-for browsing. No PyTorch models or training are implemented yet.
+for browsing. Sections 7–8 now provide gated tensor conversion and an untrained
+model preview; section 9 explains the prepared training function. The first five-epoch movement training completed on 22 October 2026.
+Section 10 displays its saved results without rerunning training. Read FIRST_TRAINING.md.
+
+Section 11 now embeds a detailed beginner guide to tensors, epochs, batches,
+weights, LSTM/Transformer, gradients, loss, optimizers, stopping and metrics.
+Section 12 displays the completed 200-epoch run and final Testing comparison,
+reading saved files only. Read FULL_TRAINING.md. Opening the notebook or using
+Refresh does not restart training or repeat Testing evaluation.
+
+Sections 13–15 add the authorized Validation follow-up: separate attacker,
+defender and ball errors; nine saved trajectory plots with a selection control;
+worked examples showing actual LSTM and Transformer outputs; seed-repeat and
+conditional-continuation results. Section 14 changes one input history or a
+defender position artificially to explain the architecture; these are teaching
+examples, not new observed plays or claims of causal basketball understanding.
+All results are read from saved files. The follow-up does not reevaluate Testing.
+
+
+Section16 explains the saved epoch-277 frozen encoder. Sections17–18 now display
+the completed frozen-feature probe and nearest-neighbor inspection, using saved
+outputs only. Read EMBEDDING_PROBE.md for selection, supervision counts, controls,
+results and code explanations. Trained pooled features did not outperform
+untrained controls; simple coordinate features performed best in this diagnostic.
+The expandable explanation defines every new method/metric. No language alignment
+was started, and no Testing inference was repeated.
+
+
+Section19 is the current research progress/interpretation log: completed stages,
+what forecasting and the frozen probe establish, the distinction from NETS
+classification fine-tuning, and the proposed language-alignment experiment. It
+clarifies that reproducing NETS or further classification work is not required
+before exploring alignment. This is explanatory documentation only.

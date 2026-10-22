@@ -1,6 +1,6 @@
 # Project understanding and proposed technology
 
-Last reviewed: 10 October 2026. Owner: Nadim Khamis.
+Last reviewed: 22 October 2026. Owner: Nadim Khamis. Current status: epoch-277 encoder saved; frozen-feature diagnostic completed without a demonstrated pretraining advantage for tactic classification. Language alignment remains pending. See the dated updates below.
 
 ## Working status: the idea is still being shaped
 
@@ -207,3 +207,258 @@ velocity and optionally converts to tensors only if PyTorch is installed.
 No PyTorch installation, models or training yet. Rebuild explicitly gated;
 ordinary browsing reads cached exports. Earlier claims that future pairs do
 not exist are superseded. Methodology and split remain revisable.
+
+## PyTorch setup and trainable movement model — 11 October 2026
+
+User authorized installing PyTorch and preparing the model/training code for a
+later training run, with beginner explanations and documentation. Installed and
+pinned torch 2.14.1 and numpy 2.4.6 in the existing Python 3.11 environment.
+Added src/data/torch_dataset.py (partition-specific tensor Dataset/DataLoader,
+manifest provenance checks), src/models/movement.py (shared LSTM, role indicators,
+Transformer, three shared role heads and group pooling), configs/movement_model.json
+and src/training/movement.py (joint velocity-MSE training and validation, Adam,
+gradient clipping, validation-selected checkpoints and run provenance).
+This is a small NETS-style CPU trial: LSTM hidden 64, model dimension 96, two
+Transformer layers/four heads, batch 32, H10, Adam 5e-5, proposed five epochs.
+Role projection and standard PyTorch Transformer are disclosed adaptations.
+Notebook sections 7–9 explain tensors/model/training; model preview is explicitly
+gated, eval/no_grad only. train_movement requires allow_weight_updates=True;
+no notebook cell calls it. Training and Validation only; Testing stays separate.
+Read PYTORCH_GUIDE.md. Nine unit tests passed including synthetic gradient flow,
+role-permutation behavior, no validation updates and explicit training opt-in.
+Real H10 Training loads 9,324 examples and completes a forward/MSE calculation;
+marimo static check and full notebook export passed. No real-data optimizer
+updates, research training, learned checkpoints, language alignment or tactic
+classification have run. Synthetic optimizer checks only test the code. Earlier
+statements that PyTorch/models/training code are unimplemented are superseded.
+Methodology, data split and model sizes remain revisable; continue learning-first.
+
+## First movement training completed — 22 October 2026
+
+User explicitly authorized a real-batch training check followed by the full first
+training run. Completed first-training-2026-10-22: five epochs, H10, all 9,324
+Training examples / 2,879 Validation examples, existing small CPU model/config.
+A disposable model first received one real Adam update (eval MSE 25.0696 to
+24.9901), verifying LSTM/Transformer/head changes. Full training started fresh.
+Best epoch 5; validation velocity MSE 19.8479 untrained to 15.1610 trained;
+constant-velocity baseline 15.3443. Trained ADE/FDE 2.5067/4.4386 feet; baseline
+1.6660/3.7949 feet, so position forecasting still favors the baseline. Lower
+velocity MSE alone does not establish superior forecasting or tactic recognition.
+Losses still falling; five epochs do not establish convergence. No Testing
+evaluation, language alignment or classifier training. Provisional game split
+unchanged; no reimport or preparation. CPU epoch loop/final evaluation 21.5 s.
+
+Read FIRST_TRAINING.md and outputs/training/first_training_2026_10_22.json.
+Weights/provenance/history saved under ignored outputs/checkpoints/movement/
+first-training-2026-10-22/. Saved best checkpoint reloaded and evaluated.
+Training function now saves diagnostic step, initial/final validation metrics,
+constant last-observed-velocity baseline, integrated ADE/FDE and timings.
+Explicit CLI: python -m src.training.movement --run-name NEW_NAME --train.
+Existing run names cannot be overwritten; new runs start fresh, not resume.
+Notebook section 9 explains training and new section 10 reads saved results;
+opening/browsing/preview never restarts training. Full notebook export and static
+check passed. Ten unit tests passed including known-answer displacement metrics.
+Earlier no-real-training/no-learned-checkpoint statements are superseded.
+Methodology remains evolving; explain results before further experiments.
+
+## Full movement run and beginner notebook — 22 October 2026
+
+User requested moving beyond the short trial to complete training/testing even
+if slow, with all technical terms explained inside the notebook for a non-AI
+student. Completed full-training-2026-10-22 from fresh seed-42 weights with the
+same architecture/H10/game split: 9,324 Training, 2,879 Validation, 2,881 Testing.
+New configs/movement_full.json: max 200 epochs, early-stopping patience 15,
+absolute min_delta .001, LR halving with plateau patience 5 (after six bad epochs),
+minimum LR 1e-6. No smoke step repeated. All LSTM/Transformer/heads trained jointly.
+Completed 200 epochs / 58,400 updates; reached predefined cap, not early stopping.
+Best Validation epoch 198; plateau/global convergence not established. Initial
+LR 5e-5 became 2.5e-5 at epoch 152. Epoch loop/final Validation took 778.4 s.
+After all selection/stopping, reloaded best checkpoint and evaluated Testing
+once with explicit opt-in. No test-driven tuning in this run. Testing is now
+an exposed benchmark; disclose this in future experiments and do not claim it
+is unseen when making later choices. run_epoch still rejects Testing data.
+
+Validation model MSE/ADE/FDE: 7.3206/1.1666/2.5633; baseline
+15.3443/1.6660/3.7949. Testing model: 7.1258/1.1387/2.4890; baseline
+15.0471/1.6278/3.7016. MSE units (ft/s)^2, distances feet. Testing improvements
+52.6% velocity MSE, 30.0% ADE, 32.8% FDE versus constant last observed velocity.
+One seed, two Testing games; correlated windows, provider-derived roles and
+aggregate ball/player metrics remain limits. No tactic classifier/language alignment.
+
+Read FULL_TRAINING.md and outputs/training/full_training_2026_10_22.json; weights
+and logs under ignored outputs/checkpoints/movement/full-training-2026-10-22/.
+Original pilot preserved. CLI supports --config configs/movement_full.json and
+separate --evaluate-test; no repeats needed to inspect saved results. Code hashes
+recorded with config/data provenance. Eleven code checks passed including a
+controlled stopping/scheduler/checkpoint-order test; full notebook export/static
+check passed. Notebook section 11 embeds TRAINING_WALKTHROUGH.md in full, covering
+all key technical terms, tensor shapes, architecture, code operations, batches,
+epochs, gradients, loss, optimizers, stopping and metrics. Section 12 displays
+saved full-run learning curve, scores and epoch history with read-only refresh.
+No notebook cell automatically trains or reevaluates Testing. Earlier statements
+that Testing was untouched or only five epochs exist are superseded.
+
+## Validation follow-up in progress — 22 October 2026
+
+User authorized three follow-ups: rolewise Validation diagnostics/paths, two
+matched seed repeats, and conditional longer training, plus worked LSTM and
+Transformer examples inside marimo. Seed 7 then seed 123 are running sequentially
+with the original 200-epoch config (only seeds changed), eight CPU threads, no
+Testing evaluation. Runs validation-seed-7-2026-10-22 and validation-seed-123-2026-10-22.
+Original seed-42 Validation improved 3.7% over its last 50 epochs relative to the
+previous 50 and best epoch198 was recent, satisfying declared >=1% extension gate
+with new best in final15. Saved outputs/training/extension_decision.json.
+Validation-only extension is running from original best198 to max total400,
+same optimizer/scheduler/stopping settings. Legacy source lacks RNG/scheduler
+snapshot; src/training/continuation.py explicitly requires legacy opt-in, restores
+weights/Adam, reconstructs scheduler from saved Validation history, restarts RNG/
+shuffling and discloses warm restart. New best.pt/last.pt retain full scheduler,
+Torch/loader RNG, early-stop state/history for exact CPU epoch-boundary resume.
+A split-versus-uninterrupted synthetic test passed bit-for-bit; 13 code checks pass.
+Do not mistake the legacy extension for exact uninterrupted training.
+
+Original-checkpoint Validation diagnostics saved under outputs/training/
+validation_diagnostics/: role/per-game metrics, nine Matplotlib trajectory plots,
+actual embeddings and artificial input demonstrations. Attackers ADE/FDE
+.9736/2.2557 ft; defenders .9431/2.1480; ball 3.2496/6.1783. All improve versus
+constant velocity; individual forecasts can be worse. Plots selected at10/50/90th
+percentile window ADE, fixed slots0/5/10; disclose selection. Matplotlib3.11.2
+installed/pinned for standard figures. New notebook13 role diagnostics/plots,
+14 worked LSTM/Transformer lesson with saved outputs,15 follow-up summary loader.
+No Testing replay, no data reimport, no labels/classifier/language alignment.
+Final seed/extension results still pending; update this log when they finish.
+
+## Validation follow-up completed — 22 October 2026
+
+All three authorized follow-ups finished. Matched 200-epoch runs for seeds42/7/123
+use identical data/split/config except seed, core source hashes, Torch version and
+eight-thread settings. Selected epochs198/197/196 respectively. Validation
+MSE7.3206/7.3803/7.4200; ADE1.1666/1.1627/1.1754 ft; FDE2.5633/2.5565/2.5743 ft.
+Mean +/- sample SD across seeds: MSE7.3736 +/- .0500, ADE1.1683 +/- .0065 ft,
+FDE2.5647 +/- .0090 ft. Scores are stable on this split; no game-level significance
+or embedding/classification quality is established. This is not an ensemble.
+
+Conditional seed42 warm restart from original selected198 added80 epochs/23,360
+updates and stopped at278 using15-epoch meaningful-improvement patience. Numeric
+best epoch277; MSE7.1815, ADE1.1309 ft, FDE2.5098 ft. Tiny numeric improvements
+after263 did not reset .001 patience. Compared with original: MSE improves1.90%,
+ADE3.06%, FDE2.09%; modest gains support ending this extension. Old199–200 are
+not part of the branch. Optimizer restored, scheduler reconstructed from old
+Validation history, RNG/shuffling explicitly restarted because legacy state absent.
+Native continuation snapshots now support exact CPU epoch-boundary resumption
+with compatible code/data/runtime. Original checkpoints preserved.
+
+Lowest Validation-MSE candidate: outputs/checkpoints/movement/
+validation-extension-seed-42-2026-10-22/best.pt (epoch277). No new Testing score
+exists for this candidate or seed repeats; Testing was not reevaluated. Historical
+original seed42 Testing scores must not be attributed to new models. No language
+alignment/classifier work started. Later movement-only/language comparisons should
+use the same chosen movement encoder; architecture/methodology remain revisable.
+
+Read VALIDATION_FOLLOWUP.md and outputs/training/validation_followup.json.
+Notebook13: original checkpoint role diagnostics/nine selectable paths;14: real
+LSTM/context outputs plus disclosed artificial examples;15: matched-seed stats,
+learning curves and separately labeled continuation. All are read-only saved
+outputs, with refresh gated and no auto-training. Thirteen code checks passed
+(role aggregation, exact split/uninterrupted resume, original model/data checks);
+static/full notebook execution verified. Matplotlib3.11.2 pinned for figures.
+Final report assembler verifies matching data/config/core hashes and does not
+load models or Testing data. Earlier in-progress status is superseded.
+
+
+## Frozen encoder selection — 22 October 2026
+
+User authorized saving the selected encoder for later language alignment.
+Exported epoch 277 from the seed-42 Validation extension to
+`outputs/checkpoints/encoders/movement-epoch-277-v1/encoder.pt` (local, ignored).
+173,504 parameters: shared LSTM, role projection, Transformer; forecast heads
+and optimizer/resume state excluded. All source checkpoints preserved.
+Selection: lowest observed Validation velocity MSE, 7.181462, with ADE 1.130925 ft
+and FDE 2.509789 ft. This is movement selection, not proven best tactic/language
+features. No additional Testing evaluation; original Testing scores do not apply.
+Read FROZEN_ENCODER.md and outputs/training/frozen_encoder_manifest.json.
+`src/models/frozen_encoder.py` loads with requires_grad=False, eval mode maintained
+when a parent trains, and no-gradient feature extraction; future connector gradients
+remain enabled outside the encoder. Outputs individual/context/pooled preserved.
+Round-trip equality and connector-only gradient test passed, plus exact feature
+match to source on one real Training sample. Notebook section 16 explains the
+selection, code, freezing and later use; it reads saved documentation only.
+Language alignment, choice of pooled versus object features, and classifiers
+remain unimplemented and require a subsequent explicit experiment design.
+
+
+## Frozen-embedding inspection and probe — 22 October 2026
+
+User explicitly authorized building/running inspection and a diagnostic probe.
+Read EMBEDDING_PROBE.md, configs/embedding_probe.json and
+outputs/training/embedding_probe_v2/report.json. New reusable code is
+src/evaluation/embedding_probe.py; no new dependencies. Only Training and
+Validation source exports read. Encoder epoch277 remains frozen and unchanged;
+no new Testing evaluation or language alignment. This supersedes statements
+that no diagnostic classifier has been trained, but no final tactic model exists.
+
+Closed provider-family picks-versus-handoffs probe; picks includes pick-and-pop,
+not strict P&R. Exclude saved combined/opposite-center flags, choose earliest
+clean event per possession regardless of class: Training565 (450/115),
+Validation184 (135/49), six/two whole games. Uses all565 Training labels and184
+Validation labels; all supervised IDs recorded. These are now consumed supervision,
+not a low-label result. Ten input offsets12..39 step3 from existing complete51-frame
+windows, event approximately centered, first-to-last1.08s. Retrospective diagnostic,
+no future prediction targets or event metadata as features. Eligibility follows
+existing2s exports, not additional H10 future/3s-possession pretraining constraints.
+
+Fixed Training-only standardization, class-weighted linear logistic probe with
+L2=.01, LBFGS max500; no Validation tuning/stopping/threshold selection. V1 Adam
+objective oscillated; V2 optimizer chosen for Training convergence supersedes V1,
+even though trained-feature Validation score is lower. Both versions preserved.
+Final fits61–77 objective evaluations, maxabsgradient<3e-5. Encoder-only artifact
+hash unchanged. Four focused tests pass (selection, scaling/metrics, permutation
+invariance, Training-only fit/convergence).
+
+Final Validation balanced accuracy: trained pooled70.33%; random encoders
+seeds42/7/12370.61/70.24/73.30%; simple113-dimensional coordinate features78.78%;
+shuffled-label controls45.77/48.45/47.44%; majority50%. Trained macroF169.66%,
+confusion rows actual picks/handoffs [[110,25],[20,29]]. Trained Training balanced
+accuracy94.69%; per-game Validation79.15%/61.04%, versus geometry79.66%/76.30%.
+Conclusion: selected data have label-associated signal, but this probe does NOT
+show tactic-classification benefit from movement pretraining. No claim of expert
+label accuracy, semantic understanding, significance or generalization to new tactics.
+
+Nearest-neighbor retrieval uses Training-standardized Euclidean features, Validation
+queries against Training references. Four saved2x4 scene figures, one temporal-median
+query per Validation game/class selected without scores. Class-balanced same-label
+fraction among3 neighbors: trained58.8%, random42 54.8%, geometry61.2%; descriptive,
+not independent evidence of tactic understanding. Notebook17 explains final probe,
+metrics/confusion/per-game results and detailed code flow;18 selects saved figures.
+Opening/browsing never fits probes. Local weights/features under ignored
+outputs/checkpoints/probes/embedding-probe-v2/. Explicit run opt-in; no overwrite.
+
+Discuss pooling/object representations and temporal coverage before a large
+alignment run. Pooling loss, window duration, objective and game differences are
+hypotheses for the limits, not established causes. Further experiments are not
+authorized merely by this diagnostic; retain honest baselines and learning-first pace.
+
+
+## Interpretation and progress log clarified — 22 October 2026
+
+User requested recording completed work and our discussion in the notebook.
+Added read-only section19: chronology, measured forecasting results, frozen probe,
+supported claims, NETS comparison and proposed language-alignment stage. Opening
+it does not train or evaluate anything. EMBEDDING_PROBE.md interpretation updated.
+
+Key clarification: forecasting context features support better-than-constant-velocity
+prediction; this does not establish preservation of all input details, equivalent
+information in pooled vectors, or classification benefit. Our frozen linear probe
+is not NETS's downstream encoder fine-tuning. NETS sections6–7/Figure6 show that
+classification fine-tuning follows pretraining and describe indistinct clusters
+from prediction-only features. Do not frame our probe as a failed replication.
+No pretrained-versus-random encoder fine-tuning comparison has been performed.
+
+We do not need to reproduce NETS or prove classification transfer before trying
+language alignment. Existing forecasting evidence justifies that exploratory
+next stage; do not present further probes/fine-tuning as prerequisites. Keep
+current negative probe result and baselines for later matched-label comparisons.
+Pooled/object feature choice, factual description rules, model/hardware and the
+alignment experiment remain open. No new implementation, training, audit,
+Testing evaluation or language alignment was authorized by this documentation
+request. Continue at the user's learning-first pace.

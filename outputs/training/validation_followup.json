@@ -1,0 +1,347 @@
+{
+  "partition": "Validation",
+  "new_testing_evaluations": 0,
+  "matched_seed_records": [
+    {
+      "run_name": "full-training-2026-10-22",
+      "run": {
+        "config": {
+          "horizon": 10,
+          "seed": 42,
+          "device": "cpu",
+          "batch_size": 32,
+          "learning_rate": 5e-05,
+          "epochs": 200,
+          "early_stopping_patience": 15,
+          "min_delta": 0.001,
+          "lr_scheduler_patience": 5,
+          "run_smoke_step": false,
+          "model": {
+            "lstm_hidden": 64,
+            "model_dim": 96,
+            "attention_heads": 4,
+            "transformer_layers": 2,
+            "dropout": 0.1
+          }
+        },
+        "torch_version": "2.14.1",
+        "torch_threads": 8,
+        "source_sha256": {
+          "src/models/movement.py": "ff09defa3550444969a9abda4e01a84aa6627c263f0f63ece7d18bcf5ef9f90d",
+          "src/data/torch_dataset.py": "454543ba2d30a1d099013f8e84f8f722a526766b13463510a7633acd6ba04772",
+          "src/training/movement.py": "fa614b65f719e5b31bd8c599b773b6a27a9aa49a1ea820e82ba28be95866c02f"
+        },
+        "pair_manifest_sha256": "da9307ac53283fbd0759d5285486abf581de78e591b5b67ecd972cd839170ed2",
+        "assignments": {
+          "114086": "Training",
+          "114099": "Training",
+          "114169": "Training",
+          "114234": "Training",
+          "114243": "Training",
+          "178442": "Training",
+          "179612": "Validation",
+          "184439": "Validation",
+          "188630": "Testing",
+          "191313": "Testing"
+        },
+        "training_samples": 9324,
+        "validation_samples": 2879
+      },
+      "results": {
+        "completed_epochs": 200,
+        "best_epoch": 198,
+        "stopping_reason": "maximum_epochs_reached",
+        "best_validation": {
+          "model": {
+            "velocity_mse": 7.320552769096948,
+            "ade_feet": 1.1666405969387452,
+            "fde_feet": 2.5633448576949016
+          },
+          "constant_velocity": {
+            "velocity_mse": 15.344335098746013,
+            "ade_feet": 1.6660095116552267,
+            "fde_feet": 3.7949316964391437
+          }
+        },
+        "training_seconds": 778.4087069159723
+      }
+    },
+    {
+      "run_name": "validation-seed-7-2026-10-22",
+      "run": {
+        "config": {
+          "horizon": 10,
+          "seed": 7,
+          "device": "cpu",
+          "batch_size": 32,
+          "learning_rate": 5e-05,
+          "epochs": 200,
+          "early_stopping_patience": 15,
+          "min_delta": 0.001,
+          "lr_scheduler_patience": 5,
+          "run_smoke_step": false,
+          "model": {
+            "lstm_hidden": 64,
+            "model_dim": 96,
+            "attention_heads": 4,
+            "transformer_layers": 2,
+            "dropout": 0.1
+          }
+        },
+        "torch_version": "2.14.1",
+        "torch_threads": 8,
+        "source_sha256": {
+          "src/models/movement.py": "ff09defa3550444969a9abda4e01a84aa6627c263f0f63ece7d18bcf5ef9f90d",
+          "src/data/torch_dataset.py": "454543ba2d30a1d099013f8e84f8f722a526766b13463510a7633acd6ba04772",
+          "src/training/movement.py": "fa614b65f719e5b31bd8c599b773b6a27a9aa49a1ea820e82ba28be95866c02f"
+        },
+        "pair_manifest_sha256": "da9307ac53283fbd0759d5285486abf581de78e591b5b67ecd972cd839170ed2",
+        "assignments": {
+          "114086": "Training",
+          "114099": "Training",
+          "114169": "Training",
+          "114234": "Training",
+          "114243": "Training",
+          "178442": "Training",
+          "179612": "Validation",
+          "184439": "Validation",
+          "188630": "Testing",
+          "191313": "Testing"
+        },
+        "training_samples": 9324,
+        "validation_samples": 2879
+      },
+      "results": {
+        "completed_epochs": 200,
+        "best_epoch": 197,
+        "stopping_reason": "maximum_epochs_reached",
+        "best_validation": {
+          "model": {
+            "velocity_mse": 7.380289811704664,
+            "ade_feet": 1.162746531998958,
+            "fde_feet": 2.556549319921616
+          },
+          "constant_velocity": {
+            "velocity_mse": 15.344335098746013,
+            "ade_feet": 1.6660095116552267,
+            "fde_feet": 3.7949316964391437
+          }
+        },
+        "training_seconds": 851.897853249975
+      }
+    },
+    {
+      "run_name": "validation-seed-123-2026-10-22",
+      "run": {
+        "config": {
+          "horizon": 10,
+          "seed": 123,
+          "device": "cpu",
+          "batch_size": 32,
+          "learning_rate": 5e-05,
+          "epochs": 200,
+          "early_stopping_patience": 15,
+          "min_delta": 0.001,
+          "lr_scheduler_patience": 5,
+          "run_smoke_step": false,
+          "model": {
+            "lstm_hidden": 64,
+            "model_dim": 96,
+            "attention_heads": 4,
+            "transformer_layers": 2,
+            "dropout": 0.1
+          }
+        },
+        "torch_version": "2.14.1",
+        "torch_threads": 8,
+        "source_sha256": {
+          "src/models/movement.py": "ff09defa3550444969a9abda4e01a84aa6627c263f0f63ece7d18bcf5ef9f90d",
+          "src/data/torch_dataset.py": "454543ba2d30a1d099013f8e84f8f722a526766b13463510a7633acd6ba04772",
+          "src/training/movement.py": "fa614b65f719e5b31bd8c599b773b6a27a9aa49a1ea820e82ba28be95866c02f"
+        },
+        "pair_manifest_sha256": "da9307ac53283fbd0759d5285486abf581de78e591b5b67ecd972cd839170ed2",
+        "assignments": {
+          "114086": "Training",
+          "114099": "Training",
+          "114169": "Training",
+          "114234": "Training",
+          "114243": "Training",
+          "178442": "Training",
+          "179612": "Validation",
+          "184439": "Validation",
+          "188630": "Testing",
+          "191313": "Testing"
+        },
+        "training_samples": 9324,
+        "validation_samples": 2879
+      },
+      "results": {
+        "completed_epochs": 200,
+        "best_epoch": 196,
+        "stopping_reason": "maximum_epochs_reached",
+        "best_validation": {
+          "model": {
+            "velocity_mse": 7.419964811803341,
+            "ade_feet": 1.1754378650430035,
+            "fde_feet": 2.574312111490387
+          },
+          "constant_velocity": {
+            "velocity_mse": 15.344335098746013,
+            "ade_feet": 1.6660095116552267,
+            "fde_feet": 3.7949316964391437
+          }
+        },
+        "training_seconds": 800.3780883750296
+      }
+    }
+  ],
+  "seed_statistics": {
+    "velocity_mse": {
+      "mean": 7.373602464201651,
+      "sample_standard_deviation": 0.050042272342830034,
+      "min": 7.320552769096948,
+      "max": 7.419964811803341
+    },
+    "ade_feet": {
+      "mean": 1.168274997993569,
+      "sample_standard_deviation": 0.006501610086334515,
+      "min": 1.162746531998958,
+      "max": 1.1754378650430035
+    },
+    "fde_feet": {
+      "mean": 2.5647354297023015,
+      "sample_standard_deviation": 0.008962670302969194,
+      "min": 2.556549319921616,
+      "max": 2.574312111490387
+    }
+  },
+  "seed_rows": [
+    {
+      "Seed": 42,
+      "MSE": 7.3206,
+      "ADE (ft)": 1.1666,
+      "FDE (ft)": 2.5633
+    },
+    {
+      "Seed": 7,
+      "MSE": 7.3803,
+      "ADE (ft)": 1.1627,
+      "FDE (ft)": 2.5565
+    },
+    {
+      "Seed": 123,
+      "MSE": 7.42,
+      "ADE (ft)": 1.1754,
+      "FDE (ft)": 2.5743
+    }
+  ],
+  "extension": {
+    "run": {
+      "config": {
+        "horizon": 10,
+        "seed": 42,
+        "device": "cpu",
+        "batch_size": 32,
+        "learning_rate": 5e-05,
+        "epochs": 200,
+        "early_stopping_patience": 15,
+        "min_delta": 0.001,
+        "lr_scheduler_patience": 5,
+        "run_smoke_step": false,
+        "model": {
+          "lstm_hidden": 64,
+          "model_dim": 96,
+          "attention_heads": 4,
+          "transformer_layers": 2,
+          "dropout": 0.1
+        }
+      },
+      "torch_version": "2.14.1",
+      "torch_threads": 8,
+      "assignments": {
+        "114086": "Training",
+        "114099": "Training",
+        "114169": "Training",
+        "114234": "Training",
+        "114243": "Training",
+        "178442": "Training",
+        "179612": "Validation",
+        "184439": "Validation",
+        "188630": "Testing",
+        "191313": "Testing"
+      },
+      "pair_manifest_sha256": "da9307ac53283fbd0759d5285486abf581de78e591b5b67ecd972cd839170ed2",
+      "training_samples": 9324,
+      "validation_samples": 2879,
+      "source_checkpoint": "outputs/checkpoints/movement/full-training-2026-10-22/best.pt",
+      "source_checkpoint_sha256": "262d6408a457b52d3fb34684a3f17d29f9e2f298f8fce66f7b43ed3cb9421821",
+      "start_epoch": 198,
+      "maximum_total_epoch": 400,
+      "resume_mode": "legacy_warm_restart",
+      "source_sha256": {
+        "src/training/continuation.py": "2a4be79bfeaa5ca723c9c76f068d38ef62265aae05d67eacc3edd6174c72f3a6",
+        "src/training/movement.py": "fa614b65f719e5b31bd8c599b773b6a27a9aa49a1ea820e82ba28be95866c02f",
+        "src/models/movement.py": "ff09defa3550444969a9abda4e01a84aa6627c263f0f63ece7d18bcf5ef9f90d"
+      }
+    },
+    "results": {
+      "best_epoch": 277,
+      "start_epoch": 198,
+      "completed_total_epoch": 278,
+      "additional_epochs": 80,
+      "additional_optimizer_updates": 23360,
+      "stopping_reason": "validation_early_stopping",
+      "initial_validation": {
+        "model": {
+          "velocity_mse": 7.320552769096948,
+          "ade_feet": 1.1666405969387452,
+          "fde_feet": 2.5633448576949016
+        },
+        "constant_velocity": {
+          "velocity_mse": 15.344335098746013,
+          "ade_feet": 1.6660095116552267,
+          "fde_feet": 3.7949316964391437
+        }
+      },
+      "best_validation": {
+        "model": {
+          "velocity_mse": 7.1814619919864455,
+          "ade_feet": 1.1309248209383584,
+          "fde_feet": 2.5097890607731537
+        },
+        "constant_velocity": {
+          "velocity_mse": 15.344335098746013,
+          "ade_feet": 1.6660095116552267,
+          "fde_feet": 3.7949316964391437
+        }
+      },
+      "training_seconds": 364.0933470830205,
+      "testing_evaluated": false,
+      "resume_mode": "legacy_warm_restart"
+    }
+  },
+  "extension_rows": [
+    {
+      "Metric": "Velocity MSE",
+      "Original": 7.3206,
+      "Longer run": 7.1815
+    },
+    {
+      "Metric": "ADE (feet)",
+      "Original": 1.1666,
+      "Longer run": 1.1309
+    },
+    {
+      "Metric": "FDE (feet)",
+      "Original": 2.5633,
+      "Longer run": 2.5098
+    }
+  ],
+  "recommended_encoder_run": "validation-extension-seed-42-2026-10-22",
+  "recommended_encoder_epoch": 277,
+  "selection_metric": "Validation velocity MSE",
+  "notebook_explanation": "**Matched repeats completed.** seed 42: 200 epochs, selected 198; seed 7: 200 epochs, selected 197; seed 123: 200 epochs, selected 196.\n\nAll three runs used the same six Training/two Validation games, H10, architecture,\noptimizer, stopping rules, 200-epoch cap and eight CPU threads; only the seed changed.\nA seed controls starting weights, batch shuffling and dropout. Each score is\nfrom that run's lowest-Validation-MSE checkpoint, not necessarily its final epoch.\n\nAcross three seeds: Validation MSE **7.3736 \u00b1 0.0500**;\nADE **1.1683 \u00b1 0.0065 feet**;\nFDE **2.5647 \u00b1 0.0090 feet**.\n\u00b1 is sample standard deviation across seeds: how much these three runs vary.\nIt is not a confidence interval across games or proof of statistical significance.\nWe keep three separate models; the mean summarizes their scores, not an ensemble\nprediction or averaged model weights.\nNo Testing evaluation was repeated; the original seed-42 Testing result remains historical.",
+  "extension_explanation": "### Conditional longer run \u2014 separate from the three-seed average\n\nThe original run improved its best Validation MSE by 3.7% in its last 50 epochs\nrelative to the preceding 50, with a new best at epoch 198. This passed the\ndeclared continuation gate (at least 1% and a new best in the final 15 epochs).\n\nWe restored the original **epoch-198** weights and Adam state and reconstructed\nthe learning-rate scheduler from saved Validation history. Its old checkpoint\nlacked random/shuffling state, so this is a **disclosed warm restart**, not an\nexact uninterrupted continuation. The original epochs 199\u2013200 are not part of\nthis branch. New continuation checkpoints preserve full state for exact CPU\nepoch-boundary resumption; a split-versus-uninterrupted code check passed.\n\nAdded **80 epochs** and stopped at total epoch\n**278** due to **Validation early stopping**. Best checkpoint:\n**epoch 277**. Velocity MSE changed by\n**1.90%** relative to the original model (positive means improvement).\nThis extra-budget result is excluded from the matched-seed mean/std above.\nNo Testing data were loaded. Original checkpoint and prior scores are preserved.\n\nLowest Validation-MSE encoder candidate among these completed runs:\n**`validation-extension-seed-42-2026-10-22/best.pt`**, epoch **277**. This is a Validation-based\ncandidate for later language alignment, not a claim of best tactic recognition.\nNo new Testing score has been measured for the new candidates. The movement-only\nand language-informed downstream comparisons should start from the same chosen\nencoder. We have not started language alignment or implemented a tactic classifier.",
+  "seed_curve": "outputs/training/validation_seed_curves.png",
+  "extension_curve": "outputs/training/validation_extension_curve.png"
+}

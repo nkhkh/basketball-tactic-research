@@ -1,0 +1,13 @@
+{
+  "partition": "Validation",
+  "testing_consulted": false,
+  "rule": "Extend original seed 42 if last 50 epochs improve best Validation MSE by at least 1% over preceding 50, with a new best in final 15 epochs",
+  "preceding_block_best": 7.602280067378922,
+  "last_block_best": 7.320552786840007,
+  "relative_improvement": 0.037058261211369486,
+  "best_epoch": 198,
+  "decision": "extend",
+  "source_checkpoint_epoch": 198,
+  "maximum_total_epoch": 400,
+  "legacy_rng_restart_disclosed": true
+}

@@ -122,10 +122,11 @@ show an object/time table, and calculate its first velocity target. They check
 reconstruction and make input/target separation explicit. Audit and split hashes
 are checked before using cached exports; changing either requires a rebuild.
 
-PyTorch is not installed or required for preparation. An optional gated cell
-converts the selected example to float32 tensors if it is installed later. A
-batch adds an initial axis: [B,10,11,2] inputs and [B,H,11,2] targets. No encoder,
-optimizer, training, learned embeddings or label policy has been implemented.
+PyTorch 2.14.1 is now installed. A gated cell converts the selected example to
+float32 tensors. A batch adds an initial axis: [B,10,11,2] inputs and
+[B,H,11,2] targets. Sections 8–9 explain the new model and future training code;
+the preview makes zero weight updates. Read PYTORCH_GUIDE.md. The first five-epoch movement run is complete; section 10 reads saved results.
+No language alignment or final tactic-label policy has been completed. See FIRST_TRAINING.md.
 
 ## Verification
 
