@@ -1,0 +1,222 @@
+{
+  "tasks": {
+    "x_direction": {
+      "labels": [
+        "toward",
+        "away",
+        "unchanged"
+      ],
+      "confusion_rows": "actual",
+      "confusion_columns": "predicted",
+      "option_confusion_matrix": [
+        [
+          37,
+          5,
+          8
+        ],
+        [
+          1,
+          32,
+          17
+        ],
+        [
+          8,
+          14,
+          28
+        ]
+      ],
+      "generated_columns": [
+        "toward",
+        "away",
+        "unchanged",
+        "outside_vocabulary"
+      ],
+      "generated_confusion_matrix": [
+        [
+          37,
+          5,
+          8,
+          0
+        ],
+        [
+          1,
+          32,
+          17,
+          0
+        ],
+        [
+          8,
+          14,
+          28,
+          0
+        ]
+      ],
+      "class_recall": {
+        "toward": 0.74,
+        "away": 0.64,
+        "unchanged": 0.56
+      },
+      "by_game": {
+        "179612": {
+          "correct": 47,
+          "count": 75
+        },
+        "184439": {
+          "correct": 50,
+          "count": 75
+        }
+      },
+      "paired_generated_changes": {
+        "stayed_correct": 87,
+        "correct_became_wrong": 11,
+        "wrong_became_correct": 10
+      }
+    },
+    "y_direction": {
+      "labels": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "confusion_rows": "actual",
+      "confusion_columns": "predicted",
+      "option_confusion_matrix": [
+        [
+          40,
+          2,
+          8
+        ],
+        [
+          6,
+          35,
+          9
+        ],
+        [
+          18,
+          2,
+          30
+        ]
+      ],
+      "generated_columns": [
+        "negative",
+        "positive",
+        "unchanged",
+        "outside_vocabulary"
+      ],
+      "generated_confusion_matrix": [
+        [
+          40,
+          2,
+          8,
+          0
+        ],
+        [
+          6,
+          35,
+          9,
+          0
+        ],
+        [
+          18,
+          2,
+          30,
+          0
+        ]
+      ],
+      "class_recall": {
+        "negative": 0.8,
+        "positive": 0.7,
+        "unchanged": 0.6
+      },
+      "by_game": {
+        "179612": {
+          "correct": 56,
+          "count": 75
+        },
+        "184439": {
+          "correct": 49,
+          "count": 75
+        }
+      },
+      "paired_generated_changes": {
+        "stayed_correct": 76,
+        "correct_became_wrong": 10,
+        "wrong_became_correct": 29
+      }
+    },
+    "separation": {
+      "labels": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "confusion_rows": "actual",
+      "confusion_columns": "predicted",
+      "option_confusion_matrix": [
+        [
+          25,
+          11,
+          14
+        ],
+        [
+          22,
+          16,
+          12
+        ],
+        [
+          18,
+          9,
+          23
+        ]
+      ],
+      "generated_columns": [
+        "closer",
+        "farther",
+        "unchanged",
+        "outside_vocabulary"
+      ],
+      "generated_confusion_matrix": [
+        [
+          25,
+          11,
+          14,
+          0
+        ],
+        [
+          22,
+          16,
+          12,
+          0
+        ],
+        [
+          18,
+          10,
+          22,
+          0
+        ]
+      ],
+      "class_recall": {
+        "closer": 0.5,
+        "farther": 0.32,
+        "unchanged": 0.46
+      },
+      "by_game": {
+        "179612": {
+          "correct": 30,
+          "count": 75
+        },
+        "184439": {
+          "correct": 34,
+          "count": 75
+        }
+      },
+      "paired_generated_changes": {
+        "stayed_correct": 23,
+        "correct_became_wrong": 28,
+        "wrong_became_correct": 40
+      }
+    }
+  },
+  "method": "Derived from unchanged saved before/after predictions; no fitting or new inference.",
+  "source_report_sha256": "cbe6c5dc0ad3f1f8b30e0e06d30bd7effa03f6303cb2acbb541906f483232885"
+}

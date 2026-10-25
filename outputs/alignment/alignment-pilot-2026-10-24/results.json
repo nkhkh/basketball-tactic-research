@@ -1,0 +1,1761 @@
+{
+  "config": {
+    "run_name": "alignment-pilot-2026-10-24",
+    "seed": 42,
+    "device": "mps",
+    "epochs": 3,
+    "training_windows_per_game": 2,
+    "validation_windows_per_game": 4,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "gradient_clip": 1.0,
+    "endpoint_tolerance_feet": 0.5,
+    "axis_dominance_ratio": 1.5,
+    "generation_max_new_tokens": 64,
+    "selection": "Evenly spaced indices within each existing whole-game partition; no tactic annotations",
+    "checkpoint_rule": "Save final fixed third epoch; no Validation selection or early stopping",
+    "scope": "Quick projector-only optimization pilot; draft text rules are not a finalized corpus policy"
+  },
+  "llm_config": {
+    "model_id": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "local_snapshot": "outputs/checkpoints/llm/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+    "dtype": "float32",
+    "attention_implementation": "eager",
+    "thinking_enabled": false,
+    "projector": {
+      "input_dim": 96,
+      "hidden_dim": 512
+    },
+    "note": "Setup and inference/gradient checks only; alignment training not authorized by model setup."
+  },
+  "device": "mps:0",
+  "baseline": {
+    "Training": {
+      "answer_token_nll": 2.2704587011538964,
+      "answer_tokens": 662,
+      "qa_records": 36
+    },
+    "Validation": {
+      "answer_token_nll": 2.3821354685975002,
+      "answer_tokens": 433,
+      "qa_records": 24
+    },
+    "Validation_swapped": {
+      "answer_token_nll": 2.362495474121587,
+      "answer_tokens": 433,
+      "qa_records": 24
+    },
+    "Validation_zero": {
+      "answer_token_nll": 2.3787249635053285,
+      "answer_tokens": 433,
+      "qa_records": 24
+    }
+  },
+  "final": {
+    "Training": {
+      "answer_token_nll": 1.1868342391673892,
+      "answer_tokens": 662,
+      "qa_records": 36
+    },
+    "Validation": {
+      "answer_token_nll": 1.6346339705909922,
+      "answer_tokens": 433,
+      "qa_records": 24
+    },
+    "Validation_swapped": {
+      "answer_token_nll": 1.6142130188523485,
+      "answer_tokens": 433,
+      "qa_records": 24
+    },
+    "Validation_zero": {
+      "answer_token_nll": 2.2829806009010687,
+      "answer_tokens": 433,
+      "qa_records": 24
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "optimizer_updates": 36,
+      "Training": {
+        "answer_token_nll": 1.8289462553050222,
+        "answer_tokens": 662,
+        "qa_records": 36
+      },
+      "Validation": {
+        "answer_token_nll": 2.1120822490225213,
+        "answer_tokens": 433,
+        "qa_records": 24
+      }
+    },
+    {
+      "epoch": 2,
+      "optimizer_updates": 72,
+      "Training": {
+        "answer_token_nll": 1.4412274304833657,
+        "answer_tokens": 662,
+        "qa_records": 36
+      },
+      "Validation": {
+        "answer_token_nll": 1.8587815131105947,
+        "answer_tokens": 433,
+        "qa_records": 24
+      }
+    },
+    {
+      "epoch": 3,
+      "optimizer_updates": 108,
+      "Training": {
+        "answer_token_nll": 1.1868342391673892,
+        "answer_tokens": 662,
+        "qa_records": 36
+      },
+      "Validation": {
+        "answer_token_nll": 1.6346339705909922,
+        "answer_tokens": 433,
+        "qa_records": 24
+      }
+    }
+  ],
+  "before_examples": [
+    {
+      "kind": "individual",
+      "question": "Describe A1's main movement direction and approximate distance traveled.",
+      "target": "A1 moved mainly toward decreasing y, traveling about 1 feet.",
+      "fact": "moved mainly toward decreasing y",
+      "objects": [
+        "A1"
+      ],
+      "evidence": {
+        "dx": 0.10637098097110886,
+        "dy": -0.738188976377943,
+        "path_feet": 1.3163603655099247
+      },
+      "scene_index": 0,
+      "sample_id": "114086:37958:h10",
+      "game_id": "114086",
+      "partition": "Training",
+      "generated": "A1's main movement direction is to the right, and the approximate distance traveled is 1 meter.",
+      "strict_text_match": false
+    },
+    {
+      "kind": "opponents",
+      "question": "How did the separation between A1 and D2 change from the start to the end of the observed window?",
+      "target": "A1 and D2 were farther apart at the end of the window than at the start.",
+      "fact": "farther apart",
+      "objects": [
+        "A1",
+        "D2"
+      ],
+      "evidence": {
+        "start_feet": 16.193842430475268,
+        "end_feet": 22.995444270654623,
+        "change_feet": 6.801601840179355
+      },
+      "scene_index": 0,
+      "sample_id": "114086:37958:h10",
+      "game_id": "114086",
+      "partition": "Training",
+      "generated": "The separation between A1 and D2 changed from **\"A1 to D2\"** to **\"D1 to A2\"**.",
+      "strict_text_match": false
+    },
+    {
+      "kind": "player_ball",
+      "question": "How did the separation between A1 and Ball change from the start to the end of the observed window?",
+      "target": "A1 and the ball were farther apart at the end of the window than at the start.",
+      "fact": "farther apart",
+      "objects": [
+        "A1",
+        "Ball"
+      ],
+      "evidence": {
+        "start_feet": 28.194779742097193,
+        "end_feet": 29.596672817425315,
+        "change_feet": 1.4018930753281218
+      },
+      "scene_index": 0,
+      "sample_id": "114086:37958:h10",
+      "game_id": "114086",
+      "partition": "Training",
+      "generated": "From the start to the end of the observed window, the separation between A1 and Ball changed from **1** to **1**.",
+      "strict_text_match": false
+    },
+    {
+      "kind": "individual",
+      "question": "Describe A1's main movement direction and approximate distance traveled.",
+      "target": "A1 moved mainly toward the attacking end, traveling about 5 feet.",
+      "fact": "moved mainly toward the attacking end",
+      "objects": [
+        "A1"
+      ],
+      "evidence": {
+        "dx": -4.7162073490808645,
+        "dy": -0.05126312335952221,
+        "path_feet": 4.733102256352231
+      },
+      "scene_index": 0,
+      "sample_id": "179612:26254:h10",
+      "game_id": "179612",
+      "partition": "Validation",
+      "generated": "A1 is moving in the direction of the line, and it has traveled approximately 10 meters.",
+      "strict_text_match": false
+    },
+    {
+      "kind": "opponents",
+      "question": "How did the separation between A1 and D2 change from the start to the end of the observed window?",
+      "target": "A1 and D2 were closer at the end of the window than at the start.",
+      "fact": "closer",
+      "objects": [
+        "A1",
+        "D2"
+      ],
+      "evidence": {
+        "start_feet": 20.198467508335156,
+        "end_feet": 15.466102211667357,
+        "change_feet": -4.732365296667799
+      },
+      "scene_index": 0,
+      "sample_id": "179612:26254:h10",
+      "game_id": "179612",
+      "partition": "Validation",
+      "generated": "The separation between A1 and D2 changed from 1 unit to 0 units.",
+      "strict_text_match": false
+    },
+    {
+      "kind": "player_ball",
+      "question": "How did the separation between A1 and Ball change from the start to the end of the observed window?",
+      "target": "A1 and the ball were farther apart at the end of the window than at the start.",
+      "fact": "farther apart",
+      "objects": [
+        "A1",
+        "Ball"
+      ],
+      "evidence": {
+        "start_feet": 26.56047224659956,
+        "end_feet": 28.176922417113236,
+        "change_feet": 1.6164501705136765
+      },
+      "scene_index": 0,
+      "sample_id": "179612:26254:h10",
+      "game_id": "179612",
+      "partition": "Validation",
+      "generated": "The separation between A1 and Ball changed from 1 unit to 0 units.",
+      "strict_text_match": false
+    }
+  ],
+  "after_examples": [
+    {
+      "kind": "individual",
+      "question": "Describe A1's main movement direction and approximate distance traveled.",
+      "target": "A1 moved mainly toward decreasing y, traveling about 1 feet.",
+      "fact": "moved mainly toward decreasing y",
+      "objects": [
+        "A1"
+      ],
+      "evidence": {
+        "dx": 0.10637098097110886,
+        "dy": -0.738188976377943,
+        "path_feet": 1.3163603655099247
+      },
+      "scene_index": 0,
+      "sample_id": "114086:37958:h10",
+      "game_id": "114086",
+      "partition": "Training",
+      "generated": "A1 is moving toward the center of the field.",
+      "strict_text_match": false
+    },
+    {
+      "kind": "opponents",
+      "question": "How did the separation between A1 and D2 change from the start to the end of the observed window?",
+      "target": "A1 and D2 were farther apart at the end of the window than at the start.",
+      "fact": "farther apart",
+      "objects": [
+        "A1",
+        "D2"
+      ],
+      "evidence": {
+        "start_feet": 16.193842430475268,
+        "end_feet": 22.995444270654623,
+        "change_feet": 6.801601840179355
+      },
+      "scene_index": 0,
+      "sample_id": "114086:37958:h10",
+      "game_id": "114086",
+      "partition": "Training",
+      "generated": "A1 and D2 were separated by a distance of 1 meter.",
+      "strict_text_match": false
+    },
+    {
+      "kind": "player_ball",
+      "question": "How did the separation between A1 and Ball change from the start to the end of the observed window?",
+      "target": "A1 and the ball were farther apart at the end of the window than at the start.",
+      "fact": "farther apart",
+      "objects": [
+        "A1",
+        "Ball"
+      ],
+      "evidence": {
+        "start_feet": 28.194779742097193,
+        "end_feet": 29.596672817425315,
+        "change_feet": 1.4018930753281218
+      },
+      "scene_index": 0,
+      "sample_id": "114086:37958:h10",
+      "game_id": "114086",
+      "partition": "Training",
+      "generated": "A1 and Ball were separated by a distance of 1 meter.",
+      "strict_text_match": false
+    },
+    {
+      "kind": "individual",
+      "question": "Describe A1's main movement direction and approximate distance traveled.",
+      "target": "A1 moved mainly toward the attacking end, traveling about 5 feet.",
+      "fact": "moved mainly toward the attacking end",
+      "objects": [
+        "A1"
+      ],
+      "evidence": {
+        "dx": -4.7162073490808645,
+        "dy": -0.05126312335952221,
+        "path_feet": 4.733102256352231
+      },
+      "scene_index": 0,
+      "sample_id": "179612:26254:h10",
+      "game_id": "179612",
+      "partition": "Validation",
+      "generated": "A1:  toward the center of the field.",
+      "strict_text_match": false
+    },
+    {
+      "kind": "opponents",
+      "question": "How did the separation between A1 and D2 change from the start to the end of the observed window?",
+      "target": "A1 and D2 were closer at the end of the window than at the start.",
+      "fact": "closer",
+      "objects": [
+        "A1",
+        "D2"
+      ],
+      "evidence": {
+        "start_feet": 20.198467508335156,
+        "end_feet": 15.466102211667357,
+        "change_feet": -4.732365296667799
+      },
+      "scene_index": 0,
+      "sample_id": "179612:26254:h10",
+      "game_id": "179612",
+      "partition": "Validation",
+      "generated": "A1 and D2 separated by 1 unit.",
+      "strict_text_match": false
+    },
+    {
+      "kind": "player_ball",
+      "question": "How did the separation between A1 and Ball change from the start to the end of the observed window?",
+      "target": "A1 and the ball were farther apart at the end of the window than at the start.",
+      "fact": "farther apart",
+      "objects": [
+        "A1",
+        "Ball"
+      ],
+      "evidence": {
+        "start_feet": 26.56047224659956,
+        "end_feet": 28.176922417113236,
+        "change_feet": 1.6164501705136765
+      },
+      "scene_index": 0,
+      "sample_id": "179612:26254:h10",
+      "game_id": "179612",
+      "partition": "Validation",
+      "generated": "A1 and Ball separated by 1 unit.",
+      "strict_text_match": false
+    }
+  ],
+  "qa_records": {
+    "Training": [
+      {
+        "kind": "individual",
+        "question": "Describe A1's main movement direction and approximate distance traveled.",
+        "target": "A1 moved mainly toward decreasing y, traveling about 1 feet.",
+        "fact": "moved mainly toward decreasing y",
+        "objects": [
+          "A1"
+        ],
+        "evidence": {
+          "dx": 0.10637098097110886,
+          "dy": -0.738188976377943,
+          "path_feet": 1.3163603655099247
+        },
+        "scene_index": 0,
+        "sample_id": "114086:37958:h10",
+        "game_id": "114086"
+      },
+      {
+        "kind": "opponents",
+        "question": "How did the separation between A1 and D2 change from the start to the end of the observed window?",
+        "target": "A1 and D2 were farther apart at the end of the window than at the start.",
+        "fact": "farther apart",
+        "objects": [
+          "A1",
+          "D2"
+        ],
+        "evidence": {
+          "start_feet": 16.193842430475268,
+          "end_feet": 22.995444270654623,
+          "change_feet": 6.801601840179355
+        },
+        "scene_index": 0,
+        "sample_id": "114086:37958:h10",
+        "game_id": "114086"
+      },
+      {
+        "kind": "player_ball",
+        "question": "How did the separation between A1 and Ball change from the start to the end of the observed window?",
+        "target": "A1 and the ball were farther apart at the end of the window than at the start.",
+        "fact": "farther apart",
+        "objects": [
+          "A1",
+          "Ball"
+        ],
+        "evidence": {
+          "start_feet": 28.194779742097193,
+          "end_feet": 29.596672817425315,
+          "change_feet": 1.4018930753281218
+        },
+        "scene_index": 0,
+        "sample_id": "114086:37958:h10",
+        "game_id": "114086"
+      },
+      {
+        "kind": "individual",
+        "question": "Describe A2's main movement direction and approximate distance traveled.",
+        "target": "A2 moved toward increasing x and decreasing y, traveling about 5 feet.",
+        "fact": "moved toward increasing x and decreasing y",
+        "objects": [
+          "A2"
+        ],
+        "evidence": {
+          "dx": 2.217130085301733,
+          "dy": -2.8129036970966244,
+          "path_feet": 4.718976069172387
+        },
+        "scene_index": 1,
+        "sample_id": "114086:81187:h10",
+        "game_id": "114086"
+      },
+      {
+        "kind": "opponents",
+        "question": "How did the separation between A2 and D3 change from the start to the end of the observed window?",
+        "target": "A2 and D3 were farther apart at the end of the window than at the start.",
+        "fact": "farther apart",
+        "objects": [
+          "A2",
+          "D3"
+        ],
+        "evidence": {
+          "start_feet": 7.7192996101609275,
+          "end_feet": 11.985144194627289,
+          "change_feet": 4.265844584466361
+        },
+        "scene_index": 1,
+        "sample_id": "114086:81187:h10",
+        "game_id": "114086"
+      },
+      {
+        "kind": "player_ball",
+        "question": "How did the separation between A2 and Ball change from the start to the end of the observed window?",
+        "target": "A2 and the ball were closer at the end of the window than at the start.",
+        "fact": "closer",
+        "objects": [
+          "A2",
+          "Ball"
+        ],
+        "evidence": {
+          "start_feet": 27.369074489578857,
+          "end_feet": 23.359023182158406,
+          "change_feet": -4.010051307420451
+        },
+        "scene_index": 1,
+        "sample_id": "114086:81187:h10",
+        "game_id": "114086"
+      },
+      {
+        "kind": "individual",
+        "question": "Describe A3's main movement direction and approximate distance traveled.",
+        "target": "A3 moved mainly away from the attacking end, traveling about 2 feet.",
+        "fact": "moved mainly away from the attacking end",
+        "objects": [
+          "A3"
+        ],
+        "evidence": {
+          "dx": 1.7660145997376233,
+          "dy": 0.6817995406824835,
+          "path_feet": 1.9108888197119591
+        },
+        "scene_index": 2,
+        "sample_id": "114099:48369:h10",
+        "game_id": "114099"
+      },
+      {
+        "kind": "opponents",
+        "question": "How did the separation between A3 and D4 change from the start to the end of the observed window?",
+        "target": "A3 and D4 were farther apart at the end of the window than at the start.",
+        "fact": "farther apart",
+        "objects": [
+          "A3",
+          "D4"
+        ],
+        "evidence": {
+          "start_feet": 20.20424256479003,
+          "end_feet": 21.28868068336517,
+          "change_feet": 1.0844381185751395
+        },
+        "scene_index": 2,
+        "sample_id": "114099:48369:h10",
+        "game_id": "114099"
+      },
+      {
+        "kind": "player_ball",
+        "question": "How did the separation between A3 and Ball change from the start to the end of the observed window?",
+        "target": "A3 and the ball were farther apart at the end of the window than at the start.",
+        "fact": "farther apart",
+        "objects": [
+          "A3",
+          "Ball"
+        ],
+        "evidence": {
+          "start_feet": 22.282771426803258,
+          "end_feet": 27.268654035722207,
+          "change_feet": 4.985882608918949
+        },
+        "scene_index": 2,
+        "sample_id": "114099:48369:h10",
+        "game_id": "114099"
+      },
+      {
+        "kind": "individual",
+        "question": "Describe A4's main movement direction and approximate distance traveled.",
+        "target": "A4 moved toward decreasing x and decreasing y, traveling less than one foot.",
+        "fact": "moved toward decreasing x and decreasing y",
+        "objects": [
+          "A4"
+        ],
+        "evidence": {
+          "dx": -0.4741838910760112,
+          "dy": -0.3280839895012999,
+          "path_feet": 0.8546041757204881
+        },
+        "scene_index": 3,
+        "sample_id": "114099:99024:h10",
+        "game_id": "114099"
+      },
+      {
+        "kind": "opponents",
+        "question": "How did the separation between A4 and D5 change from the start to the end of the observed window?",
+        "target": "A4 and D5 were closer at the end of the window than at the start.",
+        "fact": "closer",
+        "objects": [
+          "A4",
+          "D5"
+        ],
+        "evidence": {
+          "start_feet": 21.97803677091003,
+          "end_feet": 17.37268026660565,
+          "change_feet": -4.605356504304382
+        },
+        "scene_index": 3,
+        "sample_id": "114099:99024:h10",
+        "game_id": "114099"
+      },
+      {
+        "kind": "player_ball",
+        "question": "How did the separation between A4 and Ball change from the start to the end of the observed window?",
+        "target": "A4 and the ball were closer at the end of the window than at the start.",
+        "fact": "closer",
+        "objects": [
+          "A4",
+          "Ball"
+        ],
+        "evidence": {
+          "start_feet": 38.388474898484525,
+          "end_feet": 28.377898435761274,
+          "change_feet": -10.01057646272325
+        },
+        "scene_index": 3,
+        "sample_id": "114099:99024:h10",
+        "game_id": "114099"
+      },
+      {
+        "kind": "individual",
+        "question": "Describe A5's main movement direction and approximate distance traveled.",
+        "target": "A5 moved toward increasing x and decreasing y, traveling about 4 feet.",
+        "fact": "moved toward increasing x and decreasing y",
+        "objects": [
+          "A5"
+        ],
+        "evidence": {
+          "dx": 2.1120406824145483,
+          "dy": -2.0735933398955844,
+          "path_feet": 3.724141598728955
+        },
+        "scene_index": 4,
+        "sample_id": "114169:51692:h10",
+        "game_id": "114169"
+      },
+      {
+        "kind": "opponents",
+        "question": "How did the separation between A5 and D1 change from the start to the end of the observed window?",
+        "target": "A5 and D1 were farther apart at the end of the window than at the start.",
+        "fact": "farther apart",
+        "objects": [
+          "A5",
+          "D1"
+        ],
+        "evidence": {
+          "start_feet": 4.15177263731771,
+          "end_feet": 13.511645648349274,
+          "change_feet": 9.359873011031564
+        },
+        "scene_index": 4,
+        "sample_id": "114169:51692:h10",
+        "game_id": "114169"
+      },
+      {
+        "kind": "player_ball",
+        "question": "How did the separation between A5 and Ball change from the start to the end of the observed window?",
+        "target": "A5 and the ball were farther apart at the end of the window than at the start.",
+        "fact": "farther apart",
+        "objects": [
+          "A5",
+          "Ball"
+        ],
+        "evidence": {
+          "start_feet": 3.053428032073256,
+          "end_feet": 22.84469413321044,
+          "change_feet": 19.791266101137182
+        },
+        "scene_index": 4,
+        "sample_id": "114169:51692:h10",
+        "game_id": "114169"
+      },
+      {
+        "kind": "individual",
+        "question": "Describe D1's main movement direction and approximate distance traveled.",
+        "target": "D1 moved mainly toward decreasing y, traveling about 8 feet.",
+        "fact": "moved mainly toward decreasing y",
+        "objects": [
+          "D1"
+        ],
+        "evidence": {
+          "dx": -1.9069881889763778,
+          "dy": -7.6676816765091855,
+          "path_feet": 7.916046409518292
+        },
+        "scene_index": 5,
+        "sample_id": "114169:109230:h10",
+        "game_id": "114169"
+      },
+      {
+        "kind": "opponents",
+        "question": "How did the separation between A1 and D2 change from the start to the end of the observed window?",
+        "target": "A1 and D2 were farther apart at the end of the window than at the start.",
+        "fact": "farther apart",
+        "objects": [
+          "A1",
+          "D2"
+        ],
+        "evidence": {
+          "start_feet": 10.656187025537594,
+          "end_feet": 15.97973299238978,
+          "change_feet": 5.323545966852185
+        },
+        "scene_index": 5,
+        "sample_id": "114169:109230:h10",
+        "game_id": "114169"
+      },
+      {
+        "kind": "player_ball",
+        "question": "How did the separation between D1 and Ball change from the start to the end of the observed window?",
+        "target": "D1 and the ball were farther apart at the end of the window than at the start.",
+        "fact": "farther apart",
+        "objects": [
+          "D1",
+          "Ball"
+        ],
+        "evidence": {
+          "start_feet": 21.131077465483305,
+          "end_feet": 25.61839578660696,
+          "change_feet": 4.487318321123656
+        },
+        "scene_index": 5,
+        "sample_id": "114169:109230:h10",
+        "game_id": "114169"
+      },
+      {
+        "kind": "individual",
+        "question": "Describe D2's main movement direction and approximate distance traveled.",
+        "target": "D2 moved mainly toward the attacking end, traveling about 4 feet.",
+        "fact": "moved mainly toward the attacking end",
+        "objects": [
+          "D2"
+        ],
+        "evidence": {
+          "dx": -2.3709194553808928,
+          "dy": -0.5972153871391939,
+          "path_feet": 3.529176267607965
+        },
+        "scene_index": 6,
+        "sample_id": "114234:47142:h10",
+        "game_id": "114234"
+      },
+      {
+        "kind": "opponents",
+        "question": "How did the separation between A2 and D3 change from the start to the end of the observed window?",
+        "target": "A2 and D3 were farther apart at the end of the window than at the start.",
+        "fact": "farther apart",
+        "objects": [
+          "A2",
+          "D3"
+        ],
+        "evidence": {
+          "start_feet": 19.05702956624499,
+          "end_feet": 25.501993967725046,
+          "change_feet": 6.444964401480057
+        },
+        "scene_index": 6,
+        "sample_id": "114234:47142:h10",
+        "game_id": "114234"
+      },
+      {
+        "kind": "player_ball",
+        "question": "How did the separation between D2 and Ball change from the start to the end of the observed window?",
+        "target": "D2 and the ball were closer at the end of the window than at the start.",
+        "fact": "closer",
+        "objects": [
+          "D2",
+          "Ball"
+        ],
+        "evidence": {
+          "start_feet": 7.431612292728246,
+          "end_feet": 6.5458083584610005,
+          "change_feet": -0.8858039342672459
+        },
+        "scene_index": 6,
+        "sample_id": "114234:47142:h10",
+        "game_id": "114234"
+      },
+      {
+        "kind": "individual",
+        "question": "Describe D3's main movement direction and approximate distance traveled.",
+        "target": "D3 moved mainly toward decreasing y, traveling about 1 feet.",
+        "fact": "moved mainly toward decreasing y",
+        "objects": [
+          "D3"
+        ],
+        "evidence": {
+          "dx": 0.6459153543306826,
+          "dy": -1.2174991797899093,
+          "path_feet": 1.3868366608905949
+        },
+        "scene_index": 7,
+        "sample_id": "114234:101954:h10",
+        "game_id": "114234"
+      },
+      {
+        "kind": "opponents",
+        "question": "How did the separation between A3 and D4 change from the start to the end of the observed window?",
+        "target": "A3 and D4 were farther apart at the end of the window than at the start.",
+        "fact": "farther apart",
+        "objects": [
+          "A3",
+          "D4"
+        ],
+        "evidence": {
+          "start_feet": 14.215001975710665,
+          "end_feet": 16.712867877336652,
+          "change_feet": 2.497865901625987
+        },
+        "scene_index": 7,
+        "sample_id": "114234:101954:h10",
+        "game_id": "114234"
+      },
+      {
+        "kind": "player_ball",
+        "question": "How did the separation between D3 and Ball change from the start to the end of the observed window?",
+        "target": "The separation between D3 and the ball was roughly unchanged from start to end.",
+        "fact": "roughly unchanged",
+        "objects": [
+          "D3",
+          "Ball"
+        ],
+        "evidence": {
+          "start_feet": 29.65051605409848,
+          "end_feet": 29.228893033869404,
+          "change_feet": -0.42162302022907383
+        },
+        "scene_index": 7,
+        "sample_id": "114234:101954:h10",
+        "game_id": "114234"
+      },
+      {
+        "kind": "individual",
+        "question": "Describe D4's main movement direction and approximate distance traveled.",
+        "target": "D4 moved mainly toward the attacking end, traveling about 4 feet.",
+        "fact": "moved mainly toward the attacking end",
+        "objects": [
+          "D4"
+        ],
+        "evidence": {
+          "dx": -3.9267552493436995,
+          "dy": -1.7422653558685544,
+          "path_feet": 4.389273420398107
+        },
+        "scene_index": 8,
+        "sample_id": "114243:42885:h10",
+        "game_id": "114243"
+      },
+      {
+        "kind": "opponents",
+        "question": "How did the separation between A4 and D5 change from the start to the end of the observed window?",
+        "target": "A4 and D5 were farther apart at the end of the window than at the start.",
+        "fact": "farther apart",
+        "objects": [
+          "A4",
+          "D5"
+        ],
+        "evidence": {
+          "start_feet": 39.11665616209637,
+          "end_feet": 42.38016172976072,
+          "change_feet": 3.263505567664353
+        },
+        "scene_index": 8,
+        "sample_id": "114243:42885:h10",
+        "game_id": "114243"
+      },
+      {
+        "kind": "player_ball",
+        "question": "How did the separation between D4 and Ball change from the start to the end of the observed window?",
+        "target": "D4 and the ball were farther apart at the end of the window than at the start.",
+        "fact": "farther apart",
+        "objects": [
+          "D4",
+          "Ball"
+        ],
+        "evidence": {
+          "start_feet": 28.93627533012214,
+          "end_feet": 33.42591081881112,
+          "change_feet": 4.489635488688979
+        },
+        "scene_index": 8,
+        "sample_id": "114243:42885:h10",
+        "game_id": "114243"
+      },
+      {
+        "kind": "individual",
+        "question": "Describe D5's main movement direction and approximate distance traveled.",
+        "target": "D5 moved mainly toward decreasing y, traveling about 6 feet.",
+        "fact": "moved mainly toward decreasing y",
+        "objects": [
+          "D5"
+        ],
+        "evidence": {
+          "dx": -1.5840305118107025,
+          "dy": -4.3214812992125395,
+          "path_feet": 6.411663506769105
+        },
+        "scene_index": 9,
+        "sample_id": "114243:98572:h10",
+        "game_id": "114243"
+      },
+      {
+        "kind": "opponents",
+        "question": "How did the separation between A5 and D1 change from the start to the end of the observed window?",
+        "target": "A5 and D1 were farther apart at the end of the window than at the start.",
+        "fact": "farther apart",
+        "objects": [
+          "A5",
+          "D1"
+        ],
+        "evidence": {
+          "start_feet": 4.396384643737324,
+          "end_feet": 8.325510411087029,
+          "change_feet": 3.9291257673497046
+        },
+        "scene_index": 9,
+        "sample_id": "114243:98572:h10",
+        "game_id": "114243"
+      },
+      {
+        "kind": "player_ball",
+        "question": "How did the separation between D5 and Ball change from the start to the end of the observed window?",
+        "target": "D5 and the ball were closer at the end of the window than at the start.",
+        "fact": "closer",
+        "objects": [
+          "D5",
+          "Ball"
+        ],
+        "evidence": {
+          "start_feet": 18.36306562689516,
+          "end_feet": 2.5059397290243592,
+          "change_feet": -15.857125897870802
+        },
+        "scene_index": 9,
+        "sample_id": "114243:98572:h10",
+        "game_id": "114243"
+      },
+      {
+        "kind": "individual",
+        "question": "Describe Ball's main movement direction and approximate distance traveled.",
+        "target": "Ball moved mainly toward the attacking end, traveling about 12 feet.",
+        "fact": "moved mainly toward the attacking end",
+        "objects": [
+          "Ball"
+        ],
+        "evidence": {
+          "dx": -10.7498769685041,
+          "dy": 5.660990717529959,
+          "path_feet": 12.301664613945608
+        },
+        "scene_index": 10,
+        "sample_id": "178442:44120:h10",
+        "game_id": "178442"
+      },
+      {
+        "kind": "opponents",
+        "question": "How did the separation between A1 and D2 change from the start to the end of the observed window?",
+        "target": "A1 and D2 were closer at the end of the window than at the start.",
+        "fact": "closer",
+        "objects": [
+          "A1",
+          "D2"
+        ],
+        "evidence": {
+          "start_feet": 23.4236972209236,
+          "end_feet": 19.953962520479973,
+          "change_feet": -3.4697347004436274
+        },
+        "scene_index": 10,
+        "sample_id": "178442:44120:h10",
+        "game_id": "178442"
+      },
+      {
+        "kind": "player_ball",
+        "question": "How did the separation between A1 and Ball change from the start to the end of the observed window?",
+        "target": "A1 and the ball were farther apart at the end of the window than at the start.",
+        "fact": "farther apart",
+        "objects": [
+          "A1",
+          "Ball"
+        ],
+        "evidence": {
+          "start_feet": 14.444073682004097,
+          "end_feet": 16.236123304679836,
+          "change_feet": 1.792049622675739
+        },
+        "scene_index": 10,
+        "sample_id": "178442:44120:h10",
+        "game_id": "178442"
+      },
+      {
+        "kind": "individual",
+        "question": "Describe A1's main movement direction and approximate distance traveled.",
+        "target": "A1 moved mainly toward decreasing y, traveling about 3 feet.",
+        "fact": "moved mainly toward decreasing y",
+        "objects": [
+          "A1"
+        ],
+        "evidence": {
+          "dx": 1.0919045275590662,
+          "dy": -2.4760088582677326,
+          "path_feet": 2.7138109614345773
+        },
+        "scene_index": 11,
+        "sample_id": "178442:95987:h10",
+        "game_id": "178442"
+      },
+      {
+        "kind": "opponents",
+        "question": "How did the separation between A2 and D3 change from the start to the end of the observed window?",
+        "target": "A2 and D3 were farther apart at the end of the window than at the start.",
+        "fact": "farther apart",
+        "objects": [
+          "A2",
+          "D3"
+        ],
+        "evidence": {
+          "start_feet": 24.059298945450156,
+          "end_feet": 26.606300112277815,
+          "change_feet": 2.547001166827659
+        },
+        "scene_index": 11,
+        "sample_id": "178442:95987:h10",
+        "game_id": "178442"
+      },
+      {
+        "kind": "player_ball",
+        "question": "How did the separation between A2 and Ball change from the start to the end of the observed window?",
+        "target": "A2 and the ball were farther apart at the end of the window than at the start.",
+        "fact": "farther apart",
+        "objects": [
+          "A2",
+          "Ball"
+        ],
+        "evidence": {
+          "start_feet": 25.63316936907682,
+          "end_feet": 26.91928676134337,
+          "change_feet": 1.2861173922665472
+        },
+        "scene_index": 11,
+        "sample_id": "178442:95987:h10",
+        "game_id": "178442"
+      }
+    ],
+    "Validation": [
+      {
+        "kind": "individual",
+        "question": "Describe A1's main movement direction and approximate distance traveled.",
+        "target": "A1 moved mainly toward the attacking end, traveling about 5 feet.",
+        "fact": "moved mainly toward the attacking end",
+        "objects": [
+          "A1"
+        ],
+        "evidence": {
+          "dx": -4.7162073490808645,
+          "dy": -0.05126312335952221,
+          "path_feet": 4.733102256352231
+        },
+        "scene_index": 0,
+        "sample_id": "179612:26254:h10",
+        "game_id": "179612"
+      },
+      {
+        "kind": "opponents",
+        "question": "How did the separation between A1 and D2 change from the start to the end of the observed window?",
+        "target": "A1 and D2 were closer at the end of the window than at the start.",
+        "fact": "closer",
+        "objects": [
+          "A1",
+          "D2"
+        ],
+        "evidence": {
+          "start_feet": 20.198467508335156,
+          "end_feet": 15.466102211667357,
+          "change_feet": -4.732365296667799
+        },
+        "scene_index": 0,
+        "sample_id": "179612:26254:h10",
+        "game_id": "179612"
+      },
+      {
+        "kind": "player_ball",
+        "question": "How did the separation between A1 and Ball change from the start to the end of the observed window?",
+        "target": "A1 and the ball were farther apart at the end of the window than at the start.",
+        "fact": "farther apart",
+        "objects": [
+          "A1",
+          "Ball"
+        ],
+        "evidence": {
+          "start_feet": 26.56047224659956,
+          "end_feet": 28.176922417113236,
+          "change_feet": 1.6164501705136765
+        },
+        "scene_index": 0,
+        "sample_id": "179612:26254:h10",
+        "game_id": "179612"
+      },
+      {
+        "kind": "individual",
+        "question": "Describe A2's main movement direction and approximate distance traveled.",
+        "target": "A2 moved mainly toward decreasing y, traveling about 11 feet.",
+        "fact": "moved mainly toward decreasing y",
+        "objects": [
+          "A2"
+        ],
+        "evidence": {
+          "dx": -2.6374876968500907,
+          "dy": -10.242452145873589,
+          "path_feet": 10.709795552316859
+        },
+        "scene_index": 1,
+        "sample_id": "179612:51274:h10",
+        "game_id": "179612"
+      },
+      {
+        "kind": "opponents",
+        "question": "How did the separation between A2 and D3 change from the start to the end of the observed window?",
+        "target": "A2 and D3 were farther apart at the end of the window than at the start.",
+        "fact": "farther apart",
+        "objects": [
+          "A2",
+          "D3"
+        ],
+        "evidence": {
+          "start_feet": 23.328320100642692,
+          "end_feet": 26.367943734840495,
+          "change_feet": 3.0396236341978025
+        },
+        "scene_index": 1,
+        "sample_id": "179612:51274:h10",
+        "game_id": "179612"
+      },
+      {
+        "kind": "player_ball",
+        "question": "How did the separation between A2 and Ball change from the start to the end of the observed window?",
+        "target": "The separation between A2 and the ball was roughly unchanged from start to end.",
+        "fact": "roughly unchanged",
+        "objects": [
+          "A2",
+          "Ball"
+        ],
+        "evidence": {
+          "start_feet": 1.7971854901926743,
+          "end_feet": 1.3402911243198634,
+          "change_feet": -0.45689436587281085
+        },
+        "scene_index": 1,
+        "sample_id": "179612:51274:h10",
+        "game_id": "179612"
+      },
+      {
+        "kind": "individual",
+        "question": "Describe A3's main movement direction and approximate distance traveled.",
+        "target": "A3 moved mainly toward the attacking end, traveling about 3 feet.",
+        "fact": "moved mainly toward the attacking end",
+        "objects": [
+          "A3"
+        ],
+        "evidence": {
+          "dx": -2.527271981627486,
+          "dy": -0.4857180938320216,
+          "path_feet": 2.6064649928010764
+        },
+        "scene_index": 2,
+        "sample_id": "179612:82589:h10",
+        "game_id": "179612"
+      },
+      {
+        "kind": "opponents",
+        "question": "How did the separation between A3 and D4 change from the start to the end of the observed window?",
+        "target": "The separation between A3 and D4 was roughly unchanged from start to end.",
+        "fact": "roughly unchanged",
+        "objects": [
+          "A3",
+          "D4"
+        ],
+        "evidence": {
+          "start_feet": 4.14759240059521,
+          "end_feet": 4.36059989286549,
+          "change_feet": 0.21300749227027982
+        },
+        "scene_index": 2,
+        "sample_id": "179612:82589:h10",
+        "game_id": "179612"
+      },
+      {
+        "kind": "player_ball",
+        "question": "How did the separation between A3 and Ball change from the start to the end of the observed window?",
+        "target": "A3 and the ball were closer at the end of the window than at the start.",
+        "fact": "closer",
+        "objects": [
+          "A3",
+          "Ball"
+        ],
+        "evidence": {
+          "start_feet": 38.86414947736267,
+          "end_feet": 36.80749183141883,
+          "change_feet": -2.0566576459438437
+        },
+        "scene_index": 2,
+        "sample_id": "179612:82589:h10",
+        "game_id": "179612"
+      },
+      {
+        "kind": "individual",
+        "question": "Describe A4's main movement direction and approximate distance traveled.",
+        "target": "A4 moved mainly toward increasing y, traveling about 3 feet.",
+        "fact": "moved mainly toward increasing y",
+        "objects": [
+          "A4"
+        ],
+        "evidence": {
+          "dx": -1.3994832677164446,
+          "dy": 2.4734457020999656,
+          "path_feet": 3.071479409254285
+        },
+        "scene_index": 3,
+        "sample_id": "179612:112194:h10",
+        "game_id": "179612"
+      },
+      {
+        "kind": "opponents",
+        "question": "How did the separation between A4 and D5 change from the start to the end of the observed window?",
+        "target": "A4 and D5 were farther apart at the end of the window than at the start.",
+        "fact": "farther apart",
+        "objects": [
+          "A4",
+          "D5"
+        ],
+        "evidence": {
+          "start_feet": 20.282238571477812,
+          "end_feet": 23.0778177794455,
+          "change_feet": 2.7955792079676876
+        },
+        "scene_index": 3,
+        "sample_id": "179612:112194:h10",
+        "game_id": "179612"
+      },
+      {
+        "kind": "player_ball",
+        "question": "How did the separation between A4 and Ball change from the start to the end of the observed window?",
+        "target": "A4 and the ball were farther apart at the end of the window than at the start.",
+        "fact": "farther apart",
+        "objects": [
+          "A4",
+          "Ball"
+        ],
+        "evidence": {
+          "start_feet": 0.871329850142242,
+          "end_feet": 2.4268988055799494,
+          "change_feet": 1.5555689554377075
+        },
+        "scene_index": 3,
+        "sample_id": "179612:112194:h10",
+        "game_id": "179612"
+      },
+      {
+        "kind": "individual",
+        "question": "Describe A5's main movement direction and approximate distance traveled.",
+        "target": "A5 moved mainly toward the attacking end, traveling about 5 feet.",
+        "fact": "moved mainly toward the attacking end",
+        "objects": [
+          "A5"
+        ],
+        "evidence": {
+          "dx": -5.140529842827176,
+          "dy": 1.44738224860557,
+          "path_feet": 5.358755497500499
+        },
+        "scene_index": 4,
+        "sample_id": "184439:23015:h10",
+        "game_id": "184439"
+      },
+      {
+        "kind": "opponents",
+        "question": "How did the separation between A5 and D1 change from the start to the end of the observed window?",
+        "target": "The separation between A5 and D1 was roughly unchanged from start to end.",
+        "fact": "roughly unchanged",
+        "objects": [
+          "A5",
+          "D1"
+        ],
+        "evidence": {
+          "start_feet": 2.1203523649518448,
+          "end_feet": 1.7337918819959803,
+          "change_feet": -0.3865604829558644
+        },
+        "scene_index": 4,
+        "sample_id": "184439:23015:h10",
+        "game_id": "184439"
+      },
+      {
+        "kind": "player_ball",
+        "question": "How did the separation between A5 and Ball change from the start to the end of the observed window?",
+        "target": "A5 and the ball were closer at the end of the window than at the start.",
+        "fact": "closer",
+        "objects": [
+          "A5",
+          "Ball"
+        ],
+        "evidence": {
+          "start_feet": 25.809041874662654,
+          "end_feet": 24.71840700850926,
+          "change_feet": -1.090634866153394
+        },
+        "scene_index": 4,
+        "sample_id": "184439:23015:h10",
+        "game_id": "184439"
+      },
+      {
+        "kind": "individual",
+        "question": "Describe D1's main movement direction and approximate distance traveled.",
+        "target": "D1 moved mainly toward the attacking end, traveling about 3 feet.",
+        "fact": "moved mainly toward the attacking end",
+        "objects": [
+          "D1"
+        ],
+        "evidence": {
+          "dx": -2.7989665354331557,
+          "dy": 1.1064824782645588,
+          "path_feet": 3.2341180267573235
+        },
+        "scene_index": 5,
+        "sample_id": "184439:46229:h10",
+        "game_id": "184439"
+      },
+      {
+        "kind": "opponents",
+        "question": "How did the separation between A1 and D2 change from the start to the end of the observed window?",
+        "target": "A1 and D2 were farther apart at the end of the window than at the start.",
+        "fact": "farther apart",
+        "objects": [
+          "A1",
+          "D2"
+        ],
+        "evidence": {
+          "start_feet": 5.9362130001160365,
+          "end_feet": 6.968422768603281,
+          "change_feet": 1.0322097684872444
+        },
+        "scene_index": 5,
+        "sample_id": "184439:46229:h10",
+        "game_id": "184439"
+      },
+      {
+        "kind": "player_ball",
+        "question": "How did the separation between D1 and Ball change from the start to the end of the observed window?",
+        "target": "D1 and the ball were closer at the end of the window than at the start.",
+        "fact": "closer",
+        "objects": [
+          "D1",
+          "Ball"
+        ],
+        "evidence": {
+          "start_feet": 10.503962768840392,
+          "end_feet": 6.693347705882391,
+          "change_feet": -3.810615062958001
+        },
+        "scene_index": 5,
+        "sample_id": "184439:46229:h10",
+        "game_id": "184439"
+      },
+      {
+        "kind": "individual",
+        "question": "Describe D2's main movement direction and approximate distance traveled.",
+        "target": "D2 moved mainly toward increasing y, traveling about 11 feet.",
+        "fact": "moved mainly toward increasing y",
+        "objects": [
+          "D2"
+        ],
+        "evidence": {
+          "dx": 3.901123687664011,
+          "dy": 8.726905962926352,
+          "path_feet": 10.691278550003426
+        },
+        "scene_index": 6,
+        "sample_id": "184439:72381:h10",
+        "game_id": "184439"
+      },
+      {
+        "kind": "opponents",
+        "question": "How did the separation between A2 and D3 change from the start to the end of the observed window?",
+        "target": "A2 and D3 were farther apart at the end of the window than at the start.",
+        "fact": "farther apart",
+        "objects": [
+          "A2",
+          "D3"
+        ],
+        "evidence": {
+          "start_feet": 16.431190732830448,
+          "end_feet": 18.8393092640432,
+          "change_feet": 2.4081185312127538
+        },
+        "scene_index": 6,
+        "sample_id": "184439:72381:h10",
+        "game_id": "184439"
+      },
+      {
+        "kind": "player_ball",
+        "question": "How did the separation between D2 and Ball change from the start to the end of the observed window?",
+        "target": "D2 and the ball were farther apart at the end of the window than at the start.",
+        "fact": "farther apart",
+        "objects": [
+          "D2",
+          "Ball"
+        ],
+        "evidence": {
+          "start_feet": 4.622337162068913,
+          "end_feet": 6.4063881141798875,
+          "change_feet": 1.7840509521109746
+        },
+        "scene_index": 6,
+        "sample_id": "184439:72381:h10",
+        "game_id": "184439"
+      },
+      {
+        "kind": "individual",
+        "question": "Describe D3's main movement direction and approximate distance traveled.",
+        "target": "D3 moved mainly toward decreasing y, traveling about 12 feet.",
+        "fact": "moved mainly toward decreasing y",
+        "objects": [
+          "D3"
+        ],
+        "evidence": {
+          "dx": 5.984969652231161,
+          "dy": -10.327196496678729,
+          "path_feet": 12.165279889480596
+        },
+        "scene_index": 7,
+        "sample_id": "184439:109344:h10",
+        "game_id": "184439"
+      },
+      {
+        "kind": "opponents",
+        "question": "How did the separation between A3 and D4 change from the start to the end of the observed window?",
+        "target": "A3 and D4 were farther apart at the end of the window than at the start.",
+        "fact": "farther apart",
+        "objects": [
+          "A3",
+          "D4"
+        ],
+        "evidence": {
+          "start_feet": 22.867007378985075,
+          "end_feet": 28.349150664713857,
+          "change_feet": 5.482143285728782
+        },
+        "scene_index": 7,
+        "sample_id": "184439:109344:h10",
+        "game_id": "184439"
+      },
+      {
+        "kind": "player_ball",
+        "question": "How did the separation between D3 and Ball change from the start to the end of the observed window?",
+        "target": "D3 and the ball were closer at the end of the window than at the start.",
+        "fact": "closer",
+        "objects": [
+          "D3",
+          "Ball"
+        ],
+        "evidence": {
+          "start_feet": 32.46970688527562,
+          "end_feet": 16.798571220300687,
+          "change_feet": -15.671135664974933
+        },
+        "scene_index": 7,
+        "sample_id": "184439:109344:h10",
+        "game_id": "184439"
+      }
+    ]
+  },
+  "windows": {
+    "Training": [
+      {
+        "sample_id": "114086:37958:h10",
+        "game_id": "114086",
+        "partition": "Training",
+        "horizon": 10,
+        "start_frame": 37958,
+        "last_input_frame": 37985,
+        "first_future_frame": 37988,
+        "end_frame": 38015,
+        "period": 2,
+        "possession_id": "possession-114086-2-46",
+        "xy_rotation_multiplier": -1
+      },
+      {
+        "sample_id": "114086:81187:h10",
+        "game_id": "114086",
+        "partition": "Training",
+        "horizon": 10,
+        "start_frame": 81187,
+        "last_input_frame": 81214,
+        "first_future_frame": 81217,
+        "end_frame": 81244,
+        "period": 3,
+        "possession_id": "possession-114086-3-91",
+        "xy_rotation_multiplier": 1
+      },
+      {
+        "sample_id": "114099:48369:h10",
+        "game_id": "114099",
+        "partition": "Training",
+        "horizon": 10,
+        "start_frame": 48369,
+        "last_input_frame": 48396,
+        "first_future_frame": 48399,
+        "end_frame": 48426,
+        "period": 2,
+        "possession_id": "possession-114099-2-57",
+        "xy_rotation_multiplier": -1
+      },
+      {
+        "sample_id": "114099:99024:h10",
+        "game_id": "114099",
+        "partition": "Training",
+        "horizon": 10,
+        "start_frame": 99024,
+        "last_input_frame": 99051,
+        "first_future_frame": 99054,
+        "end_frame": 99081,
+        "period": 3,
+        "possession_id": "possession-114099-3-109",
+        "xy_rotation_multiplier": -1
+      },
+      {
+        "sample_id": "114169:51692:h10",
+        "game_id": "114169",
+        "partition": "Training",
+        "horizon": 10,
+        "start_frame": 51692,
+        "last_input_frame": 51719,
+        "first_future_frame": 51722,
+        "end_frame": 51749,
+        "period": 2,
+        "possession_id": "possession-114169-2-54",
+        "xy_rotation_multiplier": -1
+      },
+      {
+        "sample_id": "114169:109230:h10",
+        "game_id": "114169",
+        "partition": "Training",
+        "horizon": 10,
+        "start_frame": 109230,
+        "last_input_frame": 109257,
+        "first_future_frame": 109260,
+        "end_frame": 109287,
+        "period": 3,
+        "possession_id": "possession-114169-3-106",
+        "xy_rotation_multiplier": -1
+      },
+      {
+        "sample_id": "114234:47142:h10",
+        "game_id": "114234",
+        "partition": "Training",
+        "horizon": 10,
+        "start_frame": 47142,
+        "last_input_frame": 47169,
+        "first_future_frame": 47172,
+        "end_frame": 47199,
+        "period": 2,
+        "possession_id": "possession-114234-2-61",
+        "xy_rotation_multiplier": -1
+      },
+      {
+        "sample_id": "114234:101954:h10",
+        "game_id": "114234",
+        "partition": "Training",
+        "horizon": 10,
+        "start_frame": 101954,
+        "last_input_frame": 101981,
+        "first_future_frame": 101984,
+        "end_frame": 102011,
+        "period": 3,
+        "possession_id": "possession-114234-3-115",
+        "xy_rotation_multiplier": -1
+      },
+      {
+        "sample_id": "114243:42885:h10",
+        "game_id": "114243",
+        "partition": "Training",
+        "horizon": 10,
+        "start_frame": 42885,
+        "last_input_frame": 42912,
+        "first_future_frame": 42915,
+        "end_frame": 42942,
+        "period": 2,
+        "possession_id": "possession-114243-2-53",
+        "xy_rotation_multiplier": 1
+      },
+      {
+        "sample_id": "114243:98572:h10",
+        "game_id": "114243",
+        "partition": "Training",
+        "horizon": 10,
+        "start_frame": 98572,
+        "last_input_frame": 98599,
+        "first_future_frame": 98602,
+        "end_frame": 98629,
+        "period": 3,
+        "possession_id": "possession-114243-3-107",
+        "xy_rotation_multiplier": 1
+      },
+      {
+        "sample_id": "178442:44120:h10",
+        "game_id": "178442",
+        "partition": "Training",
+        "horizon": 10,
+        "start_frame": 44120,
+        "last_input_frame": 44147,
+        "first_future_frame": 44150,
+        "end_frame": 44177,
+        "period": 2,
+        "possession_id": "possession-178442-2-54",
+        "xy_rotation_multiplier": 1
+      },
+      {
+        "sample_id": "178442:95987:h10",
+        "game_id": "178442",
+        "partition": "Training",
+        "horizon": 10,
+        "start_frame": 95987,
+        "last_input_frame": 96014,
+        "first_future_frame": 96017,
+        "end_frame": 96044,
+        "period": 4,
+        "possession_id": "possession-178442-4-119",
+        "xy_rotation_multiplier": 1
+      }
+    ],
+    "Validation": [
+      {
+        "sample_id": "179612:26254:h10",
+        "game_id": "179612",
+        "partition": "Validation",
+        "horizon": 10,
+        "start_frame": 26254,
+        "last_input_frame": 26281,
+        "first_future_frame": 26284,
+        "end_frame": 26311,
+        "period": 1,
+        "possession_id": "possession-179612-1-41",
+        "xy_rotation_multiplier": -1
+      },
+      {
+        "sample_id": "179612:51274:h10",
+        "game_id": "179612",
+        "partition": "Validation",
+        "horizon": 10,
+        "start_frame": 51274,
+        "last_input_frame": 51301,
+        "first_future_frame": 51304,
+        "end_frame": 51331,
+        "period": 2,
+        "possession_id": "possession-179612-2-69",
+        "xy_rotation_multiplier": 1
+      },
+      {
+        "sample_id": "179612:82589:h10",
+        "game_id": "179612",
+        "partition": "Validation",
+        "horizon": 10,
+        "start_frame": 82589,
+        "last_input_frame": 82616,
+        "first_future_frame": 82619,
+        "end_frame": 82646,
+        "period": 3,
+        "possession_id": "possession-179612-3-101",
+        "xy_rotation_multiplier": -1
+      },
+      {
+        "sample_id": "179612:112194:h10",
+        "game_id": "179612",
+        "partition": "Validation",
+        "horizon": 10,
+        "start_frame": 112194,
+        "last_input_frame": 112221,
+        "first_future_frame": 112224,
+        "end_frame": 112251,
+        "period": 4,
+        "possession_id": "possession-179612-4-123",
+        "xy_rotation_multiplier": -1
+      },
+      {
+        "sample_id": "184439:23015:h10",
+        "game_id": "184439",
+        "partition": "Validation",
+        "horizon": 10,
+        "start_frame": 23015,
+        "last_input_frame": 23042,
+        "first_future_frame": 23045,
+        "end_frame": 23072,
+        "period": 1,
+        "possession_id": "possession-184439-1-33",
+        "xy_rotation_multiplier": -1
+      },
+      {
+        "sample_id": "184439:46229:h10",
+        "game_id": "184439",
+        "partition": "Validation",
+        "horizon": 10,
+        "start_frame": 46229,
+        "last_input_frame": 46256,
+        "first_future_frame": 46259,
+        "end_frame": 46286,
+        "period": 2,
+        "possession_id": "possession-184439-2-59",
+        "xy_rotation_multiplier": 1
+      },
+      {
+        "sample_id": "184439:72381:h10",
+        "game_id": "184439",
+        "partition": "Validation",
+        "horizon": 10,
+        "start_frame": 72381,
+        "last_input_frame": 72408,
+        "first_future_frame": 72411,
+        "end_frame": 72438,
+        "period": 3,
+        "possession_id": "possession-184439-3-91",
+        "xy_rotation_multiplier": 1
+      },
+      {
+        "sample_id": "184439:109344:h10",
+        "game_id": "184439",
+        "partition": "Validation",
+        "horizon": 10,
+        "start_frame": 109344,
+        "last_input_frame": 109371,
+        "first_future_frame": 109374,
+        "end_frame": 109401,
+        "period": 4,
+        "possession_id": "possession-184439-4-127",
+        "xy_rotation_multiplier": 1
+      }
+    ]
+  },
+  "counts": {
+    "Training": {
+      "windows": 12,
+      "qa_records": 36,
+      "facts": {
+        "individual: moved mainly toward decreasing y": 5,
+        "opponents: farther apart": 10,
+        "player_ball: farther apart": 7,
+        "individual: moved toward increasing x and decreasing y": 2,
+        "player_ball: closer": 4,
+        "individual: moved mainly away from the attacking end": 1,
+        "individual: moved toward decreasing x and decreasing y": 1,
+        "opponents: closer": 2,
+        "individual: moved mainly toward the attacking end": 3,
+        "player_ball: roughly unchanged": 1
+      }
+    },
+    "Validation": {
+      "windows": 8,
+      "qa_records": 24,
+      "facts": {
+        "individual: moved mainly toward the attacking end": 4,
+        "opponents: closer": 1,
+        "player_ball: farther apart": 3,
+        "individual: moved mainly toward decreasing y": 2,
+        "opponents: farther apart": 5,
+        "player_ball: roughly unchanged": 1,
+        "opponents: roughly unchanged": 2,
+        "player_ball: closer": 4,
+        "individual: moved mainly toward increasing y": 2
+      }
+    }
+  },
+  "optimizer_updates": 108,
+  "first_projector_gradient_norm": 43.95143127441406,
+  "projector_parameter_change_l2": {
+    "layers.0.weight": 0.2552860975265503,
+    "layers.0.bias": 0.025838838890194893,
+    "layers.2.weight": 0.8647915124893188,
+    "layers.2.bias": 0.03714251145720482
+  },
+  "backbones_frozen_and_unchanged": true,
+  "testing_evaluated": false,
+  "tactic_labels_used": 0,
+  "duration_seconds": 70.34445379202953,
+  "checkpoint": "outputs/checkpoints/alignment/alignment-pilot-2026-10-24/last.pt",
+  "checkpoint_sha256": "5713890fc428550e82e8e29538fc61855ef649f9bd6cee202cd58c6d5f2e549d",
+  "manifest_sha256": "da9307ac53283fbd0759d5285486abf581de78e591b5b67ecd972cd839170ed2",
+  "encoder_sha256": "134329d275eec9ff872a0a9b648f64c410d543087f3348e7da3aebcf522b784a",
+  "source_sha256": {
+    "src/training/alignment.py": "f38329c70db630ea8824d42254e2bfe3c15a692016801d91cf1002e3ade01a3d",
+    "src/data/alignment_text.py": "d4156ac231f1b0e02e70a0dc091b75e7e56ac11dc502012f72ef26882c46b3fc",
+    "src/models/language.py": "f06ed3e8a9ebfc5c8ef6ae8408f209ed35d0250c0c305dd66d62f8badc3fa1c0",
+    "configs/alignment_pilot.json": "94c6086997f47284618eb8eaff2199a44f1eb5a8aa453de6326efa8c155821dd"
+  },
+  "limits": "Tiny fixed-epoch optimization pilot using draft wording, not final alignment or tactic recognition. Loss is teacher-forced answer-token NLL including EOS. Zero/swapped controls test scene dependence; low loss alone can reflect answer templates. Six generation examples are fixed first-scene illustrations, not representative accuracy. No Testing or tactic labels used."
+}

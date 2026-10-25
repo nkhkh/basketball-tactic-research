@@ -1,0 +1,13 @@
+{
+  "scope": "Frozen existing0.6B only, no model download, encoder, connector, optimizer, Validation or Testing.",
+  "skills": "Ten predefined families \u00d724 prompts; eight per geometryclass where applicable. Copy/comparison/control questions are not independent trajectories.",
+  "matched_modes": "Reuse previous thinking512 and run non-thinking512 with identical .6temperature/.95top_p/top_k20, batch4, same prompts/order/seeds42000+index.",
+  "skills_modes": "All240 skillprompts non-thinking32, followed by thinking512 for families whose non-thinking accuracy is below90%. Same .6/.95 sampling. Descriptive screening; one draw.",
+  "budget": "Replay each original batch containing a capped Trainingcase with max2048 instead of512, same seed/order. Verify512-token prefixhash for every previously capped case; analyze47capped cases separately. No answer inferred from intermediate text.",
+  "confirmation": "If a task-preserving prompt variant passes90%overall and80%perclass on24cases, confirm one best variant on another150Traininghistories (nexttwo/pair/class), no Validation. This is conditional diagnostics, not alignment.",
+  "reasoning": "Save final answers, length/status and completion hash only; no intermediate reasoning text or tokens.",
+  "source_sha256": {
+    "outputs/alignment/qwen-relationship-text-2026-10-25/results.json": "bb926b8e624ae056bc822627024c055fa1ed3ebe3ff6b824e7a14db4d207f77f",
+    "outputs/alignment/qwen-reader-modes-2026-10-25/small/results.json": "56043c1d6d7168b113d2a54d794d4b5800d46a9025cfa91681429c5b159955e8"
+  }
+}

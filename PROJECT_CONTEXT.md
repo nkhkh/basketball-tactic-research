@@ -1,6 +1,199 @@
 # Project understanding and proposed technology
 
-Last reviewed: 22 October 2026. Owner: Nadim Khamis. Current status: epoch-277 encoder saved; frozen-feature diagnostic completed without a demonstrated pretraining advantage for tactic classification. Local Qwen3-0.6B setup and GPU embedding/gradient checks are complete; language alignment remains untrained. See the dated updates below.
+## Research priority: evaluate V1 downstream before optional V2 — 25 October 2026
+
+User clarified that the final research questions are (1) direct LLM group-activity
+prediction from tracking-derived embeddings and (2) activity classification using
+LLM representations. Movement-language factual accuracy is an intermediate measure;
+improving it is not established to improve either final task.
+
+Recommended order: preserve the completed V1 connector as the first downstream
+candidate, design/evaluate both final tasks against controls, and only then decide
+whether a V2 alignment experiment addresses observed weaknesses. V2 MAY be trained
+later for the thinking/A-B-C interface; it has not been trained and is not queued.
+The partial interface-only test did not test V2 training. V1's training cycle is
+complete, but alignment quality and downstream benefit are not validated.
+
+This turn documents a proposed research sequence only. It does not authorize or
+launch a classifier, direct-activity inference, V2, or larger-model download.
+Read the downstream evaluation plan in IMPLEMENTATION_PLAN.md and notebook33.
+
+Classifier input clarification (discussion only): a SensorLLM-inspired candidate
+keeps separate named player tokens through Qwen and reads the last input token's
+final hidden state for a classifier. A short fixed activity instruction can stay
+in the input across all scenes; the activity target is supplied separately to the
+classifier loss, never inserted in the prompt. No text answer/reasoning generation
+is needed for feature extraction. Initially train only the classifier, keeping
+V1, Qwen and the movement encoder frozen. This is a proposal, not an implemented
+or evaluated downstream pipeline. Ball alignment is outside V1's explicit scope.
+Separate-player alignment does not prohibit later group aggregation.
+
+## Saved-connector interface test stopped — 25 October 2026
+
+User requested stopping the inference-only test after poor early results. Exact
+GPU PID80544 terminated SIGTERM exit143; session95901 exited. Completed28/150;
+122not evaluated. New thinking2048/A-B-C interface8/28=28.6%, historical original
+interface on SAME28cases15/28=53.6%. New outputs24C/4B/0A; targets10A/9B/9C.
+All28finals valid and uncapped; twoValidationgames14each,5/25pairs. Seven olderrors
+fixed,fourteen oldcorrectanswerslost. Not good enough as a drop-in replacement.
+Ordered subset,one sampled pass,stopped after poor scores—not full150accuracy or
+proof future connector training cannot help. Earlier text-only28/30 stays separate.
+
+Read CONNECTOR_INTERFACE_TEST.md,notebook32,outputs/alignment/
+connector-interface-2026-10-25/results.json. No optimizer,weightupdates,Training/
+Testing evaluation,download or new checkpoint. Frozen inference; encoder/connector
+disk hashes rechecked unchanged. End-of-run in-memory checks were not reached
+because of termination; report discloses this. Draft thinking-training code remains
+unexecuted; no further run/training queued. Larger download remains stopped.
+
+## Saved-connector interface comparison authorized — 25 October 2026
+
+User narrowed the next action to inference only: test the existing v1 MLP with
+the improved thinking/A-B-C Qwen interface and document it before any training.
+src/evaluation/connector_interface.py is running on all150 original relationship
+Validation cases, all25 pairs; historical same-case baseline63/150. No optimizer,
+Training evaluation, Testing, new checkpoint, or download. Draft thinking-pilot
+training code remains unexecuted and is not queued. Read CONNECTOR_INTERFACE_TEST.md
+and outputs/alignment/connector-interface-2026-10-25/. Encoder/connector/Qwen frozen;
+2,048-token budget, sampling .6/.95/top_k20. Joint interface/decoding comparison,
+not isolated thinking causality. Larger-model download remains stopped.
+
+## LLM-only investigation completed — 25 October 2026
+
+Final verification passed: independent30fresh coordinate targets/disjointness,
+1253response count,47+17prefix checks,frozen/source/report hashes,raw/clean score
+equality,marimo static/fullHTML execution and whitespace check. Notebook server
+refreshed at localhost:2722 (session39022); only notebook serving remains active.
+
+Read QWEN_LLM_INVESTIGATION.md and notebook31. User authorized autonomous completion;
+all1253 diagnostic responses are saved under outputs/alignment/
+qwen-llm-investigation-2026-10-25/. These are repeated control trials, not1253
+independent movements. No later encoder/projector/classifier work was performed.
+
+Matched same-parameter comparison: non-thinking47/150=31.3%,thinking51275/150=50%.
+Exact-prefix extension of47capped cases to2048 recovered39correct,7wrongfinals,
+1stillcapped; adaptive total114/150=76%,149finalanswers. All47prefixes match.
+Loaded weights/tokenizer/config match originals; all311storedtensors match loaded
+state; no missing keys; CPUprecision/backend/systemchanges did not fix fast mode.
+
+Post-hoc A/B/C format (Acloser,Bfarther,Cunchanged),thinking2048:22/24correct,
+2unfinished,no wrongfinals. All17oldcappedprefixes match. Passed predefined screen,
+then30fresh Traininghistories selected by fixedhash excluding earlier150texts:
+28/30=93.3%,all30finished; closer8/10,farther10/10,unchanged10/10. Both errors are
+wrongcategories. One sampled pass,small same-Training-game confirmation; this is
+a promising reader interface, not validated alignment/general semantics. Format,
+wording and seeds differ; no A/B/C-only causal claim. Bigger-model necessity is
+not established. Larger download remains stopped without renewed authorization.
+
+All models stayed frozen; no optimizer/download/Validation/Testing evaluation.
+GPU main and follow-up finished in2350.3s/801.0s; inference processes exited.
+Old encoder/connector/config defaults preserved. Original alignment42% Validation
+score is unchanged; do not replace it with text-only93.3%. Thinking integration
+would need explicit prompt/answer-boundary/supervision design, not just a toggle.
+No further experiment queued. analysis.json includes provenance/confirmation;
+clean_results.json clarifies inherited baseline metadata without changing scores.
+
+## Main LLM-only investigation completed; one follow-up running — 25 October 2026
+
+Main frozen-Qwen investigation finished in2350.3seconds; raw/clean reports and
+analysis saved under outputs/alignment/qwen-llm-investigation-2026-10-25/.
+Matched non-thinking47/150 versus thinking75/150 at512tokens. Replayed47capped
+Trainingcases to2048:39newcorrect,7wrongfinals,1stillcapped; all47prefixes match.
+Adaptive combined score114/150=76%,149finalanswers,not alignment accuracy. No
+weight/loading/precision/backend fix found; all311tensors and snapshotfiles match.
+Thinking basic comparison21/24,increase/decrease23/24,vocabulary21/24; original
+rules12/24,signed supplied-change15/24. No non-thinking promptvariant passed.
+Post-hoc follow-up qwen_neutral_budget.py is running (GPU session43318): neutral
+A/B/C had7/7completedcorrect but17/24capped at512; test same24 with2048 and exact
+prefix checks. Only if screening90%overall/80%perclass passes, confirm on30fresh
+Traininghistories by fixedhash. This is one bounded follow-up, no endlesspromptsearch.
+No larger download, encoder, connector, classifier, Validation or Testing work.
+User explicitly authorized autonomous LLM-only investigation; no extra approval
+question needed for its necessary diagnostic steps. Final interpretation pending.
+
+## Small-model investigation authorized/running — 25 October 2026
+
+User explicitly authorized launching and completing the LLM-only investigation
+autonomously, rather than asking before each diagnostic. They want the small-model
+problem understood before later pipeline stages. Larger-model download remains
+stopped; no authorization to resume. No encoder/connector/classifier updates.
+Current script: src/evaluation/qwen_llm_investigation.py, report folder
+outputs/alignment/qwen-llm-investigation-2026-10-25/. Ten elementary/question families,
+matched non-thinking sampling, thinking on failed families, and2048-token replay
+of47previously capped cases. Final report pending. CPU instruction/order and
+precision/backend/loading controls completed. Cached weight hash and all311stored
+tensors match; CPUFP32eager/FP32sdpa/BF16sdpa all8/24originalrelationship questions.
+System replacement/removal did not resolve weak task accuracy. Preserve explicit
+distinction between selected control trials and general model capability.
+
+## Small-Qwen reader check completed — 25 October 2026
+
+The authorized small-model inference finished; no larger-model download is authorized
+to resume. Read QWEN_READER_MODES.md and notebook30. On the same150 Training original
+text questions, recommended non-thinking sampling scored47/150=31.3%; recommended
+thinking sampling scored75/150=50.0%, with47/150 capped at512tokens without final
+answers. Among103 cases producing finals,75correct=72.8%; this is a selected subset,
+not overall accuracy or evidence that a longer budget would yield72.8% overall.
+Thinking per-class correct:closer25/50,farther24/50,unchanged26/50; caps12/14/21.
+Runtime835.8seconds. Both thinking switch and recommended sampling settings change;
+do not attribute the entire gain to thinking alone. Frozen checks passed, no updates,
+encoder/projector or Validation/Testing evaluation. Existing completed report at
+outputs/alignment/qwen-reader-modes-2026-10-25/small/results.json.
+Next discussion: factorized text skills and token-budget controls before assigning
+causes or deciding model size. No new experiment authorized by explanation alone.
+
+## Current instruction — larger-model download stopped, 25 October 2026
+
+User explicitly requested stopping the Qwen3-1.7B download. Terminated its confirmed
+process (exit143). Do not restart that download or load a larger candidate without
+renewed user authorization. Partial Hugging Face cache files remain; no cleanup
+was requested. The existing small-Qwen thinking test remains authorized/running
+under outputs/alignment/qwen-reader-modes-2026-10-25/small/. Its source is
+src/evaluation/qwen_reader_modes.py. No larger-model evaluation has occurred.
+
+## Latest finding — frozen Qwen text check, 25 October 2026
+
+User authorized testing Qwen with explicit endpoint distances. Completed Training-only
+sanity check on150histories (25pairs×3answers×2, selected firststored without scores),
+samecases under3predeclared conditions;3syntheticillustrations separately. Frozen
+pinnedQwen3-0.6B,float32/eager,MPS,greedy,thinkingoff. Noencoder/projectorloaded,
+updates/download/Validation/Testing evaluation. Originalquestion50/150=33.3%
+(149unchanged,1closer),simpler49/150=32.7%(149closer,1decrease),original+explicit
+delta50/150=33.3%(allunchanged). One decrease paraphrase would raise49to50 only.
+User20.17→27.04example incorrectlyunchanged evenwith+6.87given. Sixteenposthoc
+individual generations/tenprompts reproduceoriginal3illustrations across GPUtoken,
+GPUembedding andCPUtoken paths,agreewithbatch. Moretokens/twodecimals/integers
+do not fix checked failures;can copyfarther but fails explicit increased→farther.
+CurrentQwen+nonthinkingprompt setup is not a reliable explicit-text task reader.
+Do not attribute all relationshiperrors solelytoprojector or claima modelceiling.
+TextTraining vs embeddingValidation notfair directcomparison. Read
+QWEN_RELATIONSHIP_TEXT_TEST.md, notebook29 and outputs/alignment/
+qwen-relationship-text-2026-10-25/{results,execution_controls}.json.
+Proposednext: bounded textsanitycomparison ofthinkingmode orlargercheckpoint;
+NOT run/authorized/downloaded. No furtherconnectortrainingqueued. Bothinference
+processes exited;notebook29readsreports,doesnotkeeptheLLMloaded.
+
+Last reviewed: 25 October 2026. Owner: Nadim Khamis. Current status: epoch-277 movement encoder remains frozen. Evaluated the first three-task alignment-v1 candidate: generated Validation x 64.7%, y 70.0%, separation 42.0% (three-option separation 42.7%). X lost one correct case versus source, y improved; relationship learning is weak and below direct MLP54.7%. Projector-only connector/manifest exported. This is not a validated completed alignment system or evidence of tactical label-efficiency gains. See ALIGNMENT_V1.md and notebook27. No further training queued.
+
+## Relationship investigation completed — 25 October 2026
+
+User authorized inspecting saved v1 predictions and player/question scope.
+Read RELATIONSHIP_INVESTIGATION.md and notebook28. Explicit report-only script
+src/evaluation/relationship_investigation.py saves results under v1/investigation/.
+No model loading/inference/fitting/training, Testing, raw audit or checkpoint changes.
+All600Train/150Val relationship targets independently recomputed and agree.
+All25A–D pairs; local sorted slots, not guarding assignments; endpoint separation
+only, no same-team/ball/tactic questions. Qwen generated63/150 versus directMLP82/150;
+bothcorrect40,MLPonly42,Qwenonly23,bothwrong45. Farther16/50 versus33/50;24of34Qwen
+farther errors have strictly increasing sampled distances, so reversals do not
+explain all errors. Twelveof50unchangedcases have intermediate span>1ft: endpoint
+labels valid but not a description of full temporal patterns. 97/150Valpairs start
+>12ft,22start≤6ft; general geometry, not specifically tactical engagements.
+Perpairn6 insufficient to infer special competence/bias. Larger changes easier
+descriptively; class mixes differ. Question-wording causal effect untested.
+Proposed next bounded check: Training-only explicit-distance text/prompt sanity
+evaluation before another long run; not run or authorized yet. New section28
+reads reports/plots/all150cases only. Existing v1 remains a weak evaluated baseline.
 
 ## Working status: the idea is still being shaped
 
@@ -607,3 +800,412 @@ promise every byte is immediately released. Marimo server/kernel can remain
 running independently; closing a browser tab does not necessarily stop them.
 No persistent LLM service or login/boot service was configured. Model files stay
 on disk. No new downloads, training or optimizer updates for this documentation.
+
+
+## Worked alignment-training record in notebook — 24 October 2026
+
+User requested editing the experiment notebook to show a complete training example,
+calculations and text representation. Extended section20 with worked view I,
+preserving all11 object/55-pair coverage. Uses the same fixed Training history
+114086:614:h10 and existing context features. Creates3 concise draft QA records:
+A1 individual movement, A1–D1 relationship and A1–Ball relationship. Every record
+references the complete eleven-vector scene, not isolated object inputs.
+
+Shows exact observed coordinates, distance formula, all10 distance samples,
+endpoint differences and wording derivation. Draft endpoint tolerance0.5ft and
+individual-axis dominance1.5 are explicitly illustrative, uncalibrated and NOT
+approved generation/preprocessing rules. Endpoint statements do not assert
+monotonic motion, possession or tactics. Sampled path7.20ft becomes 'about7feet'
+only in the text; original features remain unrounded. No final QA sampling ratio,
+corpus, optimizer settings or alignment training policy has been selected.
+
+Local cached tokenizer only (no LLM weights) computes official chat formatting,
+real text token IDs, all11 numerical-vector placeholder positions, attention mask,
+and answer-only labels. Prefix labels-100 ignore direct loss but not attention;
+answer+EOS labels supervised. Explains causal shifting, teacher forcing versus
+generation, frozen parameters versus gradient flow, and loss/backward/optimizer
+roles. A complete annotated future training-step sketch is displayed as Markdown,
+not executed. Full records/batch specification are expandable. No projection,
+LLM loss, backward pass, optimizer updates, model download or Testing evaluation
+occurs in this view; existing frozen encoder inference is unchanged.
+
+Notebook static/full execution passed. Compared token layout, all11 bindings,
+attention mask and every loss label against src/models/language.py's existing
+assemble_movement_prompt with a lightweight shape-only embedding stand-in:
+exact match without loading an LLM or updating weights. Documentation updated.
+Notebook server can be started for reading; LLM preview stays explicitly gated.
+
+
+## First language-alignment pilot completed — 24 October 2026
+
+User explicitly authorized a quick real training check. Read ALIGNMENT_PILOT.md,
+configs/alignment_pilot.json and outputs/alignment/alignment-pilot-2026-10-24/results.json.
+New src/data/alignment_text.py builds coordinate-derived draft QA; explicit
+src/training/alignment.py trains only the shared 96→512→1024 projector on MPS.
+Epoch277 movement encoder and pinned Qwen3-0.6B remained frozen/unchanged.
+12 Training histories (2 per each6 games),8 Validation histories (4 per each2),
+3QA/history: individual/opponent/player–ball,36/24records,not independent scenes.
+Evenly spaced selection,no tactic annotations/future inputs/Testing source reads.
+Draft .5ft endpoint tolerance and1.5axis dominance adopted for this pilot only.
+
+Three fixed epochs/108AdamW updates/lr1e-4 completed in70.34s. Save final epoch,
+no Validation-based selection. All4 projector tensors changed; finite gradients
+and frozen checks passed. Training answer-token NLL2.2705→1.1868(-47.7%);
+Validation2.3821→1.6346(-31.4%). Validation swapped2.3625→1.6142,zero2.3787→2.2830.
+Swapped is slightly better than matched: no evidence yet of correct-scene semantic
+translation despite actual optimization. Six fixed generated examples remain
+factually unreliable; zero exact target matches,not representative accuracy.
+Loss is teacher-forced,answer+EOS token-weighted. Imbalanced tiny targets (10/12
+Training opponent answers farther apart); singular '1 feet' wording retained in
+run provenance for correction in future version. No tactic/classification claim.
+
+Initial/final projector,optimizer/scenes saved locally under ignored
+outputs/checkpoints/alignment/alignment-pilot-2026-10-24/; last.pt is a diagnostic
+artifact,not best/validated connector. Notebook22 reads saved scores,controls,
+examples,epoch history,parameter evidence and beginner explanation; no auto-training.
+22 unit checks passed. No further run or full corpus authorized by this pilot.
+Earlier no-alignment-training statements describe pre-pilot history and are
+superseded only by this small run; full alignment and downstream remain future work.
+
+Post-pilot verification: notebook static check and complete HTML execution passed;
+22 unit checks and Git whitespace checks passed. Updated read-only notebook is
+served manually on localhost:2722. Training process exited; no background training.
+
+
+## Larger balanced alignment pilot authorized/running — 24 October 2026
+
+User requested a somewhat larger, distinct training after the tiny pilot. Added
+configs/alignment_balanced.json,src/data/alignment_balanced.py and explicit
+src/training/alignment_balanced.py. Read ALIGNMENT_BALANCED.md. Fresh seed42
+projector, same frozen epoch277 encoder/Qwen,8 fixed epochs,288QA histories/epoch,
+2,304 planned AdamW updates,lr1e-4. No Testing source reads/tactic labels/future input.
+32 question groups:11 x-direction,11 y-direction,10 attacker–defender/ball pairs.
+Each group balanced3 examples/answer inTraining,1/answer inValidation;3answers.
+Training288 distinct histories across6games (46/48/50/50/48/46),Validation96 across
+2games (48/48). Each history used once;0.5ft unchanged/strict>1ft directional
+margin with ambiguousband excluded. Provisional selected controlled-vocabulary
+endpoint task,not open prose translation; losses not comparable to tiny pilot.
+
+Controls substitute same-question scene with different known answer; selection
+checks passed for every swap. Evaluate token NLL,3-option answer likelihood
+accuracy and strict free-generation accuracy on all96 Validation records. Initial
+matched generation; final matched/swapped generation. Question-only chance33.3%.
+No Validation stopping/selection; save final8th epoch. 24unit checks passed.
+Notebook23 added to read saved final report only,never trains. Run currently
+active; results pending. Update this status after actual completion.
+
+
+## Larger balanced alignment pilot completed — 24 October 2026
+
+Supersedes the running status above. Eight fixed epochs/2,304 updates finished
+in1,125.97s (18.8min). Read ALIGNMENT_BALANCED.md and saved results.json under
+outputs/alignment/alignment-balanced-2026-10-24/. Initial/final loss Training
+1.5855→.2604;Validationmatched1.4983→.7663. Final Training option accuracy
+213/288=73.96%,Validation33/96=34.38% versus initial35/96=36.46%,constant baseline
+33.33%. Final contrasting scene29/96=30.21%,zero32/96=33.33%. Free generation
+matched initial31/96→final33/96;contrasting29/96. Matched/contrastinggap4examples
+is not evidence of useful semantic translation with matched near chance.
+Final Validation x13/33=39.39%,y10/33=30.30%,separation10/30=33.33%;games21/48
+and12/48. Lowest recordedValidationloss epoch3 .5873,final .7663 as Trainingloss
+fell: consistentwithoverfitting/fluctuations,not cause established. No per-epoch
+factual accuracies or posthoc best selection. Do not claim a positive held-out
+alignment result merely from the loss decrease. This does not invalidate earlier
+forecasting results or prove the architecture cannot work.
+
+All4projector tensors changed;frozen encoder/Qwen checks passed. Finalepoch8
+last.pt reloaded strictly,574,976finite parameters. Initial/finalweights andfeatures
+localignored under outputs/checkpoints/alignment/alignment-balanced-2026-10-24/.
+NoTesting/tacticlabels/backboneupdates/additionaltraining. All384 selected answers
+independently recomputed;everyquestionbalanced;allcontrasting swapsverified.
+24unitchecks passed. Notebook23 shows fullresults/curve/96generatedanswers,
+pertype/game accuracy,beginnerexplanation and explicit limitations;readonly.
+Next possible diagnostic (not run): simple readout of same coordinate facts from
+frozen objectfeatures to test accessibility before a much longer LLM alignment run.
+No further run authorized or queued. Completed training process exited.
+
+Final verification:24 unit checks, notebook static check, complete HTML execution
+and Git whitespace checks passed. Curve inspected visually; final checkpoint
+strict reload passed. Updated notebook served manually at localhost:2722.
+
+
+## Direct movement-fact diagnostic completed — 24 October2026
+
+User explicitly authorized the proposed diagnostics. Read ALIGNMENT_DIAGNOSTIC.md,
+configs/alignment_diagnostic.json,src/evaluation/alignment_diagnostic.py and
+outputs/alignment/alignment-fact-diagnostic-2026-10-24/{results,controls}.json.
+Reused exactly balanced alignment's288/96 histories/questions/answers,6/2games.
+No Testing,new raw audit,Qwen loading,encoder/Qwen/projector updates. Rechecked
+all384targets; recomputed context equals original alignment input exactly(maxdelta0).
+
+Question-aware readouts explicitly select queried object(s),with separate x/y/
+separation heads. Directions use1vector;pair questions concatenate2. Variants:
+context96/object,individualLSTM64/object,engineered10-value x/y/distance sequence,
+shuffled Training labels within family. Training-only standardization,linear
+multiclass LBFGS500 L2=.01,small MLP32hidden500fixed full-batch epochs AdamW.005
+wd.01,seed42. All variants/decoders fixed in advance;noValidation tuning/selection.
+24fits took2.23sCPU;linear maxabsgrad<7e-6. 26unit checks passed.
+
+Validation linear/MLP: context57/96=59.38% /55/96=57.29%;individual51/96=53.13%
+/49/96=51.04%;coordinate83/96=86.46% /92/96=95.83%;shuffled25/96=26.04%
+/30/96=31.25%. Constant baseline33.33%;prior Qwen33/96=34.38%. Contextlinear
+Training284/288=98.61%,MLP100%;shuffled also fits Training strongly (89.24%/100%).
+Contextlinear Validation x21/33,y20/33,separation16/30;games28/48and29/48.
+
+Contrasting scene controls derived without new inference/fitting from saved donor
+predictions under identical question/objects/family. Contextlinear57→14/96,
+contextMLP55→14/96;shuffledlinear25→35/96. Targets remain ORIGINAL history's answer;
+low contrasting scores mean following contradictory content,not bad donor accuracy.
+
+Conclusion: some desired endpoint facts are accessible in frozen features; evidence
+narrows attention toward alignment/interface/data-learning difficulty,not a proof
+that the projector alone is the cause. Readouts receive explicit binding and
+separate family heads,a simpler problem than Qwen's eleven-vector prefix. Tiny
+selected subset/one seed/two development games;not all information preserved,
+no pretraining advantage/random-encoder comparison,no tactical-semantic claim.
+Coordinate features deliberately task-engineered,not a fair encoder benchmark.
+This is an auxiliary diagnostic,not replacement for SensorLLM-inspired pipeline
+or a required paper stage. Recommended (NOT run):one-object/one-fact-family
+language alignment before restoring all11objects/pair relations;validate content
+sensitivity. No extra alignment training authorized by diagnosis request.
+
+Saved ignored readout weights/scalers under outputs/checkpoints/probes/
+alignment-fact-diagnostic-2026-10-24/readouts.pt. Notebook24 explains terms/code,
+main conclusions,controls andall96 direct-vs-Qwen answers;readonly,neverfits.
+
+Final diagnostic verification:26 unit checks passed; notebook static and complete
+HTML execution passed;24 saved readouts reloaded strictly with finite weights
+and valid scalers;Git whitespace checks passed. Notebook24 is served manually
+at localhost:2722. Diagnostic process exited;no training is running.
+
+
+## Focused single-player alignment authorized/running — 24 October2026
+
+User accepted the proposed one-object/one-family alignment experiment. Added
+ALIGNMENT_SINGLE_OBJECT.md,configs/alignment_single_object.json,
+src/{data/alignment_single_object.py,models/single_object_language.py,
+training/alignment_single_object.py}. Existing balanced_records gains optional
+specs list;old default behavior unchanged. No old weights overwritten.
+
+600 distinct Training histories (20/player/answer),150 Validation (5/player/answer),
+10 player slots A1–A5,D1–D5;net x only,toward/away/unchanged,same.5/1ft margins.
+No Ball question targets. Full11-object scene encoded first,then selectONE96-value
+context vector for Qwen,with explicit player-name text. Fresh shared96→512→1024
+projector;frozen epoch277/Qwen unchanged. Six fixedepochs,batch4=900updates,
+lr1e-4,wd.01,clip1.0. Full fixed Training/Validation NLL each epoch;finalepoch6,
+noValidationselection/Testing. One-to-one same-player/question contrast donors
+with different true answer;all150donorsusedonce. Matched donor outputs reused
+exactly for deterministic contrast scores/generation;zero evaluated once/player.
+
+Direct decoder references fit on exactly600/150 selected vectors:linear Validation
+72.67%,MLP67.33%,shuffledlinear26.67%. Training-only scaling,prior fixedreadout
+settings. No readout result tunes projector config. Fresh Qwen projector initial
+Validation33.33%. 28unit checks passed includingonevector binding,causal loss,
+variableanswerpadding,batch/individual loss equality,gradientflow,frozenparams,
+player-onlyselection,distincthistories and bijectivecontrasts. Notebook25 added
+for saved results only;run active,finaloutcome pending. No extra run queued.
+
+
+## Focused single-player alignment completed — 24 October 2026
+
+Supersedes running status. Read ALIGNMENT_SINGLE_OBJECT.md and
+outputs/alignment/alignment-single-object-x-2026-10-24/results.json.
+600 Training /150 Validation distinct histories;10player slots x3answers,
+20/5 per slot-answer;6/2 whole games. ONE selected96-value context vector
+projected to1024 with explicit name/question;fullscene still encoded upstream.
+Fresh projector,same frozen epoch277 and Qwen. Six fixed epochs,batch4,
+900AdamWupdates finished in888.24s (14.8min). Finalepoch6 saved,not best selected.
+Checkpoint strictreload passed,574,976finiteparams;all4tensorschanged;
+frozen LLM/encoder checks passed. Source snapshots saved with verified hashes.
+
+Before→after Training NLL2.8355→.2563,Validation2.8165→.3714. Training option
+accuracy420/600=70%. Validation option AND generated accuracy50/150=33.33%→
+93/150=62.0% (+43answers,+28.7percentagepoints). Option contrast32/150=21.33%,
+generated contrast31/150=20.67%,zerooption50/150=33.33%. Constant baseline33.33%.
+Same-example directdecoder linear109/150=72.67%,MLP101/150=67.33%,shuffledlinear
+40/150=26.67%;linear contrast14/150=9.33%. DirectlinearTraining494/600=82.33%.
+Validation games43/75=57.33% and50/75=66.67%. Perplayer15cases: A1..A5 correct
+8/10/14/10/10,D1..D5 correct8/8/9/8/8. Lowest recorded Valloss epoch2 .3601,
+final.3714;lossfluctuations andno convergence claim. No per-epoch factualaccuracies.
+
+Conclusion: positive evidence for LIMITED input-dependent net-x movement-to-word
+mapping,not full prose translation/multiobjectrelationships/tacticrecognition or
+statisticalsignificance. One seed,two previouslyused developmentgames,engineered
+margins,57/150 wrong generated answers;still10.7percentagepoints behind linear
+readout. Data volume/task/prefix/batch changed together,so no causal claim that
+objectbinding reduction alone produced gain. No randomencoder/pretrainingadvantage
+comparison. No Testing/newdataaudit/rawdownload/backboneupdates/additionaltraining.
+
+Contrasting outputs exactly reuse deterministic donor predictions for the same
+player/question;donors bijective. Zero scores reused per identical playerprompt.
+All750labels independently rechecked;selectionbalance/uniquehistories/donorsverified.
+Notebook25 reads saved scores,curve,all150 before/after/direct/contrast answers,
+actualTrainingxtrace,per-player/game scores and beginnercode guide. No auto-training.
+Localignoredweights/readouts/scenes/source snapshots under outputs/checkpoints/
+alignment/alignment-single-object-x-2026-10-24/. Diagnosticandearlierweights preserved.
+28unit checks passed before run. No further alignment run is queued.
+
+Final focused-run verification:28 unit checks passed; notebook static and complete
+HTML execution passed;finalepoch6 checkpoint strictreload/finiteweights passed;
+source snapshots verified;figure visually inspected;Git whitespace checks passed.
+Notebook25 served manually at localhost:2722. Training process exited;no further
+training is running or queued.
+
+
+## Joint x/y alignment authorized and running — 24 October 2026
+
+User authorized the next incremental step: add y questions while retaining x.
+Read ALIGNMENT_XY.md and configs/alignment_xy.json. Extended existing single-object
+trainer with --config, warm-start provenance, per-axis scores/losses and balanced
+joint batching; selector adds y and exact x replay. Encoder/Qwen and prompt/model
+architecture unchanged. Start projector weights from saved x epoch6; fresh AdamW,
+lr5e-5,wd.01,clip1.0,seed42. Four fixed joint epochs,batch4 (2x+2y),1,200 updates.
+Finaljoint epoch4,not Validation-selected and not exact optimizer resume.
+
+Replay all original600xTraining/150xValidation records verbatim. Add600yTraining/
+150yValidation,each distinct from x and from each other within partition. Total
+1,200/300 histories/questions,6/2samegames;20/5 examples per player/axis/answer.
+No Ball questions,relationships,tacticlabels,Testing source reads,newdataaudit or
+download. Same .5ft unchanged and strict>1ft direction margins. Donors bijective,
+same axis/player/question,different truth. All1,500coordinate labels,source x
+replay,balancedcounts,donors anduniquehistories independently verified.
+
+Fixed directdecoder Validation x linear72.67%,MLP67.33%,shuffled26.67%; y linear
+80.67%,MLP76.67%,shuffled40.0% (report actual control,not exactlychance). References
+use per-axis Training-only scaling and do not tune projector. Before/after Qwen
+option/generated accuracy,contrasts,zeros andxretention measured separately.
+30unit checks passed. New notebook26 prepared to display saved final report only.
+GPU run active;finaloutcome pending. No additional experiment queued.
+
+
+## Joint x/y alignment completed — 24 October 2026
+
+Supersedes the running status. Read ALIGNMENT_XY.md and saved report under
+outputs/alignment/alignment-single-object-xy-2026-10-24/results.json.
+Warm-started x epoch6 projector only;fresh AdamW,lr5e-5. Four joint epochs,
+1,200 updates (batch4=2x+2y),1,200 Training/300 Validation distinct histories,
+exact600/150xreplay plus600/150newy. Finished in1,466.11s (24.4min). Finaljoint4
+saved,not chosen posthoc. No Testing/tactics/relationships/Ballquestions;encoder
+andQwenfrozen. Source x checkpoint SHA unchanged;finalstrictreload passed.
+
+Qwen option AND generated Validation x93/150=62.0%→98/150=65.33%;y51/150=34.0%
+→86/150=57.33%. Combined144/300=48.0%→184/300=61.33%. Final optioncontrast
+x22/150=14.67%,y35/150=23.33%;generatedcontrastx22,y34/150=22.67%. Zero50/150
+=33.33%each. Directlinearrefs x109/150=72.67%,y121/150=80.67%;MLP101/115;
+shuffledlinear40/60 (26.67%/40.0%). No seed search/Validation tuning.
+Training option x486/600=81.0%,y397/600=66.17%. Validation games x50/75and48/75;
+y46/75and40/75. Y remains substantially behind its directdecoder reference.
+
+Xretention isaggregate:76previouscorrect stayedcorrect,17becamewrong,22errors
+corrected (+5net). Y56newcorrect/21newwrong (+35net). All300final generated
+answers withinperaxisvocabulary;errorsarewrongclass,not paraphrasepenalties.
+Xrecalltoward34/50,away30/50,unchanged34/50. Ynegative28/50,positive36/50,
+unchanged22/50. Ypositivebias/remainingsmallchangemistakesdescriptive,notcause.
+
+FinalTrainingNLLx.1806,y.3523;Validationx.3764,y.4730. JointValloss1..4:
+.4351,.4381,.4679,.4214;finaljointlowestrecorded butxbestepoch1,ybestepoch2.
+Accuracy measuredbefore/after only,no per-epoch best factual/convergenceclaim.
+InitialxValNLL.3714 ended.3764 despiteaccuracygain;loss!=accuracy.
+
+Conclusion: learned LIMITED y-direction-to-word mapping while preserving useful
+aggregatexperformanceonthisselecteddevelopmentset;not everyoldanswerretained.
+Notfulltrajectorylanguage/relationships/tacticclassification/lowlabelbenefit or
+statisticalgeneralization. One seed,two previouslyusedgames,engineeredmargins.
+Separate x/y histories,not a combined description ofone trajectory. No random
+encodercomparison. Uniqueauto-factTraininglabels1,200;currentjointpresentations
+2,400eachaxis;oldxstage3,600additional (lifetimex6,000,y2,400),not equalhistory.
+
+Notebook26 showsperaxisbefore/after,correct/contrast/zero,readoutrefs,formatcheck,
+all300answers,pergame scores,curve andbeginnercode guide. Saved readonlyoutputs;
+openingnevertrains. Initial/finalprojector,readouts,features,verifiedsourcesnapshots
+under ignored outputs/checkpoints/alignment/alignment-single-object-xy-2026-10-24/.
+All1,500targets/sourcexreplay/balance/donors verified. 30unitchecks passed before
+run;frozen/source-preservation andfinalcheckpoint strictreloadpassed. Oldxweights
+preserved. No moretraining running or queued.
+
+Final joint-run verification:30 unit checks passed before training; notebook
+static and complete HTML execution passed; final joint4 checkpoint strictreload
+and finiteweights checks passed; frozen/source hashes and source snapshots
+verified; curve visually inspected;Git whitespace checks passed. Notebook26
+served manually at localhost:2722. Training process exited;no continuation queued.
+
+
+## Alignment-v1 relationship candidate authorized/running — 25 October 2026
+
+User authorized adding relationship training and evaluating first alignment version.
+Read ALIGNMENT_V1.md and configs/alignment_v1.json. Added data/alignment_relationship.py
+and models/relationship_language.py; extended existing staged trainer with 1/2 queried
+vectors and task-specific flattened direct references. Same MLP parameters, shared
+separately across objects,no pooling. Direction prompt unchanged;relationship prompt
+binds explicit attacker/defender names to two vectors. Frozen epoch277/Qwen.
+
+Warm-start savedxyjoint4 projector,freshAdamW,lr5e-5,wd.01,clip1.0,seed42. Four fixed
+epochs,batch6=2x+2y+2separation,300updates/epoch=1,200total. Finalepoch4,notValidation
+selected. Exact old1,200/300 x/y replay;600/150newrelationship histories,all25 A–D
+pairs with8/2histories perpair/answer. Total1,800/450 distinct histories/questions,
+6/2games. No Ball/same-team questions,rawaudit,repreparation,Testing,tacticlabels or
+futureinputs. Same .5ft unchanged/strict>1ft direction/separation margins.
+
+All2,250targets independently recomputed;replay,balance,distincthistories andbijection
+ofsame-question/different-answer donors verified. Traininggames296/299/303/304/301/297;
+Validation225eachgame. Directrelationship refs:linear44.67%,MLP54.67%,shuffled36.0%;
+xrefs72.67/67.33/26.67,y80.67/76.67/40.0%. Fixedbeforetraining,notprojectortuning.
+32unit checks passed,includingmixed1/2-objectpadding,causal-loss equality,bothvector
+gradients throughfrozenLLM,pairbindings,all25specs,exactreplay,donoroffsets and3-task
+balancedbatches. GPUrun active;session43756,finalresults pending. Ordinarynotebook
+willreadsavedoutputs;no automatictraining. No otherexperiment queued.
+
+
+## Alignment-v1 relationship candidate evaluated — 25 October 2026
+
+Supersedes running status. Read ALIGNMENT_V1.md and outputs/alignment/
+alignment-v1-relationships-2026-10-25/{results,alignment_v1_manifest,evaluation_details,example}.json.
+Four fixed epochs/1,200updates on1,800Training/450Validation histories finished
+in2,184.40s (36.4min). Sourcexyprojector warm start,freshAdamWlr5e-5,batch6=2each
+ofx/y/separation. Shared MLP separately projects1/2 selectedvectors,no pooling.
+Frozenencoder/Qwen/source-checkpoint checks passed. Source/data/projection snapshots
+and originalcheckpoints preserved. No Testing,tactictraining,newdataaudit ordownload.
+
+Generated Validation x98/150=65.33%→97/150=64.67%;y86/150=57.33%→105/150=70.0%;
+separation51/150=34.0%→63/150=42.0%. Optionseparation52/150=34.67%→64/150=42.67%.
+Combined option266/450=59.11%,generation265/450=58.89%. Contrastoption x23/150
+=15.33%,y16/150=10.67%,separation45/150=30.0%;generatedrelcontrast46/150=30.67%.
+Zero50/150=33.33%each. Directseparation linear67/150=44.67%,MLP82/150=54.67%,
+shuffled54/150=36.0%;x/yrefs unchanged72.67/80.67linear,67.33/76.67MLP.
+
+Trainingoption x505/600=84.17%,y472/600=78.67%,rel386/600=64.33%. Validationgames
+x47/75and50/75,y56/75and49/75,rel30/75and34/75. All450finalgeneratedoutputsare
+allowedtaskwords,notrejectedparaphrases. Relgeneratedrecallcloser25/50,farther16/50,
+unchanged22/50 (optionunchanged23/50). Fartheroftenconfusedwithcloser(22/50).
+
+Xretentionnotstrict:no-netpreservationguarantee,xlostoneanswer overall.87priorcorrect
+stayedcorrect,11becamewrong,10errorscorrected. Y76stayedcorrect,10lost,29corrected.
+Rel23stayedcorrect,28lost,40corrected. Directionabilitiesremainuseful;yimproves,
+relationshipstillweak. Aboveconstant/contrast alone isnot significance orvalidated
+reliability. No general semantic/relationshipreasoning,tactics,lowlabelbenefit or
+pretrained-vs-random superiority claim. One seed,two alreadyuseddevelopmentgames.
+
+JointValloss1..4=.4045,.3901,.3803,.3831;finalepoch4 selectedbydeclaredfixedrule,
+notlowestloss. Finalper-taskVallossx.3666,y.3503,rel.4234. No convergenceorbest
+factual-epochclaim;onlybefore/afteraccuracy. No extraepoch/seedsearch/posthocselection.
+
+Exported ignored projector-only connector.pt (574,976params,~2.2MB),nooptimizeror
+backbonecopies,under outputs/checkpoints/alignment/alignment-v1-relationships-2026-10-25/.
+Manifest identifies matched encoder/Qwen,hashes,scopeandweakrelationassessment,status
+'evaluated_candidate'. One/two-objectrealprojection outputs matchedsource exactly
+afterroundtrip;finalcheckpoint strictreload/finitecheckpassed. Source snapshots
+verified. Actual firstTrainrel example hasrawqueryxy,10distances,two96vectorsand
+projectionpreviews,target onlynotclaimedprediction. Confusions/pairedchanges derived
+fromsavedpredictionswithoutnewfit/inference. No followingexperiment queued.
+
+32unit checks passed beforetraining;all2,250labels/replay/counts/uniquehistories/
+donors independentlyverified. Notebook27 readsonlyreports,curve,all450outputs,
+actualexample,pergame/classerror/retentiontables andmanifest. Oldnotebooks/results
+preserved. The firsttraining/evaluationcycle iscomplete;validated fullalignment
+isnotestablished. Decide nextresearchstep with user,at learning-firstpace.
+
+Final v1 verification:32 unit checks passed before real training; notebook static
+and complete HTML execution passed; finalcheckpoint strictreload/finiteweights,
+frozen/source preservation,connector1/2-vector real-input roundtrip and source
+snapshot hashes passed;curve inspected after layout repair;Git whitespace checks
+passed. Notebook27 opened manually at localhost:2722. Trainingprocess ended;
+no further training,Testing evaluation or downstream classifier queued.

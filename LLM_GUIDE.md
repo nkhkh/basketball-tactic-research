@@ -4,7 +4,12 @@ Setup authorized on 22 October 2026. We use **Qwen/Qwen3-0.6B**, pinned to
 repository revision `c1899de289a04d12100db370d81485cdf75e47ca`. This small model
 is our first integration candidate, not a selected final research backbone.
 See the saved GPU check in `outputs/llm/setup_verification.json` and movement
-notebook section 21. No movement or language-alignment training was started.
+notebook section21. This original setup check did not train models. Subsequent
+projector pilots are in sections22–23; section24 shows the direct fact-readout
+diagnostic. Section25 now records the focused one-player alignment result; see
+ALIGNMENT_SINGLE_OBJECT.md for that stage; ALIGNMENT_XY.md and section26 record
+the later joint x/y step. ALIGNMENT_V1.md and section27 document the subsequent
+three-task candidate and its weak relationship result.
 
 ## What is installed and where?
 
@@ -172,3 +177,87 @@ label masking and gradients without downloading or changing research weights.
 
 Official references: [Qwen3-0.6B model card](https://huggingface.co/Qwen/Qwen3-0.6B),
 [Transformers Qwen3 interface](https://huggingface.co/docs/transformers/model_doc/qwen3).
+
+
+## Worked training-record explanation (24 October 2026)
+
+Notebook section20 view I now walks through concise individual and relationship
+targets from the observed coordinates, a complete eleven-object prefix, actual
+local-tokenizer token IDs and labels, teacher forcing, causal shifting and an
+annotated training-step sketch. It does not load LLM weights or execute the
+training code. Candidate wording tolerances are marked as illustrative and
+uncalibrated. The three draft records share one scene; they are not a generated
+alignment dataset or finalized method. See the notebook before deciding corpus
+rules and authorizing alignment training.
+
+
+## Quick alignment pilot — 24 October 2026
+
+Notebook section22 now displays a completed three-epoch projector-only pilot.
+Read ALIGNMENT_PILOT.md for data, code, saved weights and interpretation. Training
+and Validation losses fell, but swapped-scene controls and incorrect generation
+mean meaningful movement-to-language translation is not yet demonstrated. The
+LLM/encoder remained frozen; only the projector trained. Opening the notebook
+reads saved results and never trains. Earlier setup-only statements above refer
+to the pre-pilot stage. No full alignment or further training is queued.
+
+
+## Larger balanced alignment pilot — 24 October 2026
+
+Notebook23 reads the completed eight-epoch,288-Training/96-Validation factual
+alignment diagnostic. See ALIGNMENT_BALANCED.md. Only the projector trained;
+frozen encoder/Qwen unchanged. Training option accuracy73.96%,Validation34.38%
+versus33.33% constant baseline,contrasting inputs30.21%. Loss fell but held-out
+factual translation was not demonstrated. Full scores,all96 generated answers,
+controls,curve and source provenance are saved. This is a diagnostic checkpoint,
+not a ready translator. No further training is running or queued. Notebook open
+never trains; the gated text preview in21 still uses text only,not this connector.
+
+
+## Direct fact-readout diagnostic — 24 October2026
+
+Section24 explains the completed diagnostic on the same288/96 alignment histories.
+Context linear decoder59.4% Validation versus33.3% constant baseline and34.4%
+projector/Qwen. Contrasting scenes14.6%;shuffled-answer linear26.0%. Some movement
+facts are accessible with explicit object binding;the full LLM interface still
+needs investigation. This does not prove a sole cause or broad semantic ability.
+Read ALIGNMENT_DIAGNOSTIC.md. No Qwen loading or encoder/LLM updates;readout fitting
+is a separate explicit CLI action. Notebook displays saved results only. No new
+alignment training queued.
+
+
+## Focused single-player alignment — 24 October 2026
+
+Notebook25 shows the completed six-epoch run on600 Training/150 Validation
+histories,one selected player context vector and net-x question per example.
+Qwen option/generated accuracy improved33.3%→62.0%;contrasting vectors21.3%
+option accuracy,zero33.3%;direct linear readout72.7%. This supports a restricted
+input-dependent movement-to-word mapping,not complete translation or tactics.
+Read ALIGNMENT_SINGLE_OBJECT.md. Finalepoch6 projector saved locally;encoder and
+LLM stayed frozen. No Testing use or queued training. Notebook reads saved
+results;section21 text preview still does not load this connector.
+
+
+## Joint x/y alignment — 24 October 2026
+
+Notebook26 shows the completed incremental run: shared projector warm-started
+from x-only weights, four fixed joint epochs, exact x replay and new y data.
+Validation x62.0%→65.3%, y34.0%→57.3%; contrasts14.7%/23.3%,zero33.3%.
+Generated accuracy matches these overall per-axis scores;all words permitted.
+Aggregate x improved,but17previouscorrect answers regressed and22errors improved.
+Read ALIGNMENT_XY.md for precise results and limitations. This is restricted
+individual direction mapping,not relationships or tactics. Oldx andnewjoint
+checkpoints both preserved locally. Notebookonlyreads reports;no auto-training,
+Testing use or queued continuation.
+
+
+## Alignment-v1 candidate — 25 October 2026
+
+Notebook27 displays the completed first three-task candidate. Generated Validation
+x64.7%,y70.0%,separation42.0% (option42.7%). X declinedonecase,yimproved;
+relationshipstillweakversus directMLP54.7%. All finalwordsarepermitted;errorsare
+factualclasses. Read ALIGNMENT_V1.md. Projector-onlyconnector.pt and manifest
+exported with matchingencoder/Qwen dependencies,sourcehashes andlimitations.
+This is an evaluatedcandidate,not validated completedalignment or a tacticmodel.
+Notebookreads results only;no training or LLM service starts onopen. No Testing,
+queued continuation or downstreamclassifier.

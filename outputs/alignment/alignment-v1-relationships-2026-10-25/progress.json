@@ -1,0 +1,170 @@
+[
+  {
+    "epoch": 1,
+    "updates": 300,
+    "Training": {
+      "answer_token_nll": 0.2945306490237514,
+      "answer_tokens": 4800,
+      "questions": 1800,
+      "by_axis": {
+        "x_direction": {
+          "answer_token_nll": 0.17724778196370608,
+          "questions": 600
+        },
+        "y_direction": {
+          "answer_token_nll": 0.29908368029249166,
+          "questions": 600
+        },
+        "separation": {
+          "answer_token_nll": 0.3952408408932388,
+          "questions": 600
+        }
+      }
+    },
+    "Validation": {
+      "answer_token_nll": 0.404512442946434,
+      "answer_tokens": 1200,
+      "questions": 450,
+      "by_axis": {
+        "x_direction": {
+          "answer_token_nll": 0.37015113319532245,
+          "questions": 150
+        },
+        "y_direction": {
+          "answer_token_nll": 0.39724145579018766,
+          "questions": 150
+        },
+        "separation": {
+          "answer_token_nll": 0.44071104559633467,
+          "questions": 150
+        }
+      }
+    }
+  },
+  {
+    "epoch": 2,
+    "updates": 600,
+    "Training": {
+      "answer_token_nll": 0.2653833383445938,
+      "answer_tokens": 4800,
+      "questions": 1800,
+      "by_axis": {
+        "x_direction": {
+          "answer_token_nll": 0.18021464622543135,
+          "questions": 600
+        },
+        "y_direction": {
+          "answer_token_nll": 0.27449987970192785,
+          "questions": 600
+        },
+        "separation": {
+          "answer_token_nll": 0.3339982014025251,
+          "questions": 600
+        }
+      }
+    },
+    "Validation": {
+      "answer_token_nll": 0.39009320696194966,
+      "answer_tokens": 1200,
+      "questions": 450,
+      "by_axis": {
+        "x_direction": {
+          "answer_token_nll": 0.38449208662088497,
+          "questions": 150
+        },
+        "y_direction": {
+          "answer_token_nll": 0.3668834026310859,
+          "questions": 150
+        },
+        "separation": {
+          "answer_token_nll": 0.41312404774957234,
+          "questions": 150
+        }
+      }
+    }
+  },
+  {
+    "epoch": 3,
+    "updates": 900,
+    "Training": {
+      "answer_token_nll": 0.2507240143169959,
+      "answer_tokens": 4800,
+      "questions": 1800,
+      "by_axis": {
+        "x_direction": {
+          "answer_token_nll": 0.16871766772721458,
+          "questions": 600
+        },
+        "y_direction": {
+          "answer_token_nll": 0.26699073027553305,
+          "questions": 600
+        },
+        "separation": {
+          "answer_token_nll": 0.31096665607868795,
+          "questions": 600
+        }
+      }
+    },
+    "Validation": {
+      "answer_token_nll": 0.3802693127592405,
+      "answer_tokens": 1200,
+      "questions": 450,
+      "by_axis": {
+        "x_direction": {
+          "answer_token_nll": 0.35416435410646957,
+          "questions": 150
+        },
+        "y_direction": {
+          "answer_token_nll": 0.36290232250999127,
+          "questions": 150
+        },
+        "separation": {
+          "answer_token_nll": 0.4169813797540135,
+          "questions": 150
+        }
+      }
+    }
+  },
+  {
+    "epoch": 4,
+    "updates": 1200,
+    "Training": {
+      "answer_token_nll": 0.23006253484636546,
+      "answer_tokens": 4800,
+      "questions": 1800,
+      "by_axis": {
+        "x_direction": {
+          "answer_token_nll": 0.1470349677357808,
+          "questions": 600
+        },
+        "y_direction": {
+          "answer_token_nll": 0.25496515587512736,
+          "questions": 600
+        },
+        "separation": {
+          "answer_token_nll": 0.28449611115321105,
+          "questions": 600
+        }
+      }
+    },
+    "Validation": {
+      "answer_token_nll": 0.3831281946102778,
+      "answer_tokens": 1200,
+      "questions": 450,
+      "by_axis": {
+        "x_direction": {
+          "answer_token_nll": 0.36661537735053573,
+          "questions": 150
+        },
+        "y_direction": {
+          "answer_token_nll": 0.35025879332928783,
+          "questions": 150
+        },
+        "separation": {
+          "answer_token_nll": 0.4233713584413959,
+          "questions": 150
+        }
+      }
+    }
+  }
+]

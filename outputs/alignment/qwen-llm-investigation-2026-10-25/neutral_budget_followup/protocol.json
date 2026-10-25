@@ -1,0 +1,6 @@
+{
+  "reason": "Post-hoc follow-up:7/7 completed A/B/C answers correct;17/24 capped at512. This selected-subset result is not evidence of overall reliability.",
+  "replay": "Same24prompts,4perbatch,samebatchseeds,thinking .6/.95/top_k20,2048tokens. Verify old capped prefixes match.",
+  "conditional_confirmation": "If24case screen reaches90%overall and80%perclass, test30fresh Traininghistories selected by fixed hash (10/class), excluding all previous150text histories. No further prompt search.",
+  "scope": "Existing frozen0.6B only; no downloads, training, encoder/projector, Validation or Testing. Final answers only, no intermediate reasoning saved."
+}

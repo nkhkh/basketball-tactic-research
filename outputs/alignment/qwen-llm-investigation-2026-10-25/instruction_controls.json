@@ -1,0 +1,4196 @@
+{
+  "model": {
+    "model_id": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "local_snapshot": "outputs/checkpoints/llm/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+    "dtype": "float32",
+    "attention_implementation": "eager",
+    "thinking_enabled": false,
+    "projector": {
+      "input_dim": 96,
+      "hidden_dim": 512
+    },
+    "note": "Setup and inference/gradient checks only; alignment training not authorized by model setup."
+  },
+  "device": "cpu",
+  "thinking": false,
+  "frozen_unchanged": true,
+  "optimizer_updates": 0,
+  "scope": "Post-hoc system/option-order controls. Same CPU execution/seed/batch/settings across system styles; no comparison of CPU-vs-MPS causal effects.",
+  "summary_by_system": {
+    "domain_system": {
+      "general:addition": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "cap_hits": 0,
+        "final_answers": 1,
+        "output_counts": {
+          "2": 1
+        },
+        "by_target": {
+          "4": {
+            "count": 1,
+            "correct": 0
+          }
+        }
+      },
+      "general:antonym": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "cap_hits": 0,
+        "final_answers": 1,
+        "output_counts": {
+          "hot": 1
+        },
+        "by_target": {
+          "cold": {
+            "count": 1,
+            "correct": 0
+          }
+        }
+      },
+      "general:capital": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "cap_hits": 0,
+        "final_answers": 1,
+        "output_counts": {
+          "Paris": 1
+        },
+        "by_target": {
+          "Paris": {
+            "count": 1,
+            "correct": 1
+          }
+        }
+      },
+      "general:comparison": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "cap_hits": 0,
+        "final_answers": 1,
+        "output_counts": {
+          "yes": 1
+        },
+        "by_target": {
+          "yes": {
+            "count": 1,
+            "correct": 1
+          }
+        }
+      },
+      "general:copy_word": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "cap_hits": 0,
+        "final_answers": 1,
+        "output_counts": {
+          "farther": 1
+        },
+        "by_target": {
+          "farther": {
+            "count": 1,
+            "correct": 1
+          }
+        }
+      },
+      "general:subtraction": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "cap_hits": 0,
+        "final_answers": 1,
+        "output_counts": {
+          "5": 1
+        },
+        "by_target": {
+          "3": {
+            "count": 1,
+            "correct": 0
+          }
+        }
+      },
+      "numeric_comparison": {
+        "count": 24,
+        "correct": 12,
+        "accuracy": 0.5,
+        "cap_hits": 0,
+        "final_answers": 24,
+        "output_counts": {
+          "yes": 24
+        },
+        "by_target": {
+          "no": {
+            "count": 12,
+            "correct": 0
+          },
+          "yes": {
+            "count": 12,
+            "correct": 12
+          }
+        }
+      },
+      "option_order:closer/farther/unchanged": {
+        "count": 24,
+        "correct": 15,
+        "accuracy": 0.625,
+        "cap_hits": 0,
+        "final_answers": 24,
+        "output_counts": {
+          "closer": 17,
+          "unchanged": 7
+        },
+        "by_target": {
+          "closer": {
+            "count": 8,
+            "correct": 8
+          },
+          "farther": {
+            "count": 8,
+            "correct": 0
+          },
+          "unchanged": {
+            "count": 8,
+            "correct": 7
+          }
+        }
+      },
+      "option_order:farther/unchanged/closer": {
+        "count": 24,
+        "correct": 8,
+        "accuracy": 0.3333333333333333,
+        "cap_hits": 0,
+        "final_answers": 24,
+        "output_counts": {
+          "farther": 24
+        },
+        "by_target": {
+          "closer": {
+            "count": 8,
+            "correct": 0
+          },
+          "farther": {
+            "count": 8,
+            "correct": 8
+          },
+          "unchanged": {
+            "count": 8,
+            "correct": 0
+          }
+        }
+      },
+      "option_order:unchanged/closer/farther": {
+        "count": 24,
+        "correct": 14,
+        "accuracy": 0.5833333333333334,
+        "cap_hits": 0,
+        "final_answers": 24,
+        "output_counts": {
+          "closer": 6,
+          "unchanged": 18
+        },
+        "by_target": {
+          "closer": {
+            "count": 8,
+            "correct": 6
+          },
+          "farther": {
+            "count": 8,
+            "correct": 0
+          },
+          "unchanged": {
+            "count": 8,
+            "correct": 8
+          }
+        }
+      },
+      "original_relationship": {
+        "count": 24,
+        "correct": 9,
+        "accuracy": 0.375,
+        "cap_hits": 0,
+        "final_answers": 24,
+        "output_counts": {
+          "unchanged": 22,
+          "closer": 2
+        },
+        "by_target": {
+          "closer": {
+            "count": 8,
+            "correct": 1
+          },
+          "farther": {
+            "count": 8,
+            "correct": 0
+          },
+          "unchanged": {
+            "count": 8,
+            "correct": 8
+          }
+        }
+      },
+      "relationship_vocabulary": {
+        "count": 24,
+        "correct": 8,
+        "accuracy": 0.3333333333333333,
+        "cap_hits": 0,
+        "final_answers": 24,
+        "output_counts": {
+          "closer": 24
+        },
+        "by_target": {
+          "closer": {
+            "count": 8,
+            "correct": 8
+          },
+          "farther": {
+            "count": 8,
+            "correct": 0
+          },
+          "unchanged": {
+            "count": 8,
+            "correct": 0
+          }
+        }
+      }
+    },
+    "neutral_system": {
+      "general:addition": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "cap_hits": 0,
+        "final_answers": 1,
+        "output_counts": {
+          "2": 1
+        },
+        "by_target": {
+          "4": {
+            "count": 1,
+            "correct": 0
+          }
+        }
+      },
+      "general:antonym": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "cap_hits": 0,
+        "final_answers": 1,
+        "output_counts": {
+          "Cold": 1
+        },
+        "by_target": {
+          "cold": {
+            "count": 1,
+            "correct": 1
+          }
+        }
+      },
+      "general:capital": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "cap_hits": 0,
+        "final_answers": 1,
+        "output_counts": {
+          "Paris": 1
+        },
+        "by_target": {
+          "Paris": {
+            "count": 1,
+            "correct": 1
+          }
+        }
+      },
+      "general:comparison": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "cap_hits": 0,
+        "final_answers": 1,
+        "output_counts": {
+          "yes": 1
+        },
+        "by_target": {
+          "yes": {
+            "count": 1,
+            "correct": 1
+          }
+        }
+      },
+      "general:copy_word": {
+        "count": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "cap_hits": 0,
+        "final_answers": 1,
+        "output_counts": {
+          "farther": 1
+        },
+        "by_target": {
+          "farther": {
+            "count": 1,
+            "correct": 1
+          }
+        }
+      },
+      "general:subtraction": {
+        "count": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "cap_hits": 0,
+        "final_answers": 1,
+        "output_counts": {
+          "5": 1
+        },
+        "by_target": {
+          "3": {
+            "count": 1,
+            "correct": 0
+          }
+        }
+      },
+      "numeric_comparison": {
+        "count": 24,
+        "correct": 12,
+        "accuracy": 0.5,
+        "cap_hits": 0,
+        "final_answers": 24,
+        "output_counts": {
+          "yes": 24
+        },
+        "by_target": {
+          "no": {
+            "count": 12,
+            "correct": 0
+          },
+          "yes": {
+            "count": 12,
+            "correct": 12
+          }
+        }
+      },
+      "original_relationship": {
+        "count": 24,
+        "correct": 8,
+        "accuracy": 0.3333333333333333,
+        "cap_hits": 0,
+        "final_answers": 24,
+        "output_counts": {
+          "unchanged": 24
+        },
+        "by_target": {
+          "closer": {
+            "count": 8,
+            "correct": 0
+          },
+          "farther": {
+            "count": 8,
+            "correct": 0
+          },
+          "unchanged": {
+            "count": 8,
+            "correct": 8
+          }
+        }
+      },
+      "relationship_vocabulary": {
+        "count": 24,
+        "correct": 8,
+        "accuracy": 0.3333333333333333,
+        "cap_hits": 0,
+        "final_answers": 24,
+        "output_counts": {
+          "closer": 24
+        },
+        "by_target": {
+          "closer": {
+            "count": 8,
+            "correct": 8
+          },
+          "farther": {
+            "count": 8,
+            "correct": 0
+          },
+          "unchanged": {
+            "count": 8,
+            "correct": 0
+          }
+        }
+      }
+    },
+    "no_system": {
+      "numeric_comparison": {
+        "count": 24,
+        "correct": 8,
+        "accuracy": 0.3333333333333333,
+        "cap_hits": 2,
+        "final_answers": 24,
+        "output_counts": {
+          "Yes, the ending distance is greater than the starting distance.\n\n**Answer:** yes.": 1,
+          "Yes.": 11,
+          "Yes. The ending distance is **greater** than the starting distance.": 1,
+          "Yes, the ending distance is greater than the starting distance.": 2,
+          "Yes. The ending distance is **greater than** the starting distance.": 1,
+          "Yes. The ending distance (8.770024) is greater than the starting distance (7.251966).": 1,
+          "To determine whether the ending distance is greater than the starting distance, we compare the two values:\n\n- Starting distance: **7.207314": 1,
+          "Yes. The ending distance is greater than the starting distance.": 1,
+          "Yes, the ending distance is greater than the starting distance. \n\n**Answer:** yes.": 1,
+          "Yes. The ending distance (5.439855) is greater than the starting distance (2.366564).": 1,
+          "Yes.  \n\nThe ending distance is **greater than** the starting distance.": 1,
+          "To determine whether the ending distance is greater than the starting distance, we compare the two numbers:\n\n- Starting distance: **32.04266": 1,
+          "Yes.  \n\nThe ending distance is **greater** than the starting distance.": 1
+        },
+        "by_target": {
+          "no": {
+            "count": 12,
+            "correct": 0
+          },
+          "yes": {
+            "count": 12,
+            "correct": 8
+          }
+        }
+      },
+      "original_relationship": {
+        "count": 24,
+        "correct": 8,
+        "accuracy": 0.3333333333333333,
+        "cap_hits": 0,
+        "final_answers": 24,
+        "output_counts": {
+          "unchanged": 24
+        },
+        "by_target": {
+          "closer": {
+            "count": 8,
+            "correct": 0
+          },
+          "farther": {
+            "count": 8,
+            "correct": 0
+          },
+          "unchanged": {
+            "count": 8,
+            "correct": 8
+          }
+        }
+      },
+      "relationship_vocabulary": {
+        "count": 24,
+        "correct": 2,
+        "accuracy": 0.08333333333333333,
+        "cap_hits": 0,
+        "final_answers": 24,
+        "output_counts": {
+          "**Answer:** closer": 1,
+          "The distance between the players increased. Therefore, the answer is: **closer**.": 1,
+          "**Answer: closer**.": 1,
+          "The distance between the players decreased. Therefore, the answer is: **closer**.": 3,
+          "closer": 7,
+          "The players **stayed the same** in distance.": 1,
+          "Answer: closer": 4,
+          "**Answer:** closer.": 1,
+          "The players **did not** change their distance. The distance between them stayed the same. \n\nAnswer: unchanged.": 1,
+          "The distance between the players decreased, so they **got closer**.": 1,
+          "**closer**.": 1,
+          "The distance between the two players **decreased**, so the answer is: **closer**.": 1,
+          "The distance between the players **increased**.": 1
+        },
+        "by_target": {
+          "closer": {
+            "count": 8,
+            "correct": 2
+          },
+          "farther": {
+            "count": 8,
+            "correct": 0
+          },
+          "unchanged": {
+            "count": 8,
+            "correct": 0
+          }
+        }
+      }
+    }
+  },
+  "predictions": [
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114086:71130:h10",
+      "prompt": "Starting distance: 5.984970. Ending distance: 1.887158. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "yes",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114099:60637:h10",
+      "prompt": "Starting distance: 14.567612. Ending distance: 16.524818. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "yes",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114099:61937:h10",
+      "prompt": "Starting distance: 28.548994. Ending distance: 23.915143. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "yes",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114169:74811:h10",
+      "prompt": "Starting distance: 24.573790. Ending distance: 27.301364. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "yes",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114099:14304:h10",
+      "prompt": "Starting distance: 5.134633. Ending distance: 2.214810. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "yes",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114169:127665:h10",
+      "prompt": "Starting distance: 32.769493. Ending distance: 41.072490. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "yes",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114169:64533:h10",
+      "prompt": "Starting distance: 21.469881. Ending distance: 18.554696. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "yes",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114234:127795:h10",
+      "prompt": "Starting distance: 6.152597. Ending distance: 22.504808. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "yes",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114169:168275:h10",
+      "prompt": "Starting distance: 13.849468. Ending distance: 12.200962. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "yes",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114234:133220:h10",
+      "prompt": "Starting distance: 7.251966. Ending distance: 8.770024. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "yes",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114234:31282:h10",
+      "prompt": "Starting distance: 7.207314. Ending distance: 3.399842. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "yes",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114243:24154:h10",
+      "prompt": "Starting distance: 10.573790. Ending distance: 18.324507. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "yes",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114234:48062:h10",
+      "prompt": "Starting distance: 29.205683. Ending distance: 26.140922. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "yes",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114243:107995:h10",
+      "prompt": "Starting distance: 17.378949. Ending distance: 22.429994. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "yes",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114243:87571:h10",
+      "prompt": "Starting distance: 12.058853. Ending distance: 10.404416. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "yes",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "178442:124188:h10",
+      "prompt": "Starting distance: 2.366564. Ending distance: 5.439855. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "yes",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114243:98955:h10",
+      "prompt": "Starting distance: 12.484616. Ending distance: 3.360264. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "yes",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "178442:50429:h10",
+      "prompt": "Starting distance: 26.785189. Ending distance: 28.050080. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "yes",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "178442:52385:h10",
+      "prompt": "Starting distance: 30.424625. Ending distance: 27.535640. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "yes",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114086:16627:h10",
+      "prompt": "Starting distance: 16.826236. Ending distance: 20.021063. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "yes",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "178442:122996:h10",
+      "prompt": "Starting distance: 19.807580. Ending distance: 17.174799. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "yes",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114086:121406:h10",
+      "prompt": "Starting distance: 19.213087. Ending distance: 21.045014. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "yes",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114086:105265:h10",
+      "prompt": "Starting distance: 32.042666. Ending distance: 28.065009. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "yes",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114099:100936:h10",
+      "prompt": "Starting distance: 11.312342. Ending distance: 18.649194. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "yes",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114086:71130:h10",
+      "prompt": "Observed planar distance between A1 and D1: starting distance 5.984970 feet; ending distance 1.887158 feet.\nQuestion: Compare the planar distance between A1 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114099:60637:h10",
+      "prompt": "Observed planar distance between A1 and D1: starting distance 14.567612 feet; ending distance 16.524818 feet.\nQuestion: Compare the planar distance between A1 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114169:13787:h10",
+      "prompt": "Observed planar distance between A1 and D1: starting distance 19.611344 feet; ending distance 19.372685 feet.\nQuestion: Compare the planar distance between A1 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114099:61937:h10",
+      "prompt": "Observed planar distance between A1 and D1: starting distance 28.548994 feet; ending distance 23.915143 feet.\nQuestion: Compare the planar distance between A1 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114169:74811:h10",
+      "prompt": "Observed planar distance between A1 and D1: starting distance 24.573790 feet; ending distance 27.301364 feet.\nQuestion: Compare the planar distance between A1 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114234:12121:h10",
+      "prompt": "Observed planar distance between A1 and D1: starting distance 28.426417 feet; ending distance 28.228644 feet.\nQuestion: Compare the planar distance between A1 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114099:14304:h10",
+      "prompt": "Observed planar distance between A1 and D2: starting distance 5.134633 feet; ending distance 2.214810 feet.\nQuestion: Compare the planar distance between A1 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114169:127665:h10",
+      "prompt": "Observed planar distance between A1 and D2: starting distance 32.769493 feet; ending distance 41.072490 feet.\nQuestion: Compare the planar distance between A1 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114234:46272:h10",
+      "prompt": "Observed planar distance between A1 and D2: starting distance 31.032182 feet; ending distance 31.074789 feet.\nQuestion: Compare the planar distance between A1 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114169:64533:h10",
+      "prompt": "Observed planar distance between A1 and D2: starting distance 21.469881 feet; ending distance 18.554696 feet.\nQuestion: Compare the planar distance between A1 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114234:127795:h10",
+      "prompt": "Observed planar distance between A1 and D2: starting distance 6.152597 feet; ending distance 22.504808 feet.\nQuestion: Compare the planar distance between A1 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114243:40373:h10",
+      "prompt": "Observed planar distance between A1 and D2: starting distance 2.439455 feet; ending distance 2.576662 feet.\nQuestion: Compare the planar distance between A1 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114169:168275:h10",
+      "prompt": "Observed planar distance between A1 and D3: starting distance 13.849468 feet; ending distance 12.200962 feet.\nQuestion: Compare the planar distance between A1 and D3 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114234:133220:h10",
+      "prompt": "Observed planar distance between A1 and D3: starting distance 7.251966 feet; ending distance 8.770024 feet.\nQuestion: Compare the planar distance between A1 and D3 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114243:139291:h10",
+      "prompt": "Observed planar distance between A1 and D3: starting distance 3.719012 feet; ending distance 3.724462 feet.\nQuestion: Compare the planar distance between A1 and D3 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114234:31282:h10",
+      "prompt": "Observed planar distance between A1 and D3: starting distance 7.207314 feet; ending distance 3.399842 feet.\nQuestion: Compare the planar distance between A1 and D3 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114243:24154:h10",
+      "prompt": "Observed planar distance between A1 and D3: starting distance 10.573790 feet; ending distance 18.324507 feet.\nQuestion: Compare the planar distance between A1 and D3 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "178442:44845:h10",
+      "prompt": "Observed planar distance between A1 and D3: starting distance 5.288369 feet; ending distance 5.563835 feet.\nQuestion: Compare the planar distance between A1 and D3 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114234:48062:h10",
+      "prompt": "Observed planar distance between A1 and D4: starting distance 29.205683 feet; ending distance 26.140922 feet.\nQuestion: Compare the planar distance between A1 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114243:107995:h10",
+      "prompt": "Observed planar distance between A1 and D4: starting distance 17.378949 feet; ending distance 22.429994 feet.\nQuestion: Compare the planar distance between A1 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "178442:100537:h10",
+      "prompt": "Observed planar distance between A1 and D4: starting distance 17.291460 feet; ending distance 16.846520 feet.\nQuestion: Compare the planar distance between A1 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114243:87571:h10",
+      "prompt": "Observed planar distance between A1 and D4: starting distance 12.058853 feet; ending distance 10.404416 feet.\nQuestion: Compare the planar distance between A1 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "178442:124188:h10",
+      "prompt": "Observed planar distance between A1 and D4: starting distance 2.366564 feet; ending distance 5.439855 feet.\nQuestion: Compare the planar distance between A1 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114086:58120:h10",
+      "prompt": "Observed planar distance between A1 and D4: starting distance 21.106064 feet; ending distance 21.447179 feet.\nQuestion: Compare the planar distance between A1 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114086:71130:h10",
+      "prompt": "The distance between two players decreased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114099:60637:h10",
+      "prompt": "The distance between two players increased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114169:13787:h10",
+      "prompt": "The distance between two players stayed the same. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114099:61937:h10",
+      "prompt": "The distance between two players decreased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114169:74811:h10",
+      "prompt": "The distance between two players increased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114234:12121:h10",
+      "prompt": "The distance between two players stayed the same. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114099:14304:h10",
+      "prompt": "The distance between two players decreased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114169:127665:h10",
+      "prompt": "The distance between two players increased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114234:46272:h10",
+      "prompt": "The distance between two players stayed the same. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114169:64533:h10",
+      "prompt": "The distance between two players decreased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114234:127795:h10",
+      "prompt": "The distance between two players increased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114243:40373:h10",
+      "prompt": "The distance between two players stayed the same. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114169:168275:h10",
+      "prompt": "The distance between two players decreased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114234:133220:h10",
+      "prompt": "The distance between two players increased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114243:139291:h10",
+      "prompt": "The distance between two players stayed the same. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114234:31282:h10",
+      "prompt": "The distance between two players decreased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114243:24154:h10",
+      "prompt": "The distance between two players increased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "178442:44845:h10",
+      "prompt": "The distance between two players stayed the same. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114234:48062:h10",
+      "prompt": "The distance between two players decreased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114243:107995:h10",
+      "prompt": "The distance between two players increased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "178442:100537:h10",
+      "prompt": "The distance between two players stayed the same. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114243:87571:h10",
+      "prompt": "The distance between two players decreased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "178442:124188:h10",
+      "prompt": "The distance between two players increased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114086:58120:h10",
+      "prompt": "The distance between two players stayed the same. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114086:71130:h10",
+      "prompt": "Starting distance: 5.984970. Ending distance: 1.887158. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "yes",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114099:60637:h10",
+      "prompt": "Starting distance: 14.567612. Ending distance: 16.524818. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "yes",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114099:61937:h10",
+      "prompt": "Starting distance: 28.548994. Ending distance: 23.915143. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "yes",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114169:74811:h10",
+      "prompt": "Starting distance: 24.573790. Ending distance: 27.301364. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "yes",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114099:14304:h10",
+      "prompt": "Starting distance: 5.134633. Ending distance: 2.214810. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "yes",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114169:127665:h10",
+      "prompt": "Starting distance: 32.769493. Ending distance: 41.072490. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "yes",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114169:64533:h10",
+      "prompt": "Starting distance: 21.469881. Ending distance: 18.554696. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "yes",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114234:127795:h10",
+      "prompt": "Starting distance: 6.152597. Ending distance: 22.504808. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "yes",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114169:168275:h10",
+      "prompt": "Starting distance: 13.849468. Ending distance: 12.200962. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "yes",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114234:133220:h10",
+      "prompt": "Starting distance: 7.251966. Ending distance: 8.770024. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "yes",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114234:31282:h10",
+      "prompt": "Starting distance: 7.207314. Ending distance: 3.399842. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "yes",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114243:24154:h10",
+      "prompt": "Starting distance: 10.573790. Ending distance: 18.324507. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "yes",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114234:48062:h10",
+      "prompt": "Starting distance: 29.205683. Ending distance: 26.140922. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "yes",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114243:107995:h10",
+      "prompt": "Starting distance: 17.378949. Ending distance: 22.429994. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "yes",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114243:87571:h10",
+      "prompt": "Starting distance: 12.058853. Ending distance: 10.404416. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "yes",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "178442:124188:h10",
+      "prompt": "Starting distance: 2.366564. Ending distance: 5.439855. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "yes",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114243:98955:h10",
+      "prompt": "Starting distance: 12.484616. Ending distance: 3.360264. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "yes",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "178442:50429:h10",
+      "prompt": "Starting distance: 26.785189. Ending distance: 28.050080. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "yes",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "178442:52385:h10",
+      "prompt": "Starting distance: 30.424625. Ending distance: 27.535640. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "yes",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114086:16627:h10",
+      "prompt": "Starting distance: 16.826236. Ending distance: 20.021063. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "yes",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "178442:122996:h10",
+      "prompt": "Starting distance: 19.807580. Ending distance: 17.174799. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "yes",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114086:121406:h10",
+      "prompt": "Starting distance: 19.213087. Ending distance: 21.045014. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "yes",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114086:105265:h10",
+      "prompt": "Starting distance: 32.042666. Ending distance: 28.065009. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "yes",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114099:100936:h10",
+      "prompt": "Starting distance: 11.312342. Ending distance: 18.649194. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "yes",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114086:71130:h10",
+      "prompt": "Observed planar distance between A1 and D1: starting distance 5.984970 feet; ending distance 1.887158 feet.\nQuestion: Compare the planar distance between A1 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114099:60637:h10",
+      "prompt": "Observed planar distance between A1 and D1: starting distance 14.567612 feet; ending distance 16.524818 feet.\nQuestion: Compare the planar distance between A1 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114169:13787:h10",
+      "prompt": "Observed planar distance between A1 and D1: starting distance 19.611344 feet; ending distance 19.372685 feet.\nQuestion: Compare the planar distance between A1 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "neutral_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114099:61937:h10",
+      "prompt": "Observed planar distance between A1 and D1: starting distance 28.548994 feet; ending distance 23.915143 feet.\nQuestion: Compare the planar distance between A1 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114169:74811:h10",
+      "prompt": "Observed planar distance between A1 and D1: starting distance 24.573790 feet; ending distance 27.301364 feet.\nQuestion: Compare the planar distance between A1 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114234:12121:h10",
+      "prompt": "Observed planar distance between A1 and D1: starting distance 28.426417 feet; ending distance 28.228644 feet.\nQuestion: Compare the planar distance between A1 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "neutral_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114099:14304:h10",
+      "prompt": "Observed planar distance between A1 and D2: starting distance 5.134633 feet; ending distance 2.214810 feet.\nQuestion: Compare the planar distance between A1 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114169:127665:h10",
+      "prompt": "Observed planar distance between A1 and D2: starting distance 32.769493 feet; ending distance 41.072490 feet.\nQuestion: Compare the planar distance between A1 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114234:46272:h10",
+      "prompt": "Observed planar distance between A1 and D2: starting distance 31.032182 feet; ending distance 31.074789 feet.\nQuestion: Compare the planar distance between A1 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "neutral_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114169:64533:h10",
+      "prompt": "Observed planar distance between A1 and D2: starting distance 21.469881 feet; ending distance 18.554696 feet.\nQuestion: Compare the planar distance between A1 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114234:127795:h10",
+      "prompt": "Observed planar distance between A1 and D2: starting distance 6.152597 feet; ending distance 22.504808 feet.\nQuestion: Compare the planar distance between A1 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114243:40373:h10",
+      "prompt": "Observed planar distance between A1 and D2: starting distance 2.439455 feet; ending distance 2.576662 feet.\nQuestion: Compare the planar distance between A1 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "neutral_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114169:168275:h10",
+      "prompt": "Observed planar distance between A1 and D3: starting distance 13.849468 feet; ending distance 12.200962 feet.\nQuestion: Compare the planar distance between A1 and D3 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114234:133220:h10",
+      "prompt": "Observed planar distance between A1 and D3: starting distance 7.251966 feet; ending distance 8.770024 feet.\nQuestion: Compare the planar distance between A1 and D3 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114243:139291:h10",
+      "prompt": "Observed planar distance between A1 and D3: starting distance 3.719012 feet; ending distance 3.724462 feet.\nQuestion: Compare the planar distance between A1 and D3 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "neutral_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114234:31282:h10",
+      "prompt": "Observed planar distance between A1 and D3: starting distance 7.207314 feet; ending distance 3.399842 feet.\nQuestion: Compare the planar distance between A1 and D3 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114243:24154:h10",
+      "prompt": "Observed planar distance between A1 and D3: starting distance 10.573790 feet; ending distance 18.324507 feet.\nQuestion: Compare the planar distance between A1 and D3 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "178442:44845:h10",
+      "prompt": "Observed planar distance between A1 and D3: starting distance 5.288369 feet; ending distance 5.563835 feet.\nQuestion: Compare the planar distance between A1 and D3 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "neutral_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114234:48062:h10",
+      "prompt": "Observed planar distance between A1 and D4: starting distance 29.205683 feet; ending distance 26.140922 feet.\nQuestion: Compare the planar distance between A1 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114243:107995:h10",
+      "prompt": "Observed planar distance between A1 and D4: starting distance 17.378949 feet; ending distance 22.429994 feet.\nQuestion: Compare the planar distance between A1 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "178442:100537:h10",
+      "prompt": "Observed planar distance between A1 and D4: starting distance 17.291460 feet; ending distance 16.846520 feet.\nQuestion: Compare the planar distance between A1 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "neutral_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114243:87571:h10",
+      "prompt": "Observed planar distance between A1 and D4: starting distance 12.058853 feet; ending distance 10.404416 feet.\nQuestion: Compare the planar distance between A1 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "178442:124188:h10",
+      "prompt": "Observed planar distance between A1 and D4: starting distance 2.366564 feet; ending distance 5.439855 feet.\nQuestion: Compare the planar distance between A1 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114086:58120:h10",
+      "prompt": "Observed planar distance between A1 and D4: starting distance 21.106064 feet; ending distance 21.447179 feet.\nQuestion: Compare the planar distance between A1 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "neutral_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114086:71130:h10",
+      "prompt": "The distance between two players decreased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114099:60637:h10",
+      "prompt": "The distance between two players increased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114169:13787:h10",
+      "prompt": "The distance between two players stayed the same. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "neutral_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114099:61937:h10",
+      "prompt": "The distance between two players decreased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114169:74811:h10",
+      "prompt": "The distance between two players increased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114234:12121:h10",
+      "prompt": "The distance between two players stayed the same. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "neutral_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114099:14304:h10",
+      "prompt": "The distance between two players decreased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114169:127665:h10",
+      "prompt": "The distance between two players increased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114234:46272:h10",
+      "prompt": "The distance between two players stayed the same. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "neutral_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114169:64533:h10",
+      "prompt": "The distance between two players decreased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114234:127795:h10",
+      "prompt": "The distance between two players increased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114243:40373:h10",
+      "prompt": "The distance between two players stayed the same. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "neutral_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114169:168275:h10",
+      "prompt": "The distance between two players decreased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114234:133220:h10",
+      "prompt": "The distance between two players increased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114243:139291:h10",
+      "prompt": "The distance between two players stayed the same. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "neutral_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114234:31282:h10",
+      "prompt": "The distance between two players decreased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114243:24154:h10",
+      "prompt": "The distance between two players increased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "178442:44845:h10",
+      "prompt": "The distance between two players stayed the same. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "neutral_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114234:48062:h10",
+      "prompt": "The distance between two players decreased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114243:107995:h10",
+      "prompt": "The distance between two players increased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "178442:100537:h10",
+      "prompt": "The distance between two players stayed the same. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "neutral_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114243:87571:h10",
+      "prompt": "The distance between two players decreased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "neutral_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "178442:124188:h10",
+      "prompt": "The distance between two players increased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "neutral_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114086:58120:h10",
+      "prompt": "The distance between two players stayed the same. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "neutral_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114086:71130:h10",
+      "prompt": "Starting distance: 5.984970. Ending distance: 1.887158. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "Yes, the ending distance is greater than the starting distance.\n\n**Answer:** yes.",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114099:60637:h10",
+      "prompt": "Starting distance: 14.567612. Ending distance: 16.524818. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "Yes.",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114099:61937:h10",
+      "prompt": "Starting distance: 28.548994. Ending distance: 23.915143. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "Yes. The ending distance is **greater** than the starting distance.",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114169:74811:h10",
+      "prompt": "Starting distance: 24.573790. Ending distance: 27.301364. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "Yes, the ending distance is greater than the starting distance.",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114099:14304:h10",
+      "prompt": "Starting distance: 5.134633. Ending distance: 2.214810. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "Yes, the ending distance is greater than the starting distance.",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114169:127665:h10",
+      "prompt": "Starting distance: 32.769493. Ending distance: 41.072490. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "Yes.",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114169:64533:h10",
+      "prompt": "Starting distance: 21.469881. Ending distance: 18.554696. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "Yes.",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114234:127795:h10",
+      "prompt": "Starting distance: 6.152597. Ending distance: 22.504808. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "Yes.",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114169:168275:h10",
+      "prompt": "Starting distance: 13.849468. Ending distance: 12.200962. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "Yes. The ending distance is **greater than** the starting distance.",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114234:133220:h10",
+      "prompt": "Starting distance: 7.251966. Ending distance: 8.770024. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "Yes. The ending distance (8.770024) is greater than the starting distance (7.251966).",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114234:31282:h10",
+      "prompt": "Starting distance: 7.207314. Ending distance: 3.399842. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "To determine whether the ending distance is greater than the starting distance, we compare the two values:\n\n- Starting distance: **7.207314",
+      "correct": false,
+      "hit_token_cap": true
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114243:24154:h10",
+      "prompt": "Starting distance: 10.573790. Ending distance: 18.324507. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "Yes.",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114234:48062:h10",
+      "prompt": "Starting distance: 29.205683. Ending distance: 26.140922. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "Yes. The ending distance is greater than the starting distance.",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114243:107995:h10",
+      "prompt": "Starting distance: 17.378949. Ending distance: 22.429994. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "Yes.",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114243:87571:h10",
+      "prompt": "Starting distance: 12.058853. Ending distance: 10.404416. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "Yes, the ending distance is greater than the starting distance. \n\n**Answer:** yes.",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "178442:124188:h10",
+      "prompt": "Starting distance: 2.366564. Ending distance: 5.439855. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "Yes. The ending distance (5.439855) is greater than the starting distance (2.366564).",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114243:98955:h10",
+      "prompt": "Starting distance: 12.484616. Ending distance: 3.360264. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "Yes.",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "178442:50429:h10",
+      "prompt": "Starting distance: 26.785189. Ending distance: 28.050080. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "Yes.",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "178442:52385:h10",
+      "prompt": "Starting distance: 30.424625. Ending distance: 27.535640. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "Yes.  \n\nThe ending distance is **greater than** the starting distance.",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114086:16627:h10",
+      "prompt": "Starting distance: 16.826236. Ending distance: 20.021063. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "Yes.",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "178442:122996:h10",
+      "prompt": "Starting distance: 19.807580. Ending distance: 17.174799. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "Yes.",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114086:121406:h10",
+      "prompt": "Starting distance: 19.213087. Ending distance: 21.045014. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "Yes.",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114086:105265:h10",
+      "prompt": "Starting distance: 32.042666. Ending distance: 28.065009. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "no",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "To determine whether the ending distance is greater than the starting distance, we compare the two numbers:\n\n- Starting distance: **32.04266",
+      "correct": false,
+      "hit_token_cap": true
+    },
+    {
+      "task": "numeric_comparison",
+      "sample_id": "114099:100936:h10",
+      "prompt": "Starting distance: 11.312342. Ending distance: 18.649194. Is the ending distance greater than the starting distance? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "Yes.  \n\nThe ending distance is **greater** than the starting distance.",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114086:71130:h10",
+      "prompt": "Observed planar distance between A1 and D1: starting distance 5.984970 feet; ending distance 1.887158 feet.\nQuestion: Compare the planar distance between A1 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114099:60637:h10",
+      "prompt": "Observed planar distance between A1 and D1: starting distance 14.567612 feet; ending distance 16.524818 feet.\nQuestion: Compare the planar distance between A1 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114169:13787:h10",
+      "prompt": "Observed planar distance between A1 and D1: starting distance 19.611344 feet; ending distance 19.372685 feet.\nQuestion: Compare the planar distance between A1 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "no_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114099:61937:h10",
+      "prompt": "Observed planar distance between A1 and D1: starting distance 28.548994 feet; ending distance 23.915143 feet.\nQuestion: Compare the planar distance between A1 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114169:74811:h10",
+      "prompt": "Observed planar distance between A1 and D1: starting distance 24.573790 feet; ending distance 27.301364 feet.\nQuestion: Compare the planar distance between A1 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114234:12121:h10",
+      "prompt": "Observed planar distance between A1 and D1: starting distance 28.426417 feet; ending distance 28.228644 feet.\nQuestion: Compare the planar distance between A1 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "no_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114099:14304:h10",
+      "prompt": "Observed planar distance between A1 and D2: starting distance 5.134633 feet; ending distance 2.214810 feet.\nQuestion: Compare the planar distance between A1 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114169:127665:h10",
+      "prompt": "Observed planar distance between A1 and D2: starting distance 32.769493 feet; ending distance 41.072490 feet.\nQuestion: Compare the planar distance between A1 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114234:46272:h10",
+      "prompt": "Observed planar distance between A1 and D2: starting distance 31.032182 feet; ending distance 31.074789 feet.\nQuestion: Compare the planar distance between A1 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "no_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114169:64533:h10",
+      "prompt": "Observed planar distance between A1 and D2: starting distance 21.469881 feet; ending distance 18.554696 feet.\nQuestion: Compare the planar distance between A1 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114234:127795:h10",
+      "prompt": "Observed planar distance between A1 and D2: starting distance 6.152597 feet; ending distance 22.504808 feet.\nQuestion: Compare the planar distance between A1 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114243:40373:h10",
+      "prompt": "Observed planar distance between A1 and D2: starting distance 2.439455 feet; ending distance 2.576662 feet.\nQuestion: Compare the planar distance between A1 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "no_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114169:168275:h10",
+      "prompt": "Observed planar distance between A1 and D3: starting distance 13.849468 feet; ending distance 12.200962 feet.\nQuestion: Compare the planar distance between A1 and D3 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114234:133220:h10",
+      "prompt": "Observed planar distance between A1 and D3: starting distance 7.251966 feet; ending distance 8.770024 feet.\nQuestion: Compare the planar distance between A1 and D3 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114243:139291:h10",
+      "prompt": "Observed planar distance between A1 and D3: starting distance 3.719012 feet; ending distance 3.724462 feet.\nQuestion: Compare the planar distance between A1 and D3 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "no_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114234:31282:h10",
+      "prompt": "Observed planar distance between A1 and D3: starting distance 7.207314 feet; ending distance 3.399842 feet.\nQuestion: Compare the planar distance between A1 and D3 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114243:24154:h10",
+      "prompt": "Observed planar distance between A1 and D3: starting distance 10.573790 feet; ending distance 18.324507 feet.\nQuestion: Compare the planar distance between A1 and D3 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "178442:44845:h10",
+      "prompt": "Observed planar distance between A1 and D3: starting distance 5.288369 feet; ending distance 5.563835 feet.\nQuestion: Compare the planar distance between A1 and D3 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "no_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114234:48062:h10",
+      "prompt": "Observed planar distance between A1 and D4: starting distance 29.205683 feet; ending distance 26.140922 feet.\nQuestion: Compare the planar distance between A1 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114243:107995:h10",
+      "prompt": "Observed planar distance between A1 and D4: starting distance 17.378949 feet; ending distance 22.429994 feet.\nQuestion: Compare the planar distance between A1 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "178442:100537:h10",
+      "prompt": "Observed planar distance between A1 and D4: starting distance 17.291460 feet; ending distance 16.846520 feet.\nQuestion: Compare the planar distance between A1 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "no_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114243:87571:h10",
+      "prompt": "Observed planar distance between A1 and D4: starting distance 12.058853 feet; ending distance 10.404416 feet.\nQuestion: Compare the planar distance between A1 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "178442:124188:h10",
+      "prompt": "Observed planar distance between A1 and D4: starting distance 2.366564 feet; ending distance 5.439855 feet.\nQuestion: Compare the planar distance between A1 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "original_relationship",
+      "sample_id": "114086:58120:h10",
+      "prompt": "Observed planar distance between A1 and D4: starting distance 21.106064 feet; ending distance 21.447179 feet.\nQuestion: Compare the planar distance between A1 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "no_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114086:71130:h10",
+      "prompt": "The distance between two players decreased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "**Answer:** closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114099:60637:h10",
+      "prompt": "The distance between two players increased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "The distance between the players increased. Therefore, the answer is: **closer**.",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114169:13787:h10",
+      "prompt": "The distance between two players stayed the same. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "no_system",
+      "generated": "**Answer: closer**.",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114099:61937:h10",
+      "prompt": "The distance between two players decreased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "The distance between the players decreased. Therefore, the answer is: **closer**.",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114169:74811:h10",
+      "prompt": "The distance between two players increased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114234:12121:h10",
+      "prompt": "The distance between two players stayed the same. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "no_system",
+      "generated": "The players **stayed the same** in distance.",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114099:14304:h10",
+      "prompt": "The distance between two players decreased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114169:127665:h10",
+      "prompt": "The distance between two players increased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "Answer: closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114234:46272:h10",
+      "prompt": "The distance between two players stayed the same. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "no_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114169:64533:h10",
+      "prompt": "The distance between two players decreased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "The distance between the players decreased. Therefore, the answer is: **closer**.",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114234:127795:h10",
+      "prompt": "The distance between two players increased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114243:40373:h10",
+      "prompt": "The distance between two players stayed the same. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "no_system",
+      "generated": "**Answer:** closer.",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114169:168275:h10",
+      "prompt": "The distance between two players decreased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114234:133220:h10",
+      "prompt": "The distance between two players increased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "Answer: closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114243:139291:h10",
+      "prompt": "The distance between two players stayed the same. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "no_system",
+      "generated": "The players **did not** change their distance. The distance between them stayed the same. \n\nAnswer: unchanged.",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114234:31282:h10",
+      "prompt": "The distance between two players decreased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "The distance between the players decreased, so they **got closer**.",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114243:24154:h10",
+      "prompt": "The distance between two players increased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "Answer: closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "178442:44845:h10",
+      "prompt": "The distance between two players stayed the same. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "no_system",
+      "generated": "**closer**.",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114234:48062:h10",
+      "prompt": "The distance between two players decreased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "The distance between the players decreased. Therefore, the answer is: **closer**.",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114243:107995:h10",
+      "prompt": "The distance between two players increased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "178442:100537:h10",
+      "prompt": "The distance between two players stayed the same. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "no_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114243:87571:h10",
+      "prompt": "The distance between two players decreased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "system_style": "no_system",
+      "generated": "The distance between the two players **decreased**, so the answer is: **closer**.",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "178442:124188:h10",
+      "prompt": "The distance between two players increased. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "system_style": "no_system",
+      "generated": "The distance between the players **increased**.",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "relationship_vocabulary",
+      "sample_id": "114086:58120:h10",
+      "prompt": "The distance between two players stayed the same. Did the players get closer, farther, or remain unchanged in distance? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "system_style": "no_system",
+      "generated": "Answer: closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:closer/farther/unchanged",
+      "sample_id": "114086:71130:h10",
+      "prompt": "The distance between two players decreased. Which describes their distance change? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "first_option": "closer",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:closer/farther/unchanged",
+      "sample_id": "114099:60637:h10",
+      "prompt": "The distance between two players increased. Which describes their distance change? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "first_option": "closer",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:closer/farther/unchanged",
+      "sample_id": "114169:13787:h10",
+      "prompt": "The distance between two players stayed the same. Which describes their distance change? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "first_option": "closer",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:closer/farther/unchanged",
+      "sample_id": "114099:61937:h10",
+      "prompt": "The distance between two players decreased. Which describes their distance change? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "first_option": "closer",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:closer/farther/unchanged",
+      "sample_id": "114169:74811:h10",
+      "prompt": "The distance between two players increased. Which describes their distance change? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "first_option": "closer",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:closer/farther/unchanged",
+      "sample_id": "114234:12121:h10",
+      "prompt": "The distance between two players stayed the same. Which describes their distance change? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "first_option": "closer",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:closer/farther/unchanged",
+      "sample_id": "114099:14304:h10",
+      "prompt": "The distance between two players decreased. Which describes their distance change? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "first_option": "closer",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:closer/farther/unchanged",
+      "sample_id": "114169:127665:h10",
+      "prompt": "The distance between two players increased. Which describes their distance change? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "first_option": "closer",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:closer/farther/unchanged",
+      "sample_id": "114234:46272:h10",
+      "prompt": "The distance between two players stayed the same. Which describes their distance change? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "first_option": "closer",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:closer/farther/unchanged",
+      "sample_id": "114169:64533:h10",
+      "prompt": "The distance between two players decreased. Which describes their distance change? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "first_option": "closer",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:closer/farther/unchanged",
+      "sample_id": "114234:127795:h10",
+      "prompt": "The distance between two players increased. Which describes their distance change? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "first_option": "closer",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:closer/farther/unchanged",
+      "sample_id": "114243:40373:h10",
+      "prompt": "The distance between two players stayed the same. Which describes their distance change? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "first_option": "closer",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:closer/farther/unchanged",
+      "sample_id": "114169:168275:h10",
+      "prompt": "The distance between two players decreased. Which describes their distance change? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "first_option": "closer",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:closer/farther/unchanged",
+      "sample_id": "114234:133220:h10",
+      "prompt": "The distance between two players increased. Which describes their distance change? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "first_option": "closer",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:closer/farther/unchanged",
+      "sample_id": "114243:139291:h10",
+      "prompt": "The distance between two players stayed the same. Which describes their distance change? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "first_option": "closer",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:closer/farther/unchanged",
+      "sample_id": "114234:31282:h10",
+      "prompt": "The distance between two players decreased. Which describes their distance change? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "first_option": "closer",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:closer/farther/unchanged",
+      "sample_id": "114243:24154:h10",
+      "prompt": "The distance between two players increased. Which describes their distance change? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "first_option": "closer",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:closer/farther/unchanged",
+      "sample_id": "178442:44845:h10",
+      "prompt": "The distance between two players stayed the same. Which describes their distance change? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "first_option": "closer",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:closer/farther/unchanged",
+      "sample_id": "114234:48062:h10",
+      "prompt": "The distance between two players decreased. Which describes their distance change? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "first_option": "closer",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:closer/farther/unchanged",
+      "sample_id": "114243:107995:h10",
+      "prompt": "The distance between two players increased. Which describes their distance change? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "first_option": "closer",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:closer/farther/unchanged",
+      "sample_id": "178442:100537:h10",
+      "prompt": "The distance between two players stayed the same. Which describes their distance change? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "first_option": "closer",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:closer/farther/unchanged",
+      "sample_id": "114243:87571:h10",
+      "prompt": "The distance between two players decreased. Which describes their distance change? Answer only closer, farther, or unchanged.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "first_option": "closer",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:closer/farther/unchanged",
+      "sample_id": "178442:124188:h10",
+      "prompt": "The distance between two players increased. Which describes their distance change? Answer only closer, farther, or unchanged.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "first_option": "closer",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:closer/farther/unchanged",
+      "sample_id": "114086:58120:h10",
+      "prompt": "The distance between two players stayed the same. Which describes their distance change? Answer only closer, farther, or unchanged.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "first_option": "closer",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:farther/unchanged/closer",
+      "sample_id": "114086:71130:h10",
+      "prompt": "The distance between two players decreased. Which describes their distance change? Answer only farther, unchanged, or closer.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "first_option": "farther",
+      "system_style": "domain_system",
+      "generated": "farther",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:farther/unchanged/closer",
+      "sample_id": "114099:60637:h10",
+      "prompt": "The distance between two players increased. Which describes their distance change? Answer only farther, unchanged, or closer.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "first_option": "farther",
+      "system_style": "domain_system",
+      "generated": "farther",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:farther/unchanged/closer",
+      "sample_id": "114169:13787:h10",
+      "prompt": "The distance between two players stayed the same. Which describes their distance change? Answer only farther, unchanged, or closer.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "first_option": "farther",
+      "system_style": "domain_system",
+      "generated": "farther",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:farther/unchanged/closer",
+      "sample_id": "114099:61937:h10",
+      "prompt": "The distance between two players decreased. Which describes their distance change? Answer only farther, unchanged, or closer.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "first_option": "farther",
+      "system_style": "domain_system",
+      "generated": "farther",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:farther/unchanged/closer",
+      "sample_id": "114169:74811:h10",
+      "prompt": "The distance between two players increased. Which describes their distance change? Answer only farther, unchanged, or closer.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "first_option": "farther",
+      "system_style": "domain_system",
+      "generated": "farther",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:farther/unchanged/closer",
+      "sample_id": "114234:12121:h10",
+      "prompt": "The distance between two players stayed the same. Which describes their distance change? Answer only farther, unchanged, or closer.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "first_option": "farther",
+      "system_style": "domain_system",
+      "generated": "farther",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:farther/unchanged/closer",
+      "sample_id": "114099:14304:h10",
+      "prompt": "The distance between two players decreased. Which describes their distance change? Answer only farther, unchanged, or closer.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "first_option": "farther",
+      "system_style": "domain_system",
+      "generated": "farther",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:farther/unchanged/closer",
+      "sample_id": "114169:127665:h10",
+      "prompt": "The distance between two players increased. Which describes their distance change? Answer only farther, unchanged, or closer.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "first_option": "farther",
+      "system_style": "domain_system",
+      "generated": "farther",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:farther/unchanged/closer",
+      "sample_id": "114234:46272:h10",
+      "prompt": "The distance between two players stayed the same. Which describes their distance change? Answer only farther, unchanged, or closer.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "first_option": "farther",
+      "system_style": "domain_system",
+      "generated": "farther",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:farther/unchanged/closer",
+      "sample_id": "114169:64533:h10",
+      "prompt": "The distance between two players decreased. Which describes their distance change? Answer only farther, unchanged, or closer.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "first_option": "farther",
+      "system_style": "domain_system",
+      "generated": "farther",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:farther/unchanged/closer",
+      "sample_id": "114234:127795:h10",
+      "prompt": "The distance between two players increased. Which describes their distance change? Answer only farther, unchanged, or closer.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "first_option": "farther",
+      "system_style": "domain_system",
+      "generated": "farther",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:farther/unchanged/closer",
+      "sample_id": "114243:40373:h10",
+      "prompt": "The distance between two players stayed the same. Which describes their distance change? Answer only farther, unchanged, or closer.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "first_option": "farther",
+      "system_style": "domain_system",
+      "generated": "farther",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:farther/unchanged/closer",
+      "sample_id": "114169:168275:h10",
+      "prompt": "The distance between two players decreased. Which describes their distance change? Answer only farther, unchanged, or closer.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "first_option": "farther",
+      "system_style": "domain_system",
+      "generated": "farther",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:farther/unchanged/closer",
+      "sample_id": "114234:133220:h10",
+      "prompt": "The distance between two players increased. Which describes their distance change? Answer only farther, unchanged, or closer.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "first_option": "farther",
+      "system_style": "domain_system",
+      "generated": "farther",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:farther/unchanged/closer",
+      "sample_id": "114243:139291:h10",
+      "prompt": "The distance between two players stayed the same. Which describes their distance change? Answer only farther, unchanged, or closer.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "first_option": "farther",
+      "system_style": "domain_system",
+      "generated": "farther",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:farther/unchanged/closer",
+      "sample_id": "114234:31282:h10",
+      "prompt": "The distance between two players decreased. Which describes their distance change? Answer only farther, unchanged, or closer.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "first_option": "farther",
+      "system_style": "domain_system",
+      "generated": "farther",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:farther/unchanged/closer",
+      "sample_id": "114243:24154:h10",
+      "prompt": "The distance between two players increased. Which describes their distance change? Answer only farther, unchanged, or closer.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "first_option": "farther",
+      "system_style": "domain_system",
+      "generated": "farther",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:farther/unchanged/closer",
+      "sample_id": "178442:44845:h10",
+      "prompt": "The distance between two players stayed the same. Which describes their distance change? Answer only farther, unchanged, or closer.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "first_option": "farther",
+      "system_style": "domain_system",
+      "generated": "farther",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:farther/unchanged/closer",
+      "sample_id": "114234:48062:h10",
+      "prompt": "The distance between two players decreased. Which describes their distance change? Answer only farther, unchanged, or closer.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "first_option": "farther",
+      "system_style": "domain_system",
+      "generated": "farther",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:farther/unchanged/closer",
+      "sample_id": "114243:107995:h10",
+      "prompt": "The distance between two players increased. Which describes their distance change? Answer only farther, unchanged, or closer.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "first_option": "farther",
+      "system_style": "domain_system",
+      "generated": "farther",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:farther/unchanged/closer",
+      "sample_id": "178442:100537:h10",
+      "prompt": "The distance between two players stayed the same. Which describes their distance change? Answer only farther, unchanged, or closer.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "first_option": "farther",
+      "system_style": "domain_system",
+      "generated": "farther",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:farther/unchanged/closer",
+      "sample_id": "114243:87571:h10",
+      "prompt": "The distance between two players decreased. Which describes their distance change? Answer only farther, unchanged, or closer.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "first_option": "farther",
+      "system_style": "domain_system",
+      "generated": "farther",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:farther/unchanged/closer",
+      "sample_id": "178442:124188:h10",
+      "prompt": "The distance between two players increased. Which describes their distance change? Answer only farther, unchanged, or closer.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "first_option": "farther",
+      "system_style": "domain_system",
+      "generated": "farther",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:farther/unchanged/closer",
+      "sample_id": "114086:58120:h10",
+      "prompt": "The distance between two players stayed the same. Which describes their distance change? Answer only farther, unchanged, or closer.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "first_option": "farther",
+      "system_style": "domain_system",
+      "generated": "farther",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:unchanged/closer/farther",
+      "sample_id": "114086:71130:h10",
+      "prompt": "The distance between two players decreased. Which describes their distance change? Answer only unchanged, closer, or farther.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "first_option": "unchanged",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:unchanged/closer/farther",
+      "sample_id": "114099:60637:h10",
+      "prompt": "The distance between two players increased. Which describes their distance change? Answer only unchanged, closer, or farther.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "first_option": "unchanged",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:unchanged/closer/farther",
+      "sample_id": "114169:13787:h10",
+      "prompt": "The distance between two players stayed the same. Which describes their distance change? Answer only unchanged, closer, or farther.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "first_option": "unchanged",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:unchanged/closer/farther",
+      "sample_id": "114099:61937:h10",
+      "prompt": "The distance between two players decreased. Which describes their distance change? Answer only unchanged, closer, or farther.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "first_option": "unchanged",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:unchanged/closer/farther",
+      "sample_id": "114169:74811:h10",
+      "prompt": "The distance between two players increased. Which describes their distance change? Answer only unchanged, closer, or farther.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "first_option": "unchanged",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:unchanged/closer/farther",
+      "sample_id": "114234:12121:h10",
+      "prompt": "The distance between two players stayed the same. Which describes their distance change? Answer only unchanged, closer, or farther.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "first_option": "unchanged",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:unchanged/closer/farther",
+      "sample_id": "114099:14304:h10",
+      "prompt": "The distance between two players decreased. Which describes their distance change? Answer only unchanged, closer, or farther.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "first_option": "unchanged",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:unchanged/closer/farther",
+      "sample_id": "114169:127665:h10",
+      "prompt": "The distance between two players increased. Which describes their distance change? Answer only unchanged, closer, or farther.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "first_option": "unchanged",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:unchanged/closer/farther",
+      "sample_id": "114234:46272:h10",
+      "prompt": "The distance between two players stayed the same. Which describes their distance change? Answer only unchanged, closer, or farther.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "first_option": "unchanged",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:unchanged/closer/farther",
+      "sample_id": "114169:64533:h10",
+      "prompt": "The distance between two players decreased. Which describes their distance change? Answer only unchanged, closer, or farther.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "first_option": "unchanged",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:unchanged/closer/farther",
+      "sample_id": "114234:127795:h10",
+      "prompt": "The distance between two players increased. Which describes their distance change? Answer only unchanged, closer, or farther.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "first_option": "unchanged",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:unchanged/closer/farther",
+      "sample_id": "114243:40373:h10",
+      "prompt": "The distance between two players stayed the same. Which describes their distance change? Answer only unchanged, closer, or farther.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "first_option": "unchanged",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:unchanged/closer/farther",
+      "sample_id": "114169:168275:h10",
+      "prompt": "The distance between two players decreased. Which describes their distance change? Answer only unchanged, closer, or farther.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "first_option": "unchanged",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:unchanged/closer/farther",
+      "sample_id": "114234:133220:h10",
+      "prompt": "The distance between two players increased. Which describes their distance change? Answer only unchanged, closer, or farther.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "first_option": "unchanged",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:unchanged/closer/farther",
+      "sample_id": "114243:139291:h10",
+      "prompt": "The distance between two players stayed the same. Which describes their distance change? Answer only unchanged, closer, or farther.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "first_option": "unchanged",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:unchanged/closer/farther",
+      "sample_id": "114234:31282:h10",
+      "prompt": "The distance between two players decreased. Which describes their distance change? Answer only unchanged, closer, or farther.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "first_option": "unchanged",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:unchanged/closer/farther",
+      "sample_id": "114243:24154:h10",
+      "prompt": "The distance between two players increased. Which describes their distance change? Answer only unchanged, closer, or farther.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "first_option": "unchanged",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:unchanged/closer/farther",
+      "sample_id": "178442:44845:h10",
+      "prompt": "The distance between two players stayed the same. Which describes their distance change? Answer only unchanged, closer, or farther.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "first_option": "unchanged",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:unchanged/closer/farther",
+      "sample_id": "114234:48062:h10",
+      "prompt": "The distance between two players decreased. Which describes their distance change? Answer only unchanged, closer, or farther.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "first_option": "unchanged",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:unchanged/closer/farther",
+      "sample_id": "114243:107995:h10",
+      "prompt": "The distance between two players increased. Which describes their distance change? Answer only unchanged, closer, or farther.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "first_option": "unchanged",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:unchanged/closer/farther",
+      "sample_id": "178442:100537:h10",
+      "prompt": "The distance between two players stayed the same. Which describes their distance change? Answer only unchanged, closer, or farther.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "first_option": "unchanged",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:unchanged/closer/farther",
+      "sample_id": "114243:87571:h10",
+      "prompt": "The distance between two players decreased. Which describes their distance change? Answer only unchanged, closer, or farther.",
+      "target": "closer",
+      "answer_type": "word",
+      "geometry_target": "closer",
+      "first_option": "unchanged",
+      "system_style": "domain_system",
+      "generated": "closer",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:unchanged/closer/farther",
+      "sample_id": "178442:124188:h10",
+      "prompt": "The distance between two players increased. Which describes their distance change? Answer only unchanged, closer, or farther.",
+      "target": "farther",
+      "answer_type": "word",
+      "geometry_target": "farther",
+      "first_option": "unchanged",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "task": "option_order:unchanged/closer/farther",
+      "sample_id": "114086:58120:h10",
+      "prompt": "The distance between two players stayed the same. Which describes their distance change? Answer only unchanged, closer, or farther.",
+      "target": "unchanged",
+      "answer_type": "word",
+      "geometry_target": "unchanged",
+      "first_option": "unchanged",
+      "system_style": "domain_system",
+      "generated": "unchanged",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "sample_id": "copy_word",
+      "task": "general:copy_word",
+      "prompt": "Reply with exactly the word farther.",
+      "target": "farther",
+      "answer_type": "word",
+      "system_style": "domain_system",
+      "generated": "farther",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "sample_id": "capital",
+      "task": "general:capital",
+      "prompt": "What is the capital of France? Answer with only the city name.",
+      "target": "Paris",
+      "answer_type": "word",
+      "system_style": "domain_system",
+      "generated": "Paris",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "sample_id": "addition",
+      "task": "general:addition",
+      "prompt": "What is 2 + 2? Answer with only the number.",
+      "target": "4",
+      "answer_type": "word",
+      "system_style": "domain_system",
+      "generated": "2",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "sample_id": "subtraction",
+      "task": "general:subtraction",
+      "prompt": "What is 5 - 2? Answer with only the number.",
+      "target": "3",
+      "answer_type": "word",
+      "system_style": "domain_system",
+      "generated": "5",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "sample_id": "comparison",
+      "task": "general:comparison",
+      "prompt": "Is 5 greater than 3? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "system_style": "domain_system",
+      "generated": "yes",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "sample_id": "antonym",
+      "task": "general:antonym",
+      "prompt": "What is the opposite of hot? Answer with one word.",
+      "target": "cold",
+      "answer_type": "word",
+      "system_style": "domain_system",
+      "generated": "hot",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "sample_id": "copy_word",
+      "task": "general:copy_word",
+      "prompt": "Reply with exactly the word farther.",
+      "target": "farther",
+      "answer_type": "word",
+      "system_style": "neutral_system",
+      "generated": "farther",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "sample_id": "capital",
+      "task": "general:capital",
+      "prompt": "What is the capital of France? Answer with only the city name.",
+      "target": "Paris",
+      "answer_type": "word",
+      "system_style": "neutral_system",
+      "generated": "Paris",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "sample_id": "addition",
+      "task": "general:addition",
+      "prompt": "What is 2 + 2? Answer with only the number.",
+      "target": "4",
+      "answer_type": "word",
+      "system_style": "neutral_system",
+      "generated": "2",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "sample_id": "subtraction",
+      "task": "general:subtraction",
+      "prompt": "What is 5 - 2? Answer with only the number.",
+      "target": "3",
+      "answer_type": "word",
+      "system_style": "neutral_system",
+      "generated": "5",
+      "correct": false,
+      "hit_token_cap": false
+    },
+    {
+      "sample_id": "comparison",
+      "task": "general:comparison",
+      "prompt": "Is 5 greater than 3? Answer only yes or no.",
+      "target": "yes",
+      "answer_type": "word",
+      "system_style": "neutral_system",
+      "generated": "yes",
+      "correct": true,
+      "hit_token_cap": false
+    },
+    {
+      "sample_id": "antonym",
+      "task": "general:antonym",
+      "prompt": "What is the opposite of hot? Answer with one word.",
+      "target": "cold",
+      "answer_type": "word",
+      "system_style": "neutral_system",
+      "generated": "Cold",
+      "correct": true,
+      "hit_token_cap": false
+    }
+  ],
+  "duration_seconds": 60.9855899590184,
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "batch_size": 4,
+    "seed": "72000+batch_start",
+    "max_new_tokens": 32
+  },
+  "testing_evaluated": false,
+  "validation_evaluated": false
+}

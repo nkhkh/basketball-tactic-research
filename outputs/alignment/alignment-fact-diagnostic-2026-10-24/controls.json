@@ -1,0 +1,87 @@
+{
+  "controls": [
+    {
+      "representation": "context",
+      "decoder": "linear",
+      "count": 96,
+      "matched_correct": 57,
+      "swapped_correct_against_original_target": 14,
+      "matched_accuracy": 0.59375,
+      "swapped_accuracy": 0.14583333333333334,
+      "answers_changed_after_swap": 66
+    },
+    {
+      "representation": "context",
+      "decoder": "mlp",
+      "count": 96,
+      "matched_correct": 55,
+      "swapped_correct_against_original_target": 14,
+      "matched_accuracy": 0.5729166666666666,
+      "swapped_accuracy": 0.14583333333333334,
+      "answers_changed_after_swap": 69
+    },
+    {
+      "representation": "individual",
+      "decoder": "linear",
+      "count": 96,
+      "matched_correct": 51,
+      "swapped_correct_against_original_target": 18,
+      "matched_accuracy": 0.53125,
+      "swapped_accuracy": 0.1875,
+      "answers_changed_after_swap": 77
+    },
+    {
+      "representation": "individual",
+      "decoder": "mlp",
+      "count": 96,
+      "matched_correct": 49,
+      "swapped_correct_against_original_target": 25,
+      "matched_accuracy": 0.5104166666666666,
+      "swapped_accuracy": 0.2604166666666667,
+      "answers_changed_after_swap": 71
+    },
+    {
+      "representation": "coordinate",
+      "decoder": "linear",
+      "count": 96,
+      "matched_correct": 83,
+      "swapped_correct_against_original_target": 8,
+      "matched_accuracy": 0.8645833333333334,
+      "swapped_accuracy": 0.08333333333333333,
+      "answers_changed_after_swap": 83
+    },
+    {
+      "representation": "coordinate",
+      "decoder": "mlp",
+      "count": 96,
+      "matched_correct": 92,
+      "swapped_correct_against_original_target": 1,
+      "matched_accuracy": 0.9583333333333334,
+      "swapped_accuracy": 0.010416666666666666,
+      "answers_changed_after_swap": 92
+    },
+    {
+      "representation": "shuffled_context",
+      "decoder": "linear",
+      "count": 96,
+      "matched_correct": 25,
+      "swapped_correct_against_original_target": 35,
+      "matched_accuracy": 0.2604166666666667,
+      "swapped_accuracy": 0.3645833333333333,
+      "answers_changed_after_swap": 66
+    },
+    {
+      "representation": "shuffled_context",
+      "decoder": "mlp",
+      "count": 96,
+      "matched_correct": 30,
+      "swapped_correct_against_original_target": 32,
+      "matched_accuracy": 0.3125,
+      "swapped_accuracy": 0.3333333333333333,
+      "answers_changed_after_swap": 60
+    }
+  ],
+  "method": "No fitting or additional inference. For each saved Validation question, reuse the saved prediction for its same-question, different-answer donor history. Object selection and fact-type head are identical for the question and donor. Score donor prediction against the original target. These are the original balanced alignment swap indices.",
+  "source_report_sha256": "20475077bcd26145e2d4b94d630563bd2c7f6227eb8cca71357d7c7adaa6e77b",
+  "selection_sha256": "43caa3d631dac41a9996d01ef6ecdfff80e5e16f2a99a146fbf9f34756f80cdd"
+}

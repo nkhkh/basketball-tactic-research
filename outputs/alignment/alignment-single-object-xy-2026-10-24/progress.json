@@ -1,0 +1,138 @@
+[
+  {
+    "epoch": 1,
+    "updates": 300,
+    "Training": {
+      "answer_token_nll": 0.3253860717614492,
+      "answer_tokens": 3000,
+      "questions": 1200,
+      "by_axis": {
+        "x_direction": {
+          "answer_token_nll": 0.20420560216396552,
+          "questions": 600
+        },
+        "y_direction": {
+          "answer_token_nll": 0.4638780376168766,
+          "questions": 600
+        }
+      }
+    },
+    "Validation": {
+      "answer_token_nll": 0.4350586460431417,
+      "answer_tokens": 750,
+      "questions": 300,
+      "by_axis": {
+        "x_direction": {
+          "answer_token_nll": 0.3544546661557979,
+          "questions": 150
+        },
+        "y_direction": {
+          "answer_token_nll": 0.5271774764571872,
+          "questions": 150
+        }
+      }
+    }
+  },
+  {
+    "epoch": 2,
+    "updates": 600,
+    "Training": {
+      "answer_token_nll": 0.319929506222407,
+      "answer_tokens": 3000,
+      "questions": 1200,
+      "by_axis": {
+        "x_direction": {
+          "answer_token_nll": 0.234969241267936,
+          "questions": 600
+        },
+        "y_direction": {
+          "answer_token_nll": 0.41702694817911834,
+          "questions": 600
+        }
+      }
+    },
+    "Validation": {
+      "answer_token_nll": 0.43805012114842734,
+      "answer_tokens": 750,
+      "questions": 300,
+      "by_axis": {
+        "x_direction": {
+          "answer_token_nll": 0.4092314145510318,
+          "questions": 150
+        },
+        "y_direction": {
+          "answer_token_nll": 0.4709857975159373,
+          "questions": 150
+        }
+      }
+    }
+  },
+  {
+    "epoch": 3,
+    "updates": 900,
+    "Training": {
+      "answer_token_nll": 0.3234352718989054,
+      "answer_tokens": 3000,
+      "questions": 1200,
+      "by_axis": {
+        "x_direction": {
+          "answer_token_nll": 0.24620082980953156,
+          "questions": 600
+        },
+        "y_direction": {
+          "answer_token_nll": 0.41170320922334214,
+          "questions": 600
+        }
+      }
+    },
+    "Validation": {
+      "answer_token_nll": 0.4679191281000773,
+      "answer_tokens": 750,
+      "questions": 300,
+      "by_axis": {
+        "x_direction": {
+          "answer_token_nll": 0.4473281421366846,
+          "questions": 150
+        },
+        "y_direction": {
+          "answer_token_nll": 0.4914516709126266,
+          "questions": 150
+        }
+      }
+    }
+  },
+  {
+    "epoch": 4,
+    "updates": 1200,
+    "Training": {
+      "answer_token_nll": 0.26075138503313067,
+      "answer_tokens": 3000,
+      "questions": 1200,
+      "by_axis": {
+        "x_direction": {
+          "answer_token_nll": 0.18064608769276674,
+          "questions": 600
+        },
+        "y_direction": {
+          "answer_token_nll": 0.35230029439320787,
+          "questions": 600
+        }
+      }
+    },
+    "Validation": {
+      "answer_token_nll": 0.42144710365931193,
+      "answer_tokens": 750,
+      "questions": 300,
+      "by_axis": {
+        "x_direction": {
+          "answer_token_nll": 0.37635514558001887,
+          "questions": 150
+        },
+        "y_direction": {
+          "answer_token_nll": 0.4729807583295873,
+          "questions": 150
+        }
+      }
+    }
+  }
+]

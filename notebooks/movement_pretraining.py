@@ -34,8 +34,16 @@ def _(mo):
     summarizes what we completed, what we can claim, and the proposed next step.
     Section 20 works through one complete real scene with all eleven object
     embeddings, individual/relationship QA pairs and a whole-scene text target.
+    Its worked training view then shows draft concise targets, actual token IDs,
+    answer masking and an annotated training step that is displayed but not run.
     Section 21 explains the local LLM setup and offers an explicitly gated,
     text-only preview. It does not start alignment training.
+    Section 22 displays the saved quick projector-training pilot; opening it never trains.
+    Section 23 shows the larger balanced factual-alignment experiment and contrasting-scene controls.
+    Section 24 diagnoses whether simple readouts can recover the same facts directly from frozen embeddings.
+    Section 25 displays the focused single-player x-direction alignment experiment.
+    Section 26 extends it to joint x/y alignment and checks x retention on the exact original cases.
+    Section 27 adds two-player separation and evaluates our first three-task alignment-v1 candidate.
     Section 10 preserves the earlier short pilot. Section 8 is deliberately an
     **untrained model preview** to inspect shapes; it does not load the trained checkpoint.
     `research.py` remains our exploration notebook. Sections 1–6 explain how we
@@ -1267,6 +1275,258 @@ def _(file_hash, json, load_pair, mo, pair_manifest, trial_root):
 
 
 @app.cell
+def _(alignment_example, json, mo, trial_root):
+    import math as _training_math
+    from transformers import AutoTokenizer as _TrainingTokenizer
+
+    _language_config = json.loads((trial_root / "configs/language_model.json").read_text())
+    _snapshot = trial_root / _language_config["local_snapshot"]
+    _tokenizer = _TrainingTokenizer.from_pretrained(_snapshot, local_files_only=True, trust_remote_code=False)
+    _model_config = json.loads((_snapshot / "config.json").read_text())
+    _dimension = _model_config["hidden_size"]
+    _xy = alignment_example["observed_xy_feet"]
+    _names = alignment_example["object_names"]
+    _source = alignment_example["source"]
+    _tolerance = .5  # Draft endpoint-distance wording tolerance; not calibrated/finalized.
+    _delta_x = _xy[-1][0][0] - _xy[0][0][0]
+    _delta_y = _xy[-1][0][1] - _xy[0][0][1]
+    _length = sum(_training_math.dist(_xy[t][0], _xy[t-1][0]) for t in range(1,10))
+    _dominance = 1.5  # Draft criterion for "mainly" in the individual example.
+    if _delta_x < -_tolerance and abs(_delta_x) >= _dominance * abs(_delta_y):
+        _movement_answer = f"A1 moved mainly toward the attacking end, traveling about {round(_length)} feet."
+    else:
+        _movement_answer = f"A1's net displacement was ({_delta_x:.1f}, {_delta_y:.1f}) feet, with a sampled path of about {round(_length)} feet."
+    _draft_records = [{"kind": "individual_movement", "objects": ["A1"],
+        "question": "Describe A1's main movement direction and approximate distance traveled.",
+        "target_text": _movement_answer,
+        "evidence": {"net_dx_feet":_delta_x,"net_dy_feet":_delta_y,"sampled_path_feet":_length,
+                     "average_path_speed_ft_s":_length/1.08},
+        "rule": "For this draft, call negative-x movement mainly toward the attacking end when dx < -0.5 ft and |dx| ≥ 1.5 × |dy|. Round sampled path length to the nearest whole foot. This is direction along the court, not distance to the hoop."}]
+    _distance_calculation_rows = []
+    for _other in [5,10]:  # D1 and Ball: anonymous fixed slots, not annotated event participants.
+        _distance = [_training_math.dist(_frame[0], _frame[_other]) for _frame in _xy]
+        _change = _distance[-1] - _distance[0]
+        _subject = "A1 and D1" if _other == 5 else "A1 and the ball"
+        if _change > _tolerance:
+            _relationship_answer = f"{_subject} were farther apart at the end of the window than at the start."
+            _decision = "farther apart at the end"
+        elif _change < -_tolerance:
+            _relationship_answer = f"{_subject} were closer at the end of the window than at the start."
+            _decision = "closer at the end"
+        else:
+            _relationship_answer = f"The separation between {_subject} was roughly unchanged from start to end."
+            _decision = "roughly unchanged from start to end"
+        _draft_records.append({"kind":"relationship","objects":["A1",_names[_other]],
+            "question":f"How did the separation between A1 and {_names[_other]} change from the start to the end of the observed window?",
+            "target_text":_relationship_answer,
+            "evidence":{"times_seconds":[round(t*.12,2) for t in range(10)],
+                        "sampled_separation_feet":_distance,"net_change_feet":_change,
+                        "draft_tolerance_feet":_tolerance,"decision":_decision},
+            "rule":"Compare final minus initial planar separation: above +0.5 ft → farther apart at the end; below -0.5 ft → closer at the end; otherwise roughly unchanged from start to end. This rule does not assert monotonic behavior."})
+        for _t in range(10):
+            _distance_calculation_rows.append({"Pair":f"A1 ↔ {_names[_other]}","Time (s)":round(_t*.12,2),
+                "A1 x (ft)":round(_xy[_t][0][0],3),"A1 y (ft)":round(_xy[_t][0][1],3),
+                "Other x (ft)":round(_xy[_t][_other][0],3),"Other y (ft)":round(_xy[_t][_other][1],3),
+                "Calculated distance (ft)":round(_distance[_t],3)})
+    for _r in _draft_records:
+        _r["scene_reference"] = _source["sample_id"]
+        _r["partition"] = "Training"
+        _r["context_reference"] = "alignment_example.context_embeddings (all eleven rows)"
+        _r["draft_not_approved_training_policy"] = True
+
+    # Work through the familiar A1–Ball record using the real local tokenizer only.
+    # No LLM weights or projector are loaded and no embeddings are projected here.
+    _selected = _draft_records[2]
+    _system = "Describe only the observed movement facts requested. A1 through A5 are attackers; D1 through D5 are defenders; Ball denotes the ball. Names identify objects within this window."
+    _markers = [f"[[MOVEMENT_SLOT_{i}]]" for i in range(11)]
+    _scene_text = "\n".join(f"{n}: {m}" for n,m in zip(_names,_markers))
+    _prompt = _tokenizer.apply_chat_template(
+        [{"role":"system","content":_system},
+         {"role":"user","content":_scene_text+"\nQuestion: "+_selected["question"]}],
+        tokenize=False,add_generation_prompt=True,enable_thinking=False)
+    _remainder, _token_rows, _positions = _prompt, [], []
+    for _i,_marker in enumerate(_markers):
+        _before,_remainder = _remainder.split(_marker,1)
+        for _id in _tokenizer(_before,add_special_tokens=False)["input_ids"]:
+            _token_rows.append({"Input position":len(_token_rows),"Input kind":"Text prefix",
+                "Input content":repr(_tokenizer.decode([_id])),"Text token ID":_id,"Loss label":-100})
+        _positions.append(len(_token_rows))
+        _token_rows.append({"Input position":len(_token_rows),"Input kind":"Movement vector",
+            "Input content":f"projector(context[{_i}]) = {_names[_i]} vector, length {_dimension}",
+            "Text token ID":None,"Loss label":-100})
+    for _id in _tokenizer(_remainder,add_special_tokens=False)["input_ids"]:
+        _token_rows.append({"Input position":len(_token_rows),"Input kind":"Text prefix",
+            "Input content":repr(_tokenizer.decode([_id])),"Text token ID":_id,"Loss label":-100})
+    _prefix_length = len(_token_rows)
+    _answer_ids = _tokenizer(_selected["target_text"],add_special_tokens=False)["input_ids"] + [_tokenizer.eos_token_id]
+    for _id in _answer_ids:
+        _token_rows.append({"Input position":len(_token_rows),"Input kind":"Target answer / EOS",
+            "Input content":repr(_tokenizer.decode([_id])),"Text token ID":_id,"Loss label":_id})
+    _ball_evidence = _selected["evidence"]
+    _first = _ball_evidence["sampled_separation_feet"][0]
+    _last = _ball_evidence["sampled_separation_feet"][-1]
+    _prefix_display = "\n".join(f"{n}: [projector(context[{i}]): {_dimension} numerical values]" for i,n in enumerate(_names))
+    alignment_training_example = {"status":"Explanatory draft, no training or projected vectors computed",
+        "source":_source,"context_shape":[1,11,96],"proposed_projected_shape":[1,11,_dimension],
+        "draft_policy":{"endpoint_tolerance_feet":_tolerance,"individual_axis_dominance_ratio":_dominance,
+                        "status":"Illustration only; not fitted to tracking error or approved for collection generation"},
+        "draft_qa_records":_draft_records,"selected_record":_selected,
+        "batch_specification":{"inputs_embeds_shape":[1,len(_token_rows),_dimension],
+            "attention_mask":[[1]*len(_token_rows)],"labels":[[r["Loss label"] for r in _token_rows]],
+            "prefix_length":_prefix_length,"supervised_answer_tokens":len(_answer_ids),
+            "object_vector_positions":dict(zip(_names,_positions)),
+            "note":"Real tokenizer/layout/mask. Movement projection is a placeholder until a projector is used; no trained translator exists."}}
+    _step_code = '''# Illustrative future training step — DISPLAYED ONLY, NOT EXECUTED
+encoder.requires_grad_(False).eval()
+llm.requires_grad_(False).eval()
+projector.train()
+optimizer = torch.optim.AdamW(projector.parameters(), lr=chosen_learning_rate)
+
+features = encoder(history_tensor)["context"].to(llm.device)  # [1,11,96]
+optimizer.zero_grad()
+projected = projector(features)  # [1,11,1024], requires gradients
+batch = assemble_movement_prompt(tokenizer, llm, projected, question, target_text)
+
+# Keep this LLM forward OUTSIDE torch.no_grad(): the projector needs gradients.
+result = llm(inputs_embeds=batch["inputs_embeds"],
+             attention_mask=batch["attention_mask"],
+             labels=batch["labels"], use_cache=False)
+loss = result.loss        # answer-only next-token cross-entropy
+loss.backward()          # computes projector gradients through the frozen LLM
+optimizer.step()         # would update ONLY the projector
+'''
+    mo.vstack([
+        mo.md("""### I. Worked training example: observations → short text → model input → loss
+
+        The earlier tables demonstrate everything we can calculate. This view
+        shows **how a proposed actual training example would be formed**, using
+        the same real Training scene and all eleven separate object embeddings.
+        It computes draft text and uses the cached tokenizer to show real token
+        IDs. It does **not** load the LLM, project movement vectors, run a loss,
+        backpropagate or update weights. The training code below is displayed only.
+
+        #### 1. Three concise draft records about one shared scene
+
+        One individual question and two relationship questions illustrate our
+        proposed emphasis. This is not a finalized sampling ratio or collection.
+        Each record uses **all eleven** context vectors, not just the named pair.
+        The whole-scene caption above remains an alternative, not a required target
+        for this first focused-QA method.
+        """),
+        mo.ui.table([{"Task":r["kind"],"Objects":", ".join(r["objects"]),
+                      "Question":r["question"],"Short target text":r["target_text"]} for r in _draft_records],selection=None),
+        mo.md(f"""#### 2. How we turn the A1–Ball measurements into words
+
+        At each sampled time, calculate planar distance:
+
+        `d(t) = sqrt((x_A1(t) - x_Ball(t))² + (y_A1(t) - y_Ball(t))²)`.
+
+        At the start, positions are A1 = **({_xy[0][0][0]:.3f}, {_xy[0][0][1]:.3f})**
+        and Ball = **({_xy[0][10][0]:.3f}, {_xy[0][10][1]:.3f})** feet, giving
+        **d(0) = {_first:.3f} feet**. At the end, A1 =
+        **({_xy[-1][0][0]:.3f}, {_xy[-1][0][1]:.3f})** and Ball =
+        **({_xy[-1][10][0]:.3f}, {_xy[-1][10][1]:.3f})**, giving
+        **d(1.08) = {_last:.3f} feet**.
+
+        Net change = final − initial = **{_last:.3f} − {_first:.3f} = {_last-_first:+.3f} feet**.
+
+        For this illustration, a change above **+0.5 feet** maps to "farther
+        apart at the end"; below **−0.5** maps to "closer at the end"; otherwise
+        "roughly unchanged from start to end." This tolerance is **provisional**,
+        not a measured tracking-error bound or an agreed preprocessing rule.
+
+        **Calculated target:** {_selected['target_text']}
+
+        This describes endpoints. We do not say "continuously separated" or
+        infer possession, a handoff or a screen. A temporal description such as
+        "approached, then separated" would require additional reviewed rules.
+        """),
+        mo.accordion({"All observed coordinates and calculated distances for the two relationship examples":
+                       mo.ui.table(_distance_calculation_rows,selection=None,page_size=20),
+                       "Individual and relationship rules with full numerical evidence":mo.json(_draft_records)}),
+        mo.md(f"""The individual example uses `dx = x_last − x_first = {_delta_x:+.3f}`
+        and `dy = y_last − y_first = {_delta_y:+.3f}` feet. Its sampled path length
+        is the sum of the nine consecutive position distances:
+        **{_length:.3f} feet**, displayed as "about {round(_length)} feet."
+        Negative x is our normalized attacking direction. The draft "mainly"
+        wording requires `|dx| ≥ 1.5 × |dy|`; this threshold is also not calibrated.
+        No original trajectory detail is rounded before feature extraction.
+
+        #### 3. What we store versus what the LLM receives
+
+        | Stored field | Purpose | Fed as a text hint to the LLM? |
+        |---|---|---|
+        | Source sample/game/frame references | Traceability and game-level split | No |
+        | Eleven contextual vectors and their A1–Ball bindings | Movement input | Yes, as projected numerical vectors plus markers |
+        | Question | Specifies which observed fact to describe | Yes |
+        | Target text | Supervised answer | Target; preceding answer tokens are used during training |
+        | Coordinates, measurements and wording rules | Audit how the target was calculated | No |
+        | Tactic label or event participants | Not used in this example | No |
+
+        **Source:** `{_source['sample_id']}` in Training. Here is the complete
+        semantic layout for the selected record. Brackets denote numerical
+        vectors, not literal vector numbers printed as text:
+        """),
+        mo.md("```text\nSYSTEM: "+_system+"\nUSER:\n"+_prefix_display+"\nQuestion: "+_selected["question"]+
+              "\nASSISTANT TARGET:\n"+_selected["target_text"]+"\n[end-of-answer]\n```"),
+        mo.md(f"""#### 4. Actual token layout and answer mask
+
+        The cached Qwen tokenizer builds the official chat wrapper with thinking
+        disabled. Marker text such as A1 is tokenized normally; each movement
+        placeholder becomes one projected vector of length **{_dimension}**.
+
+        | Proposed batch field | Shape / value |
+        |---|---|
+        | Encoder context features | `[1,11,96]` |
+        | Projected scene vectors | `[1,11,{_dimension}]` |
+        | Combined `inputs_embeds` | `[1,{len(_token_rows)},{_dimension}]` |
+        | `attention_mask` | `[1,{len(_token_rows)}]`, all ones here because there is no padding |
+        | `labels` | `[1,{len(_token_rows)}]`: first {_prefix_length} values are `-100`; remaining {len(_answer_ids)} are target token IDs |
+
+        **`-100` means ignore that position when calculating the answer loss.**
+        It does not hide the prefix from attention: the LLM still reads every
+        object vector and the question. Nonnegative labels are the token IDs we
+        want it to predict, including the final end-of-answer token.
+
+        At position {_prefix_length}, the first answer token is predicted by the
+        preceding position's output. The causal-LM implementation handles this
+        one-position shift internally. Later answer tokens can use earlier
+        correct answer tokens during training (**teacher forcing**), but the
+        causal mask prevents looking at future answer tokens. During generation,
+        we provide only the scene/question prefix and generate the answer.
+        """),
+        mo.ui.table([r for r in _token_rows if r["Input kind"]=="Movement vector" or r["Input kind"]=="Target answer / EOS"],selection=None,page_size=20),
+        mo.accordion({"Every real text token ID, projected-vector position and loss label":
+                       mo.ui.table(_token_rows,selection=None,page_size=25),
+                       "Complete proposed records and batch specification":mo.json(alignment_training_example)}),
+        mo.md("""#### 5. What a future training step would change
+
+        **Cross-entropy loss** measures how much probability the model assigns
+        to the correct next answer tokens: `loss = mean(-log P(correct next token))`
+        over supervised positions. Lower loss alone would not prove the model
+        uses the scene; later checks must remove or shuffle movement inputs.
+
+        | Component | State during proposed alignment |
+        |---|---|
+        | Saved LSTM + Transformer encoder | Frozen; no weight updates |
+        | Shared projector `96 → 512 → 1024` | Trainable; this is the connection we aim to learn |
+        | Qwen3-0.6B language model | Frozen weights, but gradients pass through its computations |
+
+        `backward()` calculates how the loss depends on projector weights.
+        `optimizer.step()` would change those weights. Neither is called by
+        this example; the following is an annotated sketch, not an executed cell:
+        """),mo.md("```python\n"+_step_code+"\n```"),
+        mo.md("""We still need to agree on wording rules, question sampling and
+        evaluation before generating a full alignment collection. All QA records
+        from this scene belong to the same source-game split. Three records about
+        one scene do not become three independent movements. No LLM loss or
+        accuracy is measured by this display, and no new model weights are saved.
+        """)
+    ])
+    return (alignment_training_example,)
+
+
+@app.cell
 def _(json, mo, trial_root):
     _llm_report_path = trial_root / "outputs/llm/setup_verification.json"
     mo.stop(not _llm_report_path.exists(), mo.md("Local LLM setup checks have not completed yet."))
@@ -1364,6 +1624,891 @@ def _(llm_preview_device, llm_preview_question, llm_preview_run, mo, trial_root)
         if _llm_torch.backends.mps.is_available():
             _llm_torch.mps.empty_cache()
     _preview_output
+    return
+
+
+@app.cell
+def _(json, mo, trial_root):
+    _pilot_path = trial_root / "outputs/alignment/alignment-pilot-2026-10-24/results.json"
+    mo.stop(not _pilot_path.exists(), mo.md("## 22. Quick language-alignment pilot\nSaved results are not available yet. Opening this section never trains."))
+    _pilot = json.loads(_pilot_path.read_text())
+    _scores = []
+    for _condition in _pilot["baseline"]:
+        _before = _pilot["baseline"][_condition]["answer_token_nll"]
+        _after = _pilot["final"][_condition]["answer_token_nll"]
+        _scores.append({"Condition": _condition, "Before loss": round(_before, 4),
+                        "After loss": round(_after, 4), "Reduction %": round(100*(1-_after/_before), 1)})
+    _examples = [{"Partition": _a["partition"], "Question": _a["question"],
+                  "Calculated target": _a["target"], "Before training": _b["generated"],
+                  "After training": _a["generated"]}
+                 for _b, _a in zip(_pilot["before_examples"], _pilot["after_examples"])]
+    mo.vstack([
+        mo.md("""## 22. Quick language-alignment pilot — actual saved training
+
+        **What learned?** Only the projector: a shared neural network converting each
+        96-number movement vector into a 1,024-number Qwen input vector. All eleven
+        objects remain separate. The movement encoder and Qwen parameters stayed frozen.
+
+        **What did we feed it?** Twelve Training histories, two from each of six games,
+        with three calculated questions each: individual movement, opponent separation,
+        and player–ball separation. Eight Validation histories came from two different
+        games. Every answer uses observed positions only. This tiny pilot uses draft
+        wording rules, not tactic labels or future coordinates.
+
+        **What does an epoch mean here?** One pass through all 36 Training questions.
+        Three epochs made 108 optimizer updates. Each update: project eleven vectors,
+        assemble the question, calculate answer-token loss, backpropagate through frozen
+        Qwen, and adjust only the projector with AdamW. Frozen weights still permit
+        gradients to travel backward to the projector. See section 20.I for the token
+        mask and section 11 for gradients and optimizers.
+
+        **What is loss?** Answer-token negative log likelihood (NLL): how surprising
+        the correct next answer token is under the model. Lower is better. It includes
+        the end-of-answer token. During this measurement, earlier correct answer words
+        are supplied (teacher forcing); a low loss does not guarantee a correct answer
+        generated from scratch.
+
+        **Why the controls?** Swapped replaces each Validation scene with another scene;
+        zero replaces its movement features with zeros. Questions and targets stay the
+        same. If these perform similarly to matched scenes, template learning remains
+        a possible explanation. These controls assess dependence on movement inputs,
+        not tactic recognition. The checkpoint is the final predefined third epoch;
+        Validation did not choose its stopping point. Testing was not used.
+        """),
+        mo.ui.table(_scores, selection=None),
+        mo.md("**Before/after generated answers:** six fixed illustrations from the first selected history in each partition. These are not a representative accuracy estimate. The correct answer is never included in their generation prefix."),
+        mo.ui.table(_examples, selection=None),
+        mo.accordion({
+            "Results, interpretation and how to read the code": mo.md((trial_root / "ALIGNMENT_PILOT.md").read_text()),
+            "Epoch losses": mo.json(_pilot["history"]),
+            "Evidence of actual parameter updates": mo.json({"updates": _pilot["optimizer_updates"], "first_gradient_norm": _pilot["first_projector_gradient_norm"], "parameter_change_L2": _pilot["projector_parameter_change_l2"], "backbones_frozen_and_unchanged": _pilot["backbones_frozen_and_unchanged"], "checkpoint": _pilot["checkpoint"]}),
+            "Full report, selected windows and calculated QA": mo.json(_pilot)
+        })
+    ])
+    return
+
+
+@app.cell
+def _(json, mo, trial_root):
+    _balanced_path = trial_root / "outputs/alignment/alignment-balanced-2026-10-24/results.json"
+    mo.stop(not _balanced_path.exists(), mo.md("## 23. Larger balanced alignment pilot\nThe run has not saved final results yet. This section never starts training."))
+    _balanced = json.loads(_balanced_path.read_text())
+    _balanced_scores = []
+    for _condition in _balanced["baseline"]:
+        _b = _balanced["baseline"][_condition]
+        _a = _balanced["final"][_condition]
+        _balanced_scores.append({"Condition": _condition,
+            "Initial loss": round(_b["answer_token_nll"],4), "Final loss": round(_a["answer_token_nll"],4),
+            "Initial option accuracy %": round(100*_b["choice_accuracy"],1) if "choice_accuracy" in _b else "Not measured",
+            "Final option accuracy %": round(100*_a["choice_accuracy"],1)})
+    _balanced_generation = [{"Input": "Initial matched", "Strict generation accuracy %": round(100*_balanced["generation_before"]["strict_answer_accuracy"],1)}]
+    _balanced_generation.extend({"Input": "Final "+_c, "Strict generation accuracy %": round(100*_v["strict_answer_accuracy"],1)} for _c,_v in _balanced["generation_after"].items())
+    _balanced_examples = [{"Question": _a["question"], "Measured target": _a["target"],
+                          "Before": _b["generated"], "After correct scene": _a["generated"],
+                          "After swapped scene": _s["generated"], "Evidence": str(_a["evidence"])}
+                         for _b,_a,_s in zip(_balanced["generation_before"]["examples"],
+                            _balanced["generation_after"]["matched"]["examples"],_balanced["generation_after"]["swapped"]["examples"])]
+    mo.vstack([
+        mo.md("""## 23. Larger balanced pilot — does the correct movement matter?
+
+        **Why a new experiment?** Section22 showed real optimization but no clear
+        dependence on the correct scene. Here we remove the answer imbalance and
+        ask for short factual words. This is a simpler controlled-vocabulary test,
+        not a direct numerical comparison to section22's prose-answer task.
+
+        **Data:** 288 distinct Training histories and96 distinct Validation histories,
+        in separate six/two games. There are32 questions: x/y net direction for all11
+        objects plus10 attacker–defender/ball separation questions. Every question
+        has equal counts of its three answers. The model still receives all11 vectors.
+        Positions generate the target answers; their calculations are never input hints.
+
+        **A concrete example:** if A1 starts at x=-15 and ends at x=-18 ft, its net
+        change is -3 ft. Because attack is toward negative x, the x-question's answer
+        is `toward`. For a pair, if separation changes from8 to5 ft, the answer is
+        `closer`. Small absolute changes ≤0.5ft are `unchanged`; changes beyond1ft
+        determine direction. Intermediate cases are excluded. These are provisional
+        descriptive margins, not verified tracking uncertainty or tactical labels.
+
+        **Training:** fresh projector, eight fixed epochs,288 questions per epoch,
+        2,304 optimizer updates. Only the96→512→1024 projector learns; epoch277
+        encoder and Qwen remain frozen. The final eighth epoch is saved without
+        Validation-based model selection. Testing is not used.
+
+        **How to read the results:** lower loss is better. Option accuracy ranks
+        the three permitted answers by their complete answer+EOS likelihood;
+        question-only guessing is33.3% because each question is balanced.
+        Free-generation accuracy checks whether the model independently writes the
+        exact answer word (allowing capitalization/terminal period). It is stricter
+        and includes compliance with the requested format.
+
+        **Swapped input** uses a scene whose known answer to the SAME question is
+        different, keeping the original target. Matched beating swapped suggests
+        useful dependence on correct content. Zero input is an additional artificial
+        control. These are development diagnostics, not proof of open-ended
+        translation, basketball understanding or classification improvements.
+        """),
+        mo.md("**Completed result:** Training option accuracy reached **74.0%**, but separate-game Validation reached **34.4%**, near the **33.3% constant-answer baseline** (initial projector: **36.5%**). Contrasting scenes scored **30.2%**. Actual fitting occurred, but this run did **not** demonstrate useful held-out factual translation. Validation loss was lowest at epoch3 and rose later as Training loss fell, consistent with overfitting."),
+        mo.ui.table(_balanced_scores, selection=None),
+        mo.image(trial_root / "outputs/alignment/alignment-balanced-2026-10-24/learning_and_controls.png") if (trial_root / "outputs/alignment/alignment-balanced-2026-10-24/learning_and_controls.png").exists() else mo.md(""),
+        mo.ui.table(_balanced_generation, selection=None),
+        mo.accordion({
+            "Interpretation, coordinate formulas and code walkthrough": mo.md((trial_root/"ALIGNMENT_BALANCED.md").read_text()),
+            "All96 Validation answers before/after — including mistakes": mo.ui.table(_balanced_examples, selection=None),
+            "Epoch history": mo.json(_balanced["history"]),
+            "Accuracy by fact type and Validation game": mo.json({c:{k:v for k,v in r.items() if k in ("by_kind","by_game")} for c,r in _balanced["final"].items()}),
+            "Parameter changes and saved checkpoint": mo.json({"updates":_balanced["optimizer_updates"], "parameter_changes":_balanced["projector_parameter_change_l2"], "frozen_checks_passed":_balanced["backbones_frozen_and_unchanged"], "checkpoint":_balanced["checkpoint"]}),
+            "Full saved report": mo.json(_balanced)
+        })
+    ])
+    return
+
+
+@app.cell
+def _(json, mo, trial_root):
+    _fact_folder = trial_root / "outputs/alignment/alignment-fact-diagnostic-2026-10-24"
+    mo.stop(not (_fact_folder / "results.json").exists(), mo.md("## 24. Can a simple decoder read the same movement facts?\nNo saved diagnostic yet. Opening this cell never fits a model."))
+    _fact_report = json.loads((_fact_folder / "results.json").read_text())
+    _fact_controls = json.loads((_fact_folder / "controls.json").read_text())
+    _fact_scores = [{"Representation":r["representation"], "Decoder":r["decoder"],
+                     "Training correct":str(r["training_correct"])+" / 288", "Training accuracy %":round(100*r["training_accuracy"],1),
+                     "Validation correct":str(r["validation_correct"])+" / 96", "Validation accuracy %":round(100*r["validation_accuracy"],1)}
+                    for r in _fact_report["summary"]]
+    _fact_swaps = [{"Representation":r["representation"],"Decoder":r["decoder"],
+                    "Correct scene %":round(100*r["matched_accuracy"],1),"Contrasting scene %":round(100*r["swapped_accuracy"],1)}
+                   for r in _fact_controls["controls"]]
+    _fact_alignment = json.loads((trial_root / "outputs/alignment/alignment-balanced-2026-10-24/results.json").read_text())
+    _fact_llm_answers = {r["sample_id"]:r for r in _fact_alignment["generation_after"]["matched"]["examples"]}
+    _fact_direct_answers = {r["sample_id"]:r for _k in _fact_report["results"]["context"].values() for r in _k["linear"]["predictions"]}
+    _fact_comparison = [{"History":r["sample_id"],"Question":r["question"],"Calculated answer":r["target"],
+                         "Direct linear decoder":_fact_direct_answers[r["sample_id"]]["prediction"],
+                         "Projector + Qwen":r["generated"],"Measured coordinate change (ft)":round(r["evidence"]["change_feet"],3)}
+                        for r in _fact_llm_answers.values()]
+    mo.vstack([
+        mo.md("""## 24. Diagnostic: can we read movement facts without Qwen?
+
+        **Yes, some facts are accessible.** A direct linear decoder recovered
+        **57/96 Validation answers (59.4%)** from the Transformer object embeddings.
+        The small nonlinear decoder recovered **55/96 (57.3%)**. The balanced
+        constant-answer baseline is33.3%; the shuffled-answer linear control scored26.0%.
+        This supports accessible information about these specific movements.
+
+        **What did we temporarily remove?** Qwen and the language projector. Instead:
+        **frozen movement embedding → small supervised readout → one of three answers**.
+        This diagnostic is beside our SensorLLM-inspired pipeline, not a replacement
+        and not a required stage from that paper. The movement encoder was not retrained.
+
+        **What is a decoder here?** A small classifier that learns to read a feature
+        vector. The linear version computes three weighted scores directly. The MLP
+        version adds a32-unit hidden layer and GELU so it can learn nonlinear patterns.
+        Neither writes prose. Separate readouts handle x direction,y direction and
+        pair separation; each selects only the queried object(s). This explicit
+        object binding is easier than asking Qwen to identify the relevant vectors
+        among all11. Therefore the comparison does not isolate the projector as the
+        only problem.
+
+        **Same data:** all288 Training and96 Validation histories/questions/answers,
+        with the exact earlier game split. All384 calculated targets rechecked;
+        recomputed context features match Qwen's original inputs exactly. Scaling
+        uses Training statistics only. Validation answers never enter fitting or
+        stopping. No Testing, LLM loading or backbone updates.
+
+        **How to interpret it:** embeddings contain some decodable facts, while our
+        current projector/Qwen interface reached only34.4%. The readout is still
+        imperfect and fits Training much better than Validation. Engineered coordinate
+        sequences are easier (small MLP95.8%) and are a task-specific control, not a
+        fair encoder-pretraining benchmark. No random-encoder advantage is tested here.
+        """),
+        mo.ui.table(_fact_scores,selection=None),
+        mo.md("""**Does the correct scene matter?** The context linear decoder drops
+        from59.4% to14.6% when given a different scene with a different known answer
+        to the SAME question, while scoring against the original answer. This is
+        expected if it follows the substituted content;14.6% is not accuracy against
+        the donor scene's own truth. The shuffled-answer control does not show that
+        useful matched-scene pattern. Controls below reuse saved donor predictions,
+        with no extra fitting or inference.
+
+        **Recommended next step, not yet run:** simplify language alignment to one
+        queried object and one fact family, check Validation content sensitivity,
+        then add the remaining object bindings and relationships. These results
+        give us a reason to investigate alignment rather than assume no information
+        exists in the movement embeddings. They do not prove a sole cause or broader
+        semantic/tactical understanding.
+        """),
+        mo.ui.table(_fact_swaps,selection=None),
+        mo.accordion({
+            "Full explanation, calculations, code and limitations":mo.md((trial_root / "ALIGNMENT_DIAGNOSTIC.md").read_text()),
+            "All96 answers: direct decoder versus Qwen — including mistakes":mo.ui.table(_fact_comparison,selection=None),
+            "Per-family/per-game scores, convergence and provenance":mo.json(_fact_report),
+            "Contrasting-scene derivation":mo.json(_fact_controls)
+        })
+    ])
+    return
+
+
+@app.cell
+def _(json, mo, trial_root):
+    _single_folder = trial_root / "outputs/alignment/alignment-single-object-x-2026-10-24"
+    mo.stop(not (_single_folder / "results.json").exists(), mo.md("## 25. Focused one-player x-direction alignment\nFinal results have not been saved yet. Opening this section never trains."))
+    _single = json.loads((_single_folder / "results.json").read_text())
+    _single_scores = []
+    for _c,_b in _single["baseline"].items():
+        _a = _single["final"][_c]
+        _single_scores.append({"Condition":_c,"Initial loss":round(_b["answer_token_nll"],4),"Final loss":round(_a["answer_token_nll"],4),
+            "Initial option accuracy %":round(100*_b["choice_accuracy"],1) if "choice_accuracy" in _b else "Not measured",
+            "Final option accuracy %":round(100*_a["choice_accuracy"],1)})
+    _single_refs = [{"Reference":_name,"Training accuracy %":round(100*_r["training_against_fit_answers"]["accuracy"],1),
+                     "Validation accuracy %":round(100*_r["validation"]["accuracy"],1),"Contrasting Validation %":round(100*_r["contrasting_validation"]["accuracy"],1)}
+                    for _name,_r in _single["direct_readouts"].items()]
+    _single_gen_scores = [{"Input":_c,"Initial generated accuracy %":round(100*_single["generation_before"][_c]["accuracy"],1),
+                           "Final generated accuracy %":round(100*_single["generation_after"][_c]["accuracy"],1)} for _c in ("matched","swapped")]
+    _single_direct = _single["direct_readouts"]["linear"]["predictions"]
+    _single_options = ["toward","away","unchanged"]
+    _single_examples = [{"History":_a["sample_id"],"Player":_a["key"].split(":")[1],"True answer":_a["target"],
+                         "Net x change (ft)":round(_a["evidence"]["change_feet"],3),"Direct linear decoder":_single_options[_single_direct[_i]],
+                         "Qwen before":_b["generated"],"Qwen after":_a["generated"],"Qwen contrasting scene":_s["generated"]}
+                        for _i,(_b,_a,_s) in enumerate(zip(_single["generation_before"]["matched"]["examples"],
+                            _single["generation_after"]["matched"]["examples"],_single["generation_after"]["swapped"]["examples"]))]
+    _single_per_player = []
+    for _player in [f"{_role}{_n}" for _role in ("A","D") for _n in range(1,6)]:
+        _pr = [_r for _r in _single["final"]["Validation"]["predictions"] if _r["key"] == "x:"+_player]
+        _gr = [_r for _r in _single_examples if _r["Player"] == _player]
+        _single_per_player.append({"Player":_player,"Validation histories":len(_pr),
+            "Qwen option accuracy %":round(100*sum(_r["correct"] for _r in _pr)/len(_pr),1),
+            "Qwen generated accuracy %":round(100*sum(_r["Qwen after"].lower().strip().rstrip(".").strip()==_r["True answer"] for _r in _gr)/len(_gr),1),
+            "Direct linear accuracy %":round(100*sum(_r["Direct linear decoder"]==_r["True answer"] for _r in _gr)/len(_gr),1)})
+    _single_first = json.loads((_single_folder / "selection.json").read_text())["records"]["Training"][0]
+    _single_slot = _single_first["objects"][0]
+    _single_x = [{"Time (s)":round(.12*_t,2),"Observed x (ft)":round(_p[_single_slot][0],3)} for _t,_p in enumerate(_single_first["input_xy"])]
+    mo.vstack([
+        mo.md("""## 25. Focused alignment: one player, one fact family
+
+        **What changed?** Qwen now receives one 96-value context vector, projected
+        into its 1,024-value input space, with the player's name and an x-direction
+        question. It no longer has to choose the relevant vector among eleven.
+        The frozen movement encoder still processes the full scene first; its
+        selected context vector includes scene information.
+
+        **What stays fixed?** Epoch277 movement encoder and pinned Qwen stay frozen.
+        Only a fresh shared projector learns. Ten player slots are used, one per
+        example; no ball questions, y questions or relationship questions here.
+        Target words are `toward`, `away`, `unchanged`. Attack is negative x.
+
+        **Data and calculation:**600 distinct Training histories (20 per player per
+        answer),150 Validation histories (5 per player per answer),six/two separate
+        games. Net x=end-start. Below −1 ft means toward;above +1 ft means away;
+        absolute change ≤ 0.5 ft means unchanged. Intermediate cases are excluded.
+        This describes net x only, not standing still. Coordinates calculate the
+        training answer but are NEVER supplied to Qwen as text/input hints.
+
+        **Training:**six fixed epochs, batches of 4, 900 AdamW updates total. An epoch
+        sees all 600 examples; an update sees four. Prefix and padding labels-100
+        contribute no direct loss; only answer tokens+EOS do. No Validation model
+        selection or Testing use. The final epoch is saved even if an earlier
+        Validation loss was lower. Direct readouts below use the same selected
+        vectors/examples with Training-only scaling.
+
+        **Read the outcome carefully:** compare final accuracy with its initial
+        value,33.3% constant-answer baseline, contrasting scene accuracy and the
+        direct decoder. Generated accuracy checks independently written answers;
+        option accuracy ranks the three possible complete answers. Changes versus
+        previous sections also involve data volume, task and batch size, so this
+        is not a causal ablation of object binding alone.
+        """),
+        mo.md("**Completed result:** Qwen improved from **50/150 (33.3%)** to **93/150 (62.0%)** correct Validation answers. Independent generation also scored **62.0%**. Contrasting scene option accuracy was **21.3%**, and zero inputs **33.3%**. This supports a limited input-dependent net-x-direction mapping; it does not establish rich descriptions or relationships. The direct linear decoder still scored higher at **72.7%**."),
+        mo.ui.table(_single_scores,selection=None),
+        mo.image(_single_folder / "learning_and_controls.png") if (_single_folder / "learning_and_controls.png").exists() else mo.md(""),
+        mo.md("**Independent generated answers — all 150 Validation histories:**"),
+        mo.ui.table(_single_gen_scores,selection=None),
+        mo.md("**Direct decoder references on these exact same examples:**"),
+        mo.ui.table(_single_refs,selection=None),
+        mo.accordion({
+            "Actual Training example: observed x values and calculated target":mo.vstack([
+                mo.md("History `"+_single_first["sample_id"]+"`, player **"+_single_first["key"].split(":")[1]+"**. Net x change **"+str(round(_single_first["evidence"]["change_feet"],3))+"ft**, calculated answer **"+_single_first["target"]+"**. The prompt receives only this player's projected context vector and question, not the numbers below."),
+                mo.ui.table(_single_x,selection=None),mo.md(_single_first["question"])]),
+            "Interpretation, data selection and code walkthrough":mo.md((trial_root / "ALIGNMENT_SINGLE_OBJECT.md").read_text()),
+            "All150 answers: direct decoder, Qwen before/after and contrasting scene":mo.ui.table(_single_examples,selection=None),
+            "Per-player Validation accuracy (15 histories each)":mo.ui.table(_single_per_player,selection=None),
+            "Epoch history":mo.json(_single["history"]),
+            "Complete scores, frozen checks and provenance":mo.json(_single)
+        })
+    ])
+    return
+
+
+@app.cell
+def _(json, mo, trial_root):
+    _xy_folder = trial_root / "outputs/alignment/alignment-single-object-xy-2026-10-24"
+    mo.stop(not (_xy_folder / "results.json").exists(),mo.md("## 26. Incremental x-and-y alignment\nThe final report has not been saved yet. Opening this section never trains."))
+    _xy = json.loads((_xy_folder / "results.json").read_text())
+    _xy_scores = []
+    for _axis in ("x_direction","y_direction"):
+        for _condition in ("Validation","Validation_swapped","Validation_zero"):
+            _b = _xy["baseline"][_condition]["by_axis"][_axis]
+            _a = _xy["final"][_condition]["by_axis"][_axis]
+            _xy_scores.append({"Axis":_axis,"Input":_condition,"Before correct":str(_b["correct"])+" / "+str(_b["count"]),
+                               "Before accuracy %":round(100*_b["accuracy"],1),"After correct":str(_a["correct"])+" / "+str(_a["count"]),"After accuracy %":round(100*_a["accuracy"],1)})
+    _xy_generated_scores = [{"Axis":_axis,"Input":_input,
+        "Before generated accuracy %":round(100*_xy["generation_before"][_input]["by_axis"][_axis]["accuracy"],1),
+        "After generated accuracy %":round(100*_xy["generation_after"][_input]["by_axis"][_axis]["accuracy"],1)}
+        for _axis in ("x_direction","y_direction") for _input in ("matched","swapped")]
+    _xy_references = [{"Axis":_axis,"Reference":_name,
+                      "Training accuracy %":round(100*_ref["training_against_fit_answers"]["accuracy"],1),
+                      "Validation accuracy %":round(100*_ref["validation"]["accuracy"],1),
+                      "Contrasting accuracy %":round(100*_ref["contrasting_validation"]["accuracy"],1)}
+                     for _axis,_refs in _xy["direct_readouts"].items() for _name,_ref in _refs.items()]
+    _xy_examples = [{"History":_a["sample_id"],"Player/axis":_a["key"],"Calculated answer":_a["target"],
+                     "Net coordinate change (ft)":round(_a["evidence"]["change_feet"],3),"Before joint training":_b["generated"],
+                     "After joint training":_a["generated"],"After contrasting input":_s["generated"]}
+                    for _b,_a,_s in zip(_xy["generation_before"]["matched"]["examples"],_xy["generation_after"]["matched"]["examples"],_xy["generation_after"]["swapped"]["examples"])]
+    _xy_game_scores = []
+    for _axis in ("x_direction","y_direction"):
+        for _game in sorted({_r["game_id"] for _r in _xy["final"]["Validation"]["predictions"]}):
+            _bp = [_r for _r in _xy["baseline"]["Validation"]["predictions"] if _r["kind"] == _axis and _r["game_id"] == _game]
+            _ap = [_r for _r in _xy["final"]["Validation"]["predictions"] if _r["kind"] == _axis and _r["game_id"] == _game]
+            _xy_game_scores.append({"Axis":_axis,"Game":_game,"Validation histories":len(_ap),
+                "Qwen before %":round(100*sum(_r["correct"] for _r in _bp)/len(_bp),1),
+                "Qwen after %":round(100*sum(_r["correct"] for _r in _ap)/len(_ap),1),
+                "Direct linear %":round(100*_xy["direct_readouts"][_axis]["linear"]["validation"]["by_game"][_game]["accuracy"],1)})
+    _xy_format = []
+    _xy_invalid = []
+    for _phase,_result in [("Before",_xy["generation_before"]),("After",_xy["generation_after"])]:
+        for _axis,_allowed in [("x_direction",{"toward","away","unchanged"}),("y_direction",{"negative","positive","unchanged"})]:
+            _answers = [_r for _r in _result["matched"]["examples"] if _r["kind"] == _axis]
+            _bad = [_r for _r in _answers if _r["generated"].lower().strip().rstrip(".").strip() not in _allowed]
+            _xy_format.append({"Phase":_phase,"Axis":_axis,"Answers":len(_answers),"Within requested vocabulary":len(_answers)-len(_bad),"Outside vocabulary":len(_bad)})
+            _xy_invalid.extend({"Phase":_phase,"Axis":_axis,"History":_r["sample_id"],"Target":_r["target"],"Generated":_r["generated"]} for _r in _bad)
+    _xy_x_before = _xy["baseline"]["Validation"]["by_axis"]["x_direction"]["accuracy"]
+    _xy_x_after = _xy["final"]["Validation"]["by_axis"]["x_direction"]["accuracy"]
+    _xy_y_before = _xy["baseline"]["Validation"]["by_axis"]["y_direction"]["accuracy"]
+    _xy_y_after = _xy["final"]["Validation"]["by_axis"]["y_direction"]["accuracy"]
+    mo.vstack([
+        mo.md("""## 26. Incremental step: one player, x AND y direction
+
+        **Research purpose:** extend our first restricted language mapping to a
+        second individual movement fact while checking the original capability.
+        This remains basic alignment development, before relationships or tactical
+        classification. Qwen receives one selected player's context vector and
+        the axis-specific question; the encoder still sees the full scene.
+
+        **What trains?** Start from the saved x-only projector weights. Use a fresh
+        AdamW optimizer, learning rate 0.00005 (half the previous rate), and four
+        fixed joint epochs. This is a warm start for a new objective, not an exact
+        resume of the old optimizer. The encoder and Qwen remain frozen.
+
+        **What data?** Replay the exact 600 x Training and 150 x Validation records.
+        Add 600 new y Training and 150 new y Validation histories; none repeats an
+        x history. Each player/axis/answer has 20 Training and 5 Validation cases.
+        The same six/two games remain separate. Each batch has two x and two y
+        questions: 1,200 examples/epoch, 300 updates/epoch, 1,200 total updates.
+        The final fourth epoch is saved without Validation selection. No Testing.
+
+        **Answer calculations:** net coordinate change = final minus initial.
+        X decreases beyond 1 foot → `toward`; x increases beyond 1 foot → `away`.
+        Y decreases beyond 1 foot → `negative`; y increases beyond 1 foot → `positive`.
+        Absolute change at most 0.5 feet → `unchanged`. Intermediate changes are
+        excluded. For example, y=2→5 ft gives positive; y=5→2 gives negative.
+        These describe net change, not every intermediate direction or intent.
+        Coordinates generate targets but are never input hints for Qwen.
+
+        **How to assess progress:** read each axis separately. The x before/after
+        comparison uses the identical cases and prompts, so it measures retention
+        on this selected set. A combined improvement must not hide an x decline.
+        Constant answers score 33.3% for EACH player/axis question. Contrasting
+        inputs substitute a different-answer scene under the SAME player/axis
+        prompt. Their scores remain against the original target.
+        """),
+        mo.md(f"**Measured option accuracy:** x **{100*_xy_x_before:.1f}% → {100*_xy_x_after:.1f}%**; y **{100*_xy_y_before:.1f}% → {100*_xy_y_after:.1f}%**. Read the interpretation below before drawing a broader conclusion."),
+        mo.md("**Completed result:** the shared projector gained y accuracy (**34.0% → 57.3%**) while x accuracy on the exact old cases rose **62.0% → 65.3%**. Contrasting input option scores were **14.7% x / 23.3% y**; zero inputs **33.3%** each. All final outputs used the permitted words. Aggregate x improved, but 17 previously correct x answers became wrong while 22 errors were corrected; retention does not mean every answer stayed correct. This remains limited endpoint-direction alignment, not general language understanding or relationships."),
+        mo.ui.table(_xy_scores,selection=None),
+        mo.image(_xy_folder / "learning_and_controls.png") if (_xy_folder / "learning_and_controls.png").exists() else mo.md(""),
+        mo.md("**Independently generated answers:** all 150 Validation cases per axis, with the same word-matching rule as section25."),
+        mo.ui.table(_xy_generated_scores,selection=None),
+        mo.md("**Wording versus factual errors:** the table below checks whether answers use the permitted words at all. A permitted but incorrect direction is a factual class error. Outputs outside the vocabulary need inspection; strict scoring alone cannot distinguish a valid paraphrase from a wrong-axis or unrelated answer."),
+        mo.ui.table(_xy_format,selection=None),
+        mo.md("**Fixed direct decoder references:** the same selected context vectors, with separate x/y readouts and Training-only scaling."),
+        mo.ui.table(_xy_references,selection=None),
+        mo.accordion({
+            "Interpretation, methodology and code explanation":mo.md((trial_root / "ALIGNMENT_XY.md").read_text()),
+            "All300 answers, including mistakes":mo.ui.table(_xy_examples,selection=None),
+            "Outputs outside the requested vocabulary":mo.json(_xy_invalid),
+            "Per-axis and per-game Validation accuracy":mo.ui.table(_xy_game_scores,selection=None),
+            "Per-axis epoch losses":mo.json(_xy["history"]),
+            "Warm-start provenance, frozen checks and full report":mo.json(_xy)
+        })
+    ])
+    return
+
+
+@app.cell
+def _(json, mo, trial_root):
+    _v1_folder = trial_root / "outputs/alignment/alignment-v1-relationships-2026-10-25"
+    mo.stop(not (_v1_folder / "results.json").exists(),mo.md("## 27. Alignment-v1 candidate: directions and relationships\nTraining/evaluation has not saved its final report yet. Opening this section never trains."))
+    _v1 = json.loads((_v1_folder / "results.json").read_text())
+    _v1_tasks = ("x_direction","y_direction","separation")
+    _v1_scores = []
+    for _task in _v1_tasks:
+        for _condition in ("Validation","Validation_swapped","Validation_zero"):
+            _b = _v1["baseline"][_condition]["by_axis"][_task]
+            _a = _v1["final"][_condition]["by_axis"][_task]
+            _v1_scores.append({"Task":_task,"Input":_condition,
+                "Before correct":str(_b["correct"])+" / "+str(_b["count"]),"Before accuracy %":round(100*_b["accuracy"],1),
+                "After correct":str(_a["correct"])+" / "+str(_a["count"]),"After accuracy %":round(100*_a["accuracy"],1)})
+    _v1_generated = [{"Task":_task,"Input":_input,
+        "Before generated accuracy %":round(100*_v1["generation_before"][_input]["by_axis"][_task]["accuracy"],1),
+        "After generated accuracy %":round(100*_v1["generation_after"][_input]["by_axis"][_task]["accuracy"],1)}
+        for _task in _v1_tasks for _input in ("matched","swapped")]
+    _v1_refs = [{"Task":_task,"Reference":_name,"Training %":round(100*_ref["training_against_fit_answers"]["accuracy"],1),
+        "Validation %":round(100*_ref["validation"]["accuracy"],1),"Contrast %":round(100*_ref["contrasting_validation"]["accuracy"],1)}
+        for _task,_refs in _v1["direct_readouts"].items() for _name,_ref in _refs.items()]
+    _v1_examples = [{"History":_a["sample_id"],"Query":_a["key"],"Task":_a["kind"],"Calculated target":_a["target"],
+        "Measured endpoint change (ft)":round(_a["evidence"]["change_feet"],3),"Before":_b["generated"],
+        "After":_a["generated"],"Contrasting input":_c["generated"]}
+        for _b,_a,_c in zip(_v1["generation_before"]["matched"]["examples"],_v1["generation_after"]["matched"]["examples"],_v1["generation_after"]["swapped"]["examples"])]
+    _v1_formats = []
+    _v1_invalid = []
+    _v1_retention = []
+    for _task,_allowed in [("x_direction",{"toward","away","unchanged"}),("y_direction",{"negative","positive","unchanged"}),("separation",{"closer","farther","unchanged"})]:
+        _before = [_r for _r in _v1["generation_before"]["matched"]["examples"] if _r["kind"] == _task]
+        _after = [_r for _r in _v1["generation_after"]["matched"]["examples"] if _r["kind"] == _task]
+        _v1_retention.append({"Task":_task,"Stayed correct":sum(_b["correct"] and _a["correct"] for _b,_a in zip(_before,_after)),
+            "Previously correct became wrong":sum(_b["correct"] and not _a["correct"] for _b,_a in zip(_before,_after)),
+            "Previously wrong became correct":sum(not _b["correct"] and _a["correct"] for _b,_a in zip(_before,_after))})
+        for _phase,_answers in [("Before",_before),("After",_after)]:
+            _bad = [_r for _r in _answers if _r["generated"].lower().strip().rstrip(".").strip() not in _allowed]
+            _v1_formats.append({"Task":_task,"Phase":_phase,"Answers":len(_answers),"Outside requested vocabulary":len(_bad)})
+            _v1_invalid.extend({"Task":_task,"Phase":_phase,"History":_r["sample_id"],"Target":_r["target"],"Generated":_r["generated"]} for _r in _bad)
+    _v1_game_scores = []
+    for _task in _v1_tasks:
+        for _game in sorted({_r["game_id"] for _r in _v1["final"]["Validation"]["predictions"]}):
+            _ps = [_r for _r in _v1["final"]["Validation"]["predictions"] if _r["kind"] == _task and _r["game_id"] == _game]
+            _v1_game_scores.append({"Task":_task,"Game":_game,"Cases":len(_ps),"After correct":sum(_r["correct"] for _r in _ps),
+                                   "Accuracy %":round(100*sum(_r["correct"] for _r in _ps)/len(_ps),1)})
+    _v1_example = json.loads((_v1_folder / "example.json").read_text()) if (_v1_folder / "example.json").exists() else {}
+    _v1_manifest = json.loads((_v1_folder / "alignment_v1_manifest.json").read_text()) if (_v1_folder / "alignment_v1_manifest.json").exists() else {}
+    _v1_details = json.loads((_v1_folder / "evaluation_details.json").read_text()) if (_v1_folder / "evaluation_details.json").exists() else {}
+    _v1_trace = [{"Time (s)":_t,"First player x/y":str(_xy[0]),"Second player x/y":str(_xy[1]),"Distance (ft)":round(_d,3)}
+                 for _t,_xy,_d in zip(_v1_example.get("time_seconds",[]),_v1_example.get("input_xy_query_objects",[]),_v1_example.get("sampled_pair_distances_feet",[]))]
+    mo.vstack([
+        mo.md("""## 27. First alignment-v1 candidate: individual direction + relationship
+
+        **Research purpose:** test a defined first connector covering x direction,
+        y direction and pair separation. This extends alignment toward player
+        interactions; it is not yet tactical classification or proof of label efficiency.
+        Read each task below, including failures, rather than judging the combined score.
+
+        **Relationship example:** if the recorded A1–D1 planar distance changes
+        from 12 to 7 feet, the target is `closer`; 7→12 gives `farther`; 8→8.2 gives
+        `unchanged`. A change beyond 1 foot gives direction; absolute change ≤ 0.5 ft
+        gives unchanged. Intermediate cases are excluded. This concerns endpoints,
+        not every intermediate movement, possession or a defensive assignment.
+
+        **What enters Qwen?** For a relationship question:
+        `A1: [project(A1 context)]`, `D1: [project(D1 context)]`, then the question.
+        The same MLP projects both 96-value vectors separately into 1,024-value
+        tokens. There is no pooling. For x/y, the original one-vector prompt stays
+        unchanged. Raw positions/distances calculate targets but are never hints
+        in the LLM input. The full eleven-object scene is still encoded upstream.
+
+        **Training:** warm-start the saved x/y projector; fresh AdamW, learning rate 0.00005,
+        four fixed epochs, batch size 6 with 2 x + 2 y + 2 relationship questions,1,200 updates.
+        Only the shared projector changes;the movement encoder and Qwen stay frozen.
+        New 600/150 relationship histories plus exact 1,200/300 direction replay give
+        1,800 Training/450 Validation histories. All 25 attacker–defender combinations,
+        8 Training/2 Validation examples per pair/answer. Separate six/two games;
+        no Testing, tactic labels, ball questions or same-team pair questions.
+
+        **How to read it:** constant answers score 33.3% for each question. Option
+        accuracy ranks all three complete answers;generated accuracy checks the
+        independently written word. Contrasting input substitutes a same-question
+        scene with a different true answer and is scored against the ORIGINAL
+        target. Zero is an additional artificial control. Direct decoder references
+        show how accessible these same facts are through simpler interfaces.
+        Retention tables include individual answers lost as well as errors corrected.
+        """),
+        mo.md("**Completed outcome (generated answers): x 65.3% → 64.7%, y 57.3% → 70.0%, separation 34.0% → 42.0%.** The relationship task remains weak and below the direct nonlinear reference (54.7%). All final outputs use permitted words, so remaining errors are factual categories, not rejected paraphrases. The first training/evaluation cycle is complete and an evaluated v1 candidate is saved; this is not a validated completed alignment system. X fell by one correct answer overall, with individual answers both lost and corrected."),
+        mo.ui.table(_v1_scores,selection=None),
+        mo.image(_v1_folder / "learning_and_controls.png") if (_v1_folder / "learning_and_controls.png").exists() else mo.md(""),
+        mo.md("**Independent generated answers — all 450 Validation cases:**"),
+        mo.ui.table(_v1_generated,selection=None),
+        mo.md("**Same-example direct references** (relationship features concatenate the two vectors for the classifier; the LLM keeps them separate):"),
+        mo.ui.table(_v1_refs,selection=None),
+        mo.accordion({
+            "Interpretation, methodology and code walkthrough":mo.md((trial_root / "ALIGNMENT_V1.md").read_text()),
+            "Actual Training relationship example: coordinates, distances and two context vectors":mo.vstack([mo.ui.table(_v1_trace,selection=None),mo.json(_v1_example)]),
+            "Exported connector manifest":mo.json(_v1_manifest),
+            "Class confusion matrices and paired changes":mo.json(_v1_details),
+            "All 450 before/after/contrasting answers, including mistakes":mo.ui.table(_v1_examples,selection=None),
+            "Retention: which answers changed":mo.ui.table(_v1_retention,selection=None),
+            "Wording compliance":mo.ui.table(_v1_formats,selection=None),
+            "Outputs outside the requested vocabulary":mo.json(_v1_invalid),
+            "Per-task and per-game scores":mo.ui.table(_v1_game_scores,selection=None),
+            "Epoch loss history":mo.json(_v1["history"]),
+            "Full report and source provenance":mo.json(_v1)
+        })
+    ])
+    return
+
+
+@app.cell
+def _(json, mo, trial_root):
+    _ri_folder = trial_root / "outputs/alignment/alignment-v1-relationships-2026-10-25/investigation"
+    mo.stop(not (_ri_folder / "report.json").exists(), mo.md("## 28. Relationship investigation\nNo saved investigation yet. Opening this section never trains."))
+    _ri = json.loads((_ri_folder / "report.json").read_text())
+    _ri_tables = {}
+    for _field, _groups in _ri["groups"].items():
+        _ri_tables[_field] = [{"Group":_g["group"], "True class":_g.get("target", "all"),
+            "Cases":_g["count"], "Qwen correct":_g["qwen_correct"], "Direct MLP correct":_g["mlp_correct"],
+            "Qwen %":round(100*_g["qwen_accuracy"],1) if _g["count"] else None,
+            "Direct MLP %":round(100*_g["mlp_accuracy"],1) if _g["count"] else None,
+            "Class mix":str(_g["targets"])} for _g in _groups]
+    _ri_cases = [{"History":_r["sample_id"], "Game":_r["game_id"], "Pair":_r["pair"],
+        "Start distance ft":round(_r["start_feet"],3), "End distance ft":round(_r["end_feet"],3),
+        "Net change ft":round(_r["change_feet"],3), "Target":_r["target"], "Qwen":_r["qwen"],
+        "Direct MLP":_r["mlp"], "Outcome":_r["outcome"], "Question":_r["question"]} for _r in _ri["cases"]]
+    mo.vstack([
+        mo.md("""## 28. What is weak about the relationship alignment?
+
+        **This section investigates saved predictions; it does not train or load any model.**
+        We compare Qwen with the already-trained direct MLP on the same 150 histories.
+        The direct MLP predicts a category from the two frozen vectors without going
+        through Qwen. Comparing their errors helps us locate difficulties, but does
+        not identify a sole cause.
+
+        **What does relationship mean here?** All 25 attacker–defender combinations,
+        A1–A5 × D1–D5. These are local slots, not assigned matchups. Only endpoint
+        distance change is asked: closer / farther / unchanged. No teammate, ball,
+        marking or screen question is trained yet. All 750 Training/Validation
+        relationship targets were independently recalculated and agreed.
+
+        **Main findings:** Qwen gets 63/150 correct (42%); direct MLP 82/150 (54.7%).
+        Farther is weakest: 16/50 versus 33/50. There are 42 cases where the direct
+        MLP succeeds and Qwen fails, 23 with the opposite pattern, and 45 where both
+        fail. All generated answers use permitted words: errors are factual categories.
+
+        **Question-design caution:** unchanged refers to the start and end only.
+        Twelve of 50 unchanged cases have intermediate distance variation exceeding
+        1 foot. Also, 97/150 pairs start more than 12 feet apart: this is general
+        pair geometry, not automatically a close tactical interaction. Those are
+        scope choices, not discovered calculation bugs. We have not tested whether
+        rewording the prompt improves answers.
+        """),
+        mo.md("**Actual question example:** " + _ri["question_template"]),
+        mo.md("**By true answer:** farther errors are substantial even for steadily increasing distances."),
+        mo.ui.table(_ri_tables["target"],selection=None),
+        mo.md("**How the two interfaces differ on individual cases:**"),
+        mo.ui.table(_ri_tables["outcome"],selection=None),
+        mo.md("**Paths and measured distances:** first stored case under each stated selection rule. Some rules select the same history; repeated panels are not additional examples. Open circle = start, square = end."),
+        mo.image(_ri_folder / "paths.png"),
+        mo.accordion({
+            "Full findings, calculations, question design and proposed next step":mo.md((trial_root / "RELATIONSHIP_INVESTIGATION.md").read_text()),
+            "All 150 answers and exact questions":mo.ui.table(_ri_cases,selection=None),
+            "Every pair: only six Validation cases each":mo.ui.table(_ri_tables["pair"],selection=None),
+            "By attacker slot":mo.ui.table(_ri_tables["attacker"],selection=None),
+            "By defender slot":mo.ui.table(_ri_tables["defender"],selection=None),
+            "By game":mo.ui.table(_ri_tables["game_id"],selection=None),
+            "Initial pair distance (class mix differs)":mo.ui.table(_ri_tables["start_distance_bin"],selection=None),
+            "Absolute net change":mo.ui.table(_ri_tables["absolute_change_bin"],selection=None),
+            "Distance-change groups separated by true class":mo.ui.table(_ri_tables["absolute_change_bin_by_target"],selection=None),
+            "Initial-distance groups separated by true class":mo.ui.table(_ri_tables["start_distance_bin_by_target"],selection=None),
+            "Reversals separated by true class":mo.ui.table(_ri_tables["path_pattern_by_target"],selection=None),
+            "Correct and wrong answers across distance changes":mo.image(_ri_folder / "distance_errors.png"),
+            "Raw evidence, coordinates, selection rules and source hashes":mo.json(_ri)
+        })
+    ])
+    return
+
+
+@app.cell
+def _(json, mo, trial_root):
+    _qt_folder = trial_root / "outputs/alignment/qwen-relationship-text-2026-10-25"
+    mo.stop(not (_qt_folder / "results.json").exists(), mo.md("## 29. Can frozen Qwen answer when distances are ordinary text?\nNo completed report yet. Opening this cell never runs Qwen or trains."))
+    _qt = json.loads((_qt_folder / "results.json").read_text())
+    _qt_controls = json.loads((_qt_folder / "execution_controls.json").read_text()) if (_qt_folder / "execution_controls.json").exists() else {}
+    _qt_summary = []
+    for _condition, _metric in _qt["metrics"].items():
+        _qt_summary.append({"Text condition":_condition,"Correct":_metric["correct"],"Cases":_metric["count"],
+            "Accuracy %":round(100*_metric["accuracy"],1), "Outside answer vocabulary":_metric["invalid_outputs"],
+            "Closer correct /50":_metric["by_class"]["closer"]["correct"],
+            "Farther correct /50":_metric["by_class"]["farther"]["correct"],
+            "Unchanged correct /50":_metric["by_class"]["unchanged"]["correct"]})
+    _qt_rows = [{"History/example":_r["sample_id"],"Source":_r["partition"],"Pair":_r["pair"],
+        "Condition":_r["condition"],"Starting ft":_r["start_text"],"Ending ft":_r["end_text"],
+        "Target":_r["target"],"Qwen wrote":_r["generated"],"Correct":_r["correct"],"Full prompt":_r["prompt"]}
+        for _r in _qt["predictions"]]
+    mo.vstack([
+        mo.md("""## 29. Can Qwen do the task when distances are ordinary text?
+
+        **Purpose:** check the frozen language model separately from our movement
+        encoder and connector. Qwen now reads starting and ending distances as
+        ordinary text. Neither movement embeddings nor the trained MLP are loaded.
+        No optimizer, gradients or weight updates are used.
+
+        **Selection before inference:** first two stored Training examples per
+        player-pair/answer, giving 25 × 3 × 2 = 150 histories, with 50 cases per
+        answer. The same cases appear under three predeclared conditions: original
+        question, simpler question with the same definitions, and original question
+        with end-minus-start change supplied. These are repeated views of 150
+        histories, not 450 independent examples. Three illustrative examples,
+        including 20.17→27.04 feet, are reported separately. No Validation or Testing
+        example is selected/evaluated; the source selection file also contains
+        Validation records but only its Training list is used by this test.
+
+        **How to interpret it:** successful text answers mean Qwen can handle these
+        words/numbers under explicit evidence. They do not establish that Qwen can
+        recover distances from projected embeddings, or that a different prompt
+        will fix the trained connector. This Training sanity check is not directly
+        comparable with the connector's Validation accuracy.
+        """),
+        mo.ui.table(_qt_summary,selection=None),
+        mo.md("**Measured outcome:** original wording 50/150 = 33.3%; simpler wording 49/150 = 32.7%; supplying the calculated change 50/150 = 33.3%. The original question mostly produces unchanged regardless of evidence. Qwen therefore struggles with the explicit text task under our current non-thinking generation setup. Individual CPU/GPU and token/embedding checks reproduced the illustrative answers. This does not prove the connector is correct or identify the cause of every alignment error."),
+        mo.md((trial_root / "QWEN_RELATIONSHIP_TEXT_TEST.md").read_text()) if (trial_root / "QWEN_RELATIONSHIP_TEXT_TEST.md").exists() else mo.md("Interpretation documentation pending."),
+        mo.md("**Illustrative cases, excluded from the 150-example accuracy:**"),
+        mo.ui.table([_r for _r in _qt_rows if _r["Source"]!="Training"],selection=None),
+        mo.accordion({
+            "Every actual answer and full prompt":mo.ui.table(_qt_rows,selection=None),
+            "Incorrect answers":mo.ui.table([_r for _r in _qt_rows if not _r["Correct"]],selection=None),
+            "Post-hoc CPU/GPU, individual token/embedding and simple-word controls":mo.json(_qt_controls),
+            "Settings, provenance, class scores and full report":mo.json(_qt)
+        })
+    ])
+    return
+
+
+@app.cell
+def _(json, mo, trial_root):
+    _rm_base = trial_root / "outputs/alignment/qwen-reader-modes-2026-10-25"
+    mo.stop(not (_rm_base / "small/results.json").exists(), mo.md("## 30. Thinking mode and a conditional larger reader\nThe bounded text-only check has not saved its completed report yet. This notebook does not run it automatically."))
+    _rm_reports = {"Current 0.6B":json.loads((_rm_base / "small/results.json").read_text())}
+    if (_rm_base / "larger/results.json").exists():
+        _rm_reports["Larger 1.7B"] = json.loads((_rm_base / "larger/results.json").read_text())
+    _rm_scores = []
+    _rm_examples = []
+    _rm_wrong = []
+    for _label, _report in _rm_reports.items():
+        for _mode, _metric in _report["metrics"].items():
+            _preds = [_r for _r in _report["predictions"] if _r["mode"]==_mode and _r["partition"]=="Training"]
+            _rm_scores.append({"Model":_label,"Generation mode":_mode,"Correct /150":_metric["correct"],
+                "Accuracy %":round(100*_metric["accuracy"],1),"Closer correct /50":_metric["by_class"]["closer"]["correct"],
+                "Farther correct /50":_metric["by_class"]["farther"]["correct"],
+                "Unchanged correct /50":_metric["by_class"]["unchanged"]["correct"],
+                "Token-cap hits":sum(_r["hit_token_cap"] for _r in _preds),
+                "Outside requested words (includes missing finals)":_metric["invalid_outputs"]})
+        for _r in _report["predictions"]:
+            _display = {"Model":_label,"Mode":_r["mode"],"History/example":_r["sample_id"],
+                "Source":_r["partition"],"Pair":_r["pair"],"Target":_r["target"],"Final answer":_r["generated"],
+                "Correct":_r["correct"],"Token cap reached":_r["hit_token_cap"],"Generated tokens":_r["generated_tokens"],"Prompt":_r["prompt"]}
+            _rm_examples.append(_display)
+            if not _r["correct"]:
+                _rm_wrong.append(_display)
+    mo.vstack([
+        mo.md("""## 30. Can decoding settings, thinking mode or a larger Qwen help?
+
+        **Same task and same evidence:** reuse the exact original-question text
+        from section29 for all150 Training histories, plus three separate illustrative
+        cases. No movement encoder, connector or tactical classifier is trained.
+
+        **Thinking mode** permits Qwen to produce intermediate computation before
+        its final answer. Only the final answer after the closing thinking marker
+        is scored. Intermediate reasoning text is not displayed or saved. A missing
+        final answer counts as wrong, not a guessed category from intermediate text.
+
+        **Generation settings:** Qwen's official guidance recommends sampling and
+        warns against greedy decoding for thinking. Non-thinking uses temperature
+        0.7/top-p0.8; thinking uses 0.6/0.95; both top-k20. Sampling means answers can
+        vary, so the fixed seed and batch order are recorded. These two modes change
+        both the thinking switch and recommended sampling settings; this is not an
+        isolated causal test of thinking alone.
+
+        **Budget and conditional rule:** maximum512 generated tokens in thinking
+        mode,16 without thinking; report cap hits. This is a cheap bounded check,
+        not a maximum-capability benchmark. A heuristic sanity gate is90% overall
+        and80% per class. Only if the small-model modes fail that gate do we check
+        one larger1.7B model. A gate pass is not proof of general reliability or
+        successful embedding alignment. The original model config/checkpoints stay
+        preserved; a candidate reader gets a separate config.
+        """),
+        mo.ui.table(_rm_scores,selection=None),
+        mo.md((trial_root / "QWEN_READER_MODES.md").read_text()) if (trial_root / "QWEN_READER_MODES.md").exists() else mo.md("Full interpretation is being finalized."),
+        mo.md("**Illustrative examples, outside the150-case score:**"),
+        mo.ui.table([_r for _r in _rm_examples if _r["Source"]!="Training"],selection=None),
+        mo.accordion({
+            "All final answers and exact questions":mo.ui.table(_rm_examples,selection=None),
+            "Wrong or incomplete answers":mo.ui.table(_rm_wrong,selection=None),
+            "Model revisions, generation settings, hashes and full reports":mo.json(_rm_reports)
+        })
+    ])
+    return
+
+
+@app.cell
+def _(json, mo, trial_root):
+    _li_folder = trial_root / "outputs/alignment/qwen-llm-investigation-2026-10-25"
+    mo.stop(not (_li_folder / "results.json").exists(), mo.md("## 31. Small-Qwen-only investigation\nThe authorized investigation has not saved its final report yet. Opening this section does not run inference or training."))
+    _li = json.loads((_li_folder / ("clean_results.json" if (_li_folder / "clean_results.json").exists() else "results.json")).read_text())
+    _li_table = []
+    for _phase in ("skills_non_thinking","skills_thinking"):
+        for _task,_metric in _li["summary"].get(_phase,{}).items():
+            _li_table.append({"Phase":_phase,"Skill/question format":_task,"Trials":_metric["count"],
+                "Correct":_metric["correct"],"Accuracy %":round(100*_metric["accuracy"],1),
+                "Final answers":_metric["final_answers"],"Token cap hits":_metric["cap_hits"]})
+    _li_controls = { _name:json.loads((_li_folder / _name).read_text()) for _name in
+        ("instruction_controls.json","precision_controls.json","weight_integrity.json") if (_li_folder / _name).exists()}
+    _li_analysis = json.loads((_li_folder / "analysis.json").read_text()) if (_li_folder / "analysis.json").exists() else {}
+    _li_neutral = json.loads((_li_folder / "neutral_budget_followup/results.json").read_text()) if (_li_folder / "neutral_budget_followup/results.json").exists() else {}
+    _li_neutral_scores = [{"A/B/C follow-up":_phase,"Correct":_metric["correct"],"Cases":_metric["count"],
+        "Accuracy %":round(100*_metric["accuracy"],1),"Token cap hits":_metric["cap_hits"]}
+        for _phase,_metric in [("Same24cases,2048tokens",_li_neutral.get("screen")),("Fresh30Trainingcases",_li_neutral.get("confirmation"))] if _metric]
+    _li_answers = [{"Phase":_r["phase"],"Task":_r["task"],"History":_r["sample_id"],"Target":_r["target"],
+        "Final answer":_r["generated"],"Correct":_r["correct"],"Token cap hit":_r["hit_token_cap"],
+        "Generated tokens":_r["generated_tokens"],"Exact question":_r["prompt"]} for _r in _li["predictions"]]
+    mo.vstack([
+        mo.md("""## 31. Investigating the small language model itself
+
+        **Scope:** frozen Qwen3-0.6B only. No encoder, connector, tactical labels,
+        larger-model download or weight updates. These are explicit-text checks
+        using Training examples and synthetic instructions, not alignment scores.
+
+        **Decompose the question:** copy a number; copy an answer word; compare
+        numbers; identify increase/decrease; map distance-change vocabulary to
+        closer/farther; apply a supplied signed change; answer the original question;
+        try shorter wording, neutral A/B/C labels and three examples. Each skill
+        has24 trials. Some word-only controls repeat just three unique prompts
+        with different draws; these are not24 independent semantic examples.
+
+        **Thinking:** repeat families whose non-thinking accuracy is below90%,
+        with512 tokens. The90% threshold is a screening heuristic, not a statistical
+        reliability guarantee. A missing final answer counts as unsuccessful; only
+        text after the closing thinking marker is scored. Intermediate reasoning
+        is not saved. Copy-number scoring accepts numerically equal spellings but
+        counts changed/rounded values separately under exact-value scoring.
+
+        **Budget:** replay original batches containing the47 previously capped
+        Training cases, keeping prompt/order/seed and increasing only the maximum
+        to2048. Compare the first512-token hash to verify the same generated prefix.
+        Report the47 capped cases separately; other replayed batch members are
+        computational controls, not new independent evidence.
+
+        **Implementation controls:** additional CPU tests hold execution settings
+        fixed while changing system instructions, option order, precision or
+        attention backend. Local weight integrity and loaded-tensor equality are
+        checked. These controls rule out specific explanations, not every possible
+        implementation issue. Current controls are post-hoc development analysis.
+        """),
+        mo.md("**Completed finding:** original-question text success is47/150 without thinking,75/150 with512 thinking tokens, and114/150 after extending the47 unfinished cases to2048. The separate A/B/C configuration reaches22/24 on screening and28/30 on fresh Training confirmation. These are reader checks, not new alignment scores. No model weights changed. The results do not establish that a larger checkpoint is necessary."),
+        mo.ui.table(_li_table,selection=None),
+        mo.md((trial_root / "QWEN_LLM_INVESTIGATION.md").read_text()) if (trial_root / "QWEN_LLM_INVESTIGATION.md").exists() else mo.md("Interpretation is being finalized."),
+        mo.md("**Previously unfinished cases with a larger output budget:**"),
+        mo.json(_li["capped_case_extension"]),
+        mo.md("**Post-hoc follow-up of A/B/C wording:** A means closer, B farther and C unchanged. These are answer labels, not player slots. Its seven completed512-token answers were correct, while17cases were unfinished. The separate2048-token check tests this promising interface; a fresh30-case confirmation is conditional on passing its screening rule. Selected-subset success alone is not promoted as reliable performance.") if _li_neutral else mo.md(""),
+        mo.ui.table(_li_neutral_scores,selection=None) if _li_neutral_scores else mo.md(""),
+        mo.accordion({
+            "All final answers and questions":mo.ui.table(_li_answers,selection=None),
+            "System instructions, answer order, precision, loading and integrity checks":mo.json(_li_controls),
+            "Synthesized evidence, matched-mode comparison and budget analysis":mo.json(_li_analysis),
+            "A/B/C budget follow-up and conditional confirmation":mo.json(_li_neutral),
+            "Protocol, matched generation scores, confirmation and full report":mo.json(_li)
+        })
+    ])
+    return
+
+
+@app.cell
+def _(json, mo, trial_root):
+    _ci_folder = trial_root / "outputs/alignment/connector-interface-2026-10-25"
+    _ci_doc = trial_root / "CONNECTOR_INTERFACE_TEST.md"
+    _ci_parts = [mo.md("""## 32. Can the better Qwen interface help our existing MLP?
+
+    **This section reads saved files only.** It never loads Qwen, generates
+    answers or trains. Our movement encoder, connector and language model keep
+    their existing weights. We change the question format and how Qwen responds.
+
+    **Embedding:** a learned numerical representation of movement. A1 and D1
+    each have a separate vector; we do not give Qwen their measured distances.
+    **Inference:** using the saved models to answer a question, with no learning.
+    **Token budget:** maximum length of the generated response, including thinking.
+    **Accuracy:** correct final answers divided by evaluated questions. A missing
+    final answer counts as wrong. Thinking content is neither displayed nor scored.
+
+    **Same-case comparison:** old word-answer interface versus new thinking/A-B-C
+    interface on the same relationship examples. The plan was150 cases; the user
+    stopped the run after28 because early results were poor. A=closer, B=farther,
+    C=unchanged. Multiple settings change together, so this tests the combined
+    interface rather than establishing which individual setting caused a change.
+    """)]
+    if (_ci_folder / "results.json").exists():
+        _ci = json.loads((_ci_folder / "results.json").read_text())
+        _ci_summary = _ci["summary"]
+        _ci_base = _ci["historical_baseline"]
+        _ci_count = _ci_summary["count"]
+        _ci_parts.extend([
+            mo.md("**Stopped at the user's request: 28/150 cases evaluated; 122 not evaluated. No training followed.**") if _ci.get("status")=="stopped_by_user_after_partial_evaluation" else mo.md("Completed inference-only comparison."),
+            mo.ui.table([
+                {"Interface":"Previous on SAME completed cases: word answer, thinking off, greedy", "Correct":_ci_base["correct"], "Questions":_ci_base["count"], "Accuracy %":round(100*_ci_base["accuracy"],1)},
+                {"Interface":"Candidate: A/B/C, thinking on, sampling,2048 tokens", "Correct":_ci_summary["correct"], "Questions":_ci_count, "Accuracy %":round(100*_ci_summary["accuracy"],1)}
+            ],selection=None),
+            mo.md(f"**Change on the same cases:** {100*(_ci_summary['accuracy']-_ci_base['accuracy']):+.1f} percentage points. Final answers: {_ci_summary['completed_finals']}/{_ci_count}; valid letters: {_ci_summary['valid_letters']}/{_ci_count}; output-budget hits: {_ci_summary['cap_hits']}/{_ci_count}. Frozen inference only; optimizer updates: zero."),
+            mo.ui.table([{"Meaning":{"A":"closer","B":"farther","C":"unchanged"}[_label], **_metric} for _label,_metric in _ci["by_target"].items()],selection=None),
+            mo.md("**Interpretation:** not good enough to adopt as a drop-in replacement. On the partial28 cases, the new interface gets8correct versus15with the old interface;24answers are C and4are B. All28final answers are valid and uncapped. This is an ordered subset covering5of25pairs, stopped after poor results—not a full150-case estimate or proof that future connector training cannot help. The earlier text-only28/30 result remains separate. No Training or Testing evaluation, retraining or new model download occurred."),
+            mo.accordion({"Final answers, old/new outcomes and questions":mo.ui.table(_ci["predictions"],selection=None),
+                "Paired improvements/regressions, game scores and provenance":mo.json({k:v for k,v in _ci.items() if k!="predictions"})})
+        ])
+    elif (_ci_folder / "progress.json").exists():
+        _ci_parts.extend([mo.md("The explicitly launched inference run is in progress; these are partial counts, not a final result."),mo.json(json.loads((_ci_folder / "progress.json").read_text()))])
+    else:
+        _ci_parts.append(mo.md("Final results have not been saved. This section does not start the run."))
+    if _ci_doc.exists():
+        _ci_parts.append(mo.md(_ci_doc.read_text()))
+    mo.vstack(_ci_parts)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    ## 33. Return to our final research questions: V1 first, optional V2 later
+
+    **Status: proposed research sequence, not an experiment running now.**
+    Our final goal is group-activity recognition. Answering movement questions
+    helps us study alignment, but better answers do not automatically establish
+    better activity recognition. V1's training cycle is finished; its downstream
+    benefit has not been established.
+
+    **Recommended order:** preserve V1 → evaluate the two final tasks with
+    baselines → use those results to decide whether to train V2. V2 may later
+    adapt the MLP to the new thinking/A-B-C interface. It has not been trained
+    and is not queued. The failed interface-only test did not test V2 training.
+
+    **Question 1: direct LLM prediction.** Give the model movement vectors and
+    ask which group activity is occurring. Define whether it gets only class
+    definitions, labeled examples in its prompt, or supervised activity training;
+    these are different experiments. Do not provide the correct activity or
+    provider event metadata. Our current trained prompt uses one or two named
+    vectors, so a group-input format must be explicitly designed and documented.
+    Providing all ten/eleven tokens would be an interface extension, not a format
+    V1 has already learned. Window duration must also suit the chosen activities.
+
+    **Question 2: classification from LLM representations.** Extract numerical
+    hidden representations produced inside frozen Qwen, then train a small
+    classifier with activity labels. These hidden states are different from the
+    MLP's projected input vectors. Compare with matched classifiers using movement
+    features, projected features without Qwen, and simple coordinate features.
+    Keep named role vectors separate through alignment; specify their downstream
+    representation rather than silently introducing team pooling.
+
+    **Fair comparison:** use the same eligible scenes and activity-label budgets,
+    game-grouped evaluation, Training-only fitting, and balanced scores/confusion
+    matrices. Record earlier probe labels already consumed. Use Validation for
+    development; do not repeatedly use Testing to choose the method. If V2 is
+    later trained, evaluate it under the same declared downstream protocol and
+    disclose any interface changes.
+
+    **What would support our research?** An improvement on the final activity
+    task over matched controls. Good classification and good direct inference
+    are separate findings. A V1 failure is also useful evidence about this version;
+    it does not prove all language-alignment approaches fail.
+
+    Opening this section performs no inference, feature extraction or training.
+    """)
     return
 
 

@@ -1,5 +1,34 @@
 # Using the research workspace
 
+## Small-Qwen investigation — section31
+
+Completed read-only account of1253 repeated diagnostic responses. No inference or
+training starts on open. Shows elementary skills, exact-prefix output-budget
+extension,CPU system/precision/loading controls and the A/B/C follow-up. Main
+adaptive text score114/150=76%; promising A/B/C thinking2048 screen22/24 and fresh
+Training confirmation28/30=93.3%,all30finished. These are text-reader checks,not new
+alignment scores. Read QWEN_LLM_INVESTIGATION.md. No larger model was evaluated;
+its download remains stopped. Existing connector/defaults unchanged.
+
+## Frozen Qwen text sanity check — section 29
+
+Displays saved explicit-distance text-test results and full prompts/answers;
+never loads Qwen or trains. Original question33.3%, simpler32.7%, supplieddelta33.3%
+on150balancedTraininghistories. CPU/GPU and token/embedding controls agree for
+three illustrative prompts. See QWEN_RELATIONSHIP_TEXT_TEST.md. This is a negative
+sanity result for current Qwen3-0.6B non-thinking setup, not a fair comparison with
+the connector's Validation score or proof of the sole alignment bottleneck.
+
+## Relationship investigation — section 28
+
+Read-only inspection of saved v1 predictions: exact relationship question,
+all25A–D pairs, class/distance/game tables, all150Validationcases and fixed-rule
+path plots. No model is loaded or trained by this section. See
+RELATIONSHIP_INVESTIGATION.md. All600Train/150Val relationshiptargets recompute
+correctly; farther remains weak (Qwen16/50 versus directMLP33/50). Endpoint
+unchanged is not absence of intermediate motion. Sixcases/pair cannot establish
+special-pair competence. Prompt wording as a cause remains untested.
+
 The user chose marimo on 10 October 2026 as the interface for learning, exploring data, and gradually developing the research project.
 
 ## Start the notebook
@@ -155,3 +184,107 @@ its model reference/unused GPU cache afterward; framework memory may remain.
 The notebook server/kernel continues separately and was not installed as a boot
 service. The guide records that the user's sum-specific arithmetic wording
 produced the correct sum but still an extra sentence; the original failure remains.
+
+
+Section20 worked view I (24 October) demonstrates three concise draft QA records
+from the real shared scene, coordinate-to-word calculations, the full eleven-object
+LLM input, actual local token IDs and answer-only masking. The expanded batch
+specification and displayed training-step sketch explain what would be trained.
+Only tokenization/frozen encoder inference runs; no LLM or training is invoked.
+The example's0.5ft/1.5 dominance wording rules remain provisional, not agreed
+corpus-generation rules.
+
+
+## Quick alignment pilot — 24 October 2026
+
+Notebook section22 now displays a completed three-epoch projector-only pilot.
+Read ALIGNMENT_PILOT.md for data, code, saved weights and interpretation. Training
+and Validation losses fell, but swapped-scene controls and incorrect generation
+mean meaningful movement-to-language translation is not yet demonstrated. The
+LLM/encoder remained frozen; only the projector trained. Opening the notebook
+reads saved results and never trains. Earlier setup-only statements above refer
+to the pre-pilot stage. No full alignment or further training is queued.
+
+
+## Larger balanced alignment pilot — 24 October 2026
+
+Notebook23 reads the completed eight-epoch,288-Training/96-Validation factual
+alignment diagnostic. See ALIGNMENT_BALANCED.md. Only the projector trained;
+frozen encoder/Qwen unchanged. Training option accuracy73.96%,Validation34.38%
+versus33.33% constant baseline,contrasting inputs30.21%. Loss fell but held-out
+factual translation was not demonstrated. Full scores,all96 generated answers,
+controls,curve and source provenance are saved. This is a diagnostic checkpoint,
+not a ready translator. No further training is running or queued. Notebook open
+never trains; the gated text preview in21 still uses text only,not this connector.
+
+
+## Direct fact-readout diagnostic — 24 October2026
+
+Section24 explains the completed diagnostic on the same288/96 alignment histories.
+Context linear decoder59.4% Validation versus33.3% constant baseline and34.4%
+projector/Qwen. Contrasting scenes14.6%;shuffled-answer linear26.0%. Some movement
+facts are accessible with explicit object binding;the full LLM interface still
+needs investigation. This does not prove a sole cause or broad semantic ability.
+Read ALIGNMENT_DIAGNOSTIC.md. No Qwen loading or encoder/LLM updates;readout fitting
+is a separate explicit CLI action. Notebook displays saved results only. No new
+alignment training queued.
+
+
+## Focused single-player alignment — 24 October 2026
+
+Notebook25 shows the completed six-epoch run on600 Training/150 Validation
+histories,one selected player context vector and net-x question per example.
+Qwen option/generated accuracy improved33.3%→62.0%;contrasting vectors21.3%
+option accuracy,zero33.3%;direct linear readout72.7%. This supports a restricted
+input-dependent movement-to-word mapping,not complete translation or tactics.
+Read ALIGNMENT_SINGLE_OBJECT.md. Finalepoch6 projector saved locally;encoder and
+LLM stayed frozen. No Testing use or queued training. Notebook reads saved
+results;section21 text preview still does not load this connector.
+
+
+## Joint x/y alignment — 24 October 2026
+
+Notebook26 shows the completed incremental run: shared projector warm-started
+from x-only weights, four fixed joint epochs, exact x replay and new y data.
+Validation x62.0%→65.3%, y34.0%→57.3%; contrasts14.7%/23.3%,zero33.3%.
+Generated accuracy matches these overall per-axis scores;all words permitted.
+Aggregate x improved,but17previouscorrect answers regressed and22errors improved.
+Read ALIGNMENT_XY.md for precise results and limitations. This is restricted
+individual direction mapping,not relationships or tactics. Oldx andnewjoint
+checkpoints both preserved locally. Notebookonlyreads reports;no auto-training,
+Testing use or queued continuation.
+
+
+## Alignment-v1 candidate — 25 October 2026
+
+Notebook27 displays the completed first three-task candidate. Generated Validation
+x64.7%,y70.0%,separation42.0% (option42.7%). X declinedonecase,yimproved;
+relationshipstillweakversus directMLP54.7%. All finalwordsarepermitted;errorsare
+factualclasses. Read ALIGNMENT_V1.md. Projector-onlyconnector.pt and manifest
+exported with matchingencoder/Qwen dependencies,sourcehashes andlimitations.
+This is an evaluatedcandidate,not validated completedalignment or a tacticmodel.
+Notebookreads results only;no training or LLM service starts onopen. No Testing,
+queued continuation or downstreamclassifier.
+
+## Saved-connector interface comparison — 25 October 2026
+
+Section32 reads the inference-only comparison under
+outputs/alignment/connector-interface-2026-10-25/. All150 original relationship
+Validation examples are compared with their historical63/150baseline. The saved
+MLP and both backbones stay frozen; only prompt/answer format and decoding change.
+Read CONNECTOR_INTERFACE_TEST.md. No automatic inference, training, download or
+Testing evaluation occurs on notebook opening. The drafted two-step training
+runner remains unexecuted; the user currently requested this comparison first.
+
+The interface test was stopped by user after28cases:8/28new versus15/28old on
+samecases. Section32 now reports this partial result,24C/4B/0Aoutputs,validuncapped
+finals,5/25paircoverage,and122not evaluated. No training followed; no inference
+remains active. It does not show a completed150-case score.
+
+## V1-first downstream research plan — 25 October 2026
+
+Section33 records the proposed order: evaluate saved V1 for direct activity
+prediction and classification from Qwen hidden states; consider V2 alignment
+training afterward. It explains why movement-fact accuracy is an intermediate
+measure, the group-input interface still to define, and matched downstream
+controls. Read-only documentation; no experiments, V2 or download started.

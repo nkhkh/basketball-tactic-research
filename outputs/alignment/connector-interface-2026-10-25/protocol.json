@@ -1,0 +1,16 @@
+{
+  "scope": "Frozen saved connector; all150 original relationship Validation cases, all25 attacker-defender pairs. No Training or Testing evaluation, optimizer, download or new checkpoint.",
+  "interface": "Two separately named projected movement vectors, thinking enabled, A=closer/B=farther/C=unchanged. No numeric coordinates, distances, correct answers or event labels in prompt.",
+  "generation": {
+    "max_new_tokens": 2048,
+    "do_sample": true,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "batch_size": 4,
+    "seed_rule": "424242+batch starting index"
+  },
+  "baseline": "Historical same150 cases, same saved MLP and Qwen: original wording/word answers, thinking disabled, greedy. This is a joint interface/decoding comparison, not thinking-only causal attribution.",
+  "scoring": "Exact normalized final letter after closing thinking marker; missing/invalid finals count wrong. Intermediate reasoning discarded.",
+  "limitations": "One sampled pass; previously used two Validation games; correlated histories; no improvement in weights or proof of tactical understanding. No embedding-swap/zero controls in this initial interface comparison."
+}

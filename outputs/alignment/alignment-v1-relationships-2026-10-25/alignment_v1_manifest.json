@@ -1,0 +1,80 @@
+{
+  "encoder_path": "outputs/checkpoints/encoders/movement-epoch-277-v1/encoder.pt",
+  "status": "evaluated_candidate",
+  "version": "alignment-v1-2026-10-25",
+  "training_run": "alignment-v1-relationships-2026-10-25",
+  "projector_weights": "outputs/checkpoints/alignment/alignment-v1-relationships-2026-10-25/connector.pt",
+  "projector_sha256": "c747299bbe1a508049fcaacd73efcc2930e18461f872853d9e32af6b401b0b5c",
+  "parameters": 574976,
+  "architecture": {
+    "input_dim": 96,
+    "hidden_dim": 512,
+    "output_dim": 1024,
+    "max_query_objects": 2
+  },
+  "llm": {
+    "model_id": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "local_snapshot": "outputs/checkpoints/llm/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+    "dtype": "float32",
+    "attention_implementation": "eager",
+    "thinking_enabled": false,
+    "projector": {
+      "input_dim": 96,
+      "hidden_dim": 512
+    },
+    "note": "Setup and inference/gradient checks only; alignment training not authorized by model setup."
+  },
+  "encoder_sha256": "134329d275eec9ff872a0a9b648f64c410d543087f3348e7da3aebcf522b784a",
+  "source_training_checkpoint": "outputs/checkpoints/alignment/alignment-v1-relationships-2026-10-25/last.pt",
+  "source_report_sha256": "cbe6c5dc0ad3f1f8b30e0e06d30bd7effa03f6303cb2acbb541906f483232885",
+  "selection_sha256": "d2288bdc7ffb5fa1b0dae485a4c9a4946cc6d63e8c8e8f0affb05b00c1419606",
+  "tasks": {
+    "x_direction": {
+      "before_option_accuracy": 0.6533333333333333,
+      "after_option_accuracy": 0.6466666666666666,
+      "contrast_option_accuracy": 0.15333333333333332,
+      "after_generated_accuracy": 0.6466666666666666,
+      "above_constant_baseline": true,
+      "matched_beats_contrast": true,
+      "accuracy_change_percentage_points": -0.666666666666671,
+      "invalid_vocabulary_outputs": 0,
+      "direct_linear_accuracy": 0.7266666666666667,
+      "direct_mlp_accuracy": 0.6733333333333333
+    },
+    "y_direction": {
+      "before_option_accuracy": 0.5733333333333334,
+      "after_option_accuracy": 0.7,
+      "contrast_option_accuracy": 0.10666666666666667,
+      "after_generated_accuracy": 0.7,
+      "above_constant_baseline": true,
+      "matched_beats_contrast": true,
+      "accuracy_change_percentage_points": 12.666666666666659,
+      "invalid_vocabulary_outputs": 0,
+      "direct_linear_accuracy": 0.8066666666666666,
+      "direct_mlp_accuracy": 0.7666666666666667
+    },
+    "separation": {
+      "before_option_accuracy": 0.3466666666666667,
+      "after_option_accuracy": 0.4266666666666667,
+      "contrast_option_accuracy": 0.3,
+      "after_generated_accuracy": 0.42,
+      "above_constant_baseline": true,
+      "matched_beats_contrast": true,
+      "accuracy_change_percentage_points": 8.000000000000002,
+      "invalid_vocabulary_outputs": 0,
+      "direct_linear_accuracy": 0.44666666666666666,
+      "direct_mlp_accuracy": 0.5466666666666666
+    }
+  },
+  "roundtrip_feature_outputs_equal": true,
+  "testing_evaluated": false,
+  "scope": "Ten player slots; individual endpoint x/y directions, 25 attacker\u2013defender endpoint-distance queries. One or two separately projected tokens. No ball/same-team/rich text/tactics claims. Must load matching frozen encoder and Qwen; bundle contains only projector, no optimizer or backbone weights.",
+  "limits": "Single seed, selected direction/separation facts, previously used Validation games. Context vector still encodes full scene. Changed data/task/prefix/batch versus older runs, not a causal ablation. Contrasting scores reuse deterministic same-question donor scores/generation, each donor once. No Testing or tactic recognition claim.",
+  "assessment": {
+    "status": "experimental_evaluated_candidate_not_validated_alignment",
+    "relationship": "Weak: 42.7% option / 42.0% generated, versus 33.3% constant and 54.7% direct MLP.",
+    "direction_retention": "X falls by one answer (65.3% to64.7%); y improves57.3% to70.0%. Individual answers regress as well as improve.",
+    "tactical_or_label_efficiency_benefit_demonstrated": false
+  }
+}

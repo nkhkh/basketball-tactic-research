@@ -1,0 +1,16 @@
+{
+  "run_name": "alignment-balanced-2026-10-24",
+  "seed": 42,
+  "device": "mps",
+  "epochs": 8,
+  "training_examples_per_question_answer": 3,
+  "validation_examples_per_question_answer": 1,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "gradient_clip": 1.0,
+  "unchanged_tolerance_feet": 0.5,
+  "direction_change_margin_feet": 1.0,
+  "generation_max_new_tokens": 8,
+  "checkpoint_rule": "Final fixed eighth epoch, no Validation selection",
+  "scope": "Controlled vocabulary factual alignment diagnostic; fresh projector, frozen encoder and LLM; no Testing"
+}
