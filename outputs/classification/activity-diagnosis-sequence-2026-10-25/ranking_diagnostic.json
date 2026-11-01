@@ -1,0 +1,133 @@
+{
+  "runs": [
+    {
+      "name": "10pct-subset42-aligned",
+      "fraction": 0.1,
+      "subset_seed": 42,
+      "branch": "aligned",
+      "handoff_ROC_AUC": 0.6281179138321995
+    },
+    {
+      "name": "10pct-subset42-fresh",
+      "fraction": 0.1,
+      "subset_seed": 42,
+      "branch": "fresh",
+      "handoff_ROC_AUC": 0.6078609221466365
+    },
+    {
+      "name": "10pct-subset7-aligned",
+      "fraction": 0.1,
+      "subset_seed": 7,
+      "branch": "aligned",
+      "handoff_ROC_AUC": 0.6089191232048375
+    },
+    {
+      "name": "10pct-subset7-fresh",
+      "fraction": 0.1,
+      "subset_seed": 7,
+      "branch": "fresh",
+      "handoff_ROC_AUC": 0.46832955404383975
+    },
+    {
+      "name": "10pct-subset123-aligned",
+      "fraction": 0.1,
+      "subset_seed": 123,
+      "branch": "aligned",
+      "handoff_ROC_AUC": 0.5835222978080121
+    },
+    {
+      "name": "10pct-subset123-fresh",
+      "fraction": 0.1,
+      "subset_seed": 123,
+      "branch": "fresh",
+      "handoff_ROC_AUC": 0.41375661375661377
+    },
+    {
+      "name": "25pct-subset42-aligned",
+      "fraction": 0.25,
+      "subset_seed": 42,
+      "branch": "aligned",
+      "handoff_ROC_AUC": 0.6630385487528345
+    },
+    {
+      "name": "25pct-subset42-fresh",
+      "fraction": 0.25,
+      "subset_seed": 42,
+      "branch": "fresh",
+      "handoff_ROC_AUC": 0.6306878306878307
+    },
+    {
+      "name": "25pct-subset7-aligned",
+      "fraction": 0.25,
+      "subset_seed": 7,
+      "branch": "aligned",
+      "handoff_ROC_AUC": 0.5546485260770975
+    },
+    {
+      "name": "25pct-subset7-fresh",
+      "fraction": 0.25,
+      "subset_seed": 7,
+      "branch": "fresh",
+      "handoff_ROC_AUC": 0.46863189720332576
+    },
+    {
+      "name": "25pct-subset123-aligned",
+      "fraction": 0.25,
+      "subset_seed": 123,
+      "branch": "aligned",
+      "handoff_ROC_AUC": 0.6671201814058957
+    },
+    {
+      "name": "25pct-subset123-fresh",
+      "fraction": 0.25,
+      "subset_seed": 123,
+      "branch": "fresh",
+      "handoff_ROC_AUC": 0.4767951625094482
+    },
+    {
+      "name": "50pct-subset42-aligned",
+      "fraction": 0.5,
+      "subset_seed": 42,
+      "branch": "aligned",
+      "handoff_ROC_AUC": 0.5889644746787603
+    },
+    {
+      "name": "50pct-subset42-fresh",
+      "fraction": 0.5,
+      "subset_seed": 42,
+      "branch": "fresh",
+      "handoff_ROC_AUC": 0.6379440665154951
+    },
+    {
+      "name": "50pct-subset7-aligned",
+      "fraction": 0.5,
+      "subset_seed": 7,
+      "branch": "aligned",
+      "handoff_ROC_AUC": 0.6421768707482993
+    },
+    {
+      "name": "50pct-subset7-fresh",
+      "fraction": 0.5,
+      "subset_seed": 7,
+      "branch": "fresh",
+      "handoff_ROC_AUC": 0.5939531368102796
+    },
+    {
+      "name": "50pct-subset123-aligned",
+      "fraction": 0.5,
+      "subset_seed": 123,
+      "branch": "aligned",
+      "handoff_ROC_AUC": 0.6427815570672714
+    },
+    {
+      "name": "50pct-subset123-fresh",
+      "fraction": 0.5,
+      "subset_seed": 123,
+      "branch": "fresh",
+      "handoff_ROC_AUC": 0.5071806500377929
+    }
+  ],
+  "posthoc": true,
+  "definition": "Probability a random provider handoff has higher handoff-minus-pick logit than a random pick; ties count one half. No threshold changes, fitting or model selection.",
+  "limits": "Exploratory Validation ranking, not calibrated probabilities or replacement of balanced accuracy. Same reused games."
+}

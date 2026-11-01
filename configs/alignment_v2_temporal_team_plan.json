@@ -1,0 +1,241 @@
+{
+  "status": "DESIGN_UPDATED_MIXED_TEMPORAL_SUPERVISION; preflights and executable budget pending; no training launched",
+  "document": "V2_TEMPORAL_TEAM_TOMORROW_PLAN.md",
+  "prepared_date": "2026-10-28",
+  "intended_work_date": "2026-10-30",
+  "timezone": "Asia/Beirut",
+  "name": "V2 temporal team alignment",
+  "includes": [
+    "consecutive observed-window embeddings",
+    "NETS-style contextual team sums and separate Ball",
+    "richer temporal description supervision"
+  ],
+  "backbone": {
+    "model": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "thinking": false,
+    "frozen": true,
+    "readout": "final layer28, last input position, width2048"
+  },
+  "encoder": {
+    "checkpoint": "outputs/checkpoints/encoders/movement-epoch-277-v1/encoder.pt",
+    "frozen": true,
+    "input_shape_per_window": [
+      10,
+      11,
+      2
+    ],
+    "context_width": 96
+  },
+  "projector": {
+    "architecture": [
+      96,
+      512,
+      2048
+    ],
+    "activation": "GELU",
+    "shared_across_individual_and_group_vectors": true
+  },
+  "temporal_layout_proposal": {
+    "requires_source_audit": true,
+    "source_frames": 51,
+    "source_hz": 25,
+    "windows": [
+      [
+        0,
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27
+      ],
+      [
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        30,
+        33,
+        36,
+        39
+      ],
+      [
+        21,
+        24,
+        27,
+        30,
+        33,
+        36,
+        39,
+        42,
+        45,
+        48
+      ]
+    ],
+    "group_order_each_window": [
+      "Offense",
+      "Defense",
+      "Ball"
+    ],
+    "temporal_tokens": 9,
+    "collapsed_control_tokens": 3
+  },
+  "arms": {
+    "A": {
+      "start": "copy fixed final V2 stage5",
+      "old_qa": "all3000",
+      "new_qa": "All G1/G2/G3 mixed from the first epoch; temporal descriptions included throughout",
+      "input": "individual inputs for old QA; temporal group inputs for new QA"
+    },
+    "B": {
+      "start": "same V2 checkpoint as A",
+      "old_qa": "none during extension; prior individual training inherited",
+      "new_qa": "All G1/G2/G3 mixed from the first epoch; temporal descriptions included throughout",
+      "input": "temporal group"
+    },
+    "C": {
+      "start": "fresh seed42; no learned V1/V2 weights",
+      "old_qa": "none ever",
+      "new_qa": "All G1/G2/G3 mixed from the first epoch; temporal descriptions included throughout",
+      "input": "temporal group"
+    },
+    "D": {
+      "role": "matched temporal control for B",
+      "start": "same V2 checkpoint as B",
+      "old_qa": "none during extension",
+      "new_qa": "All G1/G2/G3 mixed from the first epoch; temporal descriptions included throughout",
+      "input": "average window contexts within each group before projection; same observations"
+    }
+  },
+  "new_modules": [
+    "G1 group movement",
+    "G2 temporal relationships",
+    "G3 short temporal summaries"
+  ],
+  "text_probe_proposal": {
+    "formats": 2,
+    "screen_cases_each": 36,
+    "confirmation_new_cases": 72,
+    "maximum_generations": 144,
+    "partitions": [
+      "Training"
+    ],
+    "decoding": "fixed greedy non-thinking",
+    "provisional_max_tokens": 128,
+    "numerical_probe_facts_in_embedding_training": false,
+    "validation_prompt_search": false
+  },
+  "budget_proposal": {
+    "locked": false,
+    "new_train_qa_per_module": 600,
+    "new_validation_qa_per_module": 150,
+    "fixed_epochs_per_module": 4,
+    "updates_per_module_if_counts_hold": 1200,
+    "updates_per_arm": 3600,
+    "all_arms_updates": 14400,
+    "all_arms_question_presentations": 93600,
+    "microbatch": 1,
+    "learning_rates": null,
+    "loss_weighting": null,
+    "optimizer_pilot": false,
+    "lock_before_any_optimizer": true,
+    "superseded_by": "Mixed G1/G2/G3 schedule; per-module stage epoch/update figures below are historical illustrations, not executable"
+  },
+  "classification": {
+    "classes": [
+      "picks",
+      "handoffs"
+    ],
+    "source_label_caveat": "provider picks includes pick-and-pop, no other class",
+    "selected_training_labels": 140,
+    "subset_seeds": [
+      42,
+      7,
+      123
+    ],
+    "head_epochs": 8,
+    "head_updates": 144,
+    "freeze_encoder_mlp_llm": true,
+    "same_observation_context_for_new_arms": true,
+    "original_v2_is_historical_anchor": true
+  },
+  "must_lock": [
+    "source availability and common scene coverage",
+    "question IDs and float32 target rules",
+    "wording and canonical answer grammar",
+    "exact counts and module balancing",
+    "loss weighting",
+    "learning rates and optimizer settings",
+    "fixed scaling if needed",
+    "measured runtime/memory budget",
+    "executable protocol and source hashes"
+  ],
+  "testing_allowed": false,
+  "downloads_allowed": false,
+  "automatic_execution": false,
+  "automatic_promotion": false,
+  "thinking_reserved_for": "future V3",
+  "prepared_data_reference": {
+    "report": "V2_TEMPORAL_TEAM_DATASETS.md",
+    "config": "configs/alignment_v2_temporal_team_inventory.json",
+    "full_train_qa": 86300,
+    "full_validation_qa": 27130,
+    "budget_train_qa": 3000,
+    "budget_validation_qa": 750,
+    "optimizer_schedule_locked": false,
+    "note": "Supersedes initial data-count illustrations; does not authorize training or choose a final training distribution."
+  },
+  "wording_investigation_reference": {
+    "report": "V2_TEMPORAL_TEAM_WORDING_RESULTS.md",
+    "selected_package": "clauses_explicit_qa",
+    "status": "complete; weak reader confirmation; provisional choice",
+    "generations": 144,
+    "wording_finalized": false,
+    "training_launched": false
+  },
+  "controlled_wording_reference": {
+    "report": "V2_TEMPORAL_TEAM_WORDING_CONTROLLED_RESULTS.md",
+    "status": "complete; working answer forms selected; exact G3 question phrasing unresolved",
+    "generation_count_saved": 1620,
+    "module_choices": {
+      "G1": {
+        "question_form": "direct",
+        "answer_form": "full_sentences"
+      },
+      "G2": {
+        "question_form": "direct",
+        "answer_form": "full_sentences"
+      },
+      "G3": {
+        "question_form": "direct",
+        "answer_form": "short_sentences"
+      }
+    },
+    "training_launched": false,
+    "dataset_rewritten": true,
+    "training_budget_locked": false
+  },
+  "description_dataset_reference": {
+    "report": "V2_TEMPORAL_TEAM_DESCRIPTION_DATASETS.md",
+    "directory": "outputs/alignment/alignment-v2-temporal-team-descriptions-2026-10-29",
+    "budget_training": 3000,
+    "budget_validation": 750,
+    "wording_applied": true,
+    "training_schedule_locked": false,
+    "automatic_execution": false
+  },
+  "supervision_schedule": {
+    "updated": "2026-10-30",
+    "user_correction": "Temporal supervision is integrated throughout, never a separate late G3 stage",
+    "new_questions": "All 3000 G1/G2/G3 questions available from the first epoch; balanced module exposure",
+    "temporal_inputs": "A/B/C use all nine window/group vectors for every new QA; D alone uses three collapsed vectors",
+    "individual_replay": "A retains all original individual QA on original individual inputs; B/C/D no replay",
+    "batch_composition_and_epochs_locked": false
+  }
+}

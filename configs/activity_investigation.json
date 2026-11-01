@@ -1,0 +1,14 @@
+{
+  "run_name": "activity-v1-investigation-2026-10-25",
+  "source_run": "activity-v1-2026-10-25",
+  "partitions": ["Training", "Validation"],
+  "testing_accessed": false,
+  "regularization_grid": [0.01, 0.1, 1.0, 10.0],
+  "pca_components": 32,
+  "selection": "Six leave-one-Training-game-out folds; equal-game mean balanced accuracy; ties prefer stronger L2. Validation only after selection, exploratory development results.",
+  "fixed_readout_l2": 0.01,
+  "readouts": ["last_final", "last_layer7", "last_layer14", "last_layer21", "final_mean_player_tokens", "final_team_sums", "final_last_player", "final_mean_all_tokens"],
+  "order_control": "Reverse named player lines within each team, preserving each name/vector association; apply original saved classifier without refitting",
+  "ball_control": "Append separately projected Ball token; uses shared V1 MLP not explicitly ball-aligned, diagnostic only",
+  "task_aware_diagnostic": "May run one bounded Training-only connector-plus-head adaptation after auditing source/feature results; preserve V1 and all original reports, no Testing or downloads"
+}

@@ -1,0 +1,75 @@
+{
+  "branch": "frozen-mlp",
+  "checkpoint_selection_and_patience_replayed": true,
+  "selected_epoch": 6,
+  "selected_checkpoint_sha256": "967a7f56bd63fa9eec8d6a31d1245b2099563fac16871a0ac2943a4d388ac85c",
+  "original_source_encoder_sha256": "134329d275eec9ff872a0a9b648f64c410d543087f3348e7da3aebcf522b784a",
+  "source_code_and_evaluation_artifact_hashes_match": true,
+  "saved_feature_predictions_and_metrics_reconstructed": true,
+  "Training_scaling_unchanged_between_initial_and_selected_checkpoint": true,
+  "all_requested_component_groups_changed": true,
+  "MLP_bitwise_unchanged": true,
+  "partition_games_disjoint": true,
+  "testing_accessed": false,
+  "no_new_model_inference_or_fitting": true,
+  "metrics": {
+    "Training": {
+      "samples": 565,
+      "accuracy": 0.8407079646017699,
+      "balanced_accuracy": 0.8061352657004831,
+      "macro_f1": 0.77640095683681,
+      "recall": [
+        0.8644444444444445,
+        0.7478260869565218
+      ],
+      "precision": [
+        0.930622009569378,
+        0.5850340136054422
+      ],
+      "f1": [
+        0.8963133640552995,
+        0.6564885496183206
+      ],
+      "confusion_matrix": [
+        [
+          389,
+          61
+        ],
+        [
+          29,
+          86
+        ]
+      ]
+    },
+    "Validation": {
+      "samples": 184,
+      "accuracy": 0.7336956521739131,
+      "balanced_accuracy": 0.6495086923658352,
+      "macro_f1": 0.652361673414305,
+      "recall": [
+        0.8296296296296296,
+        0.46938775510204084
+      ],
+      "precision": [
+        0.8115942028985508,
+        0.5
+      ],
+      "f1": [
+        0.8205128205128205,
+        0.4842105263157895
+      ],
+      "confusion_matrix": [
+        [
+          112,
+          23
+        ],
+        [
+          26,
+          23
+        ]
+      ]
+    }
+  },
+  "report_sha256": "44f9cb8102d8f6caab94301dc827ca4b380b958afeed05b1c325d520827992fe",
+  "assembler_sha256": "80dce0d096e241c68bbe835b1f8ece5e4b6a4079ff00b93f0534109efd62e82f"
+}

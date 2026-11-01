@@ -1,0 +1,27 @@
+{
+  "sources_sha256": {
+    "src/evaluation/v2_reader_preflight.py": "b45dd882ef136d8098e108912b8e718a412a8b7eb6ea145c6a02594b0d645b0d",
+    "src/evaluation/v2_gradient_preflight.py": "fcc9900581b9ce4554a013c83f38c28b99391b7dbf338d550a111a7be32e4a65",
+    "src/evaluation/v2_reader_review.py": "abf6011bd55e3bfbf4408123c8f4c2d3f4b1526060e7fa6ce415cd6f7fc25536",
+    "src/evaluation/v2_reader_delta.py": "7461f16944efdd975168e0f11d18bb74721b952927e03b5fe6ba36c50ebc85bc",
+    "src/evaluation/v2_reader_report.py": "093f836e5f2b86d7f5039d8fa7c0c8f4ec8abb8182127e47b25de40ab553ed36",
+    "src/models/alignment_answer_loss.py": "e9b30dfdc6a2f0868cfed4d917fecb6f1b7acd4ad0bbd0fb949d63e3a6e6bb84",
+    "configs/alignment_v2_player_x_1_7b.json": "2a2589cdea2f51b9e49a8319292062fd21b30eeb6686a572c5e5db88a1322880",
+    "configs/language_model_v2_qwen3_1_7b.json": "15fe7c89790a2d46c395434ba1a28c0b51a5cbe77366e9a9c7b4c4dc90f01520",
+    "tests/test_alignment_answer_loss.py": "33b667335685c75cf3d803ffd7eb07d230f8f3b08474564c27a08635ff2416ca"
+  },
+  "sessions": {
+    "initial_reader": 25527,
+    "gradient_preflight": 79478,
+    "reader_review": 7431,
+    "paired_delta": 48483
+  },
+  "all_sessions_exited0": true,
+  "optimizer_steps": 0,
+  "user_decision": "Review the reader first (recommended)",
+  "notebook_export": {
+    "path": "/private/tmp/movement-pretraining-v2-reader-review-2026-10-28.html",
+    "sha256": "3e9b1b08ee3bc4b6c0232c00cac82696e105bbe92057ed6fe31ec6ec9e93eb04"
+  },
+  "static_check_passed": true
+}

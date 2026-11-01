@@ -1,0 +1,379 @@
+{
+  "status": "bounded_classification_investigation_complete",
+  "testing_evaluated": false,
+  "source_review": "Official SensorLLM task stage trains projector plus head; NETS fine-tunes its movement backbone. Original frozen V1 test is more restricted.",
+  "original_validation_balanced_accuracy": 0.6402116402116402,
+  "training_cv_selected_validation": {
+    "qwen_v1": 0.6032501889644747,
+    "qwen_v1_pca32": 0.599546485260771,
+    "movement_nets_pool": 0.7033257747543462,
+    "geometry": 0.8118669690098261,
+    "projected_v1_team_sum": 0.7136054421768707,
+    "qwen_plus_geometry": 0.7404383975812547
+  },
+  "readout_validation": {
+    "last_final": 0.6402116402116402,
+    "last_layer7": 0.5622826908541194,
+    "last_layer14": 0.5724867724867725,
+    "last_layer21": 0.6021919879062736,
+    "final_mean_player_tokens": 0.57437641723356,
+    "final_team_sums": 0.5252456538170824,
+    "final_last_player": 0.5474678760393046,
+    "final_mean_all_tokens": 0.5474678760393046,
+    "last_reversed_named_order": 0.6374905517762661,
+    "last_with_ball": 0.6365079365079365
+  },
+  "order_effect": {
+    "predictions_changed": 46,
+    "samples": 184,
+    "saved_classifier_on_reversed_order": {
+      "samples": 184,
+      "accuracy": 0.6956521739130435,
+      "balanced_accuracy": 0.5585789871504158,
+      "macro_f1": 0.5606344874637558,
+      "recall": [
+        0.8518518518518519,
+        0.2653061224489796
+      ],
+      "precision": [
+        0.7615894039735099,
+        0.3939393939393939
+      ],
+      "f1": [
+        0.8041958041958042,
+        0.3170731707317073
+      ],
+      "confusion_matrix": [
+        [
+          115,
+          20
+        ],
+        [
+          36,
+          13
+        ]
+      ]
+    },
+    "original": {
+      "samples": 184,
+      "accuracy": 0.7391304347826086,
+      "balanced_accuracy": 0.6402116402116402,
+      "macro_f1": 0.6470023980815347,
+      "recall": [
+        0.8518518518518519,
+        0.42857142857142855
+      ],
+      "precision": [
+        0.8041958041958042,
+        0.5121951219512195
+      ],
+      "f1": [
+        0.8273381294964028,
+        0.4666666666666667
+      ],
+      "confusion_matrix": [
+        [
+          115,
+          20
+        ],
+        [
+          28,
+          21
+        ]
+      ]
+    }
+  },
+  "scale_control": {
+    "factor": 0.08909602350235873,
+    "Validation": {
+      "samples": 184,
+      "accuracy": 0.6521739130434783,
+      "balanced_accuracy": 0.5289493575207861,
+      "macro_f1": 0.5293365307753797,
+      "recall": [
+        0.7925925925925926,
+        0.2653061224489796
+      ],
+      "precision": [
+        0.7482517482517482,
+        0.3170731707317073
+      ],
+      "f1": [
+        0.7697841726618705,
+        0.28888888888888886
+      ],
+      "confusion_matrix": [
+        [
+          107,
+          28
+        ],
+        [
+          36,
+          13
+        ]
+      ]
+    }
+  },
+  "task_adaptation": {
+    "Training": {
+      "task_adapted": {
+        "samples": 565,
+        "accuracy": 0.9734513274336283,
+        "balanced_accuracy": 0.9768599033816425,
+        "macro_f1": 0.9604432226054731,
+        "recall": [
+          0.9711111111111111,
+          0.9826086956521739
+        ],
+        "precision": [
+          0.9954441913439636,
+          0.8968253968253969
+        ],
+        "f1": [
+          0.983127109111361,
+          0.9377593360995851
+        ],
+        "confusion_matrix": [
+          [
+            437,
+            13
+          ],
+          [
+            2,
+            113
+          ]
+        ]
+      },
+      "matched_frozen_control": {
+        "samples": 565,
+        "accuracy": 0.8194690265486726,
+        "balanced_accuracy": 0.8607729468599034,
+        "macro_f1": 0.7759540322831462,
+        "recall": [
+          0.7911111111111111,
+          0.9304347826086956
+        ],
+        "precision": [
+          0.978021978021978,
+          0.5323383084577115
+        ],
+        "f1": [
+          0.8746928746928747,
+          0.6772151898734177
+        ],
+        "confusion_matrix": [
+          [
+            356,
+            94
+          ],
+          [
+            8,
+            107
+          ]
+        ]
+      }
+    },
+    "Validation": {
+      "task_adapted": {
+        "samples": 184,
+        "accuracy": 0.7663043478260869,
+        "balanced_accuracy": 0.6847316704459562,
+        "macro_f1": 0.6906353861192571,
+        "recall": [
+          0.8592592592592593,
+          0.5102040816326531
+        ],
+        "precision": [
+          0.8285714285714286,
+          0.5681818181818182
+        ],
+        "f1": [
+          0.8436363636363636,
+          0.5376344086021505
+        ],
+        "confusion_matrix": [
+          [
+            116,
+            19
+          ],
+          [
+            24,
+            25
+          ]
+        ]
+      },
+      "matched_frozen_control": {
+        "samples": 184,
+        "accuracy": 0.6847826086956522,
+        "balanced_accuracy": 0.6486772486772487,
+        "macro_f1": 0.6314408067412626,
+        "recall": [
+          0.725925925925926,
+          0.5714285714285714
+        ],
+        "precision": [
+          0.8235294117647058,
+          0.4307692307692308
+        ],
+        "f1": [
+          0.7716535433070866,
+          0.49122807017543857
+        ],
+        "confusion_matrix": [
+          [
+            98,
+            37
+          ],
+          [
+            21,
+            28
+          ]
+        ]
+      }
+    }
+  },
+  "task_updates_per_branch": 568,
+  "task_adaptation_by_validation_game": {
+    "task_adapted": {
+      "179612": {
+        "samples": 85,
+        "accuracy": 0.7411764705882353,
+        "balanced_accuracy": 0.7212643678160919,
+        "macro_f1": 0.7121305418719213,
+        "recall": [
+          0.7758620689655172,
+          0.6666666666666666
+        ],
+        "precision": [
+          0.8333333333333334,
+          0.5806451612903226
+        ],
+        "f1": [
+          0.8035714285714286,
+          0.6206896551724138
+        ],
+        "confusion_matrix": [
+          [
+            45,
+            13
+          ],
+          [
+            9,
+            18
+          ]
+        ]
+      },
+      "184439": {
+        "samples": 99,
+        "accuracy": 0.7878787878787878,
+        "balanced_accuracy": 0.6201298701298701,
+        "macro_f1": 0.6355828220858896,
+        "recall": [
+          0.922077922077922,
+          0.3181818181818182
+        ],
+        "precision": [
+          0.8255813953488372,
+          0.5384615384615384
+        ],
+        "f1": [
+          0.8711656441717791,
+          0.4
+        ],
+        "confusion_matrix": [
+          [
+            71,
+            6
+          ],
+          [
+            15,
+            7
+          ]
+        ]
+      }
+    },
+    "matched_frozen_control": {
+      "179612": {
+        "samples": 85,
+        "accuracy": 0.6588235294117647,
+        "balanced_accuracy": 0.6609195402298851,
+        "macro_f1": 0.6388278388278388,
+        "recall": [
+          0.6551724137931034,
+          0.6666666666666666
+        ],
+        "precision": [
+          0.8085106382978723,
+          0.47368421052631576
+        ],
+        "f1": [
+          0.7238095238095238,
+          0.5538461538461539
+        ],
+        "confusion_matrix": [
+          [
+            38,
+            20
+          ],
+          [
+            9,
+            18
+          ]
+        ]
+      },
+      "184439": {
+        "samples": 99,
+        "accuracy": 0.7070707070707071,
+        "balanced_accuracy": 0.6168831168831169,
+        "macro_f1": 0.6067661964114505,
+        "recall": [
+          0.7792207792207793,
+          0.45454545454545453
+        ],
+        "precision": [
+          0.8333333333333334,
+          0.37037037037037035
+        ],
+        "f1": [
+          0.8053691275167785,
+          0.40816326530612246
+        ],
+        "confusion_matrix": [
+          [
+            60,
+            17
+          ],
+          [
+            12,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  "verification": {
+    "exact_original_feature_recomputation": true,
+    "task_branch_metric_reconstructions": 4,
+    "training_cv_mean_checks": 24,
+    "original_encoder_connector_classifier_artifacts_preserved": true,
+    "new_inference_or_fitting_in_this_assembly": false
+  },
+  "report_sha256": {
+    "saved_feature_diagnostics.json": "41b123eeafa698f843e8036f2b05a3b6c0e379c41eeced9bec400b1764d8881b",
+    "readout_diagnostics.json": "17965576f2c3b6e65e966267a8c9fec98f294f6227f17ef651ac8e13d72711e6",
+    "task_adaptation.json": "7963428a60c352e7ce9dbb84ca1fc01b9ee62c53bf13f69ac6a5000d2bb1a771",
+    "scale_control.json": "9f00de4d965542c7158595fcd769624e4f9520d086b5e42ded59704a1aab45db",
+    "references.json": "ce2a458cbdb702e178a59e01f0c1c0394c98b46aab1ae6889afdd3a539cdb0e7",
+    "task_by_game.json": "11abc83409654dc43d5c2f70c5f8a4bf134f51ff07047a21138cf1bbf985da12"
+  },
+  "source_sha256": {
+    "src/evaluation/activity_diagnostics.py": "6bf06a196ad674c6e0cc22abacd08a40072285d3b0fb76bed83e5bcd9a7b1377",
+    "src/evaluation/activity_readouts.py": "bf18f719f253d8ac4670595407baedbbbf842e1927d8d15bd94e91efba20a0ff",
+    "src/evaluation/activity_scale.py": "30a541a33924b7f21db984184e2407439a86fcbfc3eb1c38fc1902b0e5031e86",
+    "src/training/activity_adaptation.py": "9397028e843ea9386508396fb35f206120d3066ac037921b39548e4d79490242",
+    "configs/activity_investigation.json": "65bed775a7486333fc938a64edcc18cb149279e21b7adc19a38e05001fa296d2",
+    "configs/activity_task_diagnostic.json": "128f8358278553f9d71aa211a4e0e8e8bfb73f22ad953026480641bf49e54b3d"
+  },
+  "assembler_sha256": "664c349afb6e3541911104522a9c0bdba67a093bdce7a36c9a053107f22c7fe0",
+  "scope": "Training565/Validation184, same previously used games, one task-adaptation seed and fixed8epochs, no independent confirmation, direct activity generation, replacement V1 or V2 alignment claim."
+}

@@ -1,0 +1,746 @@
+[
+  {
+    "stage": "screen",
+    "module": "G3",
+    "family": "offense_motion_spread",
+    "count": 9,
+    "patterns": {
+      "negative|decreases|positive|decreases|positive|decreases": 1,
+      "negative|decreases|unchanged|unchanged|positive|increases": 1,
+      "positive|decreases|positive|unchanged|unchanged|unchanged": 1,
+      "unchanged|decreases|negative|increases|negative|increases": 1,
+      "positive|increases|positive|unchanged|positive|unchanged": 1,
+      "unchanged|decreases|positive|increases|positive|increases": 1,
+      "unchanged|decreases|negative|decreases|negative|unchanged": 1,
+      "negative|unchanged|positive|decreases|positive|decreases": 1,
+      "positive|increases|positive|unchanged|positive|decreases": 1
+    },
+    "games": {
+      "114086": 4,
+      "114243": 1,
+      "114234": 1,
+      "114099": 2,
+      "114169": 1
+    }
+  },
+  {
+    "stage": "screen",
+    "module": "G3",
+    "family": "defense_motion_spread",
+    "count": 9,
+    "patterns": {
+      "unchanged|increases|unchanged|increases|positive|unchanged": 1,
+      "positive|unchanged|positive|unchanged|unchanged|decreases": 1,
+      "negative|unchanged|negative|increases|negative|increases": 1,
+      "unchanged|increases|unchanged|unchanged|unchanged|unchanged": 1,
+      "negative|increases|negative|increases|unchanged|increases": 1,
+      "unchanged|unchanged|unchanged|decreases|unchanged|unchanged": 1,
+      "positive|increases|unchanged|decreases|negative|decreases": 1,
+      "negative|unchanged|unchanged|increases|positive|increases": 1,
+      "unchanged|unchanged|unchanged|increases|unchanged|increases": 1
+    },
+    "games": {
+      "114169": 2,
+      "114086": 2,
+      "114243": 2,
+      "114234": 2,
+      "178442": 1
+    }
+  },
+  {
+    "stage": "screen",
+    "module": "G3",
+    "family": "ball_motion",
+    "count": 9,
+    "patterns": {
+      "negative|negative|unchanged|negative|positive|positive": 1,
+      "negative|negative|negative|negative|positive|positive": 1,
+      "unchanged|negative|positive|unchanged|positive|positive": 1,
+      "positive|negative|unchanged|unchanged|unchanged|unchanged": 1,
+      "positive|negative|negative|negative|negative|positive": 1,
+      "negative|positive|negative|positive|positive|negative": 1,
+      "negative|positive|negative|negative|positive|negative": 1,
+      "unchanged|negative|unchanged|negative|negative|negative": 1,
+      "negative|negative|positive|negative|positive|negative": 1
+    },
+    "games": {
+      "114243": 2,
+      "114099": 1,
+      "114169": 2,
+      "114234": 2,
+      "178442": 1,
+      "114086": 1
+    }
+  },
+  {
+    "stage": "screen",
+    "module": "G3",
+    "family": "ball_offense_sequence",
+    "count": 9,
+    "patterns": {
+      "decreases|increases|increases": 1,
+      "decreases|unchanged|decreases": 1,
+      "increases|increases|decreases": 2,
+      "increases|decreases|decreases": 1,
+      "unchanged|decreases|unchanged": 2,
+      "decreases|unchanged|unchanged": 1,
+      "unchanged|decreases|decreases": 1
+    },
+    "games": {
+      "114234": 1,
+      "114243": 1,
+      "114086": 3,
+      "178442": 2,
+      "114169": 1,
+      "114099": 1
+    }
+  },
+  {
+    "stage": "screen",
+    "module": "G3",
+    "family": "ball_defense_sequence",
+    "count": 9,
+    "patterns": {
+      "decreases|decreases|increases": 3,
+      "unchanged|unchanged|decreases": 1,
+      "increases|unchanged|increases": 1,
+      "increases|unchanged|decreases": 1,
+      "increases|increases|decreases": 1,
+      "decreases|unchanged|decreases": 1,
+      "increases|decreases|decreases": 1
+    },
+    "games": {
+      "114086": 4,
+      "178442": 2,
+      "114169": 1,
+      "114099": 2
+    }
+  },
+  {
+    "stage": "screen",
+    "module": "G3",
+    "family": "team_distance_sequence",
+    "count": 9,
+    "patterns": {
+      "unchanged|decreases|unchanged": 1,
+      "decreases|unchanged|increases": 2,
+      "increases|unchanged|unchanged": 2,
+      "increases|increases|decreases": 1,
+      "unchanged|increases|increases": 1,
+      "increases|increases|unchanged": 1,
+      "decreases|decreases|unchanged": 1
+    },
+    "games": {
+      "114169": 2,
+      "114099": 3,
+      "114234": 1,
+      "114243": 2,
+      "178442": 1
+    }
+  },
+  {
+    "stage": "screen",
+    "module": "G2",
+    "family": "offense_spread",
+    "count": 9,
+    "patterns": {
+      "decreases": 3,
+      "increases": 3,
+      "unchanged": 3
+    },
+    "games": {
+      "114169": 1,
+      "114099": 1,
+      "114234": 2,
+      "178442": 2,
+      "114243": 2,
+      "114086": 1
+    }
+  },
+  {
+    "stage": "screen",
+    "module": "G2",
+    "family": "defense_spread",
+    "count": 9,
+    "patterns": {
+      "decreases": 3,
+      "increases": 3,
+      "unchanged": 3
+    },
+    "games": {
+      "114243": 3,
+      "178442": 2,
+      "114086": 1,
+      "114099": 2,
+      "114234": 1
+    }
+  },
+  {
+    "stage": "screen",
+    "module": "G2",
+    "family": "ball_offense_distance",
+    "count": 9,
+    "patterns": {
+      "decreases": 3,
+      "increases": 3,
+      "unchanged": 3
+    },
+    "games": {
+      "114086": 2,
+      "114169": 3,
+      "178442": 2,
+      "114099": 1,
+      "114234": 1
+    }
+  },
+  {
+    "stage": "screen",
+    "module": "G2",
+    "family": "ball_defense_distance",
+    "count": 9,
+    "patterns": {
+      "decreases": 3,
+      "increases": 3,
+      "unchanged": 3
+    },
+    "games": {
+      "114086": 3,
+      "178442": 2,
+      "114099": 2,
+      "114169": 1,
+      "114234": 1
+    }
+  },
+  {
+    "stage": "screen",
+    "module": "G2",
+    "family": "team_distance",
+    "count": 9,
+    "patterns": {
+      "decreases": 3,
+      "increases": 3,
+      "unchanged": 3
+    },
+    "games": {
+      "114086": 3,
+      "114243": 3,
+      "178442": 1,
+      "114234": 2
+    }
+  },
+  {
+    "stage": "screen",
+    "module": "G2",
+    "family": "ball_speed",
+    "count": 9,
+    "patterns": {
+      "faster": 3,
+      "similar": 3,
+      "slower": 3
+    },
+    "games": {
+      "114099": 2,
+      "114086": 2,
+      "178442": 2,
+      "114243": 1,
+      "114234": 1,
+      "114169": 1
+    }
+  },
+  {
+    "stage": "screen",
+    "module": "G1",
+    "family": "offense_x",
+    "count": 9,
+    "patterns": {
+      "negative": 3,
+      "positive": 3,
+      "unchanged": 3
+    },
+    "games": {
+      "114243": 2,
+      "178442": 1,
+      "114099": 2,
+      "114086": 2,
+      "114234": 1,
+      "114169": 1
+    }
+  },
+  {
+    "stage": "screen",
+    "module": "G1",
+    "family": "offense_y",
+    "count": 9,
+    "patterns": {
+      "negative": 3,
+      "positive": 3,
+      "unchanged": 3
+    },
+    "games": {
+      "114243": 2,
+      "114099": 2,
+      "178442": 2,
+      "114086": 1,
+      "114169": 1,
+      "114234": 1
+    }
+  },
+  {
+    "stage": "screen",
+    "module": "G1",
+    "family": "defense_x",
+    "count": 9,
+    "patterns": {
+      "negative": 3,
+      "positive": 3,
+      "unchanged": 3
+    },
+    "games": {
+      "114169": 1,
+      "114086": 3,
+      "178442": 1,
+      "114099": 1,
+      "114234": 2,
+      "114243": 1
+    }
+  },
+  {
+    "stage": "screen",
+    "module": "G1",
+    "family": "defense_y",
+    "count": 9,
+    "patterns": {
+      "negative": 3,
+      "positive": 3,
+      "unchanged": 3
+    },
+    "games": {
+      "114099": 2,
+      "178442": 2,
+      "114169": 3,
+      "114234": 1,
+      "114243": 1
+    }
+  },
+  {
+    "stage": "screen",
+    "module": "G1",
+    "family": "ball_x",
+    "count": 9,
+    "patterns": {
+      "negative": 3,
+      "positive": 3,
+      "unchanged": 3
+    },
+    "games": {
+      "114169": 3,
+      "114099": 2,
+      "178442": 2,
+      "114234": 1,
+      "114243": 1
+    }
+  },
+  {
+    "stage": "screen",
+    "module": "G1",
+    "family": "ball_y",
+    "count": 9,
+    "patterns": {
+      "negative": 3,
+      "positive": 3,
+      "unchanged": 3
+    },
+    "games": {
+      "114099": 2,
+      "114243": 1,
+      "114169": 3,
+      "178442": 2,
+      "114086": 1
+    }
+  },
+  {
+    "stage": "confirmation",
+    "module": "G3",
+    "family": "offense_motion_spread",
+    "count": 12,
+    "patterns": {
+      "unchanged|decreases|positive|decreases|positive|decreases": 1,
+      "negative|unchanged|negative|unchanged|negative|decreases": 1,
+      "negative|increases|negative|unchanged|negative|decreases": 1,
+      "unchanged|decreases|unchanged|decreases|positive|decreases": 1,
+      "unchanged|unchanged|negative|unchanged|negative|increases": 1,
+      "negative|decreases|negative|decreases|negative|increases": 1,
+      "unchanged|decreases|unchanged|unchanged|negative|increases": 1,
+      "negative|unchanged|positive|increases|positive|increases": 1,
+      "negative|increases|unchanged|unchanged|unchanged|unchanged": 1,
+      "positive|increases|positive|increases|positive|unchanged": 1,
+      "negative|increases|positive|increases|positive|increases": 1,
+      "negative|unchanged|negative|decreases|negative|decreases": 1
+    },
+    "games": {
+      "114243": 3,
+      "114234": 4,
+      "114086": 2,
+      "114169": 2,
+      "114099": 1
+    }
+  },
+  {
+    "stage": "confirmation",
+    "module": "G3",
+    "family": "defense_motion_spread",
+    "count": 12,
+    "patterns": {
+      "positive|decreases|positive|increases|positive|increases": 1,
+      "unchanged|decreases|negative|unchanged|negative|unchanged": 1,
+      "positive|increases|positive|increases|unchanged|decreases": 1,
+      "negative|increases|negative|unchanged|unchanged|unchanged": 1,
+      "unchanged|unchanged|unchanged|decreases|unchanged|decreases": 1,
+      "positive|unchanged|positive|increases|positive|increases": 1,
+      "positive|decreases|positive|unchanged|positive|decreases": 1,
+      "positive|decreases|unchanged|increases|negative|increases": 1,
+      "positive|increases|positive|decreases|unchanged|decreases": 1,
+      "unchanged|increases|unchanged|unchanged|negative|decreases": 1,
+      "negative|decreases|negative|increases|negative|increases": 1,
+      "positive|decreases|positive|unchanged|unchanged|unchanged": 1
+    },
+    "games": {
+      "178442": 3,
+      "114234": 1,
+      "114243": 3,
+      "114099": 2,
+      "114086": 2,
+      "114169": 1
+    }
+  },
+  {
+    "stage": "confirmation",
+    "module": "G3",
+    "family": "ball_motion",
+    "count": 12,
+    "patterns": {
+      "positive|negative|negative|unchanged|negative|unchanged": 1,
+      "negative|unchanged|negative|negative|positive|negative": 1,
+      "unchanged|unchanged|positive|unchanged|positive|unchanged": 1,
+      "positive|negative|positive|negative|positive|unchanged": 1,
+      "positive|unchanged|unchanged|negative|negative|negative": 1,
+      "unchanged|negative|negative|unchanged|negative|unchanged": 1,
+      "positive|negative|positive|unchanged|positive|negative": 1,
+      "unchanged|negative|negative|positive|negative|positive": 1,
+      "negative|negative|positive|negative|positive|negative": 1,
+      "positive|negative|positive|positive|positive|positive": 1,
+      "negative|negative|negative|positive|negative|negative": 1,
+      "negative|unchanged|negative|positive|negative|positive": 1
+    },
+    "games": {
+      "178442": 4,
+      "114243": 1,
+      "114169": 2,
+      "114234": 2,
+      "114086": 1,
+      "114099": 2
+    }
+  },
+  {
+    "stage": "confirmation",
+    "module": "G3",
+    "family": "ball_offense_sequence",
+    "count": 12,
+    "patterns": {
+      "increases|unchanged|unchanged": 2,
+      "increases|decreases|increases": 1,
+      "unchanged|decreases|increases": 1,
+      "unchanged|increases|decreases": 1,
+      "decreases|decreases|increases": 1,
+      "increases|decreases|decreases": 1,
+      "decreases|increases|unchanged": 1,
+      "increases|increases|unchanged": 2,
+      "unchanged|unchanged|increases": 1,
+      "unchanged|decreases|decreases": 1
+    },
+    "games": {
+      "114243": 5,
+      "114086": 3,
+      "114169": 1,
+      "114234": 1,
+      "178442": 1,
+      "114099": 1
+    }
+  },
+  {
+    "stage": "confirmation",
+    "module": "G3",
+    "family": "ball_defense_sequence",
+    "count": 12,
+    "patterns": {
+      "decreases|increases|unchanged": 2,
+      "decreases|unchanged|decreases": 1,
+      "unchanged|increases|increases": 2,
+      "unchanged|unchanged|decreases": 1,
+      "increases|increases|unchanged": 1,
+      "increases|decreases|decreases": 1,
+      "unchanged|decreases|decreases": 2,
+      "decreases|increases|increases": 1,
+      "increases|increases|decreases": 1
+    },
+    "games": {
+      "114086": 3,
+      "114169": 4,
+      "114243": 2,
+      "114099": 1,
+      "178442": 1,
+      "114234": 1
+    }
+  },
+  {
+    "stage": "confirmation",
+    "module": "G3",
+    "family": "team_distance_sequence",
+    "count": 12,
+    "patterns": {
+      "unchanged|unchanged|increases": 1,
+      "increases|decreases|decreases": 1,
+      "unchanged|increases|increases": 1,
+      "decreases|decreases|increases": 2,
+      "decreases|increases|increases": 2,
+      "increases|unchanged|unchanged": 1,
+      "increases|increases|unchanged": 1,
+      "increases|unchanged|decreases": 2,
+      "unchanged|decreases|decreases": 1
+    },
+    "games": {
+      "114169": 3,
+      "114086": 3,
+      "114099": 3,
+      "178442": 1,
+      "114243": 1,
+      "114234": 1
+    }
+  },
+  {
+    "stage": "confirmation",
+    "module": "G2",
+    "family": "offense_spread",
+    "count": 12,
+    "patterns": {
+      "decreases": 4,
+      "increases": 4,
+      "unchanged": 4
+    },
+    "games": {
+      "114243": 3,
+      "114099": 2,
+      "114169": 3,
+      "114234": 2,
+      "178442": 1,
+      "114086": 1
+    }
+  },
+  {
+    "stage": "confirmation",
+    "module": "G2",
+    "family": "defense_spread",
+    "count": 12,
+    "patterns": {
+      "decreases": 4,
+      "increases": 4,
+      "unchanged": 4
+    },
+    "games": {
+      "114169": 2,
+      "178442": 2,
+      "114243": 2,
+      "114086": 3,
+      "114234": 2,
+      "114099": 1
+    }
+  },
+  {
+    "stage": "confirmation",
+    "module": "G2",
+    "family": "ball_offense_distance",
+    "count": 12,
+    "patterns": {
+      "decreases": 4,
+      "increases": 4,
+      "unchanged": 4
+    },
+    "games": {
+      "114243": 2,
+      "114099": 2,
+      "114086": 3,
+      "178442": 2,
+      "114234": 2,
+      "114169": 1
+    }
+  },
+  {
+    "stage": "confirmation",
+    "module": "G2",
+    "family": "ball_defense_distance",
+    "count": 12,
+    "patterns": {
+      "decreases": 4,
+      "increases": 4,
+      "unchanged": 4
+    },
+    "games": {
+      "114099": 2,
+      "114234": 3,
+      "178442": 1,
+      "114086": 3,
+      "114169": 2,
+      "114243": 1
+    }
+  },
+  {
+    "stage": "confirmation",
+    "module": "G2",
+    "family": "team_distance",
+    "count": 12,
+    "patterns": {
+      "decreases": 4,
+      "increases": 4,
+      "unchanged": 4
+    },
+    "games": {
+      "114099": 3,
+      "114234": 1,
+      "178442": 2,
+      "114086": 2,
+      "114243": 2,
+      "114169": 2
+    }
+  },
+  {
+    "stage": "confirmation",
+    "module": "G2",
+    "family": "ball_speed",
+    "count": 12,
+    "patterns": {
+      "faster": 4,
+      "similar": 4,
+      "slower": 4
+    },
+    "games": {
+      "114234": 2,
+      "114086": 3,
+      "114243": 3,
+      "114169": 3,
+      "178442": 1
+    }
+  },
+  {
+    "stage": "confirmation",
+    "module": "G1",
+    "family": "offense_x",
+    "count": 12,
+    "patterns": {
+      "negative": 4,
+      "positive": 4,
+      "unchanged": 4
+    },
+    "games": {
+      "178442": 2,
+      "114234": 3,
+      "114099": 1,
+      "114169": 3,
+      "114243": 2,
+      "114086": 1
+    }
+  },
+  {
+    "stage": "confirmation",
+    "module": "G1",
+    "family": "offense_y",
+    "count": 12,
+    "patterns": {
+      "negative": 4,
+      "positive": 4,
+      "unchanged": 4
+    },
+    "games": {
+      "114234": 2,
+      "114169": 2,
+      "114243": 2,
+      "114086": 2,
+      "114099": 2,
+      "178442": 2
+    }
+  },
+  {
+    "stage": "confirmation",
+    "module": "G1",
+    "family": "defense_x",
+    "count": 12,
+    "patterns": {
+      "negative": 4,
+      "positive": 4,
+      "unchanged": 4
+    },
+    "games": {
+      "114086": 2,
+      "114169": 2,
+      "178442": 3,
+      "114234": 2,
+      "114099": 1,
+      "114243": 2
+    }
+  },
+  {
+    "stage": "confirmation",
+    "module": "G1",
+    "family": "defense_y",
+    "count": 12,
+    "patterns": {
+      "negative": 4,
+      "positive": 4,
+      "unchanged": 4
+    },
+    "games": {
+      "114234": 2,
+      "114169": 3,
+      "114243": 2,
+      "114086": 2,
+      "114099": 2,
+      "178442": 1
+    }
+  },
+  {
+    "stage": "confirmation",
+    "module": "G1",
+    "family": "ball_x",
+    "count": 12,
+    "patterns": {
+      "negative": 4,
+      "positive": 4,
+      "unchanged": 4
+    },
+    "games": {
+      "178442": 3,
+      "114169": 2,
+      "114086": 1,
+      "114099": 2,
+      "114243": 2,
+      "114234": 2
+    }
+  },
+  {
+    "stage": "confirmation",
+    "module": "G1",
+    "family": "ball_y",
+    "count": 12,
+    "patterns": {
+      "negative": 4,
+      "positive": 4,
+      "unchanged": 4
+    },
+    "games": {
+      "114099": 2,
+      "178442": 3,
+      "114234": 3,
+      "114086": 3,
+      "114243": 1
+    }
+  }
+]

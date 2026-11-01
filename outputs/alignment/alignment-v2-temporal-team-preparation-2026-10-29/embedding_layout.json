@@ -1,0 +1,107 @@
+{
+  "status": "INPUT_SPECIFICATION_NO_LLM_FORWARD",
+  "cache": "outputs/checkpoints/alignment/alignment-v2-temporal-team-preparation-2026-10-29/features.pt",
+  "cache_row_key": "scene_id",
+  "token_width_before_projector": 96,
+  "projector_architecture": [
+    96,
+    512,
+    2048
+  ],
+  "continuous_tokens": 9,
+  "system_rules": "Coordinates are in feet. The attacking basket is in the negative x direction. A team centre is the mean position of its five players. Team spread is RMS distance to that centre. Net x/y changes greater than 0.5 feet are positive, below -0.5 negative; otherwise unchanged. Distance changes use the same 0.5-foot threshold; spread changes use 0.25 feet. Compare mean Ball speeds with a 0.5 feet/second threshold. Earlier, middle and later are overlapping windows, not independent periods. Answer the question from the provided observations. For basic questions use the requested category; for descriptions give Earlier, Middle and Later clauses in order. Do not infer possession or activities.",
+  "per_record_coordinate_statistics_in_embedding_prompt": false,
+  "slots": [
+    {
+      "index": 0,
+      "window": "Earlier",
+      "group": "Offense",
+      "ordinary_text_marker": "Earlier window, Offense:",
+      "cache_index": [
+        0,
+        0
+      ]
+    },
+    {
+      "index": 1,
+      "window": "Earlier",
+      "group": "Defense",
+      "ordinary_text_marker": "Earlier window, Defense:",
+      "cache_index": [
+        0,
+        1
+      ]
+    },
+    {
+      "index": 2,
+      "window": "Earlier",
+      "group": "Ball",
+      "ordinary_text_marker": "Earlier window, Ball:",
+      "cache_index": [
+        0,
+        2
+      ]
+    },
+    {
+      "index": 3,
+      "window": "Middle",
+      "group": "Offense",
+      "ordinary_text_marker": "Middle window, Offense:",
+      "cache_index": [
+        1,
+        0
+      ]
+    },
+    {
+      "index": 4,
+      "window": "Middle",
+      "group": "Defense",
+      "ordinary_text_marker": "Middle window, Defense:",
+      "cache_index": [
+        1,
+        1
+      ]
+    },
+    {
+      "index": 5,
+      "window": "Middle",
+      "group": "Ball",
+      "ordinary_text_marker": "Middle window, Ball:",
+      "cache_index": [
+        1,
+        2
+      ]
+    },
+    {
+      "index": 6,
+      "window": "Later",
+      "group": "Offense",
+      "ordinary_text_marker": "Later window, Offense:",
+      "cache_index": [
+        2,
+        0
+      ]
+    },
+    {
+      "index": 7,
+      "window": "Later",
+      "group": "Defense",
+      "ordinary_text_marker": "Later window, Defense:",
+      "cache_index": [
+        2,
+        1
+      ]
+    },
+    {
+      "index": 8,
+      "window": "Later",
+      "group": "Ball",
+      "ordinary_text_marker": "Later window, Ball:",
+      "cache_index": [
+        2,
+        2
+      ]
+    }
+  ],
+  "note": "Markers are ordinary tokenizer text. Insert projected continuous vectors at slots; do not print vector coordinates."
+}

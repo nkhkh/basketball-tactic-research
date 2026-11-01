@@ -1,0 +1,56 @@
+{
+  "status": "PREPARED_NOT_TRAINED",
+  "created_at_utc": "2026-10-29T15:39:32.215085+00:00",
+  "source_candidates": {
+    "Training": 5923,
+    "Validation": 1831
+  },
+  "selected_unique_scenes": 2358,
+  "qa_counts": {
+    "Training": {
+      "G1": 600,
+      "G2": 600,
+      "G3": 600
+    },
+    "Validation": {
+      "G1": 150,
+      "G2": 150,
+      "G3": 150
+    }
+  },
+  "reader_screen_cases": 36,
+  "reader_confirmation_cases": 72,
+  "reader_and_qa_scene_ids_disjoint": true,
+  "raw_intervals_disjoint_within_game": true,
+  "group_shape": [
+    2358,
+    3,
+    3,
+    96
+  ],
+  "within_team_permutation_max_delta": 1.9073486328125e-06,
+  "mean_vector_norms": {
+    "offense_sum": 43.311767578125,
+    "defense_sum": 51.18532180786133,
+    "ball": 11.295069694519043,
+    "individual_player": 11.284111022949219
+  },
+  "fixed_scaling_applied": false,
+  "feature_cache": "outputs/checkpoints/alignment/alignment-v2-temporal-team-preparation-2026-10-29/features.pt",
+  "feature_cache_sha256": "774d8482720721f5f2f5ab7f3ebee08b8a01f7ea0406f8a8aba1b96c1b657763",
+  "encoder_unchanged": true,
+  "optimizer_steps": 0,
+  "llm_loaded": false,
+  "testing_opened": false,
+  "activity_labels_used_for_selection_or_answers": false,
+  "wording_finalized": false,
+  "training_schedule_locked": false,
+  "caveats": [
+    "Overlapping-window trends are not independent phases.",
+    "Targets describe centroid distances, not individual proximity or possession.",
+    "Detected and extrapolated coordinates are both accepted.",
+    "Rich examples deliberately require varying trends; not natural pattern prevalence.",
+    "Existing encoder pretraining used these source games; these are development QA.",
+    "Sum vectors have greater magnitude; no normalization choice made yet."
+  ]
+}

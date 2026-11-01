@@ -1,0 +1,38 @@
+{
+  "saved_feature_prediction_metric_checks": 21,
+  "source_and_artifact_hashes_match": true,
+  "group_splits_and_one_event_per_possession_checked": true,
+  "all_7_linear_heads_converged": true,
+  "shuffled_control_Training_against_shuffled_fit_labels": {
+    "samples": 565,
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "recall": [
+      1.0,
+      1.0
+    ],
+    "precision": [
+      1.0,
+      1.0
+    ],
+    "f1": [
+      1.0,
+      1.0
+    ],
+    "confusion_matrix": [
+      [
+        450,
+        0
+      ],
+      [
+        0,
+        115
+      ]
+    ]
+  },
+  "primary_Training_balanced_accuracy": 1.0,
+  "primary_Validation_balanced_accuracy": 0.6402116402116402,
+  "primary_Testing_balanced_accuracy": 0.6061711079943899,
+  "no_new_fit_or_LLM_inference_for_this_verification": true
+}

@@ -1,0 +1,105 @@
+{
+  "status": "passed",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "dtype": "float32",
+  "attention": "eager",
+  "projector_shape": [
+    96,
+    512,
+    2048
+  ],
+  "projector_parameters": 1100288,
+  "seed": 42,
+  "fresh_initialization": true,
+  "learned_v1_weights_loaded": false,
+  "optimizer_steps": 0,
+  "checks": [
+    {
+      "family": "x_direction",
+      "sample_id": "114086:52453:h10",
+      "objects": [
+        "A1"
+      ],
+      "answer_tokens": 3,
+      "loss": 0.009870367124676704,
+      "native_loss_delta": 1.94646418094635e-07,
+      "native_gradient_max_abs_delta": {
+        "layers.0.weight": 3.91155481338501e-07,
+        "layers.0.bias": 1.210719347000122e-07,
+        "layers.2.weight": 4.805624485015869e-07,
+        "layers.2.bias": 1.9650906324386597e-07
+      },
+      "gradient_norms": {
+        "layers.0.weight": 0.3269278407096863,
+        "layers.0.bias": 0.028995456174016,
+        "layers.2.weight": 0.739271342754364,
+        "layers.2.bias": 0.07825609296560287
+      },
+      "object_gradient_norms": [
+        [
+          0.07825609296560287
+        ]
+      ],
+      "memory_before": {
+        "current_allocated_bytes": 6917110528,
+        "driver_allocated_bytes": 7726383104,
+        "recommended_max_bytes": 19069665280
+      },
+      "memory_after_forward": {
+        "current_allocated_bytes": 7579544832,
+        "driver_allocated_bytes": 8185937920,
+        "recommended_max_bytes": 19069665280
+      },
+      "memory_after_backward": {
+        "current_allocated_bytes": 6923613696,
+        "driver_allocated_bytes": 8197259264,
+        "recommended_max_bytes": 19069665280
+      }
+    },
+    {
+      "family": "player_ball",
+      "sample_id": "114169:94687:h10",
+      "objects": [
+        "A1",
+        "Ball"
+      ],
+      "answer_tokens": 3,
+      "loss": 2.568429708480835,
+      "native_loss_delta": null,
+      "native_gradient_max_abs_delta": null,
+      "gradient_norms": {
+        "layers.0.weight": 43.81491470336914,
+        "layers.0.bias": 3.685145139694214,
+        "layers.2.weight": 104.26122283935547,
+        "layers.2.bias": 10.557855606079102
+      },
+      "object_gradient_norms": [
+        [
+          6.466556072235107,
+          8.971203804016113
+        ]
+      ],
+      "memory_before": {
+        "current_allocated_bytes": 6917110784,
+        "driver_allocated_bytes": 7876591616,
+        "recommended_max_bytes": 19069665280
+      },
+      "memory_after_forward": {
+        "current_allocated_bytes": 7787796224,
+        "driver_allocated_bytes": 7968882688,
+        "recommended_max_bytes": 19069665280
+      },
+      "memory_after_backward": {
+        "current_allocated_bytes": 6925220608,
+        "driver_allocated_bytes": 7970766848,
+        "recommended_max_bytes": 19069665280
+      }
+    }
+  ],
+  "backbones_frozen_unchanged": true,
+  "original_sources_unchanged": true,
+  "testing_accessed": false,
+  "duration_seconds": 7.683269084023777,
+  "limits": "Microbatch1,one/two vectors,actual frozen-LLM backward; sampled memory readings, not a continuous measured peak. No training or precision changes."
+}

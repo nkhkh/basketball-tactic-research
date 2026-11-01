@@ -1,0 +1,140 @@
+{
+  "branch": "nets",
+  "config": {
+    "version": "2026-10-25",
+    "seed": 42,
+    "max_epochs": 30,
+    "early_stopping_patience": 8,
+    "min_delta_balanced_accuracy": 0.001,
+    "batch_size": 8,
+    "microbatch_size": 4,
+    "encoder_learning_rate": 1e-05,
+    "connector_learning_rate": 1e-05,
+    "head_learning_rate": 0.001,
+    "head_l2": 0.01,
+    "gradient_clip_each_component": 1.0,
+    "optimizer": "Adam, separate learning rates, no weight decay; explicit head L2",
+    "initialization": "Independent copies of original epoch277 encoder for both branches, original V1 MLP for joint, fresh seed42 normal(.01) linear head/bias0",
+    "head": "Linear 288to2 for NETS-style pooled encoder; linear1024to2 after frozen Qwen for joint",
+    "normalization": "Each branch's initial Training feature mean/population std; fixed during task fine-tuning. No Validation fitting.",
+    "encoder_dropout": "Use saved model dropout0.1 during training; eval mode for Validation and saved readouts",
+    "selection": "Highest Validation balanced accuracy; exact ties lower weighted CE. Patience resets only on balanced accuracy improvement>0.001. No Testing.",
+    "scope": "Same565Training/184Validation selection as earlier experiments. Trainable movement encoder without no_grad/freeze wrapper. NETS-style pool preserves explicit ball; joint retains ten separate player tokens and indirect ball context, matching V1 interface. Qwen fixed.",
+    "budget_note": "Validation-selected fine-tuning up to30epochs, differs from earlier fixed8epoch diagnostic. No claim of equal realized compute, convergence or faithful paper reproduction."
+  },
+  "interface": {
+    "run_name": "activity-v1-2026-10-25",
+    "alignment_run": "alignment-v1-relationships-2026-10-25",
+    "classes": [
+      "picks",
+      "handoffs"
+    ],
+    "input_offsets": [
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30,
+      33,
+      36,
+      39
+    ],
+    "selection": "Earliest clean event per possession irrespective of class; exclude combined/opposite-target-center windows; same rule as the earlier embedding probe",
+    "instruction": "Represent the group activity in this basketball scene.",
+    "system": "Each continuous movement vector belongs to its named player. Player names identify slots within this window. Process all players together to represent the observed basketball scene.",
+    "thinking_enabled": false,
+    "direct_ball_token": false,
+    "qwen_feature": "Final layer hidden state at the last input token after the official non-thinking assistant prefix; no generated answer or reasoning",
+    "random_connector_seed": 42,
+    "shuffled_label_seed": 42,
+    "feature_batch_size": 8,
+    "torch_threads": 8,
+    "classifier": {
+      "optimizer": "LBFGS",
+      "max_iterations": 500,
+      "learning_rate": 1.0,
+      "l2": 0.01,
+      "tolerance_grad": 1e-06,
+      "tolerance_change": 1e-09,
+      "line_search": "strong_wolfe"
+    },
+    "selection_rule": "Fixed configuration, Training-only standardization/class weights/optimization; final converged classifier, no Validation tuning or early stopping",
+    "primary_metric": "balanced_accuracy",
+    "test_policy": "Separate explicit --evaluate-test after classifier artifacts are saved; no refitting or selection on Testing"
+  },
+  "counts": {
+    "Training": {
+      "candidates": 1000,
+      "clean": 895,
+      "selected": 565,
+      "classes": {
+        "picks": 450,
+        "handoffs": 115
+      },
+      "by_game": {
+        "114086": {
+          "picks": 77,
+          "handoffs": 20
+        },
+        "114099": {
+          "picks": 80,
+          "handoffs": 7
+        },
+        "114169": {
+          "handoffs": 18,
+          "picks": 80
+        },
+        "114234": {
+          "picks": 67,
+          "handoffs": 24
+        },
+        "114243": {
+          "handoffs": 29,
+          "picks": 69
+        },
+        "178442": {
+          "picks": 77,
+          "handoffs": 17
+        }
+      }
+    },
+    "Validation": {
+      "candidates": 349,
+      "clean": 330,
+      "selected": 184,
+      "classes": {
+        "handoffs": 49,
+        "picks": 135
+      },
+      "by_game": {
+        "179612": {
+          "handoffs": 27,
+          "picks": 58
+        },
+        "184439": {
+          "picks": 77,
+          "handoffs": 22
+        }
+      }
+    }
+  },
+  "source_hashes": {
+    "src/training/activity_finetuning.py": "8f6537d482b9b3cc7e5bc1d6c5a3d73158438b9c5e232f721ecb03d942c464c9",
+    "src/models/activity_finetuning.py": "5ad34a14ce74f728c64ff8981d5fbba62c8a0ad37de3743f04eb075eaf98c67d",
+    "src/models/movement.py": "ff09defa3550444969a9abda4e01a84aa6627c263f0f63ece7d18bcf5ef9f90d",
+    "src/evaluation/activity_readouts.py": "bf18f719f253d8ac4670595407baedbbbf842e1927d8d15bd94e91efba20a0ff",
+    "src/models/activity.py": "3a067851a2e204279e5db8e8c79b761444f949f60b234c26c211a556b0631b31",
+    "configs/activity_finetuning.json": "7f553e466f8970f24993af440203fad246709537be5e745ef8e9d172cb3d33c8"
+  },
+  "initial_feature_max_abs_difference_vs_frozen_reference": 0.0,
+  "source_backbone_hashes": {
+    "encoder": "134329d275eec9ff872a0a9b648f64c410d543087f3348e7da3aebcf522b784a",
+    "connector": "c747299bbe1a508049fcaacd73efcc2930e18461f872853d9e32af6b401b0b5c",
+    "prepared_manifest": "99f6426f7aef8af7d55236cea6f8715bae6daf30cd34b66e4d6382d9b8a3e5af",
+    "movement_pairs_manifest": "da9307ac53283fbd0759d5285486abf581de78e591b5b67ecd972cd839170ed2",
+    "language_config": "16b72266f38c21172063312ee35d84ddfd585dec200003c3ee764e560fc45b84",
+    "config": "0e39ab48fd835466257d2eb8a729afc00d220c7042db8a330ec5cba0f6cfc26c"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "no_optimizer_steps": true,
+  "checks": [
+    {
+      "family": "x_direction",
+      "answer_tokens": 3,
+      "gradient_norms": [
+        0.3269278407096863,
+        0.028995456174016,
+        0.739271342754364,
+        0.07825609296560287
+      ]
+    }
+  ],
+  "batched_generation_matches_single": true,
+  "generation_batch": 8,
+  "fresh_initialization": true,
+  "source_sha256": "9a15c51dfff123492e543ffe78bfe5b40a80ef150d21b8b0691bdf11c5df4384"
+}

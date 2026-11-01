@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "audited_targets_and_source_histories": 3750,
+  "checks": [
+    {
+      "family": "ball_movement",
+      "answer_tokens": 2,
+      "gradient_norms": [
+        30.422544479370117,
+        2.7092714309692383,
+        59.459197998046875,
+        6.3063554763793945
+      ],
+      "positions": [
+        62
+      ]
+    },
+    {
+      "family": "player_ball",
+      "answer_tokens": 3,
+      "gradient_norms": [
+        11.140841484069824,
+        0.9675349593162537,
+        24.811574935913086,
+        2.667726516723633
+      ],
+      "positions": [
+        63,
+        68
+      ]
+    },
+    {
+      "family": "separation",
+      "answer_tokens": 3,
+      "gradient_norms": [
+        1.9409304857254028,
+        0.17847248911857605,
+        4.2651591300964355,
+        0.4704718589782715
+      ],
+      "positions": [
+        43,
+        49
+      ]
+    },
+    {
+      "family": "x_direction",
+      "answer_tokens": 3,
+      "gradient_norms": [
+        12.954405784606934,
+        1.1489351987838745,
+        20.28316307067871,
+        2.464524507522583
+      ],
+      "positions": [
+        43
+      ]
+    },
+    {
+      "family": "y_direction",
+      "answer_tokens": 2,
+      "gradient_norms": [
+        25.391611099243164,
+        2.2392895221710205,
+        35.37587356567383,
+        4.865246295928955
+      ],
+      "positions": [
+        43
+      ]
+    }
+  ],
+  "initial_mlp_equal_original": false,
+  "source": "outputs/checkpoints/alignment/alignment-v1-ball-old-interface-2026-10-28/stage1/epoch4.pt",
+  "source_sha256": "842b8413b3b51f147748885b263266324e0bb3b89a60b243fb752fbed427f4b9",
+  "no_optimizer_steps": true,
+  "frozen_checks": true
+}

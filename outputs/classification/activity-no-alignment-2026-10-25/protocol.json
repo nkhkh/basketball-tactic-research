@@ -1,0 +1,36 @@
+{
+  "protocol": {
+    "run_name": "activity-no-alignment-2026-10-25",
+    "comparison_report": "outputs/classification/activity-v1-investigation-2026-10-25/task_adaptation.json",
+    "comparison_artifact": "outputs/checkpoints/classification/activity-v1-investigation-2026-10-25/task_adaptation.pt",
+    "connector_seed": 42,
+    "training_config": "configs/activity_task_diagnostic.json",
+    "normalization": "Same Training-only rule as aligned branch: fit mean/population std on this branch's INITIAL frozen-Qwen Training features; replace std below1e-6 with1; keep fixed during activity updates. Numeric values differ because initial representations differ.",
+    "initial_head": "Replay exact saved random initial head from aligned diagnostic; this head has never learned labels",
+    "checkpoint_rule": "Fixed eighth epoch only; no Validation during updates, stopping or selection",
+    "scope": "Same trained movement encoder and frozen Qwen. Random MLP skips movement-language alignment, then MLP+head learn from all565 Training activity labels. No Testing, downloads, original artifact overwrite or V2 language alignment."
+  },
+  "training_config": {
+    "epochs": 8,
+    "batch_size": 8,
+    "microbatch_size": 2,
+    "seed": 42,
+    "head_learning_rate": 0.001,
+    "connector_learning_rate": 1e-05,
+    "head_l2": 0.01,
+    "gradient_clip": 1.0,
+    "clipping": "Clip head and connector separately; same head limit in frozen control",
+    "checkpoint_rule": "Final fixed eighth epoch; no Validation during updates, stopping or selection",
+    "initialization": "Same fresh seed42 normal(.01) linear head for both branches; copied aligned V1 connector; Training scaling from original V1 Qwen features held fixed",
+    "scope": "Diagnostic supervised task adaptation, not V2 movement-language alignment. All565 Training activity labels reused; original V1 and all classifiers preserved; no Testing, larger model or encoder/LLM updates"
+  },
+  "comparison_report_sha256": "7963428a60c352e7ce9dbb84ca1fc01b9ee62c53bf13f69ac6a5000d2bb1a771",
+  "source_hashes": {
+    "encoder": "134329d275eec9ff872a0a9b648f64c410d543087f3348e7da3aebcf522b784a",
+    "connector": "c747299bbe1a508049fcaacd73efcc2930e18461f872853d9e32af6b401b0b5c",
+    "prepared_manifest": "99f6426f7aef8af7d55236cea6f8715bae6daf30cd34b66e4d6382d9b8a3e5af",
+    "movement_pairs_manifest": "da9307ac53283fbd0759d5285486abf581de78e591b5b67ecd972cd839170ed2",
+    "language_config": "16b72266f38c21172063312ee35d84ddfd585dec200003c3ee764e560fc45b84",
+    "config": "0e39ab48fd835466257d2eb8a729afc00d220c7042db8a330ec5cba0f6cfc26c"
+  }
+}

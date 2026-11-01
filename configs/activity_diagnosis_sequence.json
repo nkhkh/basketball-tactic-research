@@ -1,0 +1,20 @@
+{
+  "run_name": "activity-diagnosis-sequence-2026-10-25",
+  "partitions": ["Training", "Validation"],
+  "regularization_grid": [0.01, 0.1, 1.0, 10.0],
+  "pca_components": 32,
+  "fractions": [0.1, 0.25, 0.5],
+  "subset_seeds": [42, 7, 123],
+  "epochs": 8,
+  "batch_size": 8,
+  "microbatch_size": 2,
+  "head_seed": 42,
+  "fresh_connector_seed": 42,
+  "head_learning_rate": 0.001,
+  "connector_learning_rate": 0.00001,
+  "head_l2": 0.01,
+  "gradient_clip": 1.0,
+  "selection": "Nested per-game/per-class seeded permutations; round(fraction*stratum size), at least1 each. Fixed8 epochs, no Validation stopping/selection. Each branch own initial feature statistics fit only selected Training histories. Original movement encoder and Qwen frozen. Activity class weights only selected labels.",
+  "full_reference": "Reuse already completed aligned/fresh8epoch100pct runs, same original encoder/V1, headseed42, data, optimizer and scaling rule. Do not retrain duplicates.",
+  "scope": "Three LABEL SUBSET seeds, not initialization replicates or final independent confirmation. All original Training games may already have been used for unsupervised movement/language pretraining; only activity-supervised heads/MLPs use restricted labels. No task-tuned starts, Testing, downloads, V2 or direct generation."
+}

@@ -1,0 +1,527 @@
+{
+  "summaries": {
+    "geometry_right_Qwen_wrong": {
+      "count": 46,
+      "by_class": {
+        "picks": 27,
+        "handoffs": 19
+      },
+      "mean_ball_path_feet": 10.016281780989274,
+      "fraction_with_nearest_attacker_switch": 0.41304347826086957
+    },
+    "Qwen_right_geometry_wrong": {
+      "count": 16,
+      "by_class": {
+        "picks": 12,
+        "handoffs": 4
+      },
+      "mean_ball_path_feet": 10.015284597873688,
+      "fraction_with_nearest_attacker_switch": 0.375
+    },
+    "both_wrong": {
+      "count": 19,
+      "by_class": {
+        "picks": 14,
+        "handoffs": 5
+      },
+      "mean_ball_path_feet": 10.552780979558042,
+      "fraction_with_nearest_attacker_switch": 0.15789473684210525
+    },
+    "both_right": {
+      "count": 103,
+      "by_class": {
+        "picks": 82,
+        "handoffs": 21
+      },
+      "mean_ball_path_feet": 11.088762079627768,
+      "fraction_with_nearest_attacker_switch": 0.24271844660194175
+    }
+  },
+  "examples": [
+    {
+      "index": 156,
+      "window_id": 9021,
+      "game_id": "184439",
+      "truth": "picks",
+      "geometry_prediction": 0,
+      "Qwen_prediction": 1,
+      "nearest_attacker_start": "A4",
+      "nearest_attacker_end": "A4",
+      "nearest_attacker_switches": 0,
+      "ball_path_feet": 11.966137886047363,
+      "ball_nearest_attacker_distance_start_end_feet": [
+        1.9188916683197021,
+        2.6996896266937256
+      ],
+      "minimum_attacker_pair_distance_feet": 5.505523681640625,
+      "duration_seconds": 1.08,
+      "group": "geometry_right_Qwen_wrong",
+      "plot": "example-156.png"
+    },
+    {
+      "index": 123,
+      "window_id": 8961,
+      "game_id": "184439",
+      "truth": "picks",
+      "geometry_prediction": 0,
+      "Qwen_prediction": 1,
+      "nearest_attacker_start": "A5",
+      "nearest_attacker_end": "A5",
+      "nearest_attacker_switches": 0,
+      "ball_path_feet": 13.536008834838867,
+      "ball_nearest_attacker_distance_start_end_feet": [
+        0.814039409160614,
+        1.0940189361572266
+      ],
+      "minimum_attacker_pair_distance_feet": 2.507699728012085,
+      "duration_seconds": 1.08,
+      "group": "geometry_right_Qwen_wrong",
+      "plot": "example-123.png"
+    },
+    {
+      "index": 56,
+      "window_id": 8008,
+      "game_id": "179612",
+      "truth": "picks",
+      "geometry_prediction": 0,
+      "Qwen_prediction": 1,
+      "nearest_attacker_start": "A1",
+      "nearest_attacker_end": "A1",
+      "nearest_attacker_switches": 0,
+      "ball_path_feet": 19.10146713256836,
+      "ball_nearest_attacker_distance_start_end_feet": [
+        0.7424841523170471,
+        3.274766206741333
+      ],
+      "minimum_attacker_pair_distance_feet": 5.467125415802002,
+      "duration_seconds": 1.08,
+      "group": "geometry_right_Qwen_wrong",
+      "plot": "example-56.png"
+    },
+    {
+      "index": 57,
+      "window_id": 8070,
+      "game_id": "179612",
+      "truth": "handoffs",
+      "geometry_prediction": 1,
+      "Qwen_prediction": 0,
+      "nearest_attacker_start": "A2",
+      "nearest_attacker_end": "A4",
+      "nearest_attacker_switches": 1,
+      "ball_path_feet": 4.510958194732666,
+      "ball_nearest_attacker_distance_start_end_feet": [
+        2.28118634223938,
+        1.309524655342102
+      ],
+      "minimum_attacker_pair_distance_feet": 3.3466999530792236,
+      "duration_seconds": 1.08,
+      "group": "geometry_right_Qwen_wrong",
+      "plot": "example-57.png"
+    },
+    {
+      "index": 128,
+      "window_id": 9086,
+      "game_id": "184439",
+      "truth": "handoffs",
+      "geometry_prediction": 1,
+      "Qwen_prediction": 0,
+      "nearest_attacker_start": "A4",
+      "nearest_attacker_end": "A5",
+      "nearest_attacker_switches": 2,
+      "ball_path_feet": 6.851407051086426,
+      "ball_nearest_attacker_distance_start_end_feet": [
+        0.5733401775360107,
+        0.3979299068450928
+      ],
+      "minimum_attacker_pair_distance_feet": 1.8059004545211792,
+      "duration_seconds": 1.08,
+      "group": "geometry_right_Qwen_wrong",
+      "plot": "example-128.png"
+    },
+    {
+      "index": 164,
+      "window_id": 9097,
+      "game_id": "184439",
+      "truth": "handoffs",
+      "geometry_prediction": 1,
+      "Qwen_prediction": 0,
+      "nearest_attacker_start": "A4",
+      "nearest_attacker_end": "A2",
+      "nearest_attacker_switches": 1,
+      "ball_path_feet": 10.37460708618164,
+      "ball_nearest_attacker_distance_start_end_feet": [
+        5.406947612762451,
+        1.7124457359313965
+      ],
+      "minimum_attacker_pair_distance_feet": 1.833776831626892,
+      "duration_seconds": 1.08,
+      "group": "geometry_right_Qwen_wrong",
+      "plot": "example-164.png"
+    },
+    {
+      "index": 22,
+      "window_id": 7954,
+      "game_id": "179612",
+      "truth": "picks",
+      "geometry_prediction": 1,
+      "Qwen_prediction": 0,
+      "nearest_attacker_start": "A1",
+      "nearest_attacker_end": "A1",
+      "nearest_attacker_switches": 0,
+      "ball_path_feet": 5.056848526000977,
+      "ball_nearest_attacker_distance_start_end_feet": [
+        1.9781197309494019,
+        2.6784188747406006
+      ],
+      "minimum_attacker_pair_distance_feet": 6.830234050750732,
+      "duration_seconds": 1.08,
+      "group": "Qwen_right_geometry_wrong",
+      "plot": "example-22.png"
+    },
+    {
+      "index": 61,
+      "window_id": 8014,
+      "game_id": "179612",
+      "truth": "picks",
+      "geometry_prediction": 1,
+      "Qwen_prediction": 0,
+      "nearest_attacker_start": "A2",
+      "nearest_attacker_end": "A2",
+      "nearest_attacker_switches": 0,
+      "ball_path_feet": 9.150060653686523,
+      "ball_nearest_attacker_distance_start_end_feet": [
+        1.4735678434371948,
+        2.3102176189422607
+      ],
+      "minimum_attacker_pair_distance_feet": 3.3834636211395264,
+      "duration_seconds": 1.08,
+      "group": "Qwen_right_geometry_wrong",
+      "plot": "example-61.png"
+    },
+    {
+      "index": 19,
+      "window_id": 7950,
+      "game_id": "179612",
+      "truth": "picks",
+      "geometry_prediction": 1,
+      "Qwen_prediction": 0,
+      "nearest_attacker_start": "A1",
+      "nearest_attacker_end": "A1",
+      "nearest_attacker_switches": 0,
+      "ball_path_feet": 9.84951400756836,
+      "ball_nearest_attacker_distance_start_end_feet": [
+        1.7747728824615479,
+        3.1707959175109863
+      ],
+      "minimum_attacker_pair_distance_feet": 4.871654033660889,
+      "duration_seconds": 1.08,
+      "group": "Qwen_right_geometry_wrong",
+      "plot": "example-19.png"
+    },
+    {
+      "index": 150,
+      "window_id": 9093,
+      "game_id": "184439",
+      "truth": "handoffs",
+      "geometry_prediction": 0,
+      "Qwen_prediction": 1,
+      "nearest_attacker_start": "A4",
+      "nearest_attacker_end": "A5",
+      "nearest_attacker_switches": 1,
+      "ball_path_feet": 7.295267105102539,
+      "ball_nearest_attacker_distance_start_end_feet": [
+        3.354830265045166,
+        1.1344801187515259
+      ],
+      "minimum_attacker_pair_distance_feet": 3.4005486965179443,
+      "duration_seconds": 1.08,
+      "group": "Qwen_right_geometry_wrong",
+      "plot": "example-150.png"
+    },
+    {
+      "index": 73,
+      "window_id": 8081,
+      "game_id": "179612",
+      "truth": "handoffs",
+      "geometry_prediction": 0,
+      "Qwen_prediction": 1,
+      "nearest_attacker_start": "A4",
+      "nearest_attacker_end": "A4",
+      "nearest_attacker_switches": 0,
+      "ball_path_feet": 5.053546905517578,
+      "ball_nearest_attacker_distance_start_end_feet": [
+        1.3614317178726196,
+        3.717219829559326
+      ],
+      "minimum_attacker_pair_distance_feet": 2.760913848876953,
+      "duration_seconds": 1.08,
+      "group": "Qwen_right_geometry_wrong",
+      "plot": "example-73.png"
+    },
+    {
+      "index": 8,
+      "window_id": 8048,
+      "game_id": "179612",
+      "truth": "handoffs",
+      "geometry_prediction": 0,
+      "Qwen_prediction": 1,
+      "nearest_attacker_start": "A3",
+      "nearest_attacker_end": "A4",
+      "nearest_attacker_switches": 2,
+      "ball_path_feet": 19.113487243652344,
+      "ball_nearest_attacker_distance_start_end_feet": [
+        0.6387239694595337,
+        11.106209754943848
+      ],
+      "minimum_attacker_pair_distance_feet": 5.558040618896484,
+      "duration_seconds": 1.08,
+      "group": "Qwen_right_geometry_wrong",
+      "plot": "example-8.png"
+    },
+    {
+      "index": 145,
+      "window_id": 9001,
+      "game_id": "184439",
+      "truth": "picks",
+      "geometry_prediction": 1,
+      "Qwen_prediction": 1,
+      "nearest_attacker_start": "A2",
+      "nearest_attacker_end": "A2",
+      "nearest_attacker_switches": 0,
+      "ball_path_feet": 5.909450054168701,
+      "ball_nearest_attacker_distance_start_end_feet": [
+        0.8253994584083557,
+        0.9064443707466125
+      ],
+      "minimum_attacker_pair_distance_feet": 4.2189621925354,
+      "duration_seconds": 1.08,
+      "group": "both_wrong",
+      "plot": "example-145.png"
+    },
+    {
+      "index": 66,
+      "window_id": 8020,
+      "game_id": "179612",
+      "truth": "picks",
+      "geometry_prediction": 1,
+      "Qwen_prediction": 1,
+      "nearest_attacker_start": "A1",
+      "nearest_attacker_end": "A1",
+      "nearest_attacker_switches": 0,
+      "ball_path_feet": 10.088465690612793,
+      "ball_nearest_attacker_distance_start_end_feet": [
+        2.069983959197998,
+        1.1125543117523193
+      ],
+      "minimum_attacker_pair_distance_feet": 3.0006256103515625,
+      "duration_seconds": 1.08,
+      "group": "both_wrong",
+      "plot": "example-66.png"
+    },
+    {
+      "index": 83,
+      "window_id": 8040,
+      "game_id": "179612",
+      "truth": "picks",
+      "geometry_prediction": 1,
+      "Qwen_prediction": 1,
+      "nearest_attacker_start": "A4",
+      "nearest_attacker_end": "A4",
+      "nearest_attacker_switches": 0,
+      "ball_path_feet": 4.794109344482422,
+      "ball_nearest_attacker_distance_start_end_feet": [
+        7.754421710968018,
+        7.237416744232178
+      ],
+      "minimum_attacker_pair_distance_feet": 2.164985418319702,
+      "duration_seconds": 1.08,
+      "group": "both_wrong",
+      "plot": "example-83.png"
+    },
+    {
+      "index": 158,
+      "window_id": 9095,
+      "game_id": "184439",
+      "truth": "handoffs",
+      "geometry_prediction": 0,
+      "Qwen_prediction": 0,
+      "nearest_attacker_start": "A3",
+      "nearest_attacker_end": "A1",
+      "nearest_attacker_switches": 1,
+      "ball_path_feet": 13.193023681640625,
+      "ball_nearest_attacker_distance_start_end_feet": [
+        1.978533148765564,
+        2.704716682434082
+      ],
+      "minimum_attacker_pair_distance_feet": 0.7322956919670105,
+      "duration_seconds": 1.08,
+      "group": "both_wrong",
+      "plot": "example-158.png"
+    },
+    {
+      "index": 92,
+      "window_id": 9063,
+      "game_id": "184439",
+      "truth": "handoffs",
+      "geometry_prediction": 0,
+      "Qwen_prediction": 0,
+      "nearest_attacker_start": "A2",
+      "nearest_attacker_end": "A2",
+      "nearest_attacker_switches": 0,
+      "ball_path_feet": 10.589469909667969,
+      "ball_nearest_attacker_distance_start_end_feet": [
+        3.3730435371398926,
+        0.48215949535369873
+      ],
+      "minimum_attacker_pair_distance_feet": 7.100199222564697,
+      "duration_seconds": 1.08,
+      "group": "both_wrong",
+      "plot": "example-92.png"
+    },
+    {
+      "index": 165,
+      "window_id": 9098,
+      "game_id": "184439",
+      "truth": "handoffs",
+      "geometry_prediction": 0,
+      "Qwen_prediction": 0,
+      "nearest_attacker_start": "A3",
+      "nearest_attacker_end": "A1",
+      "nearest_attacker_switches": 1,
+      "ball_path_feet": 10.088637351989746,
+      "ball_nearest_attacker_distance_start_end_feet": [
+        0.36132386326789856,
+        2.3095321655273438
+      ],
+      "minimum_attacker_pair_distance_feet": 1.7878278493881226,
+      "duration_seconds": 1.08,
+      "group": "both_wrong",
+      "plot": "example-165.png"
+    },
+    {
+      "index": 147,
+      "window_id": 9004,
+      "game_id": "184439",
+      "truth": "picks",
+      "geometry_prediction": 0,
+      "Qwen_prediction": 0,
+      "nearest_attacker_start": "A5",
+      "nearest_attacker_end": "A5",
+      "nearest_attacker_switches": 0,
+      "ball_path_feet": 11.726213455200195,
+      "ball_nearest_attacker_distance_start_end_feet": [
+        2.5407564640045166,
+        0.5918412804603577
+      ],
+      "minimum_attacker_pair_distance_feet": 4.155337810516357,
+      "duration_seconds": 1.08,
+      "group": "both_right",
+      "plot": "example-147.png"
+    },
+    {
+      "index": 68,
+      "window_id": 8022,
+      "game_id": "179612",
+      "truth": "picks",
+      "geometry_prediction": 0,
+      "Qwen_prediction": 0,
+      "nearest_attacker_start": "A5",
+      "nearest_attacker_end": "A5",
+      "nearest_attacker_switches": 0,
+      "ball_path_feet": 8.144245147705078,
+      "ball_nearest_attacker_distance_start_end_feet": [
+        0.6154870390892029,
+        0.4548862874507904
+      ],
+      "minimum_attacker_pair_distance_feet": 1.3946123123168945,
+      "duration_seconds": 1.08,
+      "group": "both_right",
+      "plot": "example-68.png"
+    },
+    {
+      "index": 116,
+      "window_id": 8948,
+      "game_id": "184439",
+      "truth": "picks",
+      "geometry_prediction": 0,
+      "Qwen_prediction": 0,
+      "nearest_attacker_start": "A5",
+      "nearest_attacker_end": "A5",
+      "nearest_attacker_switches": 0,
+      "ball_path_feet": 12.137836456298828,
+      "ball_nearest_attacker_distance_start_end_feet": [
+        2.400155544281006,
+        1.6343152523040771
+      ],
+      "minimum_attacker_pair_distance_feet": 3.5775671005249023,
+      "duration_seconds": 1.08,
+      "group": "both_right",
+      "plot": "example-116.png"
+    },
+    {
+      "index": 109,
+      "window_id": 9078,
+      "game_id": "184439",
+      "truth": "handoffs",
+      "geometry_prediction": 1,
+      "Qwen_prediction": 1,
+      "nearest_attacker_start": "A4",
+      "nearest_attacker_end": "A4",
+      "nearest_attacker_switches": 2,
+      "ball_path_feet": 9.077067375183105,
+      "ball_nearest_attacker_distance_start_end_feet": [
+        6.5268707275390625,
+        0.7554929852485657
+      ],
+      "minimum_attacker_pair_distance_feet": 5.6213507652282715,
+      "duration_seconds": 1.08,
+      "group": "both_right",
+      "plot": "example-109.png"
+    },
+    {
+      "index": 26,
+      "window_id": 8060,
+      "game_id": "179612",
+      "truth": "handoffs",
+      "geometry_prediction": 1,
+      "Qwen_prediction": 1,
+      "nearest_attacker_start": "A4",
+      "nearest_attacker_end": "A2",
+      "nearest_attacker_switches": 1,
+      "ball_path_feet": 9.329290390014648,
+      "ball_nearest_attacker_distance_start_end_feet": [
+        2.941401481628418,
+        2.2311017513275146
+      ],
+      "minimum_attacker_pair_distance_feet": 3.8030264377593994,
+      "duration_seconds": 1.08,
+      "group": "both_right",
+      "plot": "example-26.png"
+    },
+    {
+      "index": 102,
+      "window_id": 9074,
+      "game_id": "184439",
+      "truth": "handoffs",
+      "geometry_prediction": 1,
+      "Qwen_prediction": 1,
+      "nearest_attacker_start": "A2",
+      "nearest_attacker_end": "A4",
+      "nearest_attacker_switches": 3,
+      "ball_path_feet": 7.97657585144043,
+      "ball_nearest_attacker_distance_start_end_feet": [
+        4.259044170379639,
+        1.141499638557434
+      ],
+      "minimum_attacker_pair_distance_feet": 2.8593993186950684,
+      "duration_seconds": 1.08,
+      "group": "both_right",
+      "plot": "example-102.png"
+    }
+  ],
+  "selection": "Up to3perclass/group by window-ID SHA256 order; deterministic, not chosen for visual clarity. Four disjoint agreement groups cover all184Validation scenes.",
+  "limits": "Distances/nearest-player switches are coordinate proxies, not verified possession, pass, screen or label-quality judgments. Provider labels not expert truth. Examples are descriptive, not causal tests; no tactics are inferred solely from closeness. No trajectory outside selected history used. No Testing.",
+  "testing_accessed": false,
+  "source_sha256": "95dd45f9959d58fdab886b0350140cbee5f43264027b30237ccd11af044738c1",
+  "probes_sha256": "b59e1b04c31824d092b2b231c8273d6f5b24e284f346e4fd963305e820552839"
+}

@@ -1,0 +1,64 @@
+{
+  "status": "INVENTORY_PREPARED_NOT_TRAINED",
+  "created_at_utc": "2026-10-29T15:57:12.713457+00:00",
+  "source_candidates": {
+    "Training": 5923,
+    "Validation": 1831
+  },
+  "reader_reserved_training_histories": 108,
+  "full": {
+    "Training": {
+      "questions": 86300,
+      "unique_histories": 5815,
+      "modules": {
+        "G1": 34359,
+        "G2": 34298,
+        "G3": 17643
+      }
+    },
+    "Validation": {
+      "questions": 27130,
+      "unique_histories": 1831,
+      "modules": {
+        "G1": 10818,
+        "G2": 10790,
+        "G3": 5522
+      }
+    }
+  },
+  "budget3000": {
+    "Training": {
+      "questions": 3000,
+      "unique_histories": 3000,
+      "modules": {
+        "G1": 1000,
+        "G2": 1000,
+        "G3": 1000
+      }
+    },
+    "Validation": {
+      "questions": 750,
+      "unique_histories": 750,
+      "modules": {
+        "G1": 250,
+        "G2": 250,
+        "G3": 250
+      }
+    }
+  },
+  "initial_draft_retained_exactly": true,
+  "budget_subset_of_full": true,
+  "scene_count_cached": 7646,
+  "cached_contexts_reused": 2250,
+  "new_frozen_encoder_cpu_contexts": 5396,
+  "pooling_scaling_applied": false,
+  "feature_cache": "outputs/checkpoints/alignment/alignment-v2-temporal-team-inventory-2026-10-29/features.pt",
+  "feature_cache_sha256": "acab92aac600c4796b1976034916c1649e42e3baa3020c5c430ddecabc272a49",
+  "encoder_preserved": true,
+  "testing_opened": false,
+  "llm_forwards": 0,
+  "optimizer_steps": 0,
+  "wording_finalized": false,
+  "training_schedule_locked": false,
+  "comparison_limits": "3000/750 matches final V1/V2 QA counts only. Old/new context, target lengths, token counts and curriculum differ. It is not equal compute or a causal representation-only comparison."
+}

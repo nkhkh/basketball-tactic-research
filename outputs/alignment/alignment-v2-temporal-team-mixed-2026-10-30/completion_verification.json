@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "arms": {
+    "A": {
+      "updates": 2000,
+      "four_optimizer_steps_verified": true,
+      "finite_weights": true,
+      "checkpoint_hash": "6bcd3d0a4c6b3e49f2e1bca784e831c5eabc7f5bd55808e2ae3f85f62bc0313f",
+      "predictions_replayed": 750
+    },
+    "B": {
+      "updates": 2000,
+      "four_optimizer_steps_verified": true,
+      "finite_weights": true,
+      "checkpoint_hash": "a719d1148ff55501b6e82bb53c29e2d47a65eb3ca64cf13de5f659b0bb08ced2",
+      "predictions_replayed": 750
+    },
+    "C": {
+      "updates": 2000,
+      "four_optimizer_steps_verified": true,
+      "finite_weights": true,
+      "checkpoint_hash": "47c8aded119010c916473bd0e7afbce6ea6d01b8129e5466723b179c3ca05feb",
+      "predictions_replayed": 750
+    }
+  },
+  "all_locked_source_cache_and_original_checkpoint_hashes_preserved": true,
+  "saved_primary_and_secondary_scores_replayed": 2250,
+  "classification_run": false,
+  "testing_opened": false
+}

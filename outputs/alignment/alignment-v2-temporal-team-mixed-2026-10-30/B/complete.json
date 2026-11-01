@@ -1,0 +1,29 @@
+{
+  "status": "complete",
+  "arm": "B",
+  "updates": 2000,
+  "checkpoint": "outputs/checkpoints/alignment/alignment-v2-temporal-team-mixed-2026-10-30/B/epoch4.pt",
+  "checkpoint_sha256": "a719d1148ff55501b6e82bb53c29e2d47a65eb3ca64cf13de5f659b0bb08ced2",
+  "metrics": {
+    "G1": {
+      "count": 250,
+      "primary_factual_accuracy": 0.492,
+      "secondary_clause_factual_accuracy": 0.492,
+      "primary_claim_f1": 0.492
+    },
+    "G2": {
+      "count": 250,
+      "primary_factual_accuracy": 0.412,
+      "secondary_clause_factual_accuracy": 0.412,
+      "primary_claim_f1": 0.412
+    },
+    "G3": {
+      "count": 250,
+      "primary_factual_accuracy": 0.012,
+      "secondary_clause_factual_accuracy": 0.012,
+      "primary_claim_f1": 0.36599999999999994
+    }
+  },
+  "classification_run": false,
+  "testing_opened": false
+}

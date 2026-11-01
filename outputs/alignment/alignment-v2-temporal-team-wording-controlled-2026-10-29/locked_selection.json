@@ -1,0 +1,799 @@
+{
+  "winners": {
+    "G1": {
+      "question_form": "direct",
+      "answer_form": "full_sentences"
+    },
+    "G2": {
+      "question_form": "direct",
+      "answer_form": "full_sentences"
+    },
+    "G3": {
+      "question_form": "direct",
+      "answer_form": "short_sentences"
+    }
+  },
+  "screen_metrics": {
+    "G1": {
+      "direct__compact": {
+        "count": 54,
+        "family_macro_accuracy": 0.5185185185185185,
+        "usable_accuracy": 0,
+        "usable_correct": 0,
+        "format_compliant": 0,
+        "family_macro_claim_f1": 0.5185185185185185,
+        "fully_correct": 28,
+        "exact_target_correct": 0,
+        "caps": 0,
+        "by_family": {
+          "ball_x": {
+            "count": 9,
+            "accuracy": 0.2222222222222222,
+            "claim_f1": 0.2222222222222222
+          },
+          "ball_y": {
+            "count": 9,
+            "accuracy": 0.3333333333333333,
+            "claim_f1": 0.3333333333333333
+          },
+          "defense_x": {
+            "count": 9,
+            "accuracy": 0.2222222222222222,
+            "claim_f1": 0.2222222222222222
+          },
+          "defense_y": {
+            "count": 9,
+            "accuracy": 0.7777777777777778,
+            "claim_f1": 0.7777777777777778
+          },
+          "offense_x": {
+            "count": 9,
+            "accuracy": 0.7777777777777778,
+            "claim_f1": 0.7777777777777778
+          },
+          "offense_y": {
+            "count": 9,
+            "accuracy": 0.7777777777777778,
+            "claim_f1": 0.7777777777777778
+          }
+        }
+      },
+      "direct__short_sentences": {
+        "count": 54,
+        "family_macro_accuracy": 0.7407407407407407,
+        "usable_accuracy": 0.7407407407407407,
+        "usable_correct": 40,
+        "format_compliant": 54,
+        "family_macro_claim_f1": 0.7407407407407407,
+        "fully_correct": 40,
+        "exact_target_correct": 0,
+        "caps": 0,
+        "by_family": {
+          "ball_x": {
+            "count": 9,
+            "accuracy": 0.7777777777777778,
+            "claim_f1": 0.7777777777777778
+          },
+          "ball_y": {
+            "count": 9,
+            "accuracy": 0.6666666666666666,
+            "claim_f1": 0.6666666666666666
+          },
+          "defense_x": {
+            "count": 9,
+            "accuracy": 0.6666666666666666,
+            "claim_f1": 0.6666666666666666
+          },
+          "defense_y": {
+            "count": 9,
+            "accuracy": 0.6666666666666666,
+            "claim_f1": 0.6666666666666666
+          },
+          "offense_x": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "offense_y": {
+            "count": 9,
+            "accuracy": 0.6666666666666666,
+            "claim_f1": 0.6666666666666666
+          }
+        }
+      },
+      "direct__full_sentences": {
+        "count": 54,
+        "family_macro_accuracy": 1,
+        "usable_accuracy": 1,
+        "usable_correct": 54,
+        "format_compliant": 54,
+        "family_macro_claim_f1": 1.0,
+        "fully_correct": 54,
+        "exact_target_correct": 0,
+        "caps": 0,
+        "by_family": {
+          "ball_x": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "ball_y": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "defense_x": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "defense_y": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "offense_x": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "offense_y": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          }
+        }
+      },
+      "explicit_comparison__compact": {
+        "count": 54,
+        "family_macro_accuracy": 0.14814814814814814,
+        "usable_accuracy": 0,
+        "usable_correct": 0,
+        "format_compliant": 0,
+        "family_macro_claim_f1": 0.14814814814814814,
+        "fully_correct": 8,
+        "exact_target_correct": 0,
+        "caps": 0,
+        "by_family": {
+          "ball_x": {
+            "count": 9,
+            "accuracy": 0,
+            "claim_f1": 0.0
+          },
+          "ball_y": {
+            "count": 9,
+            "accuracy": 0.3333333333333333,
+            "claim_f1": 0.3333333333333333
+          },
+          "defense_x": {
+            "count": 9,
+            "accuracy": 0,
+            "claim_f1": 0.0
+          },
+          "defense_y": {
+            "count": 9,
+            "accuracy": 0.4444444444444444,
+            "claim_f1": 0.4444444444444444
+          },
+          "offense_x": {
+            "count": 9,
+            "accuracy": 0,
+            "claim_f1": 0.0
+          },
+          "offense_y": {
+            "count": 9,
+            "accuracy": 0.1111111111111111,
+            "claim_f1": 0.1111111111111111
+          }
+        }
+      },
+      "explicit_comparison__short_sentences": {
+        "count": 54,
+        "family_macro_accuracy": 0.8703703703703703,
+        "usable_accuracy": 0.37037037037037035,
+        "usable_correct": 20,
+        "format_compliant": 21,
+        "family_macro_claim_f1": 0.8703703703703703,
+        "fully_correct": 47,
+        "exact_target_correct": 0,
+        "caps": 0,
+        "by_family": {
+          "ball_x": {
+            "count": 9,
+            "accuracy": 0.8888888888888888,
+            "claim_f1": 0.8888888888888888
+          },
+          "ball_y": {
+            "count": 9,
+            "accuracy": 0.8888888888888888,
+            "claim_f1": 0.8888888888888888
+          },
+          "defense_x": {
+            "count": 9,
+            "accuracy": 0.4444444444444444,
+            "claim_f1": 0.4444444444444444
+          },
+          "defense_y": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "offense_x": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "offense_y": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          }
+        }
+      },
+      "explicit_comparison__full_sentences": {
+        "count": 54,
+        "family_macro_accuracy": 0.962962962962963,
+        "usable_accuracy": 0.09259259259259259,
+        "usable_correct": 5,
+        "format_compliant": 5,
+        "family_macro_claim_f1": 0.962962962962963,
+        "fully_correct": 52,
+        "exact_target_correct": 0,
+        "caps": 0,
+        "by_family": {
+          "ball_x": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "ball_y": {
+            "count": 9,
+            "accuracy": 0.7777777777777778,
+            "claim_f1": 0.7777777777777778
+          },
+          "defense_x": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "defense_y": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "offense_x": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "offense_y": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          }
+        }
+      }
+    },
+    "G2": {
+      "direct__compact": {
+        "count": 54,
+        "family_macro_accuracy": 0.35185185185185186,
+        "usable_accuracy": 0,
+        "usable_correct": 0,
+        "format_compliant": 0,
+        "family_macro_claim_f1": 0.35185185185185186,
+        "fully_correct": 19,
+        "exact_target_correct": 0,
+        "caps": 0,
+        "by_family": {
+          "ball_defense_distance": {
+            "count": 9,
+            "accuracy": 0,
+            "claim_f1": 0.0
+          },
+          "ball_offense_distance": {
+            "count": 9,
+            "accuracy": 0.1111111111111111,
+            "claim_f1": 0.1111111111111111
+          },
+          "ball_speed": {
+            "count": 9,
+            "accuracy": 0,
+            "claim_f1": 0.0
+          },
+          "defense_spread": {
+            "count": 9,
+            "accuracy": 0.7777777777777778,
+            "claim_f1": 0.7777777777777778
+          },
+          "offense_spread": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "team_distance": {
+            "count": 9,
+            "accuracy": 0.2222222222222222,
+            "claim_f1": 0.2222222222222222
+          }
+        }
+      },
+      "direct__short_sentences": {
+        "count": 54,
+        "family_macro_accuracy": 0.6851851851851851,
+        "usable_accuracy": 0.5925925925925926,
+        "usable_correct": 32,
+        "format_compliant": 35,
+        "family_macro_claim_f1": 0.6851851851851851,
+        "fully_correct": 37,
+        "exact_target_correct": 0,
+        "caps": 0,
+        "by_family": {
+          "ball_defense_distance": {
+            "count": 9,
+            "accuracy": 0.8888888888888888,
+            "claim_f1": 0.8888888888888888
+          },
+          "ball_offense_distance": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "ball_speed": {
+            "count": 9,
+            "accuracy": 0,
+            "claim_f1": 0.0
+          },
+          "defense_spread": {
+            "count": 9,
+            "accuracy": 0.6666666666666666,
+            "claim_f1": 0.6666666666666666
+          },
+          "offense_spread": {
+            "count": 9,
+            "accuracy": 0.7777777777777778,
+            "claim_f1": 0.7777777777777778
+          },
+          "team_distance": {
+            "count": 9,
+            "accuracy": 0.7777777777777778,
+            "claim_f1": 0.7777777777777778
+          }
+        }
+      },
+      "direct__full_sentences": {
+        "count": 54,
+        "family_macro_accuracy": 0.8518518518518519,
+        "usable_accuracy": 0.8333333333333334,
+        "usable_correct": 45,
+        "format_compliant": 49,
+        "family_macro_claim_f1": 0.8518518518518519,
+        "fully_correct": 46,
+        "exact_target_correct": 0,
+        "caps": 0,
+        "by_family": {
+          "ball_defense_distance": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "ball_offense_distance": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "ball_speed": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "defense_spread": {
+            "count": 9,
+            "accuracy": 0.5555555555555556,
+            "claim_f1": 0.5555555555555556
+          },
+          "offense_spread": {
+            "count": 9,
+            "accuracy": 0.6666666666666666,
+            "claim_f1": 0.6666666666666666
+          },
+          "team_distance": {
+            "count": 9,
+            "accuracy": 0.8888888888888888,
+            "claim_f1": 0.8888888888888888
+          }
+        }
+      },
+      "explicit_comparison__compact": {
+        "count": 54,
+        "family_macro_accuracy": 0.1111111111111111,
+        "usable_accuracy": 0,
+        "usable_correct": 0,
+        "format_compliant": 0,
+        "family_macro_claim_f1": 0.1111111111111111,
+        "fully_correct": 6,
+        "exact_target_correct": 0,
+        "caps": 0,
+        "by_family": {
+          "ball_defense_distance": {
+            "count": 9,
+            "accuracy": 0.2222222222222222,
+            "claim_f1": 0.2222222222222222
+          },
+          "ball_offense_distance": {
+            "count": 9,
+            "accuracy": 0,
+            "claim_f1": 0.0
+          },
+          "ball_speed": {
+            "count": 9,
+            "accuracy": 0,
+            "claim_f1": 0.0
+          },
+          "defense_spread": {
+            "count": 9,
+            "accuracy": 0.2222222222222222,
+            "claim_f1": 0.2222222222222222
+          },
+          "offense_spread": {
+            "count": 9,
+            "accuracy": 0.2222222222222222,
+            "claim_f1": 0.2222222222222222
+          },
+          "team_distance": {
+            "count": 9,
+            "accuracy": 0,
+            "claim_f1": 0.0
+          }
+        }
+      },
+      "explicit_comparison__short_sentences": {
+        "count": 54,
+        "family_macro_accuracy": 0.8333333333333334,
+        "usable_accuracy": 0.6481481481481481,
+        "usable_correct": 35,
+        "format_compliant": 36,
+        "family_macro_claim_f1": 0.8333333333333334,
+        "fully_correct": 45,
+        "exact_target_correct": 0,
+        "caps": 0,
+        "by_family": {
+          "ball_defense_distance": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "ball_offense_distance": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "ball_speed": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "defense_spread": {
+            "count": 9,
+            "accuracy": 0.5555555555555556,
+            "claim_f1": 0.5555555555555556
+          },
+          "offense_spread": {
+            "count": 9,
+            "accuracy": 0.5555555555555556,
+            "claim_f1": 0.5555555555555556
+          },
+          "team_distance": {
+            "count": 9,
+            "accuracy": 0.8888888888888888,
+            "claim_f1": 0.8888888888888888
+          }
+        }
+      },
+      "explicit_comparison__full_sentences": {
+        "count": 54,
+        "family_macro_accuracy": 1,
+        "usable_accuracy": 0.2037037037037037,
+        "usable_correct": 11,
+        "format_compliant": 11,
+        "family_macro_claim_f1": 1.0,
+        "fully_correct": 54,
+        "exact_target_correct": 0,
+        "caps": 0,
+        "by_family": {
+          "ball_defense_distance": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "ball_offense_distance": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "ball_speed": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "defense_spread": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "offense_spread": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "team_distance": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          }
+        }
+      }
+    },
+    "G3": {
+      "direct__compact": {
+        "count": 54,
+        "family_macro_accuracy": 0.8888888888888888,
+        "usable_accuracy": 0,
+        "usable_correct": 0,
+        "format_compliant": 0,
+        "family_macro_claim_f1": 0.937037037037037,
+        "fully_correct": 48,
+        "exact_target_correct": 0,
+        "caps": 0,
+        "by_family": {
+          "ball_defense_sequence": {
+            "count": 9,
+            "accuracy": 0.7777777777777778,
+            "claim_f1": 0.8888888888888888
+          },
+          "ball_motion": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "ball_offense_sequence": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "defense_motion_spread": {
+            "count": 9,
+            "accuracy": 0.8888888888888888,
+            "claim_f1": 0.8888888888888888
+          },
+          "offense_motion_spread": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "team_distance_sequence": {
+            "count": 9,
+            "accuracy": 0.6666666666666666,
+            "claim_f1": 0.8444444444444444
+          }
+        }
+      },
+      "direct__short_sentences": {
+        "count": 54,
+        "family_macro_accuracy": 0.6666666666666666,
+        "usable_accuracy": 0.6666666666666666,
+        "usable_correct": 36,
+        "format_compliant": 52,
+        "family_macro_claim_f1": 0.8598765432098765,
+        "fully_correct": 36,
+        "exact_target_correct": 0,
+        "caps": 0,
+        "by_family": {
+          "ball_defense_sequence": {
+            "count": 9,
+            "accuracy": 0.5555555555555556,
+            "claim_f1": 0.9111111111111111
+          },
+          "ball_motion": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "ball_offense_sequence": {
+            "count": 9,
+            "accuracy": 0.5555555555555556,
+            "claim_f1": 0.8777777777777778
+          },
+          "defense_motion_spread": {
+            "count": 9,
+            "accuracy": 0.4444444444444444,
+            "claim_f1": 0.7777777777777778
+          },
+          "offense_motion_spread": {
+            "count": 9,
+            "accuracy": 0.6666666666666666,
+            "claim_f1": 0.8148148148148148
+          },
+          "team_distance_sequence": {
+            "count": 9,
+            "accuracy": 0.7777777777777778,
+            "claim_f1": 0.7777777777777778
+          }
+        }
+      },
+      "direct__full_sentences": {
+        "count": 54,
+        "family_macro_accuracy": 0.4444444444444444,
+        "usable_accuracy": 0.4444444444444444,
+        "usable_correct": 24,
+        "format_compliant": 49,
+        "family_macro_claim_f1": 0.6976618032173587,
+        "fully_correct": 24,
+        "exact_target_correct": 0,
+        "caps": 0,
+        "by_family": {
+          "ball_defense_sequence": {
+            "count": 9,
+            "accuracy": 0.6666666666666666,
+            "claim_f1": 0.8444444444444444
+          },
+          "ball_motion": {
+            "count": 9,
+            "accuracy": 0.4444444444444444,
+            "claim_f1": 0.7222222222222222
+          },
+          "ball_offense_sequence": {
+            "count": 9,
+            "accuracy": 0.4444444444444444,
+            "claim_f1": 0.5888888888888889
+          },
+          "defense_motion_spread": {
+            "count": 9,
+            "accuracy": 0,
+            "claim_f1": 0.5686868686868687
+          },
+          "offense_motion_spread": {
+            "count": 9,
+            "accuracy": 0.1111111111111111,
+            "claim_f1": 0.46172839506172836
+          },
+          "team_distance_sequence": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          }
+        }
+      },
+      "explicit_comparison__compact": {
+        "count": 54,
+        "family_macro_accuracy": 0.6296296296296297,
+        "usable_accuracy": 0,
+        "usable_correct": 0,
+        "format_compliant": 0,
+        "family_macro_claim_f1": 0.6604938271604939,
+        "fully_correct": 34,
+        "exact_target_correct": 0,
+        "caps": 0,
+        "by_family": {
+          "ball_defense_sequence": {
+            "count": 9,
+            "accuracy": 0,
+            "claim_f1": 0.0
+          },
+          "ball_motion": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "ball_offense_sequence": {
+            "count": 9,
+            "accuracy": 0,
+            "claim_f1": 0.0
+          },
+          "defense_motion_spread": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "offense_motion_spread": {
+            "count": 9,
+            "accuracy": 0.7777777777777778,
+            "claim_f1": 0.962962962962963
+          },
+          "team_distance_sequence": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          }
+        }
+      },
+      "explicit_comparison__short_sentences": {
+        "count": 54,
+        "family_macro_accuracy": 0.611111111111111,
+        "usable_accuracy": 0.6111111111111112,
+        "usable_correct": 33,
+        "format_compliant": 53,
+        "family_macro_claim_f1": 0.8209876543209876,
+        "fully_correct": 33,
+        "exact_target_correct": 0,
+        "caps": 0,
+        "by_family": {
+          "ball_defense_sequence": {
+            "count": 9,
+            "accuracy": 0.8888888888888888,
+            "claim_f1": 0.8888888888888888
+          },
+          "ball_motion": {
+            "count": 9,
+            "accuracy": 0.3333333333333333,
+            "claim_f1": 0.6481481481481481
+          },
+          "ball_offense_sequence": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "defense_motion_spread": {
+            "count": 9,
+            "accuracy": 0.2222222222222222,
+            "claim_f1": 0.7037037037037037
+          },
+          "offense_motion_spread": {
+            "count": 9,
+            "accuracy": 0.2222222222222222,
+            "claim_f1": 0.6851851851851851
+          },
+          "team_distance_sequence": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          }
+        }
+      },
+      "explicit_comparison__full_sentences": {
+        "count": 54,
+        "family_macro_accuracy": 0.4444444444444444,
+        "usable_accuracy": 0.4444444444444444,
+        "usable_correct": 24,
+        "format_compliant": 52,
+        "family_macro_claim_f1": 0.7218106995884773,
+        "fully_correct": 24,
+        "exact_target_correct": 0,
+        "caps": 0,
+        "by_family": {
+          "ball_defense_sequence": {
+            "count": 9,
+            "accuracy": 0.8888888888888888,
+            "claim_f1": 0.9444444444444444
+          },
+          "ball_motion": {
+            "count": 9,
+            "accuracy": 0.1111111111111111,
+            "claim_f1": 0.5
+          },
+          "ball_offense_sequence": {
+            "count": 9,
+            "accuracy": 0.6666666666666666,
+            "claim_f1": 0.8666666666666667
+          },
+          "defense_motion_spread": {
+            "count": 9,
+            "accuracy": 0,
+            "claim_f1": 0.4742985409652076
+          },
+          "offense_motion_spread": {
+            "count": 9,
+            "accuracy": 0,
+            "claim_f1": 0.5454545454545454
+          },
+          "team_distance_sequence": {
+            "count": 9,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          }
+        }
+      }
+    }
+  },
+  "locked_before_confirmation": true
+}

@@ -1,0 +1,510 @@
+{
+  "choice": {
+    "class_recall": {
+      "ball_movement": {
+        "negative": {
+          "correct": 22,
+          "count": 50
+        },
+        "positive": {
+          "correct": 28,
+          "count": 50
+        },
+        "unchanged": {
+          "correct": 33,
+          "count": 50
+        }
+      },
+      "player_ball": {
+        "closer": {
+          "correct": 23,
+          "count": 50
+        },
+        "farther": {
+          "correct": 12,
+          "count": 50
+        },
+        "unchanged": {
+          "correct": 28,
+          "count": 50
+        }
+      },
+      "separation": {
+        "closer": {
+          "correct": 20,
+          "count": 50
+        },
+        "farther": {
+          "correct": 25,
+          "count": 50
+        },
+        "unchanged": {
+          "correct": 26,
+          "count": 50
+        }
+      },
+      "x_direction": {
+        "toward": {
+          "correct": 39,
+          "count": 50
+        },
+        "away": {
+          "correct": 33,
+          "count": 50
+        },
+        "unchanged": {
+          "correct": 30,
+          "count": 50
+        }
+      },
+      "y_direction": {
+        "negative": {
+          "correct": 38,
+          "count": 50
+        },
+        "positive": {
+          "correct": 43,
+          "count": 50
+        },
+        "unchanged": {
+          "correct": 36,
+          "count": 50
+        }
+      }
+    },
+    "confusion": {
+      "ball_movement": {
+        "negative": {
+          "negative": 22,
+          "positive": 12,
+          "unchanged": 16
+        },
+        "positive": {
+          "unchanged": 18,
+          "positive": 28,
+          "negative": 4
+        },
+        "unchanged": {
+          "unchanged": 33,
+          "positive": 12,
+          "negative": 5
+        }
+      },
+      "player_ball": {
+        "closer": {
+          "closer": 23,
+          "unchanged": 18,
+          "farther": 9
+        },
+        "farther": {
+          "unchanged": 26,
+          "closer": 12,
+          "farther": 12
+        },
+        "unchanged": {
+          "unchanged": 28,
+          "closer": 15,
+          "farther": 7
+        }
+      },
+      "separation": {
+        "closer": {
+          "closer": 20,
+          "farther": 12,
+          "unchanged": 18
+        },
+        "farther": {
+          "closer": 14,
+          "farther": 25,
+          "unchanged": 11
+        },
+        "unchanged": {
+          "unchanged": 26,
+          "farther": 10,
+          "closer": 14
+        }
+      },
+      "x_direction": {
+        "toward": {
+          "toward": 39,
+          "unchanged": 6,
+          "away": 5
+        },
+        "away": {
+          "unchanged": 17,
+          "away": 33
+        },
+        "unchanged": {
+          "unchanged": 30,
+          "away": 13,
+          "toward": 7
+        }
+      },
+      "y_direction": {
+        "negative": {
+          "negative": 38,
+          "unchanged": 9,
+          "positive": 3
+        },
+        "positive": {
+          "positive": 43,
+          "unchanged": 6,
+          "negative": 1
+        },
+        "unchanged": {
+          "unchanged": 36,
+          "positive": 8,
+          "negative": 6
+        }
+      }
+    },
+    "paired_correctness": {
+      "ball_movement": {
+        "retained_correct": 75,
+        "lost_correct": 7,
+        "new_correct": 8
+      },
+      "player_ball": {
+        "retained_correct": 30,
+        "lost_correct": 21,
+        "new_correct": 33
+      },
+      "separation": {
+        "retained_correct": 61,
+        "lost_correct": 3,
+        "new_correct": 10
+      },
+      "x_direction": {
+        "retained_correct": 98,
+        "lost_correct": 5,
+        "new_correct": 4
+      },
+      "y_direction": {
+        "retained_correct": 108,
+        "lost_correct": 5,
+        "new_correct": 9
+      }
+    },
+    "by_game_family": {
+      "ball_movement": {
+        "179612": {
+          "correct": 46,
+          "count": 75
+        },
+        "184439": {
+          "correct": 37,
+          "count": 75
+        }
+      },
+      "player_ball": {
+        "179612": {
+          "correct": 28,
+          "count": 75
+        },
+        "184439": {
+          "correct": 35,
+          "count": 75
+        }
+      },
+      "separation": {
+        "179612": {
+          "correct": 35,
+          "count": 75
+        },
+        "184439": {
+          "correct": 36,
+          "count": 75
+        }
+      },
+      "x_direction": {
+        "179612": {
+          "correct": 50,
+          "count": 75
+        },
+        "184439": {
+          "correct": 52,
+          "count": 75
+        }
+      },
+      "y_direction": {
+        "179612": {
+          "correct": 61,
+          "count": 75
+        },
+        "184439": {
+          "correct": 56,
+          "count": 75
+        }
+      }
+    },
+    "outside_answer_vocabulary": {
+      "ball_movement": 0,
+      "player_ball": 0,
+      "separation": 0,
+      "x_direction": 0,
+      "y_direction": 0
+    },
+    "answer_token_nll_by_family": {
+      "initial": {
+        "ball_movement": 0.5033099744149617,
+        "player_ball": 0.7614175415618553,
+        "separation": 0.43130394644207426,
+        "x_direction": 0.3683908791607246,
+        "y_direction": 0.31567472042515876
+      },
+      "latest": {
+        "ball_movement": 0.4716442276750292,
+        "player_ball": 0.42894588033358255,
+        "separation": 0.4131045251753595,
+        "x_direction": 0.36244752124213847,
+        "y_direction": 0.29086548300060844
+      }
+    }
+  },
+  "generation": {
+    "class_recall": {
+      "ball_movement": {
+        "negative": {
+          "correct": 22,
+          "count": 50
+        },
+        "positive": {
+          "correct": 28,
+          "count": 50
+        },
+        "unchanged": {
+          "correct": 33,
+          "count": 50
+        }
+      },
+      "player_ball": {
+        "closer": {
+          "correct": 23,
+          "count": 50
+        },
+        "farther": {
+          "correct": 13,
+          "count": 50
+        },
+        "unchanged": {
+          "correct": 28,
+          "count": 50
+        }
+      },
+      "separation": {
+        "closer": {
+          "correct": 20,
+          "count": 50
+        },
+        "farther": {
+          "correct": 25,
+          "count": 50
+        },
+        "unchanged": {
+          "correct": 26,
+          "count": 50
+        }
+      },
+      "x_direction": {
+        "toward": {
+          "correct": 39,
+          "count": 50
+        },
+        "away": {
+          "correct": 32,
+          "count": 50
+        },
+        "unchanged": {
+          "correct": 30,
+          "count": 50
+        }
+      },
+      "y_direction": {
+        "negative": {
+          "correct": 38,
+          "count": 50
+        },
+        "positive": {
+          "correct": 43,
+          "count": 50
+        },
+        "unchanged": {
+          "correct": 36,
+          "count": 50
+        }
+      }
+    },
+    "confusion": {
+      "ball_movement": {
+        "negative": {
+          "negative": 22,
+          "positive": 11,
+          "unchanged": 17
+        },
+        "positive": {
+          "unchanged": 18,
+          "positive": 28,
+          "negative": 4
+        },
+        "unchanged": {
+          "unchanged": 33,
+          "positive": 12,
+          "negative": 5
+        }
+      },
+      "player_ball": {
+        "closer": {
+          "closer": 23,
+          "unchanged": 18,
+          "farther": 9
+        },
+        "farther": {
+          "unchanged": 25,
+          "closer": 12,
+          "farther": 13
+        },
+        "unchanged": {
+          "unchanged": 28,
+          "closer": 15,
+          "farther": 7
+        }
+      },
+      "separation": {
+        "closer": {
+          "closer": 20,
+          "farther": 12,
+          "unchanged": 18
+        },
+        "farther": {
+          "closer": 14,
+          "farther": 25,
+          "unchanged": 11
+        },
+        "unchanged": {
+          "unchanged": 26,
+          "farther": 10,
+          "closer": 14
+        }
+      },
+      "x_direction": {
+        "toward": {
+          "toward": 39,
+          "unchanged": 6,
+          "away": 5
+        },
+        "away": {
+          "unchanged": 18,
+          "away": 32
+        },
+        "unchanged": {
+          "unchanged": 30,
+          "away": 13,
+          "toward": 7
+        }
+      },
+      "y_direction": {
+        "negative": {
+          "negative": 38,
+          "unchanged": 9,
+          "positive": 3
+        },
+        "positive": {
+          "positive": 43,
+          "unchanged": 6,
+          "negative": 1
+        },
+        "unchanged": {
+          "unchanged": 36,
+          "positive": 8,
+          "negative": 6
+        }
+      }
+    },
+    "paired_correctness": {
+      "ball_movement": {
+        "retained_correct": 75,
+        "lost_correct": 7,
+        "new_correct": 8
+      },
+      "player_ball": {
+        "retained_correct": 30,
+        "lost_correct": 21,
+        "new_correct": 34
+      },
+      "separation": {
+        "retained_correct": 61,
+        "lost_correct": 3,
+        "new_correct": 10
+      },
+      "x_direction": {
+        "retained_correct": 97,
+        "lost_correct": 5,
+        "new_correct": 4
+      },
+      "y_direction": {
+        "retained_correct": 108,
+        "lost_correct": 5,
+        "new_correct": 9
+      }
+    },
+    "by_game_family": {
+      "ball_movement": {
+        "179612": {
+          "correct": 46,
+          "count": 75
+        },
+        "184439": {
+          "correct": 37,
+          "count": 75
+        }
+      },
+      "player_ball": {
+        "179612": {
+          "correct": 29,
+          "count": 75
+        },
+        "184439": {
+          "correct": 35,
+          "count": 75
+        }
+      },
+      "separation": {
+        "179612": {
+          "correct": 35,
+          "count": 75
+        },
+        "184439": {
+          "correct": 36,
+          "count": 75
+        }
+      },
+      "x_direction": {
+        "179612": {
+          "correct": 50,
+          "count": 75
+        },
+        "184439": {
+          "correct": 51,
+          "count": 75
+        }
+      },
+      "y_direction": {
+        "179612": {
+          "correct": 61,
+          "count": 75
+        },
+        "184439": {
+          "correct": 56,
+          "count": 75
+        }
+      }
+    },
+    "outside_answer_vocabulary": {
+      "ball_movement": 0,
+      "player_ball": 0,
+      "separation": 0,
+      "x_direction": 0,
+      "y_direction": 0
+    }
+  }
+}

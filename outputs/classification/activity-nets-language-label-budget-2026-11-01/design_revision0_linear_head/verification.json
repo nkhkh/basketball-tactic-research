@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "paired_subsets": 15,
+  "planned_fits": 30,
+  "coordinate_cache_and_selected_IDs_replayed": true,
+  "source_and_original_checkpoint_hashes_preserved": true,
+  "maximum_updates": 24660,
+  "two_CPU_gradient_permutation_subset_checks_passed": true,
+  "CPU_gradient_test_uses_throwaway_encoder_and_synthetic_inputs": true,
+  "optimizer_steps": 0,
+  "Qwen_forwards": 0,
+  "Testing_tracking_loaded": false,
+  "additional_design_sources": {
+    "src/models/activity_label_budget.py": "411d15755231116f45fbb1310272332c817e1b6f9350ed37ac939e80743a37cb",
+    "tests/test_activity_label_budget_design.py": "fa3a0be38e8b1535c28e2215e998ce78c6689674717afb5c436cf1ef7ba85a68",
+    "NETS_VS_LANGUAGE_LABEL_BUDGET_DESIGN.md": "127147db211aa242d339a23d469c6acacb51c40ba6b3bac508647e45a0c94f6d"
+  },
+  "runtime_training_driver_status": "pending implementation and GPU preflight; design/data ready"
+}

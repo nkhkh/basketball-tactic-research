@@ -1,0 +1,45 @@
+{
+  "NETS": {
+    "version": "2209.00451v1",
+    "url": "https://arxiv.org/html/2209.00451v1",
+    "sections": [
+      "3.3",
+      "6.1",
+      "7"
+    ],
+    "method_facts": "Shared LSTM and relational Transformer, team-wise sums plus ball vector, supervised activity fine-tuning. Their sequence-split description/data/labels differ from our whole-game two-class evaluation; its reported scores are not directly comparable. Figure6 distinguishes forecast-only from activity-fine-tuned features; Figure7 discusses player-index clusters without team pooling."
+  },
+  "SensorLLM": {
+    "version": "2410.10624v4",
+    "url": "https://arxiv.org/html/2410.10624v4",
+    "sections": [
+      "3.1",
+      "3.2",
+      "3.3"
+    ],
+    "method_facts": "Single-channel language alignment precedes multi-channel activity classification. Uses channel boundaries, computed statistical text and last-input-token hidden state for a linear classifier. Frozen LLM/time-series backbones; official default task-training also updates projector. Thus single-player alignment is not inherently incompatible with a later group task."
+  },
+  "official_implementation": {
+    "repository": "cruiseresearchgroup/SensorLLM",
+    "commit": "ddd17fecb508fcfa5ae156dbd37902e3ddbf652a",
+    "training_file": "sensorllm/train/train.py",
+    "training_url": "https://github.com/cruiseresearchgroup/SensorLLM/blob/ddd17fecb508fcfa5ae156dbd37902e3ddbf652a/sensorllm/train/train.py#L219-L265",
+    "training_blob_sha": "9ab6fc2677b6cd1cd29419420b4c46072e14642f",
+    "relevant_lines": {
+      "default_projector_trainable": 93,
+      "projector_unfreeze": 225,
+      "projector_override": 253,
+      "classifier_unfreeze": 264
+    },
+    "readme_url": "https://github.com/cruiseresearchgroup/SensorLLM/blob/ddd17fecb508fcfa5ae156dbd37902e3ddbf652a/readme.md#L120-L161",
+    "readme_blob_sha": "2526a4b8b557c3a9f9b13ed6218e6e62d102f761",
+    "readout_file": "sensorllm/model/stage2_sensorllm.py",
+    "readout_blob_sha": "cdcf4f31eccb999b4fe48f75a0889c7ddede39c8",
+    "readout_lines": [
+      326,
+      347
+    ],
+    "configuration_note": "ts_backbone.yaml default last_token=true; do not assume published implementation always passes every time step as a separate channel token."
+  },
+  "source_status": "Read-only review of primary papers and official source. No external code executed, dependencies installed or models downloaded."
+}

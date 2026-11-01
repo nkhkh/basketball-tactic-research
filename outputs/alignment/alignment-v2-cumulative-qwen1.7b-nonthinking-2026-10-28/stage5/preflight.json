@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "no_optimizer_steps": true,
+  "checks": [
+    {
+      "family": "ball_movement",
+      "answer_tokens": 2,
+      "gradient_norms": [
+        9.56408977508545,
+        0.8517274856567383,
+        19.766340255737305,
+        2.0572125911712646
+      ]
+    },
+    {
+      "family": "player_ball",
+      "answer_tokens": 3,
+      "gradient_norms": [
+        22.788761138916016,
+        2.083390474319458,
+        47.94765090942383,
+        5.724977970123291
+      ]
+    },
+    {
+      "family": "separation",
+      "answer_tokens": 3,
+      "gradient_norms": [
+        0.23817524313926697,
+        0.02112213335931301,
+        0.5321005582809448,
+        0.05779529735445976
+      ]
+    },
+    {
+      "family": "x_direction",
+      "answer_tokens": 3,
+      "gradient_norms": [
+        7.003314018249512,
+        0.6211287975311279,
+        12.694196701049805,
+        1.5105259418487549
+      ]
+    },
+    {
+      "family": "y_direction",
+      "answer_tokens": 2,
+      "gradient_norms": [
+        16.22920036315918,
+        1.4312551021575928,
+        25.975584030151367,
+        3.3494770526885986
+      ]
+    }
+  ],
+  "batched_generation_matches_single": true,
+  "generation_batch": 8,
+  "fresh_initialization": false,
+  "source_sha256": "b9ad249730f3e766f084973ce94d7ba764ee09e943f8672cb111436e0221d861"
+}

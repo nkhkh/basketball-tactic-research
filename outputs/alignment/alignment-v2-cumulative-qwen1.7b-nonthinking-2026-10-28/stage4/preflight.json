@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "no_optimizer_steps": true,
+  "checks": [
+    {
+      "family": "ball_movement",
+      "answer_tokens": 2,
+      "gradient_norms": [
+        25.08885383605957,
+        2.234281063079834,
+        58.037994384765625,
+        6.064573764801025
+      ]
+    },
+    {
+      "family": "separation",
+      "answer_tokens": 3,
+      "gradient_norms": [
+        0.2972131669521332,
+        0.02671094238758087,
+        0.697002112865448,
+        0.07616346329450607
+      ]
+    },
+    {
+      "family": "x_direction",
+      "answer_tokens": 3,
+      "gradient_norms": [
+        1.1815552711486816,
+        0.10479295253753662,
+        1.9906245470046997,
+        0.2348097264766693
+      ]
+    },
+    {
+      "family": "y_direction",
+      "answer_tokens": 2,
+      "gradient_norms": [
+        11.061009407043457,
+        0.9754717946052551,
+        16.44489860534668,
+        2.095482349395752
+      ]
+    }
+  ],
+  "batched_generation_matches_single": true,
+  "generation_batch": 8,
+  "fresh_initialization": false,
+  "source_sha256": "131733b503845ba93251e4b79f78fff5fb390b8df7b75f4af528bec537a847dc"
+}

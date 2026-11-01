@@ -1,0 +1,59 @@
+{
+  "status": "EXPANDED_INVENTORY_VERIFIED_NOT_TRAINED",
+  "claims_independently_recomputed": 196651,
+  "full": {
+    "Training": {
+      "questions": 86300,
+      "unique_histories": 5815,
+      "modules": {
+        "G1": 34359,
+        "G2": 34298,
+        "G3": 17643
+      }
+    },
+    "Validation": {
+      "questions": 27130,
+      "unique_histories": 1831,
+      "modules": {
+        "G1": 10818,
+        "G2": 10790,
+        "G3": 5522
+      }
+    }
+  },
+  "budget3000": {
+    "Training": {
+      "questions": 3000,
+      "unique_histories": 3000,
+      "modules": {
+        "G1": 1000,
+        "G2": 1000,
+        "G3": 1000
+      }
+    },
+    "Validation": {
+      "questions": 750,
+      "unique_histories": 750,
+      "modules": {
+        "G1": 250,
+        "G2": 250,
+        "G3": 250
+      }
+    }
+  },
+  "reader_histories_excluded": true,
+  "draft_retained_exactly": true,
+  "budget_nested_in_full": true,
+  "group_equations_exact": true,
+  "reused_contexts_exact": 2250,
+  "source_hashes_match": true,
+  "artifact_hashes": {
+    "full.Training.jsonl.gz": "b01e2aa38a28920b31c1b2c882ab73ef0586da21ba4d46e5f19ada6289a5dfb7",
+    "budget3000.Training.jsonl.gz": "0d77801eee4be2420a2962777b0c5eec4fb920d5a79f8fe19cf9387546af8be8",
+    "full.Validation.jsonl.gz": "7e2e2a45a233887a92f63c21d662e487bde7134abf931c08c9ccd000b457daba",
+    "budget3000.Validation.jsonl.gz": "0988cd12efc3bdbcae5aa727e30d480d740ecaa6b3786698d5069ffe0bd463bf"
+  },
+  "llm_forwards": 0,
+  "optimizer_steps": 0,
+  "report_sha256": "16822df0c3ec7ef38953ef99e2d02b026bc3c83b1df5d3519d50c106b9b53a91"
+}

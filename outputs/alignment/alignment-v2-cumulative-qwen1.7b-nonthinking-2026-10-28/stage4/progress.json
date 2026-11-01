@@ -1,0 +1,566 @@
+[
+  {
+    "epoch": 1,
+    "updates": 300,
+    "online_training_token_nll": 0.29744470713721055,
+    "generation": {
+      "matched": {
+        "ball_movement": {
+          "correct": 79,
+          "count": 150,
+          "accuracy": 0.5266666666666666
+        },
+        "separation": {
+          "correct": 57,
+          "count": 150,
+          "accuracy": 0.38
+        },
+        "x_direction": {
+          "correct": 102,
+          "count": 150,
+          "accuracy": 0.68
+        },
+        "y_direction": {
+          "correct": 109,
+          "count": 150,
+          "accuracy": 0.7266666666666667
+        }
+      },
+      "contrasting": {
+        "ball_movement": {
+          "correct": 33,
+          "count": 150,
+          "accuracy": 0.22
+        },
+        "separation": {
+          "correct": 41,
+          "count": 150,
+          "accuracy": 0.2733333333333333
+        },
+        "x_direction": {
+          "correct": 17,
+          "count": 150,
+          "accuracy": 0.11333333333333333
+        },
+        "y_direction": {
+          "correct": 26,
+          "count": 150,
+          "accuracy": 0.17333333333333334
+        }
+      },
+      "zero": {
+        "ball_movement": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "separation": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "x_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "y_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        }
+      }
+    },
+    "choice": {
+      "matched": {
+        "ball_movement": {
+          "correct": 79,
+          "count": 150,
+          "accuracy": 0.5266666666666666
+        },
+        "separation": {
+          "correct": 58,
+          "count": 150,
+          "accuracy": 0.38666666666666666
+        },
+        "x_direction": {
+          "correct": 102,
+          "count": 150,
+          "accuracy": 0.68
+        },
+        "y_direction": {
+          "correct": 109,
+          "count": 150,
+          "accuracy": 0.7266666666666667
+        }
+      },
+      "contrasting": {
+        "ball_movement": {
+          "correct": 33,
+          "count": 150,
+          "accuracy": 0.22
+        },
+        "separation": {
+          "correct": 41,
+          "count": 150,
+          "accuracy": 0.2733333333333333
+        },
+        "x_direction": {
+          "correct": 17,
+          "count": 150,
+          "accuracy": 0.11333333333333333
+        },
+        "y_direction": {
+          "correct": 26,
+          "count": 150,
+          "accuracy": 0.17333333333333334
+        }
+      },
+      "zero": {
+        "ball_movement": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "separation": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "x_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "y_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        }
+      }
+    }
+  },
+  {
+    "epoch": 2,
+    "updates": 600,
+    "online_training_token_nll": 0.23287346523096264,
+    "generation": {
+      "matched": {
+        "ball_movement": {
+          "correct": 90,
+          "count": 150,
+          "accuracy": 0.6
+        },
+        "separation": {
+          "correct": 62,
+          "count": 150,
+          "accuracy": 0.41333333333333333
+        },
+        "x_direction": {
+          "correct": 99,
+          "count": 150,
+          "accuracy": 0.66
+        },
+        "y_direction": {
+          "correct": 110,
+          "count": 150,
+          "accuracy": 0.7333333333333333
+        }
+      },
+      "contrasting": {
+        "ball_movement": {
+          "correct": 25,
+          "count": 150,
+          "accuracy": 0.16666666666666666
+        },
+        "separation": {
+          "correct": 38,
+          "count": 150,
+          "accuracy": 0.25333333333333335
+        },
+        "x_direction": {
+          "correct": 19,
+          "count": 150,
+          "accuracy": 0.12666666666666668
+        },
+        "y_direction": {
+          "correct": 22,
+          "count": 150,
+          "accuracy": 0.14666666666666667
+        }
+      },
+      "zero": {
+        "ball_movement": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "separation": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "x_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "y_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        }
+      }
+    },
+    "choice": {
+      "matched": {
+        "ball_movement": {
+          "correct": 90,
+          "count": 150,
+          "accuracy": 0.6
+        },
+        "separation": {
+          "correct": 63,
+          "count": 150,
+          "accuracy": 0.42
+        },
+        "x_direction": {
+          "correct": 98,
+          "count": 150,
+          "accuracy": 0.6533333333333333
+        },
+        "y_direction": {
+          "correct": 110,
+          "count": 150,
+          "accuracy": 0.7333333333333333
+        }
+      },
+      "contrasting": {
+        "ball_movement": {
+          "correct": 25,
+          "count": 150,
+          "accuracy": 0.16666666666666666
+        },
+        "separation": {
+          "correct": 38,
+          "count": 150,
+          "accuracy": 0.25333333333333335
+        },
+        "x_direction": {
+          "correct": 20,
+          "count": 150,
+          "accuracy": 0.13333333333333333
+        },
+        "y_direction": {
+          "correct": 22,
+          "count": 150,
+          "accuracy": 0.14666666666666667
+        }
+      },
+      "zero": {
+        "ball_movement": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "separation": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "x_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "y_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        }
+      }
+    }
+  },
+  {
+    "epoch": 3,
+    "updates": 900,
+    "online_training_token_nll": 0.21330195922574596,
+    "generation": {
+      "matched": {
+        "ball_movement": {
+          "correct": 89,
+          "count": 150,
+          "accuracy": 0.5933333333333334
+        },
+        "separation": {
+          "correct": 60,
+          "count": 150,
+          "accuracy": 0.4
+        },
+        "x_direction": {
+          "correct": 100,
+          "count": 150,
+          "accuracy": 0.6666666666666666
+        },
+        "y_direction": {
+          "correct": 113,
+          "count": 150,
+          "accuracy": 0.7533333333333333
+        }
+      },
+      "contrasting": {
+        "ball_movement": {
+          "correct": 30,
+          "count": 150,
+          "accuracy": 0.2
+        },
+        "separation": {
+          "correct": 42,
+          "count": 150,
+          "accuracy": 0.28
+        },
+        "x_direction": {
+          "correct": 19,
+          "count": 150,
+          "accuracy": 0.12666666666666668
+        },
+        "y_direction": {
+          "correct": 20,
+          "count": 150,
+          "accuracy": 0.13333333333333333
+        }
+      },
+      "zero": {
+        "ball_movement": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "separation": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "x_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "y_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        }
+      }
+    },
+    "choice": {
+      "matched": {
+        "ball_movement": {
+          "correct": 89,
+          "count": 150,
+          "accuracy": 0.5933333333333334
+        },
+        "separation": {
+          "correct": 60,
+          "count": 150,
+          "accuracy": 0.4
+        },
+        "x_direction": {
+          "correct": 100,
+          "count": 150,
+          "accuracy": 0.6666666666666666
+        },
+        "y_direction": {
+          "correct": 113,
+          "count": 150,
+          "accuracy": 0.7533333333333333
+        }
+      },
+      "contrasting": {
+        "ball_movement": {
+          "correct": 30,
+          "count": 150,
+          "accuracy": 0.2
+        },
+        "separation": {
+          "correct": 42,
+          "count": 150,
+          "accuracy": 0.28
+        },
+        "x_direction": {
+          "correct": 19,
+          "count": 150,
+          "accuracy": 0.12666666666666668
+        },
+        "y_direction": {
+          "correct": 20,
+          "count": 150,
+          "accuracy": 0.13333333333333333
+        }
+      },
+      "zero": {
+        "ball_movement": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "separation": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "x_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "y_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        }
+      }
+    }
+  },
+  {
+    "epoch": 4,
+    "updates": 1200,
+    "online_training_token_nll": 0.19981951585541471,
+    "generation": {
+      "matched": {
+        "ball_movement": {
+          "correct": 87,
+          "count": 150,
+          "accuracy": 0.58
+        },
+        "separation": {
+          "correct": 62,
+          "count": 150,
+          "accuracy": 0.41333333333333333
+        },
+        "x_direction": {
+          "correct": 98,
+          "count": 150,
+          "accuracy": 0.6533333333333333
+        },
+        "y_direction": {
+          "correct": 109,
+          "count": 150,
+          "accuracy": 0.7266666666666667
+        }
+      },
+      "contrasting": {
+        "ball_movement": {
+          "correct": 30,
+          "count": 150,
+          "accuracy": 0.2
+        },
+        "separation": {
+          "correct": 40,
+          "count": 150,
+          "accuracy": 0.26666666666666666
+        },
+        "x_direction": {
+          "correct": 18,
+          "count": 150,
+          "accuracy": 0.12
+        },
+        "y_direction": {
+          "correct": 23,
+          "count": 150,
+          "accuracy": 0.15333333333333332
+        }
+      },
+      "zero": {
+        "ball_movement": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "separation": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "x_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "y_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        }
+      }
+    },
+    "choice": {
+      "matched": {
+        "ball_movement": {
+          "correct": 87,
+          "count": 150,
+          "accuracy": 0.58
+        },
+        "separation": {
+          "correct": 62,
+          "count": 150,
+          "accuracy": 0.41333333333333333
+        },
+        "x_direction": {
+          "correct": 98,
+          "count": 150,
+          "accuracy": 0.6533333333333333
+        },
+        "y_direction": {
+          "correct": 109,
+          "count": 150,
+          "accuracy": 0.7266666666666667
+        }
+      },
+      "contrasting": {
+        "ball_movement": {
+          "correct": 30,
+          "count": 150,
+          "accuracy": 0.2
+        },
+        "separation": {
+          "correct": 40,
+          "count": 150,
+          "accuracy": 0.26666666666666666
+        },
+        "x_direction": {
+          "correct": 18,
+          "count": 150,
+          "accuracy": 0.12
+        },
+        "y_direction": {
+          "correct": 23,
+          "count": 150,
+          "accuracy": 0.15333333333333332
+        }
+      },
+      "zero": {
+        "ball_movement": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "separation": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "x_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "y_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        }
+      }
+    }
+  }
+]

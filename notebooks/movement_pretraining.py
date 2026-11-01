@@ -2512,5 +2512,722 @@ def _(mo):
     return
 
 
+@app.cell
+def _(json, mo, trial_root):
+    _ac_folder = trial_root / "outputs/classification/activity-v1-2026-10-25"
+    _ac_parts = [mo.md("""## 34. First V1 activity classifier: from prepared labels to predictions
+
+    **Opening this section only reads saved reports. It never trains, generates
+    text or evaluates Testing.** This is the first completed-pipeline candidate
+    for classification using language representations, separate from direct LLM
+    activity generation. V2 is not trained.
+
+    The label is supplied to a small classifier's loss, separately from the Qwen
+    input. Qwen sees ten named player embeddings and the same fixed instruction
+    for every scene. It produces a 1,024-value hidden representation; it does not
+    need to write an answer. Only the final linear classifier learns.
+    """)]
+    if (_ac_folder / "training_results.json").exists():
+        _ac_train = json.loads((_ac_folder / "training_results.json").read_text())
+        _ac_test = json.loads((_ac_folder / "testing_results.json").read_text()) if (_ac_folder / "testing_results.json").exists() else None
+        _ac_counts = [{"Partition":_p,"Scenes":_m["selected"],"Picks":_m["classes"]["picks"],"Handoffs":_m["classes"]["handoffs"],"Games":len(_m["by_game"])}
+            for _report in [_ac_train]+([_ac_test] if _ac_test else []) for _p,_m in _report["counts"].items()]
+        _ac_scores = []
+        for _name,_result in _ac_train["results"].items():
+            _row = {"Representation/control":_name,"Training balanced accuracy %":round(100*_result["Training"]["balanced_accuracy"],1),
+                "Validation balanced accuracy %":round(100*_result["Validation"]["balanced_accuracy"],1),"Validation macro F1 %":round(100*_result["Validation"]["macro_f1"],1)}
+            if _ac_test:
+                _row.update({"Testing balanced accuracy %":round(100*_ac_test["results"][_name]["balanced_accuracy"],1),
+                    "Testing macro F1 %":round(100*_ac_test["results"][_name]["macro_f1"],1)})
+            _ac_scores.append(_row)
+        _ac_parts.extend([mo.ui.table(_ac_counts,selection=None),mo.md("**All 565 Training labels were used.** Training and Validation scenes reuse the earlier probe selection; this is not a low-label experiment. The six/two/two games stay separate. Picks includes the provider's pick-and-pop family; this is a closed two-class task with no background class."),
+            mo.ui.table(_ac_scores,selection=None),mo.md("**Balanced accuracy** averages pick recall and handoff recall. **MacroF1** averages class F1 scores. The majority control has 50% balanced accuracy even when its ordinary accuracy is high. Do not compare Testing to Validation as if they contained the same scenes."),
+            mo.md("**Training completed; final Testing evaluation also completed once with fixed saved heads.**") if _ac_test else mo.md("Training/Validation finished. Final Testing results have not yet been saved."),
+            mo.image(str(_ac_folder / "summary.png")) if (_ac_folder / "summary.png").exists() else mo.md(""),
+            mo.accordion({"Primary V1 confusion matrices and per-game results":mo.json({"Validation":_ac_train["results"]["qwen_v1"]["Validation"],"Testing":_ac_test["results"]["qwen_v1"] if _ac_test else None}),
+                "Training objective history (optimizer evaluations, not epochs)":mo.json(_ac_train["training_history"]),
+                "Protocol, source hashes, source labels and all Training/Validation outcomes":mo.json(_ac_train),
+                "Final Testing predictions and provenance":mo.json(_ac_test) if _ac_test else mo.md("Not saved.")})])
+    else:
+        _ac_parts.append(mo.md("The explicitly launched classifier run has not saved its final training report yet. This cell does not start it."))
+    _ac_doc = trial_root / "ACTIVITY_CLASSIFICATION_V1.md"
+    if _ac_doc.exists():
+        _ac_parts.append(mo.md(_ac_doc.read_text()))
+    mo.vstack(_ac_parts)
+    return
+
+
+@app.cell
+def _(json, mo, trial_root):
+    _di_folder = trial_root / "outputs/classification/activity-v1-investigation-2026-10-25"
+    _di_parts = [mo.md("""## 35. Paper-guided investigation of the V1 classification gap
+
+    **Saved reports only: opening does not train, infer or access Testing.**
+    The first run was a frozen-feature classifier. The official SensorLLM task
+    stage also trains its projector; NETS fine-tunes its movement network. We
+    therefore must distinguish our stricter initial test from their full methods.
+
+    The investigation checks Training-only classifier selection, hidden readouts,
+    player ordering, an explicit ball token, one input-scale control and a bounded
+    task-adaptation copy. Original V1 and first-run results remain preserved.
+    """)]
+    if (_di_folder / "saved_feature_diagnostics.json").exists():
+        _di_cpu = json.loads((_di_folder / "saved_feature_diagnostics.json").read_text())
+        _di_parts.extend([mo.md("**Classifier capacity check:** regularization is chosen using only the six Training games. Held-out Training folds fit their own scaling/PCA. These are development Validation results, not new Testing results."),
+            mo.ui.table([{"Feature/control":_n,"Chosen L2":_r["selected_fit"]["l2"],
+                "Training balanced accuracy %":round(100*_r["selected_fit"]["Training"]["balanced_accuracy"],1),
+                "Validation balanced accuracy %":round(100*_r["selected_fit"]["Validation"]["balanced_accuracy"],1)} for _n,_r in _di_cpu["results"].items()],selection=None)])
+    if (_di_folder / "readout_diagnostics.json").exists():
+        _di_ro = json.loads((_di_folder / "readout_diagnostics.json").read_text())
+        _di_parts.extend([mo.md("**Frozen readout checks:** same original scenes and fixed classifier settings. Alternative readouts and adding an unaligned ball token did not improve the original 64.0% Validation result."),
+            mo.ui.table([{"Readout/input":_n,"Dimension":_r["dimension"],"Training balanced accuracy %":round(100*_r["Training"]["balanced_accuracy"],1),
+                "Validation balanced accuracy %":round(100*_r["Validation"]["balanced_accuracy"],1)} for _n,_r in _di_ro["results"].items()],selection=None),
+            mo.md("**Order matters:** reversing player lines while preserving each name/vector pair changes46/184 Validation predictions. The unchanged classifier falls from64.0% to55.9%. The scene and activity did not change. This is a measured weakness; it does not establish ordering as the sole cause of the gap.")])
+    if (_di_folder / "task_adaptation.json").exists():
+        _di_task = json.loads((_di_folder / "task_adaptation.json").read_text())
+        _di_parts.extend([mo.md("**Task-aware diagnostic:** same fresh head initialization, scenes, batches, scaling and head optimizer. Only one branch updates a COPY of the aligned MLP. Eight fixed epochs; no Validation during updates or checkpoint selection. This is supervised task adaptation, not a completed V2 language-alignment run."),
+            mo.ui.table([{"Partition":_p,"Branch":_n,"Balanced accuracy %":round(100*_r["balanced_accuracy"],1),"Macro F1 %":round(100*_r["macro_f1"],1),
+                "Confusion: rows actual picks/handoffs":_r["confusion_matrix"]} for _p,_branches in _di_task["results"].items() for _n,_r in _branches.items()],selection=None)])
+    elif (_di_folder / "task_progress.json").exists():
+        _di_parts.extend([mo.md("The explicitly launched bounded task-adaptation run has not saved its final result yet."),mo.json(json.loads((_di_folder / "task_progress.json").read_text()))])
+    if (_di_folder / "scale_control.json").exists():
+        _di_scale = json.loads((_di_folder / "scale_control.json").read_text())
+        _di_parts.extend([mo.md("**One post-hoc scale control:** its factor uses Training/model statistics, not activity labels or Validation. Continuous vectors do not necessarily need word-like norms; this test checks rather than assumes the consequence."),mo.json(_di_scale)])
+    _di_doc = trial_root / "ACTIVITY_V1_INVESTIGATION.md"
+    if _di_doc.exists():
+        _di_parts.append(mo.md(_di_doc.read_text()))
+    mo.vstack(_di_parts)
+    return
+
+
+@app.cell
+def _(json, mo, trial_root):
+    _ua_folder = trial_root / "outputs/classification/activity-no-alignment-2026-10-25"
+    _ua_parts = [mo.md("""## 36. Does prior language alignment help? The task-only control
+
+    **This section reads saved files only.** Both versions use the SAME trained
+    LSTM/Transformer and frozen Qwen. The new control skips only MLP language
+    alignment, then trains its fresh connector and classifier on activity labels.
+
+    **With alignment:** trained movement encoder → V1 MLP start → Qwen → classifier.
+    **Without alignment:** same movement encoder → fresh MLP start → Qwen → classifier.
+
+    Both train the MLP and the same initial random classifier on all565Training
+    scenes for8epochs, with the same batch order and optimization settings.
+    Each branch fits normalization on its own initial Training features using the
+    same rule. We compare final Validation results, without new Testing use.
+    This differs from keeping a random connector permanently frozen.
+    """)]
+    if (_ua_folder / "results.json").exists():
+        _ua = json.loads((_ua_folder / "results.json").read_text())
+        _ua_rows = []
+        for _p in ("Training","Validation"):
+            for _name,_m in [("With prior language alignment",_ua["aligned_task_reference"][_p]),("Without prior language alignment",_ua["results"][_p])]:
+                _ua_rows.append({"Partition":_p,"Starting point":_name,"Balanced accuracy %":round(100*_m["balanced_accuracy"],1),
+                    "Macro F1 %":round(100*_m["macro_f1"],1),"Pick recall %":round(100*_m["recall"][0],1),
+                    "Handoff recall %":round(100*_m["recall"][1],1)})
+        _ua_delta = 100*(_ua["aligned_task_reference"]["Validation"]["balanced_accuracy"]-_ua["results"]["Validation"]["balanced_accuracy"])
+        _ua_parts.extend([mo.ui.table(_ua_rows,selection=None),
+            mo.md(f"**Aligned minus task-only Validation balanced accuracy: {_ua_delta:+.2f} percentage points.** This is one initialization and a fixed activity-training budget on previously used development games, not a general significance or convergence result. Direct generated activity answers remain a separate question."),
+            mo.accordion({"Per-epoch Training objectives and protocol":mo.json({"history":_ua["history"],"protocol":_ua["protocol"],"training_config":_ua["training_config"]}),
+                "Confusion matrices, game scores and paired scene outcomes":mo.json({"results":_ua["results"],"paired_outcomes":_ua["paired_outcomes"]}),
+                "Comparison verification":mo.json(json.loads((_ua_folder / "comparison.json").read_text())) if (_ua_folder / "comparison.json").exists() else mo.md("Not saved yet.")})])
+    elif (_ua_folder / "progress.json").exists():
+        _ua_parts.extend([mo.md("The explicitly launched run is in progress; this cell does not start or resume it."),mo.json(json.loads((_ua_folder / "progress.json").read_text()))])
+    else:
+        _ua_parts.append(mo.md("Final control results have not been saved."))
+    _ua_doc = trial_root / "ALIGNMENT_USEFULNESS_CONTROL.md"
+    if _ua_doc.exists():
+        _ua_parts.append(mo.md(_ua_doc.read_text()))
+    mo.vstack(_ua_parts)
+    return
+
+
+@app.cell
+def _(json, mo, trial_root):
+    _nf_dir = trial_root / "outputs/classification/activity-finetune-nets-2026-10-25"
+    _nf_parts = [mo.md("""## 37. NETS-style labeled-data fine-tuning
+
+    **Saved results only; opening never trains or evaluates Testing.**
+    We start from the learned epoch-277 movement encoder, then allow its LSTM,
+    role projection and Transformer to learn from activity labels. We sum the
+    attackers, separately sum defenders, retain the ball vector and train a
+    linear classifier on the resulting 288 values. No connector or Qwen is used.
+
+    This is **fine-tuning**: continue learning from a pretrained starting point
+    using a new target (pick/handoff), rather than future movement prediction.
+    The original forecasting encoder checkpoint remains preserved.
+    """)]
+    if (_nf_dir / "results.json").exists():
+        _nf = json.loads((_nf_dir / "results.json").read_text())
+        _nf_parts.extend([mo.md(f"**Selected epoch {_nf['selected_epoch']}; last epoch {_nf['last_epoch']}; stopping: {_nf['stop_reason']}.** Selection uses Validation balanced accuracy, with lower weighted cross-entropy for exact ties. Patience is 8 epochs without a meaningful improvement; maximum 30 epochs. This differs from earlier fixed eight-epoch diagnostics."),
+            mo.ui.table([{"Partition":_p,"Scenes":_m["samples"],"Balanced accuracy %":round(100*_m["balanced_accuracy"],1),
+                "Macro F1 %":round(100*_m["macro_f1"],1),"Pick recall %":round(100*_m["recall"][0],1),
+                "Handoff recall %":round(100*_m["recall"][1],1)} for _p,_m in _nf["results"].items()],selection=None),
+            mo.image(str(_nf_dir / "learning_curve.png")) if (_nf_dir / "learning_curve.png").exists() else mo.md(""),
+            mo.accordion({"Confusion matrices and game-level results":mo.json(_nf["results"]),
+                "Epoch history and complete provenance":mo.json(_nf)})])
+    else:
+        _nf_parts.append(mo.md("The explicitly launched NETS-style run has not saved its final report yet."))
+    mo.vstack(_nf_parts)
+    return
+
+
+@app.cell
+def _(json, mo, trial_root):
+    _jf_dir = trial_root / "outputs/classification/activity-finetune-joint-2026-10-25"
+    _jf_parts = [mo.md("""## 38. Joint encoder + V1 MLP + classifier fine-tuning
+
+    **Saved reports only; no automatic training, model loading or Testing.**
+    Start independently from the ORIGINAL epoch-277 encoder and ORIGINAL V1 MLP,
+    not from the NETS-updated encoder. Ten separately named player tokens and the
+    fixed scene instruction enter frozen Qwen. Its last input token's hidden
+    representation feeds a linear activity classifier.
+
+    The encoder, connector and classifier all learn from activity labels. Qwen's
+    weights stay fixed, but gradients pass through its computations to the MLP
+    and encoder. A fixed model can pass a learning signal without its own weights
+    being updated. This is our joint extension, not an exact SensorLLM reproduction.
+    Original V1 and earlier diagnostic checkpoints remain preserved.
+    """)]
+    if (_jf_dir / "results.json").exists():
+        _jf = json.loads((_jf_dir / "results.json").read_text())
+        _jf_parts.extend([mo.md(f"**Selected epoch {_jf['selected_epoch']}; last epoch {_jf['last_epoch']}; stopping: {_jf['stop_reason']}.** Same 30-epoch cap / patience 8 policy as the new NETS-style experiment. Realized compute, readout dimensions and explicit ball access differ; this is a method comparison, not a pure LLM ablation."),
+            mo.ui.table([{"Partition":_p,"Scenes":_m["samples"],"Balanced accuracy %":round(100*_m["balanced_accuracy"],1),
+                "Macro F1 %":round(100*_m["macro_f1"],1),"Pick recall %":round(100*_m["recall"][0],1),
+                "Handoff recall %":round(100*_m["recall"][1],1)} for _p,_m in _jf["results"].items()],selection=None),
+            mo.image(str(_jf_dir / "learning_curve.png")) if (_jf_dir / "learning_curve.png").exists() else mo.md(""),
+            mo.accordion({"Confusion matrices and game-level results":mo.json(_jf["results"]),"Training history, parameter changes and source hashes":mo.json(_jf)})])
+    elif (_jf_dir / "progress.json").exists():
+        _jf_parts.extend([mo.md("The explicitly launched joint run is in progress. These are saved progress values, not a final result."),mo.json(json.loads((_jf_dir / "progress.json").read_text()))])
+    else:
+        _jf_parts.append(mo.md("Final results have not been saved; opening this cell does not start the run."))
+    _jf_doc = trial_root / "ACTIVITY_FINETUNING.md"
+    if _jf_doc.exists():
+        _jf_parts.append(mo.md(_jf_doc.read_text()))
+    mo.vstack(_jf_parts)
+    return
+
+
+@app.cell
+def _(json, mo, trial_root):
+    _fm_dir = trial_root / "outputs/classification/activity-finetune-frozen-mlp-2026-10-25"
+    _fm_parts = [mo.md("""## 39. Train the encoder and classifier; freeze the V1 MLP and Qwen
+
+    **Read-only saved records. This cell never trains or loads a model.**
+    This is the variant you intended: keep the learned translation fixed, and
+    let the encoder adapt to activity labels through that fixed language path.
+    It starts from original encoder277 and V1, independently of sections37–38.
+    """), mo.md((trial_root / "ACTIVITY_FROZEN_MLP.md").read_text())]
+    if (_fm_dir / "results.json").exists():
+        _fm = json.loads((_fm_dir / "results.json").read_text())
+        _fm_parts.extend([mo.md(f"**Selected epoch {_fm['selected_epoch']}; stopped at {_fm['last_epoch']} ({_fm['stop_reason']}).**"),
+            mo.ui.table([{"Partition": _p, "Balanced accuracy %":round(100*_r["balanced_accuracy"],2),
+                "Macro F1 %":round(100*_r["macro_f1"],2), "Pick recall %":round(100*_r["recall"][0],2),
+                "Handoff recall %":round(100*_r["recall"][1],2)} for _p,_r in _fm["results"].items()],selection=None),
+            mo.image(str(_fm_dir / "learning_curve.png")) if (_fm_dir / "learning_curve.png").exists() else mo.md(""),
+            mo.accordion({"Full saved results, gradients, frozen-weight checks and histories":mo.json(_fm)})])
+    elif (_fm_dir / "progress.json").exists():
+        _fm_parts.append(mo.json(json.loads((_fm_dir / "progress.json").read_text())))
+    mo.vstack(_fm_parts)
+    return
+
+
+@app.cell
+def _(json, mo, trial_root):
+    _ov_path = trial_root / "outputs/classification/activity-experiment-overview-2026-10-25.json"
+    _ov_parts = [mo.md("""## 40. What have all our activity experiments shown?
+
+    **Saved Training/Validation scores only; no new training, inference or Testing.**
+    These experiments address pick-versus-handoff classification. Forecasting
+    errors and movement-language question accuracy measure different tasks and
+    cannot be compared as if they were activity accuracy. Direct generated LLM
+    activity prediction has not yet been evaluated.
+
+    Every row uses the same565 Training and184 Validation scenes. Compare within
+    a matched group first: optimization, regularization, pooling, ball access
+    and checkpoint selection vary across groups. Repeatedly consulted Validation
+    results are development evidence, not a final independent benchmark.
+    """)]
+    if _ov_path.exists():
+        _ov = json.loads(_ov_path.read_text())
+        for _group in ["Earlier movement probes", "Original baselines", "Matched 8-epoch experiment", "Encoder fine-tuning"]:
+            _ov_parts.extend([mo.md("### " + _group),mo.ui.table([
+                {"Experiment":_r["experiment"],"What learned":_r["trainable"],
+                 "Training balanced accuracy %":round(100*_r["Training"]["balanced_accuracy"],2),
+                 "Validation balanced accuracy %":round(100*_r["Validation"]["balanced_accuracy"],2),
+                 "Validation handoff recall %":round(100*_r["Validation"]["recall"][1],2),
+                 "Protocol":_r["protocol"]} for _r in _ov["rows"] if _r["group"]==_group],selection=None)])
+        _ov_parts.append(mo.accordion({"All exploratory readout, scale, regularization and order controls":mo.ui.table([
+            {"Experiment":_r["experiment"],"Validation balanced accuracy %":round(100*_r["Validation"]["balanced_accuracy"],2),
+             "Protocol":_r["protocol"]} for _r in _ov["rows"] if _r["group"]=="Diagnostics"],selection=None),
+            "Sources and complete unrounded metrics":mo.json(_ov)}))
+    _ov_doc = trial_root / "ACTIVITY_EXPERIMENT_OVERVIEW.md"
+    if _ov_doc.exists():
+        _ov_parts.append(mo.md(_ov_doc.read_text()))
+    mo.vstack(_ov_parts)
+    return
+
+
+@app.cell
+def _(json, mo, trial_root):
+    _bp_dir = trial_root / "outputs/classification/activity-diagnosis-sequence-2026-10-25"
+    _bp_parts = [mo.md("""## 41. Where does the activity information become less accessible?
+
+    **Saved reports only. No model inference, training, downloads or Testing.**
+    The original frozen encoder, V1 MLP and Qwen see the same histories. Sum the
+    five attacker vectors and five defender vectors at each stage, then use the
+    same Training-game classifier selection. Optional PCA compresses every stage
+    to32dimensions, fitted separately inside Training folds.
+
+    A lower linear-probe score means harder-to-recover activity information for
+    this classifier. It does not prove that all information was destroyed.
+    """)]
+    if (_bp_dir / "bottleneck.json").exists():
+        _bp = json.loads((_bp_dir / "bottleneck.json").read_text())
+        _bp_parts.append(mo.ui.table([{"Representation": _n,"Dimensions":_r["dimension"],"Chosen L2":_r["l2"],
+            "Training balanced accuracy %":round(100*_r["metrics"]["Training"]["balanced_accuracy"],2),
+            "Validation balanced accuracy %":round(100*_r["metrics"]["Validation"]["balanced_accuracy"],2)}
+            for _n,_r in _bp["results"].items()],selection=None))
+        if (_bp_dir / "bottleneck.png").exists():
+            _bp_parts.append(mo.image(str(_bp_dir / "bottleneck.png")))
+        _bp_parts.append(mo.accordion({"Full fold scores, class errors and source hashes":mo.json(_bp)}))
+    mo.vstack(_bp_parts)
+    return
+
+
+@app.cell
+def _(json, mo, trial_root):
+    diagnosis_case_folder = trial_root / "outputs/classification/activity-diagnosis-sequence-2026-10-25"
+    _di_path = diagnosis_case_folder / "disagreements.json"
+    diagnosis_case_rows = json.loads(_di_path.read_text())["examples"] if _di_path.exists() else []
+    diagnosis_case_select = mo.ui.dropdown(options=[str(_e["index"]) for _e in diagnosis_case_rows],
+        value=str(diagnosis_case_rows[0]["index"]) if diagnosis_case_rows else None,label="Saved example index")
+    mo.vstack([mo.md("""## 42. Inspect geometry/Qwen disagreements
+
+    These24examples were selected deterministically: up to3perclass per agreement
+    group, ordered by a hash of window IDs. They are not selected for attractive
+    plots. Blue trails are attackers, red defenders, black ball; dots mark the
+    final observed position. The right plot gives planar distance to each attacker.
+
+    A change in the nearest attacker is a coordinate proxy, **not confirmed
+    possession or a pass**. Provider activity labels are not expert ground truth.
+    We cannot declare a label wrong from closeness alone. Browse to inspect
+    what is present in the actual1.08second observed history.
+    """),diagnosis_case_select])
+    return diagnosis_case_folder, diagnosis_case_rows, diagnosis_case_select
+
+
+@app.cell
+def _(diagnosis_case_folder, diagnosis_case_rows, diagnosis_case_select, mo):
+    _case = next((_e for _e in diagnosis_case_rows if str(_e["index"])==diagnosis_case_select.value),None)
+    mo.vstack([mo.image(str(diagnosis_case_folder / _case["plot"])),mo.json(_case)]) if _case else mo.md("No saved case is selected.")
+    return
+
+
+@app.cell
+def _(json, mo, trial_root):
+    _le_dir = trial_root / "outputs/classification/activity-diagnosis-sequence-2026-10-25"
+    _le_parts = [mo.md("""## 43. Does alignment help when fewer activity labels are available?
+
+    **Read-only. The explicitly launched runs train copies of the MLP and head;
+    opening this section never starts training.**
+
+    Compare aligned V1 against a fresh MLP using the SAME selected labels, initial
+    head, local batch orders, eight epochs and optimizer. Encoder and Qwen stay
+    fixed. Each branch fits scaling on its own SELECTED Training histories only.
+    Three nested label-subset seeds vary the examples, not network initialization.
+
+    Nominal10/25/50% subsets contain58/140/281scenes and64/144/288updates after
+    eight epochs.100% reuses the existing565scene/568update pair. These are
+    fixed-epoch curves, not equal compute or convergence comparisons. Earlier
+    full-label project development informed this retrospective diagnostic.
+    """)]
+    if (_le_dir / "summary.json").exists():
+        _le = json.loads((_le_dir / "summary.json").read_text())
+        _le_parts.append(mo.ui.table([{"Nominal labels %":100*_r["fraction"],"Scenes":_r["scenes"],
+            "Aligned mean Validation BACC %":round(100*_r["branches"]["aligned"]["Validation_mean_balanced_accuracy"],2),
+            "Aligned subset SD %":round(100*_r["branches"]["aligned"]["subset_sample_sd"],2) if _r["branches"]["aligned"]["subset_sample_sd"] is not None else "one reused run",
+            "Fresh mean Validation BACC %":round(100*_r["branches"]["fresh"]["Validation_mean_balanced_accuracy"],2),
+            "Fresh subset SD %":round(100*_r["branches"]["fresh"]["subset_sample_sd"],2) if _r["branches"]["fresh"]["subset_sample_sd"] is not None else "one reused run",
+            "Geometry baseline mean %":round(100*_r["baseline_means"]["geometry"],2),
+            "Movement baseline mean %":round(100*_r["baseline_means"]["movement_pool_ball"],2)} for _r in _le["label_efficiency"]],selection=None))
+        if (_le_dir / "label_efficiency.png").exists():
+            _le_parts.append(mo.image(str(_le_dir / "label_efficiency.png")))
+        _le_parts.extend([mo.md("""### Post-hoc control: keep the encoder AND MLP frozen
+
+        With scarce labels, does training only the classifier generalize better?
+        These controls use the same subset, initial head, scaling rule, batches
+        and eight epochs. They were added after observing overfitting. Six CPU/MPS
+        replay cases give identical predictions. This differs from section39,
+        where the encoder was trainable. No new LLM inference was needed.
+        """),mo.ui.table([{"Labels %":100*_r["fraction"],
+            "Aligned frozen-MLP head-only mean BACC %":round(100*_r["posthoc_head_only"]["aligned"]["Validation_mean_balanced_accuracy"],2),
+            "Fresh frozen-MLP head-only mean BACC %":round(100*_r["posthoc_head_only"]["fresh"]["Validation_mean_balanced_accuracy"],2),
+            "Aligned MLP+head mean BACC %":round(100*_r["branches"]["aligned"]["Validation_mean_balanced_accuracy"],2)}
+            for _r in _le["label_efficiency"] if "posthoc_head_only" in _r],selection=None)])
+        _le_parts.append(mo.accordion({"Full paired subset scores and limits":mo.json(_le)}))
+    elif (_le_dir / "label_efficiency/progress.json").exists():
+        _le_parts.extend([mo.md("The authorized runs are still in progress. These values are saved progress, not a final conclusion."),mo.json(json.loads((_le_dir / "label_efficiency/progress.json").read_text()))])
+    mo.vstack(_le_parts)
+    return
+
+
+@app.cell
+def _(mo, trial_root):
+    _sq_doc = trial_root / "ACTIVITY_DIAGNOSIS_SEQUENCE.md"
+    mo.vstack([mo.md("## 44. Diagnosis: evidence, limitations and the next targeted change"),mo.md(_sq_doc.read_text())]) if _sq_doc.exists() else mo.md("Saved sequence documentation is not present yet.")
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    ## 45. Our next step: plan V2 language alignment from V1
+
+    **Decision recorded on 27 October 2026. This section documents the plan;
+    it does not launch training. Our methodology is still evolving.**
+
+    Our final research questions remain whether tracking embeddings can support
+    direct LLM activity prediction and whether LLM representations improve
+    activity classification. Movement-language questions are an intermediate
+    teaching task. Direct generated activity recognition remains untested.
+
+    ### Why continue, and why change the alignment?
+
+    V1 has useful features: frozen aligned features beat frozen fresh-MLP
+    features in all nine paired reduced-label cases. However, our language route
+    still trails the geometry baseline. At 140 labels, keeping V1 frozen and
+    training only the classifier averaged **63.42% Validation balanced accuracy**;
+    updating the MLP and classifier averaged **54.68%**. This supports preserving
+    V1 as a reference and treating scarce-label MLP adaptation cautiously.
+    It does not mean all MLP training is harmful: at the earlier full 565-label
+    budget, adaptation scored 68.47% versus 64.87% for its matched frozen control.
+
+    In a separate matched-probe procedure, geometry with ball features scored
+    **81.19%**, versus **66.64%** without direct ball features. MLP team sums
+    scored **71.36%**, versus **62.74%** after Qwen. These findings motivate
+    testing explicit ball and temporal relationships, but do not prove either
+    missing ball alignment or Qwen is the single cause. Different fitting
+    procedures across these comparisons must not be mixed.
+
+    ### Will V2 start from scratch?
+
+    **Our planned first V2 starts from a separate copy of the ORIGINAL saved V1
+    MLP parameters.** Parameters are the learned weights and biases. Initializing
+    from V1 means continuing from its existing movement-language mapping rather
+    than starting with random numbers. Keep the original movement encoder
+    (epoch 277) and Qwen3-0.6B frozen initially: only the copied MLP learns.
+
+    Use the original V1 alignment checkpoint, **not** any connector or encoder
+    already fine-tuned on pick/handoff activity labels. Preserve the original
+    checkpoints so every comparison can be repeated. A randomly initialized V2
+    could later test whether V1 initialization helps; it is not the first step.
+
+    Continue teaching existing player movement questions alongside the new
+    questions. Reusing old questions is called **replay**: it helps prevent
+    **forgetting**, where new training damages previously learned abilities.
+    We must measure old-question performance; replay is not a guarantee.
+    This training uses coordinate-derived answers, unlike the earlier supervised
+    activity adaptation that used scarce pick/handoff labels.
+
+    ### What should the new examples teach?
+
+    Preserve separate named object embeddings rather than immediately pooling
+    everyone into one vector. Candidate additions are explicit ball movement,
+    player–ball distances, and changes in relationships through the observed
+    history. The precise token format and question mixture are still to be agreed.
+    An explicit Ball token would use the frozen encoder's ball output through
+    the shared MLP; its usefulness must be tested rather than assumed.
+
+    **Illustrative example only, not a measurement from a selected scene:**
+
+    - At the start, ball-to-A2 distance is 2 ft and ball-to-A4 distance is 8 ft.
+    - At the end, these distances are 9 ft and 1 ft respectively.
+    - Question: “Which of A2 and A4 is nearer to the ball at the start and end?”
+    - Target: “A2 at the start; A4 at the end.”
+
+    At each time, planar distance is
+    `sqrt((player_x - ball_x)**2 + (player_y - ball_y)**2)`.
+    Compare distances to obtain the answer. To claim the nearest of all five
+    attackers, calculate all five distances. Near ties need an explicit ambiguity
+    rule before dataset generation. A nearest-player change does not establish
+    possession, a pass or a handoff. Ball coordinates can be extrapolated; the
+    selected Validation ball flags were all extrapolated, so uncertainty matters.
+
+    ### The sequence we will follow, and the reason for each step
+
+    1. **Design a small question set and show complete real Training examples.**
+       Display the observed coordinates, calculations, named embeddings, question
+       and target answer. Use only the history actually supplied to the encoder;
+       do not calculate targets from future frames or activity-label metadata.
+       This makes the task inspectable before generating many training pairs.
+    2. **Test frozen Qwen with explicit text facts first.** Give it the relevant
+       distances or descriptions and the same questions. If it struggles with
+       clear text, embedding translation may not fix the task. Success with text
+       would make an embedding-interface investigation more informative.
+       Agree the answer format and evaluation rules before training.
+    3. **Train a bounded V2 copy from V1 if the text checks support the task.**
+       Mix old movement questions with new ball/relationship questions, keeping
+       encoder and Qwen frozen. Set the mixture, training budget and checkpoint
+       selection rule before launching. Fit on Training games and monitor both
+       old and new question families on Validation for learning and forgetting.
+    4. **Evaluate activity recognition with matched controls.** Compare V1 and V2
+       using the same scenes, label subsets and classifier procedure. Include a
+       direct movement baseline with the same ball information, so a gain from
+       simply adding ball input is not attributed to language alignment. Compare
+       representations before and after Qwen. Keep the frozen-V1 head-only
+       low-label reference; study player-order augmentation as a separate change.
+
+    Evaluate coordinate facts and answer meaning using predefined rules, not
+    only exact wording. Better QA alone is insufficient: V2 must also demonstrate
+    downstream value for our activity research question. Reused Validation is
+    development evidence; no new Testing evaluation is part of this plan.
+
+    **Handoff to the next chat:** start with step 1: propose the small V2 question
+    set and calculate complete examples from real Training histories. Then perform
+    the explicit-text sanity check before deciding the training specification.
+    No V2 training, model download or direct activity-generation run has started.
+    The detailed completed investigation is in section 44 and
+    `ACTIVITY_DIAGNOSIS_SEQUENCE.md`.
+    """)
+    return
+
+
+@app.cell
+def _(json, mo, trial_root):
+    _ball_v2_path = trial_root / "outputs/alignment/ball-relationship-basic-2026-10-27/results.json"
+    _ball_v2_short_path = trial_root / "outputs/alignment/ball-relationship-likelihood-2026-10-27/results.json"
+    _ball_v2_doc = trial_root / "BALL_RELATIONSHIP_V2_PLAN.md"
+    mo.stop(not (_ball_v2_path.exists() and _ball_v2_short_path.exists() and _ball_v2_doc.exists()),
+            mo.md("## 46. Ball relationship text checks and V2 design\nSaved results are not available yet. This section never starts inference or training."))
+    _ball_v2_results = json.loads(_ball_v2_path.read_text())
+    _ball_v2_short = json.loads(_ball_v2_short_path.read_text())
+    _ball_v2_short_rows = [{"Family": _f, "Non-thinking choice accuracy": _m["accuracy"],
+                            "Non-thinking generation accuracy": _ball_v2_short["free_generation"][_f]["accuracy"]}
+                           for _f, _m in _ball_v2_short["confirmation"].items()]
+    _ball_v2_rows = []
+    for _ball_v2_family, _ball_v2_metric in _ball_v2_results["confirmation"].items():
+        _ball_v2_rows.append({"Family": _ball_v2_family,
+                              "Selected format": _ball_v2_results["winners"][_ball_v2_family],
+                              "Fresh Training correct": _ball_v2_metric["correct"],
+                              "Questions": _ball_v2_metric["count"],
+                              "Thinking accuracy": _ball_v2_metric["accuracy"],
+                              "Text gate passed": _ball_v2_results["gate_pass"][_ball_v2_family]})
+    mo.vstack([
+        mo.md("## 46. Ball relationship text checks and V2 design — 27 October 2026\nFrozen Qwen text checks only; no MLP training, Validation/Testing inference or download. Numerical text is privileged evidence, not an embedding-alignment score. The proposed incremental sequence begins with a bounded interface pilot and keeps V1 unchanged."),
+        mo.md("**Original short-answer interface:**"),
+        mo.ui.table(_ball_v2_short_rows, selection=None),
+        mo.md("**Final basic-task thinking confirmation:**"),
+        mo.ui.table(_ball_v2_rows, selection=None),
+        mo.accordion({"Complete findings, real examples and proposed training stages": mo.md(_ball_v2_doc.read_text())})
+    ])
+    return
+
+
+@app.cell
+def _(mo, trial_root):
+    _v1_ball_tomorrow = trial_root / "V1_BALL_CONTINUATION_PLAN.md"
+    mo.stop(not _v1_ball_tomorrow.exists(), mo.md("## 47. Tomorrow's V1 ball-continuation plan\nThe saved plan is not available. Opening this section never trains."))
+    mo.vstack([
+        mo.md("## 47. Protocol for 28 October 2026: V1 plus ball QA, original interface\nThis supersedes the thinking-interface training proposal in section 46. A separate original-V1 MLP copy learns with encoder/Qwen frozen and thinking off: all 1,800 old questions plus 600 Ball questions, then all 2,400 plus 600 player–ball questions; four fixed epochs per stage, no separate pilot. Both alignment stages have now completed; section 49 reports the saved results and stage reviews. This section never starts training."),
+        mo.md(_v1_ball_tomorrow.read_text())
+    ])
+    return
+
+
+@app.cell
+def _(mo, trial_root):
+    _v2_separate_plan = trial_root / "V2_TRAINING_PLAN.md"
+    mo.stop(not _v2_separate_plan.exists(), mo.md("## 48. Separate V2 plan after V1\nThe saved plan is not available. This section never starts work."))
+    mo.vstack([
+        mo.md("## 48. V2 after V1: selected larger backbone, NEW MLP\nV1 extends its learned MLP. V2 starts an independently initialized MLP for the selected backbone, reuses the frozen original movement encoder, and retains earlier questions throughout its own cumulative curriculum. First select the reader using Training-only text checks; no download or training is started by this section. Current V1 plan in section 47 remains unchanged."),
+        mo.md(_v2_separate_plan.read_text())
+    ])
+    return
+
+
+@app.cell
+def _(mo, trial_root):
+    _v1_ball_results = trial_root / "V1_BALL_EXTENSION_RESULTS.md"
+    mo.stop(not _v1_ball_results.exists(), mo.md("## 49. V1 Ball extension results\nNo saved report yet. This section never trains."))
+    mo.vstack([
+        mo.md("## 49. V1 cumulative Ball extension — 28 October 2026\nUser-authorized execution of section 47. This section reads saved reports only; opening it never runs training or evaluation."),
+        mo.md("\n".join(_v1_ball_line for _v1_ball_line in _v1_ball_results.read_text().splitlines()
+                        if not _v1_ball_line.startswith("![Validation curves]"))),
+        mo.accordion({"Saved validation curves": mo.vstack([
+            mo.image(_v1_ball_curve)
+            for _v1_ball_curve in sorted((trial_root / "outputs/alignment/alignment-v1-ball-old-interface-2026-10-28").glob("stage*/validation_curve.png"))
+        ])})
+    ])
+    return
+
+
+@app.cell
+def _(mo, trial_root):
+    _v2_reader_report = trial_root / "V2_READER_PREFLIGHT.md"
+    mo.stop(not _v2_reader_report.exists(), mo.md("## 50. V2 reader and gradient preflights\nNo saved review yet. This section never runs models or training."))
+    mo.vstack([
+        mo.md("## 50. Historical V2 reader review and non-training gradient preflight\nThese checks took zero MLP optimizer steps. The user subsequently authorized the FULL non-thinking curriculum despite the reader limitations; current training results are in section 51. Saved results only."),
+        mo.md(_v2_reader_report.read_text())
+    ])
+    return
+
+
+@app.cell
+def _(mo, trial_root):
+    _v2_cumulative_report = trial_root / "V2_INCREMENTAL_RESULTS.md"
+    mo.stop(not _v2_cumulative_report.exists(), mo.md("## 51. Full non-thinking V2 curriculum\nNo saved progress yet. This section never starts training."))
+    mo.vstack([
+        mo.md("## 51. Full V2: fresh MLP, Qwen3-1.7B, all five cumulative stages\nThinking mode is reserved for V3. Exact earlier questions retained throughout; matched classification follows all stages. Saved reports only."),
+        mo.md(_v2_cumulative_report.read_text()),
+        mo.accordion({"Saved Validation curves": mo.vstack([
+            mo.image(_v2_cumulative_curve)
+            for _v2_cumulative_curve in sorted((trial_root / "outputs/alignment/alignment-v2-cumulative-qwen1.7b-nonthinking-2026-10-28").glob("stage*/validation_curve.png"))
+        ])})
+    ])
+    return
+
+
+@app.cell
+def _(mo, trial_root):
+    _v2_layer_report = trial_root / "V2_LAYER_READOUT_RESULTS.md"
+    mo.stop(not _v2_layer_report.exists(), mo.md("## 52. Frozen V2 layer comparison\nNo completed saved result yet. This section never runs models or fits heads."))
+    mo.vstack([
+        mo.md("## 52. Which Qwen layer represents the activity best?\nThe same completed V2 MLP and inputs, with middle/late/final readouts. Layer choices use Training-game cross-validation. Saved results only; no alignment retraining or thinking."),
+        mo.md(_v2_layer_report.read_text())
+    ])
+    return
+
+
+@app.cell
+def _(mo, trial_root):
+    _v2_temporal_plan = trial_root / "V2_TEMPORAL_TEAM_TOMORROW_PLAN.md"
+    mo.stop(not _v2_temporal_plan.exists(), mo.md("## 53. Next temporal team experiment\nNo saved plan yet. This section never starts work."))
+    mo.vstack([
+        mo.md("## 53. Plan for 29 October: temporal team alignment\nConsecutive window embeddings, NETS-style team pooling and richer temporal descriptions. Planning only; no automatic training or evaluation."),
+        mo.md(_v2_temporal_plan.read_text())
+    ])
+    return
+
+
+@app.cell
+def _(mo, trial_root):
+    _v2_supervised_report = trial_root / "V2_SUPERVISED_FINETUNING_RESULTS.md"
+    mo.stop(not _v2_supervised_report.exists(), mo.md("## 54. V2 supervised activity adaptation\nNo saved result yet. This section never starts training."))
+    mo.vstack([
+        mo.md("## 54. V2 labeled-data fine-tuning: which components should learn?\nFour independent encoder/MLP/head freezing policies; Qwen fixed. Full565Training labels, Validation-selected checkpoints, separate from the140label experiments and tomorrow's temporal alignment. Saved results only."),
+        mo.md("\n".join(_v2_supervised_line for _v2_supervised_line in _v2_supervised_report.read_text().splitlines()
+                        if not _v2_supervised_line.startswith("![Validation learning curves]"))),
+        mo.image(trial_root / "outputs/classification/activity-v2-supervised-finetuning-2026-10-28/learning_curves.png")
+        if (trial_root / "outputs/classification/activity-v2-supervised-finetuning-2026-10-28/learning_curves.png").exists() else mo.md("")
+    ])
+    return
+
+
+@app.cell
+def _(mo, trial_root):
+    _temporal_team_preparation = trial_root / "V2_TEMPORAL_TEAM_PREPARATION.md"
+    mo.stop(not _temporal_team_preparation.exists(), mo.md("## 55. Temporal team inputs and questions\nNo saved preparation yet. This section never runs models or training."))
+    mo.vstack([
+        mo.md("## 55. Three overlapping windows: team pooling and question–answer sets\nFrozen-encoder preparation only. Saved nine-vector representation, coordinate-derived answers and unrun reader cases."),
+        mo.md(_temporal_team_preparation.read_text())
+    ])
+    return
+
+
+@app.cell
+def _(mo, trial_root):
+    _team_inventory_report = trial_root / "V2_TEMPORAL_TEAM_DATASETS.md"
+    mo.stop(not _team_inventory_report.exists(), mo.md("## 56. Expanded temporal/team datasets\nNo saved inventory yet. This section never generates data or starts models."))
+    mo.vstack([
+        mo.md("## 56. Full data coverage and a fixed comparison budget\nEvery eligible Training/Validation history, plus a nested3000/750subset. Saved artifacts only; no training or Qwen inference."),
+        mo.md(_team_inventory_report.read_text())
+    ])
+    return
+
+
+@app.cell
+def _(mo, trial_root):
+    _team_wording_report = trial_root / "V2_TEMPORAL_TEAM_WORDING_RESULTS.md"
+    mo.stop(not _team_wording_report.exists(), mo.md("## 57. Temporal/team QA wording investigation\nNo completed saved reader result yet. This section never calls a model or trains."))
+    mo.vstack([
+        mo.md("## 57. Which QA wording should the new representation use?\nFrozen non-thinking Qwen1.7B, Training-only screen and confirmation. Saved results; no MLP training."),
+        mo.md("**The wording recommendation from this initial investigation was withdrawn.** See section58 for the controlled answer/question comparison and separate numerical diagnostics. This report preserves the original limited investigation."),
+        mo.md(_team_wording_report.read_text())
+    ])
+    return
+
+
+@app.cell
+def _(mo, trial_root):
+    _controlled_wording_report = trial_root / "V2_TEMPORAL_TEAM_WORDING_CONTROLLED_RESULTS.md"
+    mo.stop(not _controlled_wording_report.exists(), mo.md("## 58. Controlled question and answer wording\nNo completed saved report yet. This section never runs a model or training."))
+    mo.vstack([
+        mo.md("## 58. Answer form, question phrasing and numerical reasoning\nCrossed wording screen with separate paired evidence checks. Frozen Qwen1.7B; saved results only, no MLP training."),
+        mo.md(_controlled_wording_report.read_text())
+    ])
+    return
+
+
+@app.cell
+def _(mo, trial_root):
+    _description_dataset_report = trial_root / "V2_TEMPORAL_TEAM_DESCRIPTION_DATASETS.md"
+    mo.stop(not _description_dataset_report.exists(), mo.md("## 59. New description datasets\nNo saved export report yet."))
+    mo.vstack([
+        mo.md("## 59. Description datasets for the next alignment experiment\nSaved data export only; no training."),
+        mo.md(_description_dataset_report.read_text())
+    ])
+    return
+
+
+@app.cell
+def _(mo, trial_root):
+    _temporal_training_protocol = trial_root / "outputs/alignment/alignment-v2-temporal-team-mixed-2026-10-30/protocol.json"
+    mo.stop(not _temporal_training_protocol.exists(), mo.md("## 60. Mixed temporal/team alignment\nNo saved training protocol yet."))
+    from src.evaluation.temporal_team_training_report import render as _render_temporal_training
+    mo.vstack([
+        mo.md("## 60. Mixed temporal/team alignment training\nSaved-only status and results. This cell never runs training or inference."),
+        mo.md(_render_temporal_training(trial_root))
+    ])
+    return
+
+
+@app.cell
+def _(mo, trial_root):
+    _temporal_activity_dir = trial_root / "outputs/classification/activity-v2-temporal-team-finetuning-2026-10-31"
+    mo.stop(not _temporal_activity_dir.exists(), mo.md("## 61. Temporal/team classification\nNo saved run yet."))
+    from src.evaluation.activity_temporal_team_report import render as _render_temporal_activity
+    mo.vstack([
+        mo.md("## 61. Temporal/team supervised classification\nSaved-only progress and results; never runs training/inference."),
+        mo.md(_render_temporal_activity(trial_root))
+    ])
+    return
+
+
+@app.cell
+def _(mo, trial_root):
+    _temporal_testing_dir = trial_root / "outputs/classification/activity-v2-temporal-team-testing-2026-10-31"
+    mo.stop(not _temporal_testing_dir.exists(), mo.md("## 62. Held-out Testing comparison\nNo authorized Testing result yet."))
+    from src.evaluation.activity_temporal_team_testing_report import render as _render_temporal_testing
+    mo.vstack([
+        mo.md("## 62. Held-out Testing:16 fixed classifiers\nSaved results only; this cell never runs models or fits parameters."),
+        mo.md(_render_temporal_testing(trial_root))
+    ])
+    return
+
+
+@app.cell
+def _(mo, trial_root):
+    _label_budget_dir = trial_root / "outputs/classification/activity-nets-language-label-budget-2026-11-01"
+    mo.stop(not _label_budget_dir.exists(), mo.md("## 63. NETS-style versus language alignment\nNo prepared study yet."))
+    from src.evaluation.activity_label_budget_report import render as _render_label_budget
+    mo.vstack([
+        mo.md("## 63. Paired Training-label budgets\nSaved-only progress/results. No model inference or fitting is launched by this cell."),
+        mo.md(_render_label_budget(trial_root))
+    ])
+    return
+
+
 if __name__ == "__main__":
     app.run()

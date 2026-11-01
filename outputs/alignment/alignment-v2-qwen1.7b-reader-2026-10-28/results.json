@@ -1,0 +1,3837 @@
+{
+  "status": "complete",
+  "protocol": {
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "dtype": "float32",
+    "attention": "eager",
+    "enable_thinking": false,
+    "generation": "greedy max8; no sampling",
+    "system": "Answer the observed-coordinate question using only the requested answer word.",
+    "source": "Original V1 and audited Ball selections; only encoder-observed H10 Training facts",
+    "selection": "Fixed hash rank v2-reader-42,3screen+5confirmation per class; Ball also split by axis",
+    "screening_formats": 1,
+    "prompt_selection": "None: one fixed wording; no adaptive prompt search",
+    "gate": "Separate confirmation >=90% overall in EACH family and>=80% EACH target class; development heuristic",
+    "no_optimizer_or_validation_or_testing": true
+  },
+  "answers": [
+    {
+      "sample_id": "178442:134342:h10",
+      "game_id": "178442",
+      "partition": "Training",
+      "split": "screen",
+      "family": "x_direction",
+      "axis": null,
+      "target": "toward",
+      "options": [
+        "toward",
+        "away",
+        "unchanged"
+      ],
+      "prompt": "A2 x coordinate (feet): initial -22.155922; final -32.439304.\nCompare A2's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare A2's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -22.15592191601094,
+        "final": -32.43930446194226
+      },
+      "generated": "toward",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 3,
+      "seconds": 0.8185251250397414
+    },
+    {
+      "sample_id": "114086:38900:h10",
+      "game_id": "114086",
+      "partition": "Training",
+      "split": "screen",
+      "family": "x_direction",
+      "axis": null,
+      "target": "toward",
+      "options": [
+        "toward",
+        "away",
+        "unchanged"
+      ],
+      "prompt": "D4 x coordinate (feet): initial -27.902518; final -30.286253.\nCompare D4's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare D4's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -27.902518044619494,
+        "final": -30.28625328083988
+      },
+      "generated": "toward",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 3,
+      "seconds": 0.21326258400222287
+    },
+    {
+      "sample_id": "178442:113201:h10",
+      "game_id": "178442",
+      "partition": "Training",
+      "split": "screen",
+      "family": "x_direction",
+      "axis": null,
+      "target": "toward",
+      "options": [
+        "toward",
+        "away",
+        "unchanged"
+      ],
+      "prompt": "D5 x coordinate (feet): initial -8.472513; final -11.229187.\nCompare D5's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare D5's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -8.47251271325473,
+        "final": -11.229187171915752
+      },
+      "generated": "away",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.16874045797158033
+    },
+    {
+      "sample_id": "114243:4092:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "screen",
+      "family": "x_direction",
+      "axis": null,
+      "target": "away",
+      "options": [
+        "toward",
+        "away",
+        "unchanged"
+      ],
+      "prompt": "D1 x coordinate (feet): initial -39.093258; final -37.934711.\nCompare D1's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare D1's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -39.09325787401574,
+        "final": -37.934711286089254
+      },
+      "generated": "toward",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 3,
+      "seconds": 0.2198897910420783
+    },
+    {
+      "sample_id": "114169:124566:h10",
+      "game_id": "114169",
+      "partition": "Training",
+      "split": "screen",
+      "family": "x_direction",
+      "axis": null,
+      "target": "away",
+      "options": [
+        "toward",
+        "away",
+        "unchanged"
+      ],
+      "prompt": "D1 x coordinate (feet): initial -33.561967; final -29.568570.\nCompare D1's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare D1's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -33.56196686351711,
+        "final": -29.56856955380567
+      },
+      "generated": "toward",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 3,
+      "seconds": 0.2186640829895623
+    },
+    {
+      "sample_id": "114099:124978:h10",
+      "game_id": "114099",
+      "partition": "Training",
+      "split": "screen",
+      "family": "x_direction",
+      "axis": null,
+      "target": "away",
+      "options": [
+        "toward",
+        "away",
+        "unchanged"
+      ],
+      "prompt": "D1 x coordinate (feet): initial -32.577715; final -24.388431.\nCompare D1's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare D1's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -32.57771489501312,
+        "final": -24.388430938320006
+      },
+      "generated": "toward",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 3,
+      "seconds": 0.21376962499925867
+    },
+    {
+      "sample_id": "114099:114183:h10",
+      "game_id": "114099",
+      "partition": "Training",
+      "split": "screen",
+      "family": "x_direction",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "toward",
+        "away",
+        "unchanged"
+      ],
+      "prompt": "A1 x coordinate (feet): initial -25.836614; final -26.016035.\nCompare A1's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare A1's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -25.836614173228345,
+        "final": -26.016035104986813
+      },
+      "generated": "toward",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 3,
+      "seconds": 0.2158466250402853
+    },
+    {
+      "sample_id": "114243:31062:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "screen",
+      "family": "x_direction",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "toward",
+        "away",
+        "unchanged"
+      ],
+      "prompt": "D2 x coordinate (feet): initial -6.189381; final -5.713916.\nCompare D2's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare D2's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -6.189381356627297,
+        "final": -5.713915887467191
+      },
+      "generated": "toward",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 3,
+      "seconds": 0.21139320899965242
+    },
+    {
+      "sample_id": "178442:93202:h10",
+      "game_id": "178442",
+      "partition": "Training",
+      "split": "screen",
+      "family": "x_direction",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "toward",
+        "away",
+        "unchanged"
+      ],
+      "prompt": "A5 x coordinate (feet): initial -24.644747; final -24.378178.\nCompare A5's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare A5's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -24.644746555118108,
+        "final": -24.378178313648316
+      },
+      "generated": "toward",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 3,
+      "seconds": 0.22485337499529123
+    },
+    {
+      "sample_id": "114086:120967:h10",
+      "game_id": "114086",
+      "partition": "Training",
+      "split": "screen",
+      "family": "y_direction",
+      "axis": null,
+      "target": "negative",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "A1 y coordinate (feet): initial 13.892306; final 11.867413.\nCompare A1's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare A1's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 13.892306430446194,
+        "final": 11.867413057742723
+      },
+      "generated": "positive",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.16640979197109118
+    },
+    {
+      "sample_id": "178442:95927:h10",
+      "game_id": "178442",
+      "partition": "Training",
+      "split": "screen",
+      "family": "y_direction",
+      "axis": null,
+      "target": "negative",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "A5 y coordinate (feet): initial -1.550389; final -11.375287.\nCompare A5's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare A5's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -1.5503890871063184,
+        "final": -11.375287073490787
+      },
+      "generated": "negative",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.1673634159960784
+    },
+    {
+      "sample_id": "114169:74691:h10",
+      "game_id": "114169",
+      "partition": "Training",
+      "split": "screen",
+      "family": "y_direction",
+      "axis": null,
+      "target": "negative",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "D2 y coordinate (feet): initial 4.454765; final 2.614419.\nCompare D2's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare D2's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 4.454765419947506,
+        "final": 2.6144192913385895
+      },
+      "generated": "positive",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.173214792041108
+    },
+    {
+      "sample_id": "114243:33068:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "screen",
+      "family": "y_direction",
+      "axis": null,
+      "target": "positive",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "D1 y coordinate (feet): initial 4.902036; final 6.467484.\nCompare D1's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare D1's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 4.902036171259843,
+        "final": 6.467483800853018
+      },
+      "generated": "positive",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.15890116698574275
+    },
+    {
+      "sample_id": "114099:124588:h10",
+      "game_id": "114099",
+      "partition": "Training",
+      "split": "screen",
+      "family": "y_direction",
+      "axis": null,
+      "target": "positive",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "D3 y coordinate (feet): initial 15.596805; final 17.529425.\nCompare D3's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare D3's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 15.59680528215223,
+        "final": 17.5294250328083
+      },
+      "generated": "positive",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.1623723329976201
+    },
+    {
+      "sample_id": "114243:65769:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "screen",
+      "family": "y_direction",
+      "axis": null,
+      "target": "positive",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "A2 y coordinate (feet): initial 8.613486; final 13.369423.\nCompare A2's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare A2's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 8.613486302493188,
+        "final": 13.369422572178477
+      },
+      "generated": "positive",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.1604500410030596
+    },
+    {
+      "sample_id": "114099:37297:h10",
+      "game_id": "114099",
+      "partition": "Training",
+      "split": "screen",
+      "family": "y_direction",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "D5 y coordinate (feet): initial 8.041902; final 8.413560.\nCompare D5's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare D5's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 8.041902477034121,
+        "final": 8.413560121391075
+      },
+      "generated": "positive",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.1607485410058871
+    },
+    {
+      "sample_id": "114243:34072:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "screen",
+      "family": "y_direction",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "A3 y coordinate (feet): initial -22.640358; final -22.701874.\nCompare A3's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare A3's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -22.64035843175853,
+        "final": -22.70187417979003
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.16063366702292114
+    },
+    {
+      "sample_id": "178442:88241:h10",
+      "game_id": "178442",
+      "partition": "Training",
+      "split": "screen",
+      "family": "y_direction",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "A3 y coordinate (feet): initial -1.407653; final -1.606618.\nCompare A3's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare A3's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -1.4076533280019718,
+        "final": -1.6066183255413384
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.15553916699718684
+    },
+    {
+      "sample_id": "178442:25232:h10",
+      "game_id": "178442",
+      "partition": "Training",
+      "split": "screen",
+      "family": "separation",
+      "axis": null,
+      "target": "closer",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A4 to D2 planar distance (feet): initial 37.198526; final 29.937616.\nCompare the planar distance between A4 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A4 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 37.19852622830499,
+        "final": 29.937615962632847
+      },
+      "generated": "final: 29.93",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.4717196249985136
+    },
+    {
+      "sample_id": "114086:21627:h10",
+      "game_id": "114086",
+      "partition": "Training",
+      "split": "screen",
+      "family": "separation",
+      "axis": null,
+      "target": "closer",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A5 to D5 planar distance (feet): initial 17.973095; final 16.072362.\nCompare the planar distance between A5 and D5 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A5 and D5 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 17.973094908105814,
+        "final": 16.072362291887256
+      },
+      "generated": "final: 16.07",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.445179584028665
+    },
+    {
+      "sample_id": "114234:76463:h10",
+      "game_id": "114234",
+      "partition": "Training",
+      "split": "screen",
+      "family": "separation",
+      "axis": null,
+      "target": "closer",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A2 to D4 planar distance (feet): initial 22.055263; final 15.347946.\nCompare the planar distance between A2 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A2 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 22.05526299428446,
+        "final": 15.347946327055737
+      },
+      "generated": "final: 15.34",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.45388966699829325
+    },
+    {
+      "sample_id": "114099:30572:h10",
+      "game_id": "114099",
+      "partition": "Training",
+      "split": "screen",
+      "family": "separation",
+      "axis": null,
+      "target": "farther",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A4 to D3 planar distance (feet): initial 2.804314; final 10.799208.\nCompare the planar distance between A4 and D3 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A4 and D3 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 2.8043142451144356,
+        "final": 10.799208428292493
+      },
+      "generated": "final: farther",
+      "strict_correct": false,
+      "meaning_correct": true,
+      "tokens": 4,
+      "seconds": 0.2757816659868695
+    },
+    {
+      "sample_id": "114243:137603:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "screen",
+      "family": "separation",
+      "axis": null,
+      "target": "farther",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A4 to D1 planar distance (feet): initial 5.513401; final 10.621033.\nCompare the planar distance between A4 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A4 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 5.5134009011251,
+        "final": 10.621032655547282
+      },
+      "generated": "final: farther",
+      "strict_correct": false,
+      "meaning_correct": true,
+      "tokens": 4,
+      "seconds": 0.2541479999781586
+    },
+    {
+      "sample_id": "178442:100507:h10",
+      "game_id": "178442",
+      "partition": "Training",
+      "split": "screen",
+      "family": "separation",
+      "axis": null,
+      "target": "farther",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A3 to D1 planar distance (feet): initial 2.882530; final 6.093634.\nCompare the planar distance between A3 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A3 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 2.8825298025149517,
+        "final": 6.093633587369399
+      },
+      "generated": "final: 6.093",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.4398836250184104
+    },
+    {
+      "sample_id": "114234:52184:h10",
+      "game_id": "114234",
+      "partition": "Training",
+      "split": "screen",
+      "family": "separation",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A4 to D5 planar distance (feet): initial 2.859718; final 2.693095.\nCompare the planar distance between A4 and D5 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A4 and D5 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 2.8597180145943284,
+        "final": 2.693094856982227
+      },
+      "generated": "final: 2.693",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.43303470901446417
+    },
+    {
+      "sample_id": "114234:39062:h10",
+      "game_id": "114234",
+      "partition": "Training",
+      "split": "screen",
+      "family": "separation",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A4 to D2 planar distance (feet): initial 3.254028; final 3.534266.\nCompare the planar distance between A4 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A4 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 3.2540277050881263,
+        "final": 3.5342663699703594
+      },
+      "generated": "final: 3.534",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.4445283339591697
+    },
+    {
+      "sample_id": "178442:33795:h10",
+      "game_id": "178442",
+      "partition": "Training",
+      "split": "screen",
+      "family": "separation",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A3 to D1 planar distance (feet): initial 20.249161; final 20.097797.\nCompare the planar distance between A3 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A3 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 20.249160840863947,
+        "final": 20.097796631718055
+      },
+      "generated": "final: 20.09",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.4353493339731358
+    },
+    {
+      "sample_id": "114169:15844:h10",
+      "game_id": "114169",
+      "partition": "Training",
+      "split": "screen",
+      "family": "ball_movement",
+      "axis": 0,
+      "target": "negative",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball x coordinate (feet): initial -1.264097; final -17.352567.\nCompare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -1.2640965579375818,
+        "final": -17.352567257218197
+      },
+      "generated": "negative",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.16559820796828717
+    },
+    {
+      "sample_id": "114234:130930:h10",
+      "game_id": "114234",
+      "partition": "Training",
+      "split": "screen",
+      "family": "ball_movement",
+      "axis": 0,
+      "target": "negative",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball x coordinate (feet): initial -6.065068; final -18.265051.\nCompare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -6.065068282480315,
+        "final": -18.265050853018373
+      },
+      "generated": "negative",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.1539834580034949
+    },
+    {
+      "sample_id": "114243:85428:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "screen",
+      "family": "ball_movement",
+      "axis": 0,
+      "target": "negative",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball x coordinate (feet): initial -29.619833; final -36.017470.\nCompare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -29.619832677165356,
+        "final": -36.017470472440735
+      },
+      "generated": "negative",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.16413733398076147
+    },
+    {
+      "sample_id": "114243:22997:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "screen",
+      "family": "ball_movement",
+      "axis": 0,
+      "target": "positive",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball x coordinate (feet): initial -8.034213; final -2.805374.\nCompare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -8.034213008530076,
+        "final": -2.805374425852878
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.1656869580037892
+    },
+    {
+      "sample_id": "114086:105857:h10",
+      "game_id": "114086",
+      "partition": "Training",
+      "split": "screen",
+      "family": "ball_movement",
+      "axis": 0,
+      "target": "positive",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball x coordinate (feet): initial -16.698962; final -14.561290.\nCompare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -16.6989624343832,
+        "final": -14.561290190288654
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.15463933401042596
+    },
+    {
+      "sample_id": "114234:90129:h10",
+      "game_id": "114234",
+      "partition": "Training",
+      "split": "screen",
+      "family": "ball_movement",
+      "axis": 0,
+      "target": "positive",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball x coordinate (feet): initial -11.957124; final -7.217848.\nCompare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -11.95712352362255,
+        "final": -7.217847769028872
+      },
+      "generated": "positive",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.16125666699372232
+    },
+    {
+      "sample_id": "114234:94612:h10",
+      "game_id": "114234",
+      "partition": "Training",
+      "split": "screen",
+      "family": "ball_movement",
+      "axis": 0,
+      "target": "unchanged",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball x coordinate (feet): initial -7.002543; final -6.771859.\nCompare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -7.002542650918607,
+        "final": -6.77185859580049
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.15233983402140439
+    },
+    {
+      "sample_id": "178442:130723:h10",
+      "game_id": "178442",
+      "partition": "Training",
+      "split": "screen",
+      "family": "ball_movement",
+      "axis": 0,
+      "target": "unchanged",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball x coordinate (feet): initial -29.507054; final -29.527559.\nCompare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -29.507053805774277,
+        "final": -29.52755905511811
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.15924137498950586
+    },
+    {
+      "sample_id": "114243:121998:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "screen",
+      "family": "ball_movement",
+      "axis": 0,
+      "target": "unchanged",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball x coordinate (feet): initial -10.492280; final -10.077048.\nCompare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -10.492279773621965,
+        "final": -10.077048474409459
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.15424995904322714
+    },
+    {
+      "sample_id": "178442:30843:h10",
+      "game_id": "178442",
+      "partition": "Training",
+      "split": "screen",
+      "family": "ball_movement",
+      "axis": 1,
+      "target": "negative",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball y coordinate (feet): initial -8.026524; final -9.829704.\nCompare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -8.02652354002625,
+        "final": -9.829703904199475
+      },
+      "generated": "negative",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.1616421249927953
+    },
+    {
+      "sample_id": "114169:98933:h10",
+      "game_id": "114169",
+      "partition": "Training",
+      "split": "screen",
+      "family": "ball_movement",
+      "axis": 1,
+      "target": "negative",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball y coordinate (feet): initial -10.767819; final -22.876169.\nCompare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -10.76781906167821,
+        "final": -22.876168799212596
+      },
+      "generated": "negative",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.15462433302309364
+    },
+    {
+      "sample_id": "114086:99780:h10",
+      "game_id": "114086",
+      "partition": "Training",
+      "split": "screen",
+      "family": "ball_movement",
+      "axis": 1,
+      "target": "negative",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball y coordinate (feet): initial 17.788304; final 10.086020.\nCompare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 17.788303805774277,
+        "final": 10.086019520997375
+      },
+      "generated": "positive",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.15434720797929913
+    },
+    {
+      "sample_id": "114086:65978:h10",
+      "game_id": "114086",
+      "partition": "Training",
+      "split": "screen",
+      "family": "ball_movement",
+      "axis": 1,
+      "target": "positive",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball y coordinate (feet): initial -22.619853; final -20.159223.\nCompare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -22.619853182414698,
+        "final": -20.159223261154853
+      },
+      "generated": "positive",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.15455429104622453
+    },
+    {
+      "sample_id": "114086:65392:h10",
+      "game_id": "114086",
+      "partition": "Training",
+      "split": "screen",
+      "family": "ball_movement",
+      "axis": 1,
+      "target": "positive",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball y coordinate (feet): initial -1.601011; final 0.197523.\nCompare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -1.6010114214238844,
+        "final": 0.19752322219460577
+      },
+      "generated": "positive",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.15434237499721348
+    },
+    {
+      "sample_id": "114243:122238:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "screen",
+      "family": "ball_movement",
+      "axis": 1,
+      "target": "positive",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball y coordinate (feet): initial -21.758633; final -11.461153.\nCompare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -21.75863270997391,
+        "final": -11.461152805118322
+      },
+      "generated": "positive",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.15434679202735424
+    },
+    {
+      "sample_id": "114243:139501:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "screen",
+      "family": "ball_movement",
+      "axis": 1,
+      "target": "unchanged",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball y coordinate (feet): initial -15.191827; final -14.853490.\nCompare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -15.191826607611548,
+        "final": -14.853489993438407
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.15490558400051668
+    },
+    {
+      "sample_id": "114169:142441:h10",
+      "game_id": "114169",
+      "partition": "Training",
+      "split": "screen",
+      "family": "ball_movement",
+      "axis": 1,
+      "target": "unchanged",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball y coordinate (feet): initial 0.265532; final -0.068765.\nCompare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 0.26553196544202173,
+        "final": -0.06876467406906167
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.15586837503360584
+    },
+    {
+      "sample_id": "114243:120833:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "screen",
+      "family": "ball_movement",
+      "axis": 1,
+      "target": "unchanged",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball y coordinate (feet): initial -21.912422; final -21.556143.\nCompare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -21.91242208005246,
+        "final": -21.556143372703442
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.16200475004734471
+    },
+    {
+      "sample_id": "114099:47779:h10",
+      "game_id": "114099",
+      "partition": "Training",
+      "split": "screen",
+      "family": "player_ball",
+      "axis": null,
+      "target": "closer",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A4 to Ball planar distance (feet): initial 24.322698; final 10.692892.\nCompare the planar distance between A4 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A4 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 24.322697886299856,
+        "final": 10.692891504248058
+      },
+      "generated": "final: 10.69",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.45278329198481515
+    },
+    {
+      "sample_id": "114234:74214:h10",
+      "game_id": "114234",
+      "partition": "Training",
+      "split": "screen",
+      "family": "player_ball",
+      "axis": null,
+      "target": "closer",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "D4 to Ball planar distance (feet): initial 31.509520; final 26.034810.\nCompare the planar distance between D4 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between D4 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 31.509520259183404,
+        "final": 26.034810456627266
+      },
+      "generated": "final: 26.03",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.45107362495036796
+    },
+    {
+      "sample_id": "114086:123194:h10",
+      "game_id": "114086",
+      "partition": "Training",
+      "split": "screen",
+      "family": "player_ball",
+      "axis": null,
+      "target": "closer",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "D3 to Ball planar distance (feet): initial 12.276334; final 5.839085.\nCompare the planar distance between D3 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between D3 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 12.276333865548274,
+        "final": 5.839085358967079
+      },
+      "generated": "final: 5.839",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.461961249995511
+    },
+    {
+      "sample_id": "114234:114815:h10",
+      "game_id": "114234",
+      "partition": "Training",
+      "split": "screen",
+      "family": "player_ball",
+      "axis": null,
+      "target": "farther",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A2 to Ball planar distance (feet): initial 20.701989; final 21.821630.\nCompare the planar distance between A2 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A2 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 20.701988944709427,
+        "final": 21.821629917172967
+      },
+      "generated": "The planar distance increased from 2",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.446766207984183
+    },
+    {
+      "sample_id": "114234:10434:h10",
+      "game_id": "114234",
+      "partition": "Training",
+      "split": "screen",
+      "family": "player_ball",
+      "axis": null,
+      "target": "farther",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A4 to Ball planar distance (feet): initial 17.683519; final 33.071747.\nCompare the planar distance between A4 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A4 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 17.68351876233547,
+        "final": 33.07174722386777
+      },
+      "generated": "final: 33.07",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.44091187498997897
+    },
+    {
+      "sample_id": "114099:95744:h10",
+      "game_id": "114099",
+      "partition": "Training",
+      "split": "screen",
+      "family": "player_ball",
+      "axis": null,
+      "target": "farther",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "D3 to Ball planar distance (feet): initial 18.309134; final 19.493219.\nCompare the planar distance between D3 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between D3 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 18.309133734870706,
+        "final": 19.49321943974335
+      },
+      "generated": "final: 19.49",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.44236554100643843
+    },
+    {
+      "sample_id": "114234:72462:h10",
+      "game_id": "114234",
+      "partition": "Training",
+      "split": "screen",
+      "family": "player_ball",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A3 to Ball planar distance (feet): initial 32.894164; final 32.496795.\nCompare the planar distance between A3 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A3 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 32.89416444675349,
+        "final": 32.496794551248556
+      },
+      "generated": "final: 32.49",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.4460928330081515
+    },
+    {
+      "sample_id": "114234:102104:h10",
+      "game_id": "114234",
+      "partition": "Training",
+      "split": "screen",
+      "family": "player_ball",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "D5 to Ball planar distance (feet): initial 4.619480; final 4.134256.\nCompare the planar distance between D5 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between D5 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 4.619480005864797,
+        "final": 4.134255889025811
+      },
+      "generated": "final: 4.134",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.4264263749937527
+    },
+    {
+      "sample_id": "114099:6796:h10",
+      "game_id": "114099",
+      "partition": "Training",
+      "split": "screen",
+      "family": "player_ball",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "D4 to Ball planar distance (feet): initial 22.338999; final 22.185655.\nCompare the planar distance between D4 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between D4 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 22.338998774354895,
+        "final": 22.185655075763854
+      },
+      "generated": "The planar distance between D4 and",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.43505412503145635
+    },
+    {
+      "sample_id": "114243:98134:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "x_direction",
+      "axis": null,
+      "target": "toward",
+      "options": [
+        "toward",
+        "away",
+        "unchanged"
+      ],
+      "prompt": "A4 x coordinate (feet): initial -0.319033; final -7.939376.\nCompare A4's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare A4's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -0.3190328442831365,
+        "final": -7.93937623031496
+      },
+      "generated": "toward",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 3,
+      "seconds": 0.2058972920058295
+    },
+    {
+      "sample_id": "114243:28505:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "x_direction",
+      "axis": null,
+      "target": "toward",
+      "options": [
+        "toward",
+        "away",
+        "unchanged"
+      ],
+      "prompt": "D4 x coordinate (feet): initial -28.938033; final -36.401944.\nCompare D4's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare D4's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -28.93803313648294,
+        "final": -36.4019438976378
+      },
+      "generated": "toward",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 3,
+      "seconds": 0.2276830410119146
+    },
+    {
+      "sample_id": "114243:137453:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "x_direction",
+      "axis": null,
+      "target": "toward",
+      "options": [
+        "toward",
+        "away",
+        "unchanged"
+      ],
+      "prompt": "D5 x coordinate (feet): initial -26.364624; final -31.942052.\nCompare D5's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare D5's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -26.364624343830588,
+        "final": -31.94205216535433
+      },
+      "generated": "toward",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 3,
+      "seconds": 0.2198888750281185
+    },
+    {
+      "sample_id": "114169:62234:h10",
+      "game_id": "114169",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "x_direction",
+      "axis": null,
+      "target": "toward",
+      "options": [
+        "toward",
+        "away",
+        "unchanged"
+      ],
+      "prompt": "A3 x coordinate (feet): initial -21.889354; final -23.581037.\nCompare A3's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare A3's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -21.88935367454033,
+        "final": -23.581036745406823
+      },
+      "generated": "toward",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 3,
+      "seconds": 0.21470633405260742
+    },
+    {
+      "sample_id": "114234:86606:h10",
+      "game_id": "114234",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "x_direction",
+      "axis": null,
+      "target": "toward",
+      "options": [
+        "toward",
+        "away",
+        "unchanged"
+      ],
+      "prompt": "A2 x coordinate (feet): initial -32.131726; final -35.920071.\nCompare A2's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare A2's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -32.131725721784775,
+        "final": -35.920070538058376
+      },
+      "generated": "toward",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 3,
+      "seconds": 0.21610762499039993
+    },
+    {
+      "sample_id": "114169:118580:h10",
+      "game_id": "114169",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "x_direction",
+      "axis": null,
+      "target": "away",
+      "options": [
+        "toward",
+        "away",
+        "unchanged"
+      ],
+      "prompt": "D3 x coordinate (feet): initial -32.987820; final -31.198737.\nCompare D3's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare D3's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -32.98781988188976,
+        "final": -31.19873687664042
+      },
+      "generated": "toward",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 3,
+      "seconds": 0.21818500000517815
+    },
+    {
+      "sample_id": "114099:132273:h10",
+      "game_id": "114099",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "x_direction",
+      "axis": null,
+      "target": "away",
+      "options": [
+        "toward",
+        "away",
+        "unchanged"
+      ],
+      "prompt": "D3 x coordinate (feet): initial -32.013821; final -29.030307.\nCompare D3's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare D3's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -32.01382053805774,
+        "final": -29.030306758530184
+      },
+      "generated": "toward",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 3,
+      "seconds": 0.22016537503805012
+    },
+    {
+      "sample_id": "178442:86932:h10",
+      "game_id": "178442",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "x_direction",
+      "axis": null,
+      "target": "away",
+      "options": [
+        "toward",
+        "away",
+        "unchanged"
+      ],
+      "prompt": "A5 x coordinate (feet): initial -34.013082; final -30.645095.\nCompare A5's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare A5's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -34.013082349081365,
+        "final": -30.64509514435679
+      },
+      "generated": "toward",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 3,
+      "seconds": 0.21455870900535956
+    },
+    {
+      "sample_id": "114243:27595:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "x_direction",
+      "axis": null,
+      "target": "away",
+      "options": [
+        "toward",
+        "away",
+        "unchanged"
+      ],
+      "prompt": "A3 x coordinate (feet): initial -19.966987; final -17.578125.\nCompare A3's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare A3's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -19.96698654855643,
+        "final": -17.578124999999922
+      },
+      "generated": "toward",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 3,
+      "seconds": 0.22003612498519942
+    },
+    {
+      "sample_id": "114243:36096:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "x_direction",
+      "axis": null,
+      "target": "away",
+      "options": [
+        "toward",
+        "away",
+        "unchanged"
+      ],
+      "prompt": "D4 x coordinate (feet): initial -31.296137; final -27.810244.\nCompare D4's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare D4's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -31.296136811023686,
+        "final": -27.81024442257218
+      },
+      "generated": "toward",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 3,
+      "seconds": 0.23848733300110325
+    },
+    {
+      "sample_id": "114099:2755:h10",
+      "game_id": "114099",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "x_direction",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "toward",
+        "away",
+        "unchanged"
+      ],
+      "prompt": "D2 x coordinate (feet): initial -45.367864; final -45.634432.\nCompare D2's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare D2's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -45.36786417322835,
+        "final": -45.63443241469816
+      },
+      "generated": "toward",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 3,
+      "seconds": 0.2255005420302041
+    },
+    {
+      "sample_id": "114243:130329:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "x_direction",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "toward",
+        "away",
+        "unchanged"
+      ],
+      "prompt": "D2 x coordinate (feet): initial -31.603716; final -31.721621.\nCompare D2's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare D2's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -31.603715551181104,
+        "final": -31.72162073490809
+      },
+      "generated": "toward",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 3,
+      "seconds": 0.21488158399006352
+    },
+    {
+      "sample_id": "114099:138627:h10",
+      "game_id": "114099",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "x_direction",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "toward",
+        "away",
+        "unchanged"
+      ],
+      "prompt": "D2 x coordinate (feet): initial -38.662648; final -38.908711.\nCompare D2's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare D2's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -38.66264763779531,
+        "final": -38.90871062992126
+      },
+      "generated": "toward",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 3,
+      "seconds": 0.21308991697151214
+    },
+    {
+      "sample_id": "178442:2384:h10",
+      "game_id": "178442",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "x_direction",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "toward",
+        "away",
+        "unchanged"
+      ],
+      "prompt": "D3 x coordinate (feet): initial -31.260253; final -31.690863.\nCompare D3's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare D3's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -31.260252624671896,
+        "final": -31.690862860892437
+      },
+      "generated": "toward",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 3,
+      "seconds": 0.21456641698023304
+    },
+    {
+      "sample_id": "114234:104447:h10",
+      "game_id": "114234",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "x_direction",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "toward",
+        "away",
+        "unchanged"
+      ],
+      "prompt": "D5 x coordinate (feet): initial -37.273417; final -37.227280.\nCompare D5's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare D5's final and initial x positions in this observed window. Attack is toward negative x. Answer only toward, away, or unchanged: toward means net x decreases by more than 1 foot; away means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -37.27341699475065,
+        "final": -37.22728018372703
+      },
+      "generated": "toward",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 3,
+      "seconds": 0.21465270803309977
+    },
+    {
+      "sample_id": "114169:103104:h10",
+      "game_id": "114169",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "y_direction",
+      "axis": null,
+      "target": "negative",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "D3 y coordinate (feet): initial -13.756459; final -16.053047.\nCompare D3's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare D3's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -13.756459153543704,
+        "final": -16.053047080052494
+      },
+      "generated": "negative",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.1628413749858737
+    },
+    {
+      "sample_id": "114243:74703:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "y_direction",
+      "axis": null,
+      "target": "negative",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "A3 y coordinate (feet): initial -12.295460; final -17.185962.\nCompare A3's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare A3's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -12.295460137795065,
+        "final": -17.185962106299225
+      },
+      "generated": "negative",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.15551725000841543
+    },
+    {
+      "sample_id": "114243:113952:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "y_direction",
+      "axis": null,
+      "target": "negative",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "D2 y coordinate (feet): initial 11.329150; final 9.208139.\nCompare D2's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare D2's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 11.329150262467241,
+        "final": 9.208138533464567
+      },
+      "generated": "negative",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.16414808295667171
+    },
+    {
+      "sample_id": "114234:72995:h10",
+      "game_id": "114234",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "y_direction",
+      "axis": null,
+      "target": "negative",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "A1 y coordinate (feet): initial 22.517327; final 20.471928.\nCompare A1's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare A1's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 22.51732693569554,
+        "final": 20.471928313648334
+      },
+      "generated": "positive",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.1541692499886267
+    },
+    {
+      "sample_id": "114169:18721:h10",
+      "game_id": "114169",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "y_direction",
+      "axis": null,
+      "target": "negative",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "D1 y coordinate (feet): initial 1.196353; final -2.421542.\nCompare D1's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare D1's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 1.1963531414040376,
+        "final": -2.4215417896981015
+      },
+      "generated": "positive",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.17549095797585323
+    },
+    {
+      "sample_id": "114086:70112:h10",
+      "game_id": "114086",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "y_direction",
+      "axis": null,
+      "target": "positive",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "D4 y coordinate (feet): initial -8.601952; final -7.260140.\nCompare D4's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare D4's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -8.601952099737533,
+        "final": -7.26013984580051
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.15488162502879277
+    },
+    {
+      "sample_id": "114243:6396:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "y_direction",
+      "axis": null,
+      "target": "positive",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "A4 y coordinate (feet): initial 7.934250; final 15.504532.\nCompare A4's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare A4's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 7.93424991797896,
+        "final": 15.50453166010518
+      },
+      "generated": "positive",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.15712016698671505
+    },
+    {
+      "sample_id": "178442:75947:h10",
+      "game_id": "178442",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "y_direction",
+      "axis": null,
+      "target": "positive",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "D2 y coordinate (feet): initial -13.628301; final -10.794732.\nCompare D2's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare D2's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -13.628301345144324,
+        "final": -10.794732201443594
+      },
+      "generated": "positive",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.164868124993518
+    },
+    {
+      "sample_id": "114243:33574:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "y_direction",
+      "axis": null,
+      "target": "positive",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "A4 y coordinate (feet): initial -12.628670; final -6.447619.\nCompare A4's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare A4's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -12.62867043963256,
+        "final": -6.447619340551183
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.16335133399115875
+    },
+    {
+      "sample_id": "114099:127513:h10",
+      "game_id": "114099",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "y_direction",
+      "axis": null,
+      "target": "positive",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "D1 y coordinate (feet): initial -8.926191; final -7.522863.\nCompare D1's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare D1's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -8.926191354986877,
+        "final": -7.522863353018395
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.16310908400919288
+    },
+    {
+      "sample_id": "114099:39203:h10",
+      "game_id": "114099",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "y_direction",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "D3 y coordinate (feet): initial 16.029979; final 16.017163.\nCompare D3's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare D3's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 16.029978674540693,
+        "final": 16.01716289370081
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.16336795903043821
+    },
+    {
+      "sample_id": "114086:1064:h10",
+      "game_id": "114086",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "y_direction",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "D1 y coordinate (feet): initial 21.427986; final 21.251128.\nCompare D1's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare D1's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 21.42798556430446,
+        "final": 21.251127788713916
+      },
+      "generated": "positive",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.16139387502335012
+    },
+    {
+      "sample_id": "114169:168305:h10",
+      "game_id": "114169",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "y_direction",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "A2 y coordinate (feet): initial -22.812090; final -22.899237.\nCompare A2's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare A2's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -22.812089895013123,
+        "final": -22.89923720472442
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.15676612500101328
+    },
+    {
+      "sample_id": "114086:118202:h10",
+      "game_id": "114086",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "y_direction",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "D3 y coordinate (feet): initial -8.407152; final -8.313597.\nCompare D3's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare D3's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -8.407152230971128,
+        "final": -8.313597030839892
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.15516329201636836
+    },
+    {
+      "sample_id": "114234:54169:h10",
+      "game_id": "114234",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "y_direction",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "D3 y coordinate (feet): initial 17.242352; final 17.180836.\nCompare D3's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare D3's final and initial y positions in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 17.24235154199475,
+        "final": 17.1808357939632
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.15415166702587157
+    },
+    {
+      "sample_id": "178442:55677:h10",
+      "game_id": "178442",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "separation",
+      "axis": null,
+      "target": "closer",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A2 to D4 planar distance (feet): initial 17.946389; final 16.818418.\nCompare the planar distance between A2 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A2 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 17.946388888956516,
+        "final": 16.818417524159905
+      },
+      "generated": "final: 16.81",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.45239250001031905
+    },
+    {
+      "sample_id": "178442:148780:h10",
+      "game_id": "178442",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "separation",
+      "axis": null,
+      "target": "closer",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A5 to D4 planar distance (feet): initial 23.024038; final 21.269126.\nCompare the planar distance between A5 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A5 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 23.024038158767155,
+        "final": 21.269126099509208
+      },
+      "generated": "final: 21.26",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.4476669590221718
+    },
+    {
+      "sample_id": "114243:98955:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "separation",
+      "axis": null,
+      "target": "closer",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A1 to D5 planar distance (feet): initial 12.484616; final 3.360264.\nCompare the planar distance between A1 and D5 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A1 and D5 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 12.48461573508867,
+        "final": 3.3602640351928863
+      },
+      "generated": "final: 3.360",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.4528297910001129
+    },
+    {
+      "sample_id": "114234:97106:h10",
+      "game_id": "114234",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "separation",
+      "axis": null,
+      "target": "closer",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A5 to D2 planar distance (feet): initial 34.624506; final 27.159057.\nCompare the planar distance between A5 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A5 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 34.62450626120345,
+        "final": 27.15905724035868
+      },
+      "generated": "final: 27.15",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.44809962500585243
+    },
+    {
+      "sample_id": "114243:12678:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "separation",
+      "axis": null,
+      "target": "closer",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A3 to D1 planar distance (feet): initial 26.096531; final 15.714260.\nCompare the planar distance between A3 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A3 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 26.096531178761182,
+        "final": 15.714260128361504
+      },
+      "generated": "final: 15.71",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.4564144170144573
+    },
+    {
+      "sample_id": "114099:6527:h10",
+      "game_id": "114099",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "separation",
+      "axis": null,
+      "target": "farther",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A3 to D5 planar distance (feet): initial 28.334440; final 29.880102.\nCompare the planar distance between A3 and D5 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A3 and D5 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 28.33443953768077,
+        "final": 29.88010186458607
+      },
+      "generated": "final: 29.88",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.45619804196758196
+    },
+    {
+      "sample_id": "114086:106129:h10",
+      "game_id": "114086",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "separation",
+      "axis": null,
+      "target": "farther",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A2 to D3 planar distance (feet): initial 5.324095; final 7.725904.\nCompare the planar distance between A2 and D3 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A2 and D3 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 5.324095274030805,
+        "final": 7.725903740707414
+      },
+      "generated": "final: 7.725",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.4540600419859402
+    },
+    {
+      "sample_id": "114099:118190:h10",
+      "game_id": "114099",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "separation",
+      "axis": null,
+      "target": "farther",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A4 to D4 planar distance (feet): initial 7.524206; final 9.699081.\nCompare the planar distance between A4 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A4 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 7.524205942790734,
+        "final": 9.699080818648765
+      },
+      "generated": "final: 9.699",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.45702383399475366
+    },
+    {
+      "sample_id": "114099:76947:h10",
+      "game_id": "114099",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "separation",
+      "axis": null,
+      "target": "farther",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A4 to D2 planar distance (feet): initial 31.957668; final 38.190923.\nCompare the planar distance between A4 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A4 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 31.95766792823377,
+        "final": 38.19092274227131
+      },
+      "generated": "final: 38.19",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.4522849170025438
+    },
+    {
+      "sample_id": "114169:5482:h10",
+      "game_id": "114169",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "separation",
+      "axis": null,
+      "target": "farther",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A4 to D4 planar distance (feet): initial 33.032617; final 37.388257.\nCompare the planar distance between A4 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A4 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 33.0326174126891,
+        "final": 37.388256737321655
+      },
+      "generated": "The planar distance between A4 and",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.4523273329832591
+    },
+    {
+      "sample_id": "114243:120923:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "separation",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A4 to D2 planar distance (feet): initial 4.288273; final 4.246599.\nCompare the planar distance between A4 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A4 and D2 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 4.288273066333458,
+        "final": 4.246599050510408
+      },
+      "generated": "final: closer",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 4,
+      "seconds": 0.27736649999860674
+    },
+    {
+      "sample_id": "114234:31828:h10",
+      "game_id": "114234",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "separation",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A4 to D4 planar distance (feet): initial 22.746814; final 22.685497.\nCompare the planar distance between A4 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A4 and D4 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 22.746814037594156,
+        "final": 22.68549689740631
+      },
+      "generated": "final: 22.68",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.4540781250107102
+    },
+    {
+      "sample_id": "114169:18045:h10",
+      "game_id": "114169",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "separation",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A1 to D5 planar distance (feet): initial 25.211544; final 25.416484.\nCompare the planar distance between A1 and D5 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A1 and D5 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 25.211543556784974,
+        "final": 25.416484319935048
+      },
+      "generated": "The planar distance increased from 2",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.4564494999940507
+    },
+    {
+      "sample_id": "114099:16905:h10",
+      "game_id": "114099",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "separation",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A4 to D1 planar distance (feet): initial 3.075562; final 3.177799.\nCompare the planar distance between A4 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A4 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 3.075562115926718,
+        "final": 3.1777987246286883
+      },
+      "generated": "final: 3.177",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.4554680840228684
+    },
+    {
+      "sample_id": "114099:56237:h10",
+      "game_id": "114099",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "separation",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A1 to D1 planar distance (feet): initial 10.281715; final 10.011362.\nCompare the planar distance between A1 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A1 and D1 at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 10.28171527317972,
+        "final": 10.01136160436878
+      },
+      "generated": "The planar distance between A1 and",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.44189612503396347
+    },
+    {
+      "sample_id": "114243:31242:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 0,
+      "target": "negative",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball x coordinate (feet): initial -5.324316; final -7.129419.\nCompare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -5.324316149934501,
+        "final": -7.129418881233596
+      },
+      "generated": "negative",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.17068012501113117
+    },
+    {
+      "sample_id": "114086:80087:h10",
+      "game_id": "114086",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 0,
+      "target": "negative",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball x coordinate (feet): initial -17.549930; final -34.412935.\nCompare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -17.549930282152076,
+        "final": -34.412934711286134
+      },
+      "generated": "negative",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.16966879199026152
+    },
+    {
+      "sample_id": "114169:39519:h10",
+      "game_id": "114169",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 0,
+      "target": "negative",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball x coordinate (feet): initial -25.262467; final -27.912771.\nCompare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -25.26246719160114,
+        "final": -27.912770669291273
+      },
+      "generated": "negative",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.1555170840001665
+    },
+    {
+      "sample_id": "114099:48339:h10",
+      "game_id": "114099",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 0,
+      "target": "negative",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball x coordinate (feet): initial -5.767101; final -6.866695.\nCompare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -5.767101377952523,
+        "final": -6.866695374015747
+      },
+      "generated": "negative",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.15562341699842364
+    },
+    {
+      "sample_id": "114086:19414:h10",
+      "game_id": "114086",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 0,
+      "target": "negative",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball x coordinate (feet): initial -29.358391; final -30.481053.\nCompare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -29.358390748031425,
+        "final": -30.481053149605565
+      },
+      "generated": "negative",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.15568850003182888
+    },
+    {
+      "sample_id": "114234:52568:h10",
+      "game_id": "114234",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 0,
+      "target": "positive",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball x coordinate (feet): initial -16.129942; final -14.417753.\nCompare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -16.129941765091864,
+        "final": -14.417753444881889
+      },
+      "generated": "positive",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.15630941599374637
+    },
+    {
+      "sample_id": "114234:56367:h10",
+      "game_id": "114234",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 0,
+      "target": "positive",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball x coordinate (feet): initial -17.314120; final -5.663294.\nCompare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -17.31411991469825,
+        "final": -5.663293553149606
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.16750045801745728
+    },
+    {
+      "sample_id": "114243:132951:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 0,
+      "target": "positive",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball x coordinate (feet): initial -7.899647; final -6.641778.\nCompare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -7.899647309711286,
+        "final": -6.641778420275364
+      },
+      "generated": "positive",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.16402645799098536
+    },
+    {
+      "sample_id": "114234:86961:h10",
+      "game_id": "114234",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 0,
+      "target": "positive",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball x coordinate (feet): initial -15.650632; final -14.325480.\nCompare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -15.650631561680122,
+        "final": -14.325479822834575
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.16296024998882785
+    },
+    {
+      "sample_id": "114169:107200:h10",
+      "game_id": "114169",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 0,
+      "target": "positive",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball x coordinate (feet): initial -12.899083; final -6.812869.\nCompare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -12.89908341535433,
+        "final": -6.812869094488189
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.16730983299203217
+    },
+    {
+      "sample_id": "114169:104710:h10",
+      "game_id": "114169",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 0,
+      "target": "unchanged",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball x coordinate (feet): initial -27.733350; final -27.830750.\nCompare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -27.73334973753281,
+        "final": -27.83074967191601
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.1569498329772614
+    },
+    {
+      "sample_id": "114234:62930:h10",
+      "game_id": "114234",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 0,
+      "target": "unchanged",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball x coordinate (feet): initial -25.682825; final -25.946830.\nCompare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -25.682824803149607,
+        "final": -25.946829888451443
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.1567503339610994
+    },
+    {
+      "sample_id": "114099:117302:h10",
+      "game_id": "114099",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 0,
+      "target": "unchanged",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball x coordinate (feet): initial -11.910987; final -11.968658.\nCompare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -11.910986712598422,
+        "final": -11.968657726377867
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.15711091697448865
+    },
+    {
+      "sample_id": "114169:2325:h10",
+      "game_id": "114169",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 0,
+      "target": "unchanged",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball x coordinate (feet): initial -49.545809; final -49.192093.\nCompare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -49.54580872703412,
+        "final": -49.19209317585302
+      },
+      "generated": "positive",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.15795491699827835
+    },
+    {
+      "sample_id": "114169:52222:h10",
+      "game_id": "114169",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 0,
+      "target": "unchanged",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball x coordinate (feet): initial -46.675074; final -46.900632.\nCompare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial x coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net x decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net x change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -46.67507381889764,
+        "final": -46.900631561679766
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.15753599995514378
+    },
+    {
+      "sample_id": "114243:106832:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 1,
+      "target": "negative",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball y coordinate (feet): initial 8.841607; final 2.301073.\nCompare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 8.84160720144357,
+        "final": 2.3010734498031495
+      },
+      "generated": "positive",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.16490533301839605
+    },
+    {
+      "sample_id": "114243:46883:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 1,
+      "target": "negative",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball y coordinate (feet): initial 0.605145; final -1.004116.\nCompare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 0.6051451515337927,
+        "final": -1.0041164288058348
+      },
+      "generated": "negative",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.1579700000002049
+    },
+    {
+      "sample_id": "178442:138279:h10",
+      "game_id": "178442",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 1,
+      "target": "negative",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball y coordinate (feet): initial -8.234139; final -17.429462.\nCompare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -8.234139189633973,
+        "final": -17.429461942257216
+      },
+      "generated": "negative",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.1551920420024544
+    },
+    {
+      "sample_id": "114099:51541:h10",
+      "game_id": "114099",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 1,
+      "target": "negative",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball y coordinate (feet): initial 8.882618; final -10.951085.\nCompare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 8.882617700131233,
+        "final": -10.951084727691907
+      },
+      "generated": "negative",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.15770537505159155
+    },
+    {
+      "sample_id": "114169:144735:h10",
+      "game_id": "114169",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 1,
+      "target": "negative",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball y coordinate (feet): initial -1.699693; final -3.598671.\nCompare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -1.699692933891076,
+        "final": -3.5986712598425195
+      },
+      "generated": "negative",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.15661908400943503
+    },
+    {
+      "sample_id": "114243:65181:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 1,
+      "target": "positive",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball y coordinate (feet): initial -2.199508; final 2.005670.\nCompare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -2.1995083866471927,
+        "final": 2.0056697014435696
+      },
+      "generated": "positive",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.1558214999968186
+    },
+    {
+      "sample_id": "178442:113870:h10",
+      "game_id": "178442",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 1,
+      "target": "positive",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball y coordinate (feet): initial 8.631428; final 11.844345.\nCompare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 8.63142839566929,
+        "final": 11.844344652230953
+      },
+      "generated": "positive",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.15526008396409452
+    },
+    {
+      "sample_id": "114243:87751:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 1,
+      "target": "positive",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball y coordinate (feet): initial -5.321753; final 2.062700.\nCompare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -5.321752993766404,
+        "final": 2.0626999261811023
+      },
+      "generated": "positive",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.1547556669684127
+    },
+    {
+      "sample_id": "114099:127603:h10",
+      "game_id": "114099",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 1,
+      "target": "positive",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball y coordinate (feet): initial -12.860636; final -11.507290.\nCompare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -12.860636072834646,
+        "final": -11.507289616141705
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.16112504102056846
+    },
+    {
+      "sample_id": "114099:98816:h10",
+      "game_id": "114099",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 1,
+      "target": "positive",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball y coordinate (feet): initial -8.791626; final 7.658711.\nCompare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -8.791625656168533,
+        "final": 7.658710629921259
+      },
+      "generated": "positive",
+      "strict_correct": true,
+      "meaning_correct": true,
+      "tokens": 2,
+      "seconds": 0.1542013330035843
+    },
+    {
+      "sample_id": "114243:122328:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 1,
+      "target": "unchanged",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball y coordinate (feet): initial 2.939620; final 3.198819.\nCompare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 2.939619730150975,
+        "final": 3.1988188976377856
+      },
+      "generated": "positive",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.1574227919918485
+    },
+    {
+      "sample_id": "114243:33038:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 1,
+      "target": "unchanged",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball y coordinate (feet): initial -18.441909; final -18.344509.\nCompare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -18.441908628608925,
+        "final": -18.344508694225723
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.15860999998403713
+    },
+    {
+      "sample_id": "178442:28516:h10",
+      "game_id": "178442",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 1,
+      "target": "unchanged",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball y coordinate (feet): initial -19.908034; final -19.472297.\nCompare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -19.908033956692844,
+        "final": -19.472297408136484
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.15565554198110476
+    },
+    {
+      "sample_id": "114234:130266:h10",
+      "game_id": "114234",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 1,
+      "target": "unchanged",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball y coordinate (feet): initial 10.366685; final 10.467930.\nCompare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 10.366685121390734,
+        "final": 10.467929790026247
+      },
+      "generated": "positive",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.15593404101673514
+    },
+    {
+      "sample_id": "114086:8767:h10",
+      "game_id": "114086",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "ball_movement",
+      "axis": 1,
+      "target": "unchanged",
+      "options": [
+        "negative",
+        "positive",
+        "unchanged"
+      ],
+      "prompt": "Ball y coordinate (feet): initial -3.640323; final -3.593545.\nCompare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "question": "Compare Ball's final and initial y coordinates in this observed window. Answer only negative, positive, or unchanged: negative means net y decreases by more than 1 foot; positive means it increases by more than 1 foot; unchanged means the absolute net y change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": -3.640322547572149,
+        "final": -3.593544947506565
+      },
+      "generated": "negative",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 2,
+      "seconds": 0.15461766597582027
+    },
+    {
+      "sample_id": "114086:89894:h10",
+      "game_id": "114086",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "player_ball",
+      "axis": null,
+      "target": "closer",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "D1 to Ball planar distance (feet): initial 15.179948; final 11.745102.\nCompare the planar distance between D1 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between D1 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 15.179947865258487,
+        "final": 11.745102151917807
+      },
+      "generated": "final: 11.74",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.4515499579720199
+    },
+    {
+      "sample_id": "114086:55108:h10",
+      "game_id": "114086",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "player_ball",
+      "axis": null,
+      "target": "closer",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "D2 to Ball planar distance (feet): initial 31.050713; final 18.353479.\nCompare the planar distance between D2 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between D2 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 31.05071312686622,
+        "final": 18.353479497514122
+      },
+      "generated": "The planar distance between D2 and",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.45989662496140227
+    },
+    {
+      "sample_id": "178442:52595:h10",
+      "game_id": "178442",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "player_ball",
+      "axis": null,
+      "target": "closer",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "D2 to Ball planar distance (feet): initial 14.440747; final 12.994399.\nCompare the planar distance between D2 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between D2 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 14.4407465569163,
+        "final": 12.994398690926692
+      },
+      "generated": "final: 12.99",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.4495582500239834
+    },
+    {
+      "sample_id": "178442:85744:h10",
+      "game_id": "178442",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "player_ball",
+      "axis": null,
+      "target": "closer",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A4 to Ball planar distance (feet): initial 16.194789; final 11.511530.\nCompare the planar distance between A4 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A4 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 16.194789232781872,
+        "final": 11.511529878517612
+      },
+      "generated": "final: 11.51",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.4486277080141008
+    },
+    {
+      "sample_id": "114086:45607:h10",
+      "game_id": "114086",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "player_ball",
+      "axis": null,
+      "target": "closer",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A4 to Ball planar distance (feet): initial 10.194278; final 8.679001.\nCompare the planar distance between A4 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A4 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 10.19427789857364,
+        "final": 8.679001281086467
+      },
+      "generated": "final: 8.679",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.4498996250331402
+    },
+    {
+      "sample_id": "114234:73025:h10",
+      "game_id": "114234",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "player_ball",
+      "axis": null,
+      "target": "farther",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A3 to Ball planar distance (feet): initial 7.905852; final 25.876463.\nCompare the planar distance between A3 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A3 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 7.905851503665146,
+        "final": 25.876463057031696
+      },
+      "generated": "final: farther",
+      "strict_correct": false,
+      "meaning_correct": true,
+      "tokens": 4,
+      "seconds": 0.26930354203796014
+    },
+    {
+      "sample_id": "114234:143447:h10",
+      "game_id": "114234",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "player_ball",
+      "axis": null,
+      "target": "farther",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A3 to Ball planar distance (feet): initial 1.303425; final 17.414943.\nCompare the planar distance between A3 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A3 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 1.303424767426417,
+        "final": 17.41494297733025
+      },
+      "generated": "The planar distance between A3 and",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.4352676249691285
+    },
+    {
+      "sample_id": "114243:107273:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "player_ball",
+      "axis": null,
+      "target": "farther",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "D4 to Ball planar distance (feet): initial 7.948516; final 16.348793.\nCompare the planar distance between D4 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between D4 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 7.948515892933879,
+        "final": 16.34879324623591
+      },
+      "generated": "final: farther",
+      "strict_correct": false,
+      "meaning_correct": true,
+      "tokens": 4,
+      "seconds": 0.2695422499673441
+    },
+    {
+      "sample_id": "114099:99580:h10",
+      "game_id": "114099",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "player_ball",
+      "axis": null,
+      "target": "farther",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A2 to Ball planar distance (feet): initial 20.242022; final 27.016396.\nCompare the planar distance between A2 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A2 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 20.24202175918587,
+        "final": 27.01639631166826
+      },
+      "generated": "final: 27.01",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.45333304203813896
+    },
+    {
+      "sample_id": "178442:3349:h10",
+      "game_id": "178442",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "player_ball",
+      "axis": null,
+      "target": "farther",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "D3 to Ball planar distance (feet): initial 14.261612; final 24.949716.\nCompare the planar distance between D3 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between D3 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 14.261611730222532,
+        "final": 24.949715964740818
+      },
+      "generated": "The planar distance between D3 and",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.4304607089725323
+    },
+    {
+      "sample_id": "114086:9855:h10",
+      "game_id": "114086",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "player_ball",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "D5 to Ball planar distance (feet): initial 6.458013; final 6.489595.\nCompare the planar distance between D5 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between D5 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 6.45801255355888,
+        "final": 6.489595127583488
+      },
+      "generated": "The planar distance between D5 and",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.4256255410145968
+    },
+    {
+      "sample_id": "114243:115445:h10",
+      "game_id": "114243",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "player_ball",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A2 to Ball planar distance (feet): initial 21.684491; final 21.298605.\nCompare the planar distance between A2 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A2 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 21.68449053873959,
+        "final": 21.298604592531678
+      },
+      "generated": "final: 21.29",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.4385238329996355
+    },
+    {
+      "sample_id": "114086:124120:h10",
+      "game_id": "114086",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "player_ball",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "A2 to Ball planar distance (feet): initial 21.081805; final 20.802368.\nCompare the planar distance between A2 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between A2 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 21.081805200053783,
+        "final": 20.80236805898724
+      },
+      "generated": "The planar distance between A2 and",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.4339425419457257
+    },
+    {
+      "sample_id": "178442:141015:h10",
+      "game_id": "178442",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "player_ball",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "D1 to Ball planar distance (feet): initial 23.861677; final 23.407400.\nCompare the planar distance between D1 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between D1 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 23.861677351801216,
+        "final": 23.407399606163565
+      },
+      "generated": "The planar distance between D1 and",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.43772016698494554
+    },
+    {
+      "sample_id": "114234:53099:h10",
+      "game_id": "114234",
+      "partition": "Training",
+      "split": "confirm",
+      "family": "player_ball",
+      "axis": null,
+      "target": "unchanged",
+      "options": [
+        "closer",
+        "farther",
+        "unchanged"
+      ],
+      "prompt": "D1 to Ball planar distance (feet): initial 6.505343; final 6.642174.\nCompare the planar distance between D1 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "question": "Compare the planar distance between D1 and Ball at the end versus the start of this observed window. Answer only closer, farther, or unchanged: closer means a decrease of more than 1 foot; farther means an increase of more than 1 foot; unchanged means the absolute change is at most 0.5 feet.",
+      "numeric_facts": {
+        "initial": 6.505343122008661,
+        "final": 6.642173801311481
+      },
+      "generated": "The planar distance between D1 and",
+      "strict_correct": false,
+      "meaning_correct": false,
+      "tokens": 8,
+      "seconds": 0.4191613330040127
+    }
+  ],
+  "screen": {
+    "ball_movement": {
+      "correct": 9,
+      "count": 18,
+      "accuracy": 0.5,
+      "meaning_accuracy": 0.5,
+      "by_target": {
+        "negative": {
+          "correct": 5,
+          "count": 6
+        },
+        "positive": {
+          "correct": 4,
+          "count": 6
+        },
+        "unchanged": {
+          "correct": 0,
+          "count": 6
+        }
+      },
+      "pass": false
+    },
+    "player_ball": {
+      "correct": 0,
+      "count": 9,
+      "accuracy": 0.0,
+      "meaning_accuracy": 0.0,
+      "by_target": {
+        "closer": {
+          "correct": 0,
+          "count": 3
+        },
+        "farther": {
+          "correct": 0,
+          "count": 3
+        },
+        "unchanged": {
+          "correct": 0,
+          "count": 3
+        }
+      },
+      "pass": false
+    },
+    "separation": {
+      "correct": 0,
+      "count": 9,
+      "accuracy": 0.0,
+      "meaning_accuracy": 0.2222222222222222,
+      "by_target": {
+        "closer": {
+          "correct": 0,
+          "count": 3
+        },
+        "farther": {
+          "correct": 0,
+          "count": 3
+        },
+        "unchanged": {
+          "correct": 0,
+          "count": 3
+        }
+      },
+      "pass": false
+    },
+    "x_direction": {
+      "correct": 2,
+      "count": 9,
+      "accuracy": 0.2222222222222222,
+      "meaning_accuracy": 0.2222222222222222,
+      "by_target": {
+        "toward": {
+          "correct": 2,
+          "count": 3
+        },
+        "away": {
+          "correct": 0,
+          "count": 3
+        },
+        "unchanged": {
+          "correct": 0,
+          "count": 3
+        }
+      },
+      "pass": false
+    },
+    "y_direction": {
+      "correct": 4,
+      "count": 9,
+      "accuracy": 0.4444444444444444,
+      "meaning_accuracy": 0.4444444444444444,
+      "by_target": {
+        "negative": {
+          "correct": 1,
+          "count": 3
+        },
+        "positive": {
+          "correct": 3,
+          "count": 3
+        },
+        "unchanged": {
+          "correct": 0,
+          "count": 3
+        }
+      },
+      "pass": false
+    }
+  },
+  "confirmation": {
+    "ball_movement": {
+      "correct": 15,
+      "count": 30,
+      "accuracy": 0.5,
+      "meaning_accuracy": 0.5,
+      "by_target": {
+        "negative": {
+          "correct": 9,
+          "count": 10
+        },
+        "positive": {
+          "correct": 6,
+          "count": 10
+        },
+        "unchanged": {
+          "correct": 0,
+          "count": 10
+        }
+      },
+      "pass": false
+    },
+    "player_ball": {
+      "correct": 0,
+      "count": 15,
+      "accuracy": 0.0,
+      "meaning_accuracy": 0.13333333333333333,
+      "by_target": {
+        "closer": {
+          "correct": 0,
+          "count": 5
+        },
+        "farther": {
+          "correct": 0,
+          "count": 5
+        },
+        "unchanged": {
+          "correct": 0,
+          "count": 5
+        }
+      },
+      "pass": false
+    },
+    "separation": {
+      "correct": 0,
+      "count": 15,
+      "accuracy": 0.0,
+      "meaning_accuracy": 0.0,
+      "by_target": {
+        "closer": {
+          "correct": 0,
+          "count": 5
+        },
+        "farther": {
+          "correct": 0,
+          "count": 5
+        },
+        "unchanged": {
+          "correct": 0,
+          "count": 5
+        }
+      },
+      "pass": false
+    },
+    "x_direction": {
+      "correct": 5,
+      "count": 15,
+      "accuracy": 0.3333333333333333,
+      "meaning_accuracy": 0.3333333333333333,
+      "by_target": {
+        "toward": {
+          "correct": 5,
+          "count": 5
+        },
+        "away": {
+          "correct": 0,
+          "count": 5
+        },
+        "unchanged": {
+          "correct": 0,
+          "count": 5
+        }
+      },
+      "pass": false
+    },
+    "y_direction": {
+      "correct": 5,
+      "count": 15,
+      "accuracy": 0.3333333333333333,
+      "meaning_accuracy": 0.3333333333333333,
+      "by_target": {
+        "negative": {
+          "correct": 3,
+          "count": 5
+        },
+        "positive": {
+          "correct": 2,
+          "count": 5
+        },
+        "unchanged": {
+          "correct": 0,
+          "count": 5
+        }
+      },
+      "pass": false
+    }
+  },
+  "pass": false,
+  "duration_seconds": 37.91090116702253,
+  "limits": "One fixed greedy format, small samples, reused Training games; screen/confirm IDs disjoint but nearby windows possible. Not an activity or alignment score."
+}

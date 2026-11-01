@@ -1,0 +1,56 @@
+{
+  "status": "complete",
+  "reason": "User requested stopping to turn off the machine and resume later",
+  "training_session": 45696,
+  "process_exit_code": 130,
+  "completed_stages": [
+    {
+      "stage": 1,
+      "updates": 900,
+      "checkpoint": "outputs/checkpoints/alignment/alignment-v2-cumulative-qwen1.7b-nonthinking-2026-10-28/stage1/epoch6.pt",
+      "sha256": "90a2948edf0d3e79447baff77f469732ca2d3a8d639f39674058c30dee212209"
+    },
+    {
+      "stage": 2,
+      "updates": 1200,
+      "checkpoint": "outputs/checkpoints/alignment/alignment-v2-cumulative-qwen1.7b-nonthinking-2026-10-28/stage2/epoch4.pt",
+      "sha256": "e3ff49c7266c53a0342d12f310a8871ee2b0060192168dacec41847ece22b1ea"
+    },
+    {
+      "stage": 3,
+      "updates": 1200,
+      "checkpoint": "outputs/checkpoints/alignment/alignment-v2-cumulative-qwen1.7b-nonthinking-2026-10-28/stage3/epoch4.pt",
+      "sha256": "131733b503845ba93251e4b79f78fff5fb390b8df7b75f4af528bec537a847dc"
+    }
+  ],
+  "current_stage": 4,
+  "stage_name": "ball_movement",
+  "epoch": 2,
+  "stage_updates": 600,
+  "cumulative_updates": 3900,
+  "target_updates": 5700,
+  "checkpoint": "outputs/checkpoints/alignment/alignment-v2-cumulative-qwen1.7b-nonthinking-2026-10-28/stage4/last.pt",
+  "checkpoint_sha256": "63455e472a2a5add2539f399e52b45e1ccf1f43c33265ca3df558f5e2dd676e8",
+  "weights_finite": true,
+  "optimizer_state_verified": true,
+  "shuffle_and_order_verified": true,
+  "source_hashes_verified": true,
+  "validation_interrupted": true,
+  "epoch2_evaluation_exists": false,
+  "resume_behavior": "Reload stage4 epoch2 final weights/optimizer/order; finish interrupted epoch2 Validation without repeating training updates, then stage4 epochs3/4,stage5 all4epochs,and classification.",
+  "resume_command": ".venv/bin/python -m src.training.alignment_v2_cumulative --train --resume",
+  "before_resume": "Update pause.json status to resumed when user explicitly resumes. No automatic run scheduled.",
+  "thinking_enabled": false,
+  "testing_accessed": false,
+  "classification_started": false,
+  "remaining_updates": 1800,
+  "immutable_pause_backup": "outputs/checkpoints/alignment/alignment-v2-cumulative-qwen1.7b-nonthinking-2026-10-28/stage4/paused-stage4-epoch2-update600.pt",
+  "resume_user_instruction": "continue i am back home",
+  "resume_date_local": "2026-10-28",
+  "resume_session": 52239,
+  "resume_process_exit_code": 0,
+  "completion_receipt": "outputs/alignment/alignment-v2-cumulative-qwen1.7b-nonthinking-2026-10-28/complete.json",
+  "completed_total_updates": 5700,
+  "classification_completed": true,
+  "note": "Original pause fields above describe historical shutdown recovery; resumed and completed. Immutable pause backup preserved."
+}

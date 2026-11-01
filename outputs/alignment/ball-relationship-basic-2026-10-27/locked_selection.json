@@ -1,0 +1,162 @@
+{
+  "screening": {
+    "ball_direction": {
+      "plain": {
+        "count": 12,
+        "correct": 10,
+        "accuracy": 0.8333333333333334,
+        "macro_accuracy": 0.8333333333333334,
+        "by_role": {
+          "0": {
+            "count": 4,
+            "correct": 4,
+            "accuracy": 1.0
+          },
+          "1": {
+            "count": 4,
+            "correct": 4,
+            "accuracy": 1.0
+          },
+          "2": {
+            "count": 4,
+            "correct": 2,
+            "accuracy": 0.5
+          }
+        },
+        "cap_hits": 0,
+        "mean_generated_tokens": 373.0833333333333
+      },
+      "compact_code": {
+        "count": 12,
+        "correct": 11,
+        "accuracy": 0.9166666666666666,
+        "macro_accuracy": 0.9166666666666666,
+        "by_role": {
+          "0": {
+            "count": 4,
+            "correct": 4,
+            "accuracy": 1.0
+          },
+          "1": {
+            "count": 4,
+            "correct": 4,
+            "accuracy": 1.0
+          },
+          "2": {
+            "count": 4,
+            "correct": 3,
+            "accuracy": 0.75
+          }
+        },
+        "cap_hits": 0,
+        "mean_generated_tokens": 522.8333333333334
+      },
+      "difference_code": {
+        "count": 12,
+        "correct": 11,
+        "accuracy": 0.9166666666666666,
+        "macro_accuracy": 0.9166666666666666,
+        "by_role": {
+          "0": {
+            "count": 4,
+            "correct": 3,
+            "accuracy": 0.75
+          },
+          "1": {
+            "count": 4,
+            "correct": 4,
+            "accuracy": 1.0
+          },
+          "2": {
+            "count": 4,
+            "correct": 4,
+            "accuracy": 1.0
+          }
+        },
+        "cap_hits": 0,
+        "mean_generated_tokens": 456.8333333333333
+      }
+    },
+    "distance_change": {
+      "plain": {
+        "count": 12,
+        "correct": 11,
+        "accuracy": 0.9166666666666666,
+        "macro_accuracy": 0.9166666666666666,
+        "by_role": {
+          "0": {
+            "count": 4,
+            "correct": 4,
+            "accuracy": 1.0
+          },
+          "1": {
+            "count": 4,
+            "correct": 3,
+            "accuracy": 0.75
+          },
+          "2": {
+            "count": 4,
+            "correct": 4,
+            "accuracy": 1.0
+          }
+        },
+        "cap_hits": 0,
+        "mean_generated_tokens": 412.3333333333333
+      },
+      "compact_code": {
+        "count": 12,
+        "correct": 9,
+        "accuracy": 0.75,
+        "macro_accuracy": 0.75,
+        "by_role": {
+          "0": {
+            "count": 4,
+            "correct": 2,
+            "accuracy": 0.5
+          },
+          "1": {
+            "count": 4,
+            "correct": 3,
+            "accuracy": 0.75
+          },
+          "2": {
+            "count": 4,
+            "correct": 4,
+            "accuracy": 1.0
+          }
+        },
+        "cap_hits": 0,
+        "mean_generated_tokens": 597.0833333333334
+      },
+      "difference_code": {
+        "count": 12,
+        "correct": 11,
+        "accuracy": 0.9166666666666666,
+        "macro_accuracy": 0.9166666666666666,
+        "by_role": {
+          "0": {
+            "count": 4,
+            "correct": 4,
+            "accuracy": 1.0
+          },
+          "1": {
+            "count": 4,
+            "correct": 4,
+            "accuracy": 1.0
+          },
+          "2": {
+            "count": 4,
+            "correct": 3,
+            "accuracy": 0.75
+          }
+        },
+        "cap_hits": 0,
+        "mean_generated_tokens": 420.1666666666667
+      }
+    }
+  },
+  "winners": {
+    "ball_direction": "compact_code",
+    "distance_change": "plain"
+  }
+}

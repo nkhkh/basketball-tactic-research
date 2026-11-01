@@ -1,0 +1,109 @@
+{
+  "status": "PASS",
+  "branches": [
+    {
+      "model": "A",
+      "branch": "head_only",
+      "Testing_BACC": 0.7928471248246844,
+      "predictions_replayed": 178
+    },
+    {
+      "model": "A",
+      "branch": "mlp_head",
+      "Testing_BACC": 0.8179523141654979,
+      "predictions_replayed": 178
+    },
+    {
+      "model": "A",
+      "branch": "encoder_head",
+      "Testing_BACC": 0.8244039270687237,
+      "predictions_replayed": 178
+    },
+    {
+      "model": "A",
+      "branch": "joint",
+      "Testing_BACC": 0.7977559607293128,
+      "predictions_replayed": 178
+    },
+    {
+      "model": "B",
+      "branch": "head_only",
+      "Testing_BACC": 0.7936886395511922,
+      "predictions_replayed": 178
+    },
+    {
+      "model": "B",
+      "branch": "mlp_head",
+      "Testing_BACC": 0.7744740532959327,
+      "predictions_replayed": 178
+    },
+    {
+      "model": "B",
+      "branch": "encoder_head",
+      "Testing_BACC": 0.7245441795231417,
+      "predictions_replayed": 178
+    },
+    {
+      "model": "B",
+      "branch": "joint",
+      "Testing_BACC": 0.8276297335203366,
+      "predictions_replayed": 178
+    },
+    {
+      "model": "C",
+      "branch": "head_only",
+      "Testing_BACC": 0.7525946704067321,
+      "predictions_replayed": 178
+    },
+    {
+      "model": "C",
+      "branch": "mlp_head",
+      "Testing_BACC": 0.7751753155680224,
+      "predictions_replayed": 178
+    },
+    {
+      "model": "C",
+      "branch": "encoder_head",
+      "Testing_BACC": 0.7776998597475455,
+      "predictions_replayed": 178
+    },
+    {
+      "model": "C",
+      "branch": "joint",
+      "Testing_BACC": 0.723702664796634,
+      "predictions_replayed": 178
+    },
+    {
+      "model": "original_v2",
+      "branch": "head_only",
+      "Testing_BACC": 0.6809256661991585,
+      "predictions_replayed": 178
+    },
+    {
+      "model": "original_v2",
+      "branch": "mlp_head",
+      "Testing_BACC": 0.7220196353436186,
+      "predictions_replayed": 178
+    },
+    {
+      "model": "original_v2",
+      "branch": "encoder_head",
+      "Testing_BACC": 0.761570827489481,
+      "predictions_replayed": 178
+    },
+    {
+      "model": "original_v2",
+      "branch": "joint",
+      "Testing_BACC": 0.7454417952314165,
+      "predictions_replayed": 178
+    }
+  ],
+  "verified_branches": 16,
+  "Testing_scenes": 178,
+  "predictions_replayed": 2848,
+  "lock_checkpoints_scalers_heads_and_sources_preserved": true,
+  "all_Testing_data_hashes_preserved": true,
+  "saved_logits_predictions_metrics_and_per_game_metrics_replayed": true,
+  "optimizer_steps": 0,
+  "new_gpu_forwards": 0
+}

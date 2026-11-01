@@ -1,0 +1,107 @@
+{
+  "ball_movement": {
+    "correct": 9,
+    "count": 18,
+    "accuracy": 0.5,
+    "meaning_accuracy": 0.5,
+    "by_target": {
+      "negative": {
+        "correct": 5,
+        "count": 6
+      },
+      "positive": {
+        "correct": 4,
+        "count": 6
+      },
+      "unchanged": {
+        "correct": 0,
+        "count": 6
+      }
+    },
+    "pass": false
+  },
+  "player_ball": {
+    "correct": 0,
+    "count": 9,
+    "accuracy": 0.0,
+    "meaning_accuracy": 0.0,
+    "by_target": {
+      "closer": {
+        "correct": 0,
+        "count": 3
+      },
+      "farther": {
+        "correct": 0,
+        "count": 3
+      },
+      "unchanged": {
+        "correct": 0,
+        "count": 3
+      }
+    },
+    "pass": false
+  },
+  "separation": {
+    "correct": 0,
+    "count": 9,
+    "accuracy": 0.0,
+    "meaning_accuracy": 0.2222222222222222,
+    "by_target": {
+      "closer": {
+        "correct": 0,
+        "count": 3
+      },
+      "farther": {
+        "correct": 0,
+        "count": 3
+      },
+      "unchanged": {
+        "correct": 0,
+        "count": 3
+      }
+    },
+    "pass": false
+  },
+  "x_direction": {
+    "correct": 2,
+    "count": 9,
+    "accuracy": 0.2222222222222222,
+    "meaning_accuracy": 0.2222222222222222,
+    "by_target": {
+      "toward": {
+        "correct": 2,
+        "count": 3
+      },
+      "away": {
+        "correct": 0,
+        "count": 3
+      },
+      "unchanged": {
+        "correct": 0,
+        "count": 3
+      }
+    },
+    "pass": false
+  },
+  "y_direction": {
+    "correct": 4,
+    "count": 9,
+    "accuracy": 0.4444444444444444,
+    "meaning_accuracy": 0.4444444444444444,
+    "by_target": {
+      "negative": {
+        "correct": 1,
+        "count": 3
+      },
+      "positive": {
+        "correct": 3,
+        "count": 3
+      },
+      "unchanged": {
+        "correct": 0,
+        "count": 3
+      }
+    },
+    "pass": false
+  }
+}

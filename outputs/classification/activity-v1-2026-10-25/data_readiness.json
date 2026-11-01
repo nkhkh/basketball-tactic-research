@@ -1,0 +1,104 @@
+{
+  "counts": {
+    "Training": {
+      "candidates": 1000,
+      "clean": 895,
+      "selected": 565,
+      "classes": {
+        "picks": 450,
+        "handoffs": 115
+      },
+      "by_game": {
+        "114086": {
+          "picks": 77,
+          "handoffs": 20
+        },
+        "114099": {
+          "picks": 80,
+          "handoffs": 7
+        },
+        "114169": {
+          "handoffs": 18,
+          "picks": 80
+        },
+        "114234": {
+          "picks": 67,
+          "handoffs": 24
+        },
+        "114243": {
+          "handoffs": 29,
+          "picks": 69
+        },
+        "178442": {
+          "picks": 77,
+          "handoffs": 17
+        }
+      }
+    },
+    "Validation": {
+      "candidates": 349,
+      "clean": 330,
+      "selected": 184,
+      "classes": {
+        "handoffs": 49,
+        "picks": 135
+      },
+      "by_game": {
+        "179612": {
+          "handoffs": 27,
+          "picks": 58
+        },
+        "184439": {
+          "picks": 77,
+          "handoffs": 22
+        }
+      }
+    },
+    "Testing": {
+      "candidates": 307,
+      "clean": 269,
+      "selected": 178,
+      "classes": {
+        "handoffs": 23,
+        "picks": 155
+      },
+      "by_game": {
+        "188630": {
+          "handoffs": 15,
+          "picks": 75
+        },
+        "191313": {
+          "picks": 80,
+          "handoffs": 8
+        }
+      }
+    }
+  },
+  "quality": {
+    "Training": {
+      "all_selected_windows_complete": true,
+      "all_players_in_attacking_half": true,
+      "ball_complete_unrestricted": true,
+      "player_detected_fraction": 0.968336284160614,
+      "ball_detected_fraction": 0.0
+    },
+    "Validation": {
+      "all_selected_windows_complete": true,
+      "all_players_in_attacking_half": true,
+      "ball_complete_unrestricted": true,
+      "player_detected_fraction": 0.9857608675956726,
+      "ball_detected_fraction": 0.0
+    },
+    "Testing": {
+      "all_selected_windows_complete": true,
+      "all_players_in_attacking_half": true,
+      "ball_complete_unrestricted": true,
+      "player_detected_fraction": 0.9771910309791565,
+      "ball_detected_fraction": 0.0
+    }
+  },
+  "selection": "Earliest clean event per possession irrespective of class; exclude combined/opposite-target-center windows; same rule as the earlier embedding probe",
+  "sufficient_for": "Initial two-class feasibility study, not broad/general recognition",
+  "total_selected": 927,
+  "all_three_partitions_checked": true
+}

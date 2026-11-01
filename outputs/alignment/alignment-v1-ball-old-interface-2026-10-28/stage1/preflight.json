@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "audited_targets_and_source_histories": 3000,
+  "checks": [
+    {
+      "family": "ball_movement",
+      "answer_tokens": 2,
+      "gradient_norms": [
+        11.96590518951416,
+        1.0656204223632812,
+        24.926982879638672,
+        2.632427453994751
+      ],
+      "positions": [
+        62
+      ]
+    },
+    {
+      "family": "separation",
+      "answer_tokens": 3,
+      "gradient_norms": [
+        0.7622920274734497,
+        0.06812547147274017,
+        1.7974283695220947,
+        0.19547149538993835
+      ],
+      "positions": [
+        43,
+        49
+      ]
+    },
+    {
+      "family": "x_direction",
+      "answer_tokens": 3,
+      "gradient_norms": [
+        4.181735038757324,
+        0.37088099122047424,
+        7.723267078399658,
+        0.9321944713592529
+      ],
+      "positions": [
+        43
+      ]
+    },
+    {
+      "family": "y_direction",
+      "answer_tokens": 2,
+      "gradient_norms": [
+        12.90002727508545,
+        1.1376550197601318,
+        17.500362396240234,
+        2.386798620223999
+      ],
+      "positions": [
+        43
+      ]
+    }
+  ],
+  "initial_mlp_equal_original": true,
+  "source": "outputs/checkpoints/alignment/alignment-v1-relationships-2026-10-25/connector.pt",
+  "source_sha256": "c747299bbe1a508049fcaacd73efcc2930e18461f872853d9e32af6b401b0b5c",
+  "no_optimizer_steps": true,
+  "frozen_checks": true
+}

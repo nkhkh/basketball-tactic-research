@@ -1,0 +1,1609 @@
+{
+  "status": "LOCKED_BEFORE_TESTING_ACCESS",
+  "source_run": "activity-v2-temporal-team-finetuning-2026-10-31",
+  "models": [
+    {
+      "model": "A",
+      "branch": "head_only",
+      "checkpoint": "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/A/head_only/best.pt",
+      "checkpoint_sha256": "161081cb783f0c76175d5d9a85f75c383dc7d0338cca00e6c5db7efa480f44de",
+      "selected_Validation_epoch": 5,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.7119565217391305,
+        "balanced_accuracy": 0.7452003023431595,
+        "macro_f1": 0.6879859222524396,
+        "recall": [
+          0.674074074074074,
+          0.8163265306122449
+        ],
+        "precision": [
+          0.91,
+          0.47619047619047616
+        ],
+        "f1": [
+          0.774468085106383,
+          0.6015037593984962
+        ],
+        "confusion_matrix": [
+          [
+            91,
+            44
+          ],
+          [
+            9,
+            40
+          ]
+        ],
+        "weighted_cross_entropy": 0.6589465737342834,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.7411764705882353,
+            "balanced_accuracy": 0.7806513409961686,
+            "macro_f1": 0.7328571428571429,
+            "recall": [
+              0.6724137931034483,
+              0.8888888888888888
+            ],
+            "precision": [
+              0.9285714285714286,
+              0.5581395348837209
+            ],
+            "f1": [
+              0.78,
+              0.6857142857142857
+            ],
+            "confusion_matrix": [
+              [
+                39,
+                19
+              ],
+              [
+                3,
+                24
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.6868686868686869,
+            "balanced_accuracy": 0.7012987012987013,
+            "macro_f1": 0.6391534391534391,
+            "recall": [
+              0.6753246753246753,
+              0.7272727272727273
+            ],
+            "precision": [
+              0.896551724137931,
+              0.3902439024390244
+            ],
+            "f1": [
+              0.7703703703703704,
+              0.5079365079365079
+            ],
+            "confusion_matrix": [
+              [
+                52,
+                25
+              ],
+              [
+                6,
+                16
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "model": "A",
+      "branch": "mlp_head",
+      "checkpoint": "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/A/mlp_head/best.pt",
+      "checkpoint_sha256": "87103e0bd8d8221df0f3d3ee95596b220943b9b29d1bacb4e9207ece15289fc9",
+      "selected_Validation_epoch": 6,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.75,
+        "balanced_accuracy": 0.7191232048374905,
+        "macro_f1": 0.7017618040873854,
+        "recall": [
+          0.7851851851851852,
+          0.6530612244897959
+        ],
+        "precision": [
+          0.8617886178861789,
+          0.5245901639344263
+        ],
+        "f1": [
+          0.8217054263565892,
+          0.5818181818181818
+        ],
+        "confusion_matrix": [
+          [
+            106,
+            29
+          ],
+          [
+            17,
+            32
+          ]
+        ],
+        "weighted_cross_entropy": 1.1677614450454712,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.7647058823529411,
+            "balanced_accuracy": 0.7681992337164751,
+            "macro_f1": 0.7461170848267622,
+            "recall": [
+              0.7586206896551724,
+              0.7777777777777778
+            ],
+            "precision": [
+              0.88,
+              0.6
+            ],
+            "f1": [
+              0.8148148148148148,
+              0.6774193548387096
+            ],
+            "confusion_matrix": [
+              [
+                44,
+                14
+              ],
+              [
+                6,
+                21
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.7373737373737373,
+            "balanced_accuracy": 0.6525974025974026,
+            "macro_f1": 0.6425,
+            "recall": [
+              0.8051948051948052,
+              0.5
+            ],
+            "precision": [
+              0.8493150684931506,
+              0.4230769230769231
+            ],
+            "f1": [
+              0.8266666666666667,
+              0.4583333333333333
+            ],
+            "confusion_matrix": [
+              [
+                62,
+                15
+              ],
+              [
+                11,
+                11
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "model": "A",
+      "branch": "encoder_head",
+      "checkpoint": "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/A/encoder_head/best.pt",
+      "checkpoint_sha256": "e79af694939239027314ea2bdc0529a88175759c9ec8a935f6081264894f8637",
+      "selected_Validation_epoch": 9,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.7989130434782609,
+        "balanced_accuracy": 0.7589569160997732,
+        "macro_f1": 0.7505770287598461,
+        "recall": [
+          0.8444444444444444,
+          0.673469387755102
+        ],
+        "precision": [
+          0.8769230769230769,
+          0.6111111111111112
+        ],
+        "f1": [
+          0.8603773584905661,
+          0.6407766990291263
+        ],
+        "confusion_matrix": [
+          [
+            114,
+            21
+          ],
+          [
+            16,
+            33
+          ]
+        ],
+        "weighted_cross_entropy": 1.0822490453720093,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.8117647058823529,
+            "balanced_accuracy": 0.7927841634738186,
+            "macro_f1": 0.786967418546366,
+            "recall": [
+              0.8448275862068966,
+              0.7407407407407407
+            ],
+            "precision": [
+              0.875,
+              0.6896551724137931
+            ],
+            "f1": [
+              0.8596491228070176,
+              0.7142857142857143
+            ],
+            "confusion_matrix": [
+              [
+                49,
+                9
+              ],
+              [
+                7,
+                20
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.7878787878787878,
+            "balanced_accuracy": 0.7175324675324675,
+            "macro_f1": 0.7070593208397915,
+            "recall": [
+              0.8441558441558441,
+              0.5909090909090909
+            ],
+            "precision": [
+              0.8783783783783784,
+              0.52
+            ],
+            "f1": [
+              0.8609271523178808,
+              0.5531914893617021
+            ],
+            "confusion_matrix": [
+              [
+                65,
+                12
+              ],
+              [
+                9,
+                13
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "model": "A",
+      "branch": "joint",
+      "checkpoint": "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/A/joint/best.pt",
+      "checkpoint_sha256": "914994ca114bd420031d451cb546b0e61bb76c2066dd0ac64a4a2740f2f346e7",
+      "selected_Validation_epoch": 6,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.7663043478260869,
+        "balanced_accuracy": 0.7692365835222978,
+        "macro_f1": 0.7329823495663326,
+        "recall": [
+          0.762962962962963,
+          0.7755102040816326
+        ],
+        "precision": [
+          0.9035087719298246,
+          0.5428571428571428
+        ],
+        "f1": [
+          0.8273092369477911,
+          0.6386554621848739
+        ],
+        "confusion_matrix": [
+          [
+            103,
+            32
+          ],
+          [
+            11,
+            38
+          ]
+        ],
+        "weighted_cross_entropy": 0.824169397354126,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.7411764705882353,
+            "balanced_accuracy": 0.7608556832694764,
+            "macro_f1": 0.7275641025641025,
+            "recall": [
+              0.7068965517241379,
+              0.8148148148148148
+            ],
+            "precision": [
+              0.8913043478260869,
+              0.5641025641025641
+            ],
+            "f1": [
+              0.7884615384615384,
+              0.6666666666666666
+            ],
+            "confusion_matrix": [
+              [
+                41,
+                17
+              ],
+              [
+                5,
+                22
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.7878787878787878,
+            "balanced_accuracy": 0.7662337662337663,
+            "macro_f1": 0.7294729993493819,
+            "recall": [
+              0.8051948051948052,
+              0.7272727272727273
+            ],
+            "precision": [
+              0.9117647058823529,
+              0.5161290322580645
+            ],
+            "f1": [
+              0.8551724137931035,
+              0.6037735849056604
+            ],
+            "confusion_matrix": [
+              [
+                62,
+                15
+              ],
+              [
+                6,
+                16
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "model": "B",
+      "branch": "head_only",
+      "checkpoint": "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/B/head_only/best.pt",
+      "checkpoint_sha256": "d6a3cee19aab9758485a2cbc36e8b5d63cb9e3966952ece3554c0ac147210f4e",
+      "selected_Validation_epoch": 15,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.7391304347826086,
+        "balanced_accuracy": 0.7572184429327287,
+        "macro_f1": 0.7103502558048013,
+        "recall": [
+          0.7185185185185186,
+          0.7959183673469388
+        ],
+        "precision": [
+          0.9065420560747663,
+          0.5064935064935064
+        ],
+        "f1": [
+          0.8016528925619835,
+          0.6190476190476191
+        ],
+        "confusion_matrix": [
+          [
+            97,
+            38
+          ],
+          [
+            10,
+            39
+          ]
+        ],
+        "weighted_cross_entropy": 0.7057015299797058,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.7647058823529411,
+            "balanced_accuracy": 0.7879948914431674,
+            "macro_f1": 0.7523310023310024,
+            "recall": [
+              0.7241379310344828,
+              0.8518518518518519
+            ],
+            "precision": [
+              0.9130434782608695,
+              0.5897435897435898
+            ],
+            "f1": [
+              0.8076923076923077,
+              0.696969696969697
+            ],
+            "confusion_matrix": [
+              [
+                42,
+                16
+              ],
+              [
+                4,
+                23
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.7171717171717171,
+            "balanced_accuracy": 0.7207792207792207,
+            "macro_f1": 0.6652173913043478,
+            "recall": [
+              0.7142857142857143,
+              0.7272727272727273
+            ],
+            "precision": [
+              0.9016393442622951,
+              0.42105263157894735
+            ],
+            "f1": [
+              0.7971014492753623,
+              0.5333333333333333
+            ],
+            "confusion_matrix": [
+              [
+                55,
+                22
+              ],
+              [
+                6,
+                16
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "model": "B",
+      "branch": "mlp_head",
+      "checkpoint": "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/B/mlp_head/best.pt",
+      "checkpoint_sha256": "8eec1d6ab8bd66c7b376de72a016f32bca6c6b0b5e18d78c1b11a98bebdef4aa",
+      "selected_Validation_epoch": 8,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.7934782608695652,
+        "balanced_accuracy": 0.7487528344671202,
+        "macro_f1": 0.742296918767507,
+        "recall": [
+          0.8444444444444444,
+          0.6530612244897959
+        ],
+        "precision": [
+          0.8702290076335878,
+          0.6037735849056604
+        ],
+        "f1": [
+          0.8571428571428571,
+          0.6274509803921569
+        ],
+        "confusion_matrix": [
+          [
+            114,
+            21
+          ],
+          [
+            17,
+            32
+          ]
+        ],
+        "weighted_cross_entropy": 1.3110707998275757,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.8117647058823529,
+            "balanced_accuracy": 0.7828863346104725,
+            "macro_f1": 0.7828863346104725,
+            "recall": [
+              0.8620689655172413,
+              0.7037037037037037
+            ],
+            "precision": [
+              0.8620689655172413,
+              0.7037037037037037
+            ],
+            "f1": [
+              0.8620689655172413,
+              0.7037037037037037
+            ],
+            "confusion_matrix": [
+              [
+                50,
+                8
+              ],
+              [
+                8,
+                19
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.7777777777777778,
+            "balanced_accuracy": 0.7110389610389611,
+            "macro_f1": 0.6975,
+            "recall": [
+              0.8311688311688312,
+              0.5909090909090909
+            ],
+            "precision": [
+              0.8767123287671232,
+              0.5
+            ],
+            "f1": [
+              0.8533333333333334,
+              0.5416666666666666
+            ],
+            "confusion_matrix": [
+              [
+                64,
+                13
+              ],
+              [
+                9,
+                13
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "model": "B",
+      "branch": "encoder_head",
+      "checkpoint": "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/B/encoder_head/best.pt",
+      "checkpoint_sha256": "b9ec0952d494f330dd70a8e6ba586920fa3ef53b0330f24f26794cadf536831e",
+      "selected_Validation_epoch": 6,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.7771739130434783,
+        "balanced_accuracy": 0.7571428571428571,
+        "macro_f1": 0.7355487783503347,
+        "recall": [
+          0.8,
+          0.7142857142857143
+        ],
+        "precision": [
+          0.8852459016393442,
+          0.5645161290322581
+        ],
+        "f1": [
+          0.8404669260700389,
+          0.6306306306306306
+        ],
+        "confusion_matrix": [
+          [
+            108,
+            27
+          ],
+          [
+            14,
+            35
+          ]
+        ],
+        "weighted_cross_entropy": 0.9100509881973267,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.7764705882352941,
+            "balanced_accuracy": 0.7966155810983397,
+            "macro_f1": 0.7633699633699633,
+            "recall": [
+              0.7413793103448276,
+              0.8518518518518519
+            ],
+            "precision": [
+              0.9148936170212766,
+              0.6052631578947368
+            ],
+            "f1": [
+              0.819047619047619,
+              0.7076923076923077
+            ],
+            "confusion_matrix": [
+              [
+                43,
+                15
+              ],
+              [
+                4,
+                23
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.7777777777777778,
+            "balanced_accuracy": 0.6948051948051948,
+            "macro_f1": 0.6885011441647597,
+            "recall": [
+              0.8441558441558441,
+              0.5454545454545454
+            ],
+            "precision": [
+              0.8666666666666667,
+              0.5
+            ],
+            "f1": [
+              0.8552631578947368,
+              0.5217391304347826
+            ],
+            "confusion_matrix": [
+              [
+                65,
+                12
+              ],
+              [
+                10,
+                12
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "model": "B",
+      "branch": "joint",
+      "checkpoint": "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/B/joint/best.pt",
+      "checkpoint_sha256": "f4c81479d36ceef31cb4dd923d6ab2c7729528c6cd63574ee899998bd47129a4",
+      "selected_Validation_epoch": 17,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.8260869565217391,
+        "balanced_accuracy": 0.8164777021919879,
+        "macro_f1": 0.7925299506694856,
+        "recall": [
+          0.837037037037037,
+          0.7959183673469388
+        ],
+        "precision": [
+          0.9186991869918699,
+          0.639344262295082
+        ],
+        "f1": [
+          0.875968992248062,
+          0.7090909090909091
+        ],
+        "confusion_matrix": [
+          [
+            113,
+            22
+          ],
+          [
+            10,
+            39
+          ]
+        ],
+        "weighted_cross_entropy": 0.9917382597923279,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.8705882352941177,
+            "balanced_accuracy": 0.855683269476373,
+            "macro_f1": 0.8521739130434782,
+            "recall": [
+              0.896551724137931,
+              0.8148148148148148
+            ],
+            "precision": [
+              0.9122807017543859,
+              0.7857142857142857
+            ],
+            "f1": [
+              0.9043478260869565,
+              0.8
+            ],
+            "confusion_matrix": [
+              [
+                52,
+                6
+              ],
+              [
+                5,
+                22
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.7878787878787878,
+            "balanced_accuracy": 0.7824675324675325,
+            "macro_f1": 0.7356643356643356,
+            "recall": [
+              0.7922077922077922,
+              0.7727272727272727
+            ],
+            "precision": [
+              0.9242424242424242,
+              0.5151515151515151
+            ],
+            "f1": [
+              0.8531468531468531,
+              0.6181818181818182
+            ],
+            "confusion_matrix": [
+              [
+                61,
+                16
+              ],
+              [
+                5,
+                17
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "model": "C",
+      "branch": "head_only",
+      "checkpoint": "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/C/head_only/best.pt",
+      "checkpoint_sha256": "f1e8a6c692bd9ca32ed57c21225701e6fd59a7e19d599fed27400b13ba957e71",
+      "selected_Validation_epoch": 5,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.7010869565217391,
+        "balanced_accuracy": 0.7182917611489039,
+        "macro_f1": 0.6717589439200804,
+        "recall": [
+          0.6814814814814815,
+          0.7551020408163265
+        ],
+        "precision": [
+          0.8846153846153846,
+          0.4625
+        ],
+        "f1": [
+          0.7698744769874477,
+          0.5736434108527132
+        ],
+        "confusion_matrix": [
+          [
+            92,
+            43
+          ],
+          [
+            12,
+            37
+          ]
+        ],
+        "weighted_cross_entropy": 0.6821838021278381,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.6823529411764706,
+            "balanced_accuracy": 0.7078544061302683,
+            "macro_f1": 0.6706844597503229,
+            "recall": [
+              0.6379310344827587,
+              0.7777777777777778
+            ],
+            "precision": [
+              0.8604651162790697,
+              0.5
+            ],
+            "f1": [
+              0.7326732673267327,
+              0.6086956521739131
+            ],
+            "confusion_matrix": [
+              [
+                37,
+                21
+              ],
+              [
+                6,
+                21
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.7171717171717171,
+            "balanced_accuracy": 0.7207792207792207,
+            "macro_f1": 0.6652173913043478,
+            "recall": [
+              0.7142857142857143,
+              0.7272727272727273
+            ],
+            "precision": [
+              0.9016393442622951,
+              0.42105263157894735
+            ],
+            "f1": [
+              0.7971014492753623,
+              0.5333333333333333
+            ],
+            "confusion_matrix": [
+              [
+                55,
+                22
+              ],
+              [
+                6,
+                16
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "model": "C",
+      "branch": "mlp_head",
+      "checkpoint": "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/C/mlp_head/best.pt",
+      "checkpoint_sha256": "6ebfaed97e10a60eeed4ada300046646ef53382692d9372848320b48dedf0019",
+      "selected_Validation_epoch": 6,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.7445652173913043,
+        "balanced_accuracy": 0.754421768707483,
+        "macro_f1": 0.7130247220839556,
+        "recall": [
+          0.7333333333333333,
+          0.7755102040816326
+        ],
+        "precision": [
+          0.9,
+          0.5135135135135135
+        ],
+        "f1": [
+          0.8081632653061225,
+          0.6178861788617886
+        ],
+        "confusion_matrix": [
+          [
+            99,
+            36
+          ],
+          [
+            11,
+            38
+          ]
+        ],
+        "weighted_cross_entropy": 0.664914071559906,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.7294117647058823,
+            "balanced_accuracy": 0.752234993614304,
+            "macro_f1": 0.7167077235183307,
+            "recall": [
+              0.6896551724137931,
+              0.8148148148148148
+            ],
+            "precision": [
+              0.8888888888888888,
+              0.55
+            ],
+            "f1": [
+              0.7766990291262136,
+              0.6567164179104478
+            ],
+            "confusion_matrix": [
+              [
+                40,
+                18
+              ],
+              [
+                5,
+                22
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.7575757575757576,
+            "balanced_accuracy": 0.7467532467532467,
+            "macro_f1": 0.7012072434607646,
+            "recall": [
+              0.7662337662337663,
+              0.7272727272727273
+            ],
+            "precision": [
+              0.9076923076923077,
+              0.47058823529411764
+            ],
+            "f1": [
+              0.8309859154929577,
+              0.5714285714285714
+            ],
+            "confusion_matrix": [
+              [
+                59,
+                18
+              ],
+              [
+                6,
+                16
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "model": "C",
+      "branch": "encoder_head",
+      "checkpoint": "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/C/encoder_head/best.pt",
+      "checkpoint_sha256": "fa4007703956159d5b2d70fdf31cb0586cb4dbd1d822bb8829777738645a3325",
+      "selected_Validation_epoch": 11,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.7554347826086957,
+        "balanced_accuracy": 0.6968253968253968,
+        "macro_f1": 0.692958059850929,
+        "recall": [
+          0.8222222222222222,
+          0.5714285714285714
+        ],
+        "precision": [
+          0.8409090909090909,
+          0.5384615384615384
+        ],
+        "f1": [
+          0.8314606741573034,
+          0.5544554455445545
+        ],
+        "confusion_matrix": [
+          [
+            111,
+            24
+          ],
+          [
+            21,
+            28
+          ]
+        ],
+        "weighted_cross_entropy": 1.0293524265289307,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.788235294117647,
+            "balanced_accuracy": 0.7557471264367817,
+            "macro_f1": 0.7557471264367817,
+            "recall": [
+              0.8448275862068966,
+              0.6666666666666666
+            ],
+            "precision": [
+              0.8448275862068966,
+              0.6666666666666666
+            ],
+            "f1": [
+              0.8448275862068966,
+              0.6666666666666666
+            ],
+            "confusion_matrix": [
+              [
+                49,
+                9
+              ],
+              [
+                9,
+                18
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.7272727272727273,
+            "balanced_accuracy": 0.6298701298701299,
+            "macro_f1": 0.6233619839368747,
+            "recall": [
+              0.8051948051948052,
+              0.45454545454545453
+            ],
+            "precision": [
+              0.8378378378378378,
+              0.4
+            ],
+            "f1": [
+              0.8211920529801324,
+              0.425531914893617
+            ],
+            "confusion_matrix": [
+              [
+                62,
+                15
+              ],
+              [
+                12,
+                10
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "model": "C",
+      "branch": "joint",
+      "checkpoint": "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/C/joint/best.pt",
+      "checkpoint_sha256": "1dba91fb702a8e9e5e63d2022347e217b36a305b16266ba73af953475bcafa03",
+      "selected_Validation_epoch": 11,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.7717391304347826,
+        "balanced_accuracy": 0.7599395313681028,
+        "macro_f1": 0.7331123083298798,
+        "recall": [
+          0.7851851851851852,
+          0.7346938775510204
+        ],
+        "precision": [
+          0.8907563025210085,
+          0.5538461538461539
+        ],
+        "f1": [
+          0.8346456692913385,
+          0.631578947368421
+        ],
+        "confusion_matrix": [
+          [
+            106,
+            29
+          ],
+          [
+            13,
+            36
+          ]
+        ],
+        "weighted_cross_entropy": 0.907778263092041,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.788235294117647,
+            "balanced_accuracy": 0.7755427841634738,
+            "macro_f1": 0.7644704433497538,
+            "recall": [
+              0.8103448275862069,
+              0.7407407407407407
+            ],
+            "precision": [
+              0.8703703703703703,
+              0.6451612903225806
+            ],
+            "f1": [
+              0.8392857142857143,
+              0.6896551724137931
+            ],
+            "confusion_matrix": [
+              [
+                47,
+                11
+              ],
+              [
+                7,
+                20
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.7575757575757576,
+            "balanced_accuracy": 0.7467532467532467,
+            "macro_f1": 0.7012072434607646,
+            "recall": [
+              0.7662337662337663,
+              0.7272727272727273
+            ],
+            "precision": [
+              0.9076923076923077,
+              0.47058823529411764
+            ],
+            "f1": [
+              0.8309859154929577,
+              0.5714285714285714
+            ],
+            "confusion_matrix": [
+              [
+                59,
+                18
+              ],
+              [
+                6,
+                16
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "model": "original_v2",
+      "branch": "head_only",
+      "checkpoint": "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/original_v2/head_only/best.pt",
+      "checkpoint_sha256": "c844ca0e4fc48c14bd16e6d712a9737373f97c652451751294bcc20c8b7c657d",
+      "selected_Validation_epoch": 6,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.6684782608695652,
+        "balanced_accuracy": 0.6700680272108843,
+        "macro_f1": 0.633286503087529,
+        "recall": [
+          0.6666666666666666,
+          0.673469387755102
+        ],
+        "precision": [
+          0.8490566037735849,
+          0.4230769230769231
+        ],
+        "f1": [
+          0.7468879668049793,
+          0.5196850393700787
+        ],
+        "confusion_matrix": [
+          [
+            90,
+            45
+          ],
+          [
+            16,
+            33
+          ]
+        ],
+        "weighted_cross_entropy": 0.8945134282112122,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.6470588235294118,
+            "balanced_accuracy": 0.6720945083014048,
+            "macro_f1": 0.6357142857142857,
+            "recall": [
+              0.603448275862069,
+              0.7407407407407407
+            ],
+            "precision": [
+              0.8333333333333334,
+              0.46511627906976744
+            ],
+            "f1": [
+              0.7,
+              0.5714285714285714
+            ],
+            "confusion_matrix": [
+              [
+                35,
+                23
+              ],
+              [
+                7,
+                20
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.6868686868686869,
+            "balanced_accuracy": 0.6525974025974026,
+            "macro_f1": 0.6181410974244121,
+            "recall": [
+              0.7142857142857143,
+              0.5909090909090909
+            ],
+            "precision": [
+              0.859375,
+              0.37142857142857144
+            ],
+            "f1": [
+              0.7801418439716312,
+              0.45614035087719296
+            ],
+            "confusion_matrix": [
+              [
+                55,
+                22
+              ],
+              [
+                9,
+                13
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "model": "original_v2",
+      "branch": "mlp_head",
+      "checkpoint": "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/original_v2/mlp_head/best.pt",
+      "checkpoint_sha256": "4f93aa6b72cb06a2e31aaab4b2d47a62860c342672e785eae797b31b618291c5",
+      "selected_Validation_epoch": 2,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.7282608695652174,
+        "balanced_accuracy": 0.6653061224489796,
+        "macro_f1": 0.6609169983782986,
+        "recall": [
+          0.8,
+          0.5306122448979592
+        ],
+        "precision": [
+          0.8244274809160306,
+          0.49056603773584906
+        ],
+        "f1": [
+          0.8120300751879699,
+          0.5098039215686274
+        ],
+        "confusion_matrix": [
+          [
+            108,
+            27
+          ],
+          [
+            23,
+            26
+          ]
+        ],
+        "weighted_cross_entropy": 0.9128082990646362,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.7529411764705882,
+            "balanced_accuracy": 0.7199872286079183,
+            "macro_f1": 0.7177865612648222,
+            "recall": [
+              0.8103448275862069,
+              0.6296296296296297
+            ],
+            "precision": [
+              0.8245614035087719,
+              0.6071428571428571
+            ],
+            "f1": [
+              0.8173913043478261,
+              0.6181818181818182
+            ],
+            "confusion_matrix": [
+              [
+                47,
+                11
+              ],
+              [
+                10,
+                17
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.7070707070707071,
+            "balanced_accuracy": 0.6006493506493507,
+            "macro_f1": 0.5954628716359025,
+            "recall": [
+              0.7922077922077922,
+              0.4090909090909091
+            ],
+            "precision": [
+              0.8243243243243243,
+              0.36
+            ],
+            "f1": [
+              0.8079470198675497,
+              0.3829787234042553
+            ],
+            "confusion_matrix": [
+              [
+                61,
+                16
+              ],
+              [
+                13,
+                9
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "model": "original_v2",
+      "branch": "encoder_head",
+      "checkpoint": "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/original_v2/encoder_head/best.pt",
+      "checkpoint_sha256": "bdfa124985cd0ab16f53a236724adeef47b488b7f73414be1a454a152a08e0e1",
+      "selected_Validation_epoch": 9,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.782608695652174,
+        "balanced_accuracy": 0.708843537414966,
+        "macro_f1": 0.7142413418232645,
+        "recall": [
+          0.8666666666666667,
+          0.5510204081632653
+        ],
+        "precision": [
+          0.841726618705036,
+          0.6
+        ],
+        "f1": [
+          0.8540145985401459,
+          0.574468085106383
+        ],
+        "confusion_matrix": [
+          [
+            117,
+            18
+          ],
+          [
+            22,
+            27
+          ]
+        ],
+        "weighted_cross_entropy": 0.8992122411727905,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.7764705882352941,
+            "balanced_accuracy": 0.7471264367816092,
+            "macro_f1": 0.7446640316205533,
+            "recall": [
+              0.8275862068965517,
+              0.6666666666666666
+            ],
+            "precision": [
+              0.8421052631578947,
+              0.6428571428571429
+            ],
+            "f1": [
+              0.8347826086956521,
+              0.6545454545454545
+            ],
+            "confusion_matrix": [
+              [
+                48,
+                10
+              ],
+              [
+                9,
+                18
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.7878787878787878,
+            "balanced_accuracy": 0.6525974025974026,
+            "macro_f1": 0.6647314949201741,
+            "recall": [
+              0.8961038961038961,
+              0.4090909090909091
+            ],
+            "precision": [
+              0.8414634146341463,
+              0.5294117647058824
+            ],
+            "f1": [
+              0.8679245283018868,
+              0.46153846153846156
+            ],
+            "confusion_matrix": [
+              [
+                69,
+                8
+              ],
+              [
+                13,
+                9
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "model": "original_v2",
+      "branch": "joint",
+      "checkpoint": "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/original_v2/joint/best.pt",
+      "checkpoint_sha256": "d66f16aa92f16272bf5b85d79e78294763c8b89a8ee973625a375c1dd64f8495",
+      "selected_Validation_epoch": 6,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.782608695652174,
+        "balanced_accuracy": 0.7413454270597127,
+        "macro_f1": 0.731934731934732,
+        "recall": [
+          0.8296296296296296,
+          0.6530612244897959
+        ],
+        "precision": [
+          0.8682170542635659,
+          0.5818181818181818
+        ],
+        "f1": [
+          0.8484848484848485,
+          0.6153846153846154
+        ],
+        "confusion_matrix": [
+          [
+            112,
+            23
+          ],
+          [
+            17,
+            32
+          ]
+        ],
+        "weighted_cross_entropy": 0.9136749505996704,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.7294117647058823,
+            "balanced_accuracy": 0.7126436781609196,
+            "macro_f1": 0.7014811421591083,
+            "recall": [
+              0.7586206896551724,
+              0.6666666666666666
+            ],
+            "precision": [
+              0.8301886792452831,
+              0.5625
+            ],
+            "f1": [
+              0.7927927927927928,
+              0.6101694915254238
+            ],
+            "confusion_matrix": [
+              [
+                44,
+                14
+              ],
+              [
+                9,
+                18
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.8282828282828283,
+            "balanced_accuracy": 0.7597402597402597,
+            "macro_f1": 0.7555555555555555,
+            "recall": [
+              0.8831168831168831,
+              0.6363636363636364
+            ],
+            "precision": [
+              0.8947368421052632,
+              0.6086956521739131
+            ],
+            "f1": [
+              0.8888888888888888,
+              0.6222222222222222
+            ],
+            "confusion_matrix": [
+              [
+                68,
+                9
+              ],
+              [
+                8,
+                14
+              ]
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "source_hashes": {
+    "outputs/classification/activity-v2-temporal-team-finetuning-2026-10-31/A/head_only/results.json": "cb2c268773e5d72a3c9a53a04410623c12b0dfdd7ae73d563d96f0226a414b0f",
+    "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/A/head_only/best.pt": "161081cb783f0c76175d5d9a85f75c383dc7d0338cca00e6c5db7efa480f44de",
+    "outputs/classification/activity-v2-temporal-team-finetuning-2026-10-31/A/mlp_head/results.json": "2cffc5b7f5aa40adc9c38cb188240fb8e1481eacbdeb34de2d22503e7e8d92b0",
+    "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/A/mlp_head/best.pt": "87103e0bd8d8221df0f3d3ee95596b220943b9b29d1bacb4e9207ece15289fc9",
+    "outputs/classification/activity-v2-temporal-team-finetuning-2026-10-31/A/encoder_head/results.json": "09ebef0b0da80c3410a375ed0260c320fbdb9ff55a42d680307ffde09c115514",
+    "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/A/encoder_head/best.pt": "e79af694939239027314ea2bdc0529a88175759c9ec8a935f6081264894f8637",
+    "outputs/classification/activity-v2-temporal-team-finetuning-2026-10-31/A/joint/results.json": "7451dcf2f483bd24c89682a46a55a533beed6e0744eeadd5fcdcfef4c51007f2",
+    "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/A/joint/best.pt": "914994ca114bd420031d451cb546b0e61bb76c2066dd0ac64a4a2740f2f346e7",
+    "outputs/classification/activity-v2-temporal-team-finetuning-2026-10-31/B/head_only/results.json": "c8b2523f5da4d91cdf24b11c06bcd2ece74821d64636d1e01ab9a510161798e3",
+    "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/B/head_only/best.pt": "d6a3cee19aab9758485a2cbc36e8b5d63cb9e3966952ece3554c0ac147210f4e",
+    "outputs/classification/activity-v2-temporal-team-finetuning-2026-10-31/B/mlp_head/results.json": "ae816b90336202c539553827903027c0554a0a77927bfd2ac131133173e35387",
+    "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/B/mlp_head/best.pt": "8eec1d6ab8bd66c7b376de72a016f32bca6c6b0b5e18d78c1b11a98bebdef4aa",
+    "outputs/classification/activity-v2-temporal-team-finetuning-2026-10-31/B/encoder_head/results.json": "fb3ec4954dee65171438feac6c3b1ab1ecc1d0712d2c4009a5ac5f3d95e98a59",
+    "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/B/encoder_head/best.pt": "b9ec0952d494f330dd70a8e6ba586920fa3ef53b0330f24f26794cadf536831e",
+    "outputs/classification/activity-v2-temporal-team-finetuning-2026-10-31/B/joint/results.json": "d59a3e4fe618e54d2d7ab106980affb569d29df2b12c83b8f6164705665b03cc",
+    "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/B/joint/best.pt": "f4c81479d36ceef31cb4dd923d6ab2c7729528c6cd63574ee899998bd47129a4",
+    "outputs/classification/activity-v2-temporal-team-finetuning-2026-10-31/C/head_only/results.json": "962c0a2a601ef860f6514ef03c5f709020cdfe1cdc004af8892a03939d710a60",
+    "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/C/head_only/best.pt": "f1e8a6c692bd9ca32ed57c21225701e6fd59a7e19d599fed27400b13ba957e71",
+    "outputs/classification/activity-v2-temporal-team-finetuning-2026-10-31/C/mlp_head/results.json": "db0d9d5b41c9615deaa2a12b38b92bd875c3aaf11d04a1a8c37fa2aa1b7e6248",
+    "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/C/mlp_head/best.pt": "6ebfaed97e10a60eeed4ada300046646ef53382692d9372848320b48dedf0019",
+    "outputs/classification/activity-v2-temporal-team-finetuning-2026-10-31/C/encoder_head/results.json": "e45ce8ad27a486a699dd1f0b81f6a0e3bbc7d126a7d6a577139ec87dfee133cc",
+    "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/C/encoder_head/best.pt": "fa4007703956159d5b2d70fdf31cb0586cb4dbd1d822bb8829777738645a3325",
+    "outputs/classification/activity-v2-temporal-team-finetuning-2026-10-31/C/joint/results.json": "5b36f8eef2a9c0d3d5b2c3828b888cad007c1826d408ad4d6125275758dccb1a",
+    "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/C/joint/best.pt": "1dba91fb702a8e9e5e63d2022347e217b36a305b16266ba73af953475bcafa03",
+    "outputs/classification/activity-v2-temporal-team-finetuning-2026-10-31/original_v2/head_only/results.json": "70d901f71df00d50b567deea7d185b463cf3c0e46cfa460968a554865f6490e0",
+    "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/original_v2/head_only/best.pt": "c844ca0e4fc48c14bd16e6d712a9737373f97c652451751294bcc20c8b7c657d",
+    "outputs/classification/activity-v2-temporal-team-finetuning-2026-10-31/original_v2/mlp_head/results.json": "24b3ff4bfb91b392d0f1137c748c4aeb47cc2fb12c363be97eb23a0b4adcb3a5",
+    "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/original_v2/mlp_head/best.pt": "4f93aa6b72cb06a2e31aaab4b2d47a62860c342672e785eae797b31b618291c5",
+    "outputs/classification/activity-v2-temporal-team-finetuning-2026-10-31/original_v2/encoder_head/results.json": "8c284ca8af1d638bbfc1c28f7d7aebc237f20b00b2a693d585538de3e2c65129",
+    "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/original_v2/encoder_head/best.pt": "bdfa124985cd0ab16f53a236724adeef47b488b7f73414be1a454a152a08e0e1",
+    "outputs/classification/activity-v2-temporal-team-finetuning-2026-10-31/original_v2/joint/results.json": "0b24216dcf2f149b2d997d8a2f1ea0d466cfe5d2ee90ad646721e919a206d057",
+    "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/original_v2/joint/best.pt": "d66f16aa92f16272bf5b85d79e78294763c8b89a8ee973625a375c1dd64f8495",
+    "configs/activity_temporal_team_finetuning.json": "b08c66b7b5f232d62a19926d246a64dcdb94a9a28ff0e5787c64ba1a23667949",
+    "configs/activity_v1.json": "0e39ab48fd835466257d2eb8a729afc00d220c7042db8a330ec5cba0f6cfc26c",
+    "configs/language_model_v2_qwen3_1_7b.json": "15fe7c89790a2d46c395434ba1a28c0b51a5cbe77366e9a9c7b4c4dc90f01520",
+    "src/evaluation/activity_temporal_team_testing.py": "7ead541ab5c8b39d5255d812713de01b155d382cfc638166a2d3e15a499b6523",
+    "src/training/activity_temporal_team_finetuning.py": "9b31d47ac00cf6c868779bf0566b401a46a31eea51f6a2b89c5cc7a54387cf5c",
+    "src/data/activity.py": "2c8a1c11e532420f46afac260139a3d640c1335f0be47e3881ccf700cf23b24e",
+    "src/data/temporal_team.py": "682b7fec4260c08a161ca8e4a1a98ba5975773f246dbda223ecfbb65cc2d3f79",
+    "src/models/temporal_team_language.py": "7d5582392d8d92495ac4588e04f91b45271edd83f337a6ab2a2f58c046f06815",
+    "src/models/activity_finetuning.py": "5ad34a14ce74f728c64ff8981d5fbba62c8a0ad37de3743f04eb075eaf98c67d",
+    "src/models/movement.py": "ff09defa3550444969a9abda4e01a84aa6627c263f0f63ece7d18bcf5ef9f90d",
+    "src/models/language.py": "f06ed3e8a9ebfc5c8ef6ae8408f209ed35d0250c0c305dd66d62f8badc3fa1c0",
+    "src/models/language_v2.py": "184855b2cae161da6be6cb886eaf1e2ee2390cb54d126537cf4b2dd9745c5569",
+    "src/evaluation/activity_readouts.py": "bf18f719f253d8ac4670595407baedbbbf842e1927d8d15bd94e91efba20a0ff",
+    "src/evaluation/embedding_probe.py": "81f928c7142b8612297098f48c810bf6837a1525fac4415d03fdd9acf5855a63",
+    "src/training/activity.py": "a7c460e2ec36080a5ba42e2da1c55729ebcafca679191077f1afd4e0b9df3b97",
+    "outputs/checkpoints/encoders/movement-epoch-277-v1/encoder.pt": "134329d275eec9ff872a0a9b648f64c410d543087f3348e7da3aebcf522b784a",
+    "data/processed/two_second_v1/manifest.json": "99f6426f7aef8af7d55236cea6f8715bae6daf30cd34b66e4d6382d9b8a3e5af"
+  },
+  "selection": "Existing best Validation checkpoint for each of16 branches; no Testing selection/refit/calibration",
+  "classes": [
+    "picks",
+    "handoffs"
+  ],
+  "prediction": "argmax of two saved-head logits; unchanged saved Training mean/std",
+  "batch_size": 8,
+  "observed_offsets": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30,
+    33,
+    36,
+    39,
+    42,
+    45,
+    48
+  ],
+  "temporal_group_vectors": 9,
+  "pooling": "contextual offense/defense sums divided by5; separate Ball unchanged",
+  "source_model_interface": {
+    "instruction": "Represent the group activity in this basketball scene.",
+    "system": "Each continuous movement vector belongs to its named window and group. Earlier, Middle and Later are overlapping observed windows. Each has an offensive team vector, a defensive team vector and a separate Ball vector. Process the observed movements together to represent the basketball scene."
+  },
+  "primary_metric": "balanced_accuracy",
+  "secondary_metrics": [
+    "accuracy",
+    "macro_f1",
+    "per_class_recall",
+    "precision",
+    "f1",
+    "confusion_matrix",
+    "per_game"
+  ],
+  "optimizer_steps": 0,
+  "geometry_included": false,
+  "thinking": false,
+  "downloads": false,
+  "authorization": "User explicitly requested Testing results for new models and comparison across saved models; geometry comparison deferred",
+  "future_use": "Testing now disclosed; future model changes guided by these scores must treat this split as development evidence"
+}

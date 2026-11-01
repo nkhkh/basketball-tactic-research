@@ -1,0 +1,456 @@
+{
+  "screening": {
+    "ball_direction": {
+      "direct_words": {
+        "count": 24,
+        "correct": 8,
+        "accuracy": 0.3333333333333333,
+        "macro_accuracy": 0.3333333333333333,
+        "by_target": {
+          "negative": {
+            "count": 8,
+            "correct": 8,
+            "accuracy": 1.0
+          },
+          "positive": {
+            "count": 8,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "unchanged": {
+            "count": 8,
+            "correct": 0,
+            "accuracy": 0.0
+          }
+        },
+        "cap_hits": 0
+      },
+      "structured_words": {
+        "count": 24,
+        "correct": 8,
+        "accuracy": 0.3333333333333333,
+        "macro_accuracy": 0.3333333333333333,
+        "by_target": {
+          "negative": {
+            "count": 8,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "positive": {
+            "count": 8,
+            "correct": 8,
+            "accuracy": 1.0
+          },
+          "unchanged": {
+            "count": 8,
+            "correct": 0,
+            "accuracy": 0.0
+          }
+        },
+        "cap_hits": 0
+      },
+      "choice_letters": {
+        "count": 24,
+        "correct": 0,
+        "accuracy": 0.0,
+        "macro_accuracy": 0.0,
+        "by_target": {
+          "negative": {
+            "count": 8,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "positive": {
+            "count": 8,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "unchanged": {
+            "count": 8,
+            "correct": 0,
+            "accuracy": 0.0
+          }
+        },
+        "cap_hits": 0
+      }
+    },
+    "distance_change": {
+      "direct_words": {
+        "count": 30,
+        "correct": 10,
+        "accuracy": 0.3333333333333333,
+        "macro_accuracy": 0.3333333333333333,
+        "by_target": {
+          "closer": {
+            "count": 10,
+            "correct": 10,
+            "accuracy": 1.0
+          },
+          "farther": {
+            "count": 10,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "unchanged": {
+            "count": 10,
+            "correct": 0,
+            "accuracy": 0.0
+          }
+        },
+        "cap_hits": 0
+      },
+      "structured_words": {
+        "count": 30,
+        "correct": 10,
+        "accuracy": 0.3333333333333333,
+        "macro_accuracy": 0.3333333333333333,
+        "by_target": {
+          "closer": {
+            "count": 10,
+            "correct": 10,
+            "accuracy": 1.0
+          },
+          "farther": {
+            "count": 10,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "unchanged": {
+            "count": 10,
+            "correct": 0,
+            "accuracy": 0.0
+          }
+        },
+        "cap_hits": 0
+      },
+      "choice_letters": {
+        "count": 30,
+        "correct": 0,
+        "accuracy": 0.0,
+        "macro_accuracy": 0.0,
+        "by_target": {
+          "closer": {
+            "count": 10,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "farther": {
+            "count": 10,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "unchanged": {
+            "count": 10,
+            "correct": 0,
+            "accuracy": 0.0
+          }
+        },
+        "cap_hits": 0
+      }
+    },
+    "relative_proximity": {
+      "direct_words": {
+        "count": 30,
+        "correct": 12,
+        "accuracy": 0.4,
+        "macro_accuracy": 0.5,
+        "by_target": {
+          "A1": {
+            "count": 4,
+            "correct": 4,
+            "accuracy": 1.0
+          },
+          "A2": {
+            "count": 4,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "tie": {
+            "count": 10,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A3": {
+            "count": 4,
+            "correct": 4,
+            "accuracy": 1.0
+          },
+          "A4": {
+            "count": 4,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A5": {
+            "count": 4,
+            "correct": 4,
+            "accuracy": 1.0
+          }
+        },
+        "cap_hits": 0
+      },
+      "structured_words": {
+        "count": 30,
+        "correct": 14,
+        "accuracy": 0.4666666666666667,
+        "macro_accuracy": 0.5833333333333334,
+        "by_target": {
+          "A1": {
+            "count": 4,
+            "correct": 3,
+            "accuracy": 0.75
+          },
+          "A2": {
+            "count": 4,
+            "correct": 2,
+            "accuracy": 0.5
+          },
+          "tie": {
+            "count": 10,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A3": {
+            "count": 4,
+            "correct": 3,
+            "accuracy": 0.75
+          },
+          "A4": {
+            "count": 4,
+            "correct": 2,
+            "accuracy": 0.5
+          },
+          "A5": {
+            "count": 4,
+            "correct": 4,
+            "accuracy": 1.0
+          }
+        },
+        "cap_hits": 0
+      },
+      "choice_letters": {
+        "count": 30,
+        "correct": 0,
+        "accuracy": 0.0,
+        "macro_accuracy": 0.0,
+        "by_target": {
+          "A1": {
+            "count": 4,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A2": {
+            "count": 4,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "tie": {
+            "count": 10,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A3": {
+            "count": 4,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A4": {
+            "count": 4,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A5": {
+            "count": 4,
+            "correct": 0,
+            "accuracy": 0.0
+          }
+        },
+        "cap_hits": 0
+      }
+    },
+    "temporal_proximity": {
+      "direct_words": {
+        "count": 24,
+        "correct": 6,
+        "accuracy": 0.25,
+        "macro_accuracy": 0.25,
+        "by_target": {
+          "A1 A1": {
+            "count": 2,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A1 A2": {
+            "count": 2,
+            "correct": 2,
+            "accuracy": 1.0
+          },
+          "A2 A1": {
+            "count": 2,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A2 A2": {
+            "count": 4,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A2 A3": {
+            "count": 2,
+            "correct": 2,
+            "accuracy": 1.0
+          },
+          "A3 A2": {
+            "count": 2,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A3 A3": {
+            "count": 4,
+            "correct": 2,
+            "accuracy": 0.5
+          },
+          "A3 A4": {
+            "count": 2,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A4 A3": {
+            "count": 2,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A4 A4": {
+            "count": 2,
+            "correct": 0,
+            "accuracy": 0.0
+          }
+        },
+        "cap_hits": 0
+      },
+      "structured_words": {
+        "count": 24,
+        "correct": 6,
+        "accuracy": 0.25,
+        "macro_accuracy": 0.25,
+        "by_target": {
+          "A1 A1": {
+            "count": 2,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A1 A2": {
+            "count": 2,
+            "correct": 2,
+            "accuracy": 1.0
+          },
+          "A2 A1": {
+            "count": 2,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A2 A2": {
+            "count": 4,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A2 A3": {
+            "count": 2,
+            "correct": 2,
+            "accuracy": 1.0
+          },
+          "A3 A2": {
+            "count": 2,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A3 A3": {
+            "count": 4,
+            "correct": 2,
+            "accuracy": 0.5
+          },
+          "A3 A4": {
+            "count": 2,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A4 A3": {
+            "count": 2,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A4 A4": {
+            "count": 2,
+            "correct": 0,
+            "accuracy": 0.0
+          }
+        },
+        "cap_hits": 0
+      },
+      "choice_letters": {
+        "count": 24,
+        "correct": 0,
+        "accuracy": 0.0,
+        "macro_accuracy": 0.0,
+        "by_target": {
+          "A1 A1": {
+            "count": 2,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A1 A2": {
+            "count": 2,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A2 A1": {
+            "count": 2,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A2 A2": {
+            "count": 4,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A2 A3": {
+            "count": 2,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A3 A2": {
+            "count": 2,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A3 A3": {
+            "count": 4,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A3 A4": {
+            "count": 2,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A4 A3": {
+            "count": 2,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "A4 A4": {
+            "count": 2,
+            "correct": 0,
+            "accuracy": 0.0
+          }
+        },
+        "cap_hits": 0
+      }
+    }
+  },
+  "winners": {
+    "ball_direction": "direct_words",
+    "distance_change": "direct_words",
+    "relative_proximity": "structured_words",
+    "temporal_proximity": "direct_words"
+  }
+}

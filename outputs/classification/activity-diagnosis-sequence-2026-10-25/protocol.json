@@ -1,0 +1,91 @@
+{
+  "config": {
+    "run_name": "activity-diagnosis-sequence-2026-10-25",
+    "partitions": [
+      "Training",
+      "Validation"
+    ],
+    "regularization_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "pca_components": 32,
+    "fractions": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "subset_seeds": [
+      42,
+      7,
+      123
+    ],
+    "epochs": 8,
+    "batch_size": 8,
+    "microbatch_size": 2,
+    "head_seed": 42,
+    "fresh_connector_seed": 42,
+    "head_learning_rate": 0.001,
+    "connector_learning_rate": 1e-05,
+    "head_l2": 0.01,
+    "gradient_clip": 1.0,
+    "selection": "Nested per-game/per-class seeded permutations; round(fraction*stratum size), at least1 each. Fixed8 epochs, no Validation stopping/selection. Each branch own initial feature statistics fit only selected Training histories. Original movement encoder and Qwen frozen. Activity class weights only selected labels.",
+    "full_reference": "Reuse already completed aligned/fresh8epoch100pct runs, same original encoder/V1, headseed42, data, optimizer and scaling rule. Do not retrain duplicates.",
+    "scope": "Three LABEL SUBSET seeds, not initialization replicates or final independent confirmation. All original Training games may already have been used for unsupervised movement/language pretraining; only activity-supervised heads/MLPs use restricted labels. No task-tuned starts, Testing, downloads, V2 or direct generation."
+  },
+  "interface": {
+    "run_name": "activity-v1-2026-10-25",
+    "alignment_run": "alignment-v1-relationships-2026-10-25",
+    "classes": [
+      "picks",
+      "handoffs"
+    ],
+    "input_offsets": [
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30,
+      33,
+      36,
+      39
+    ],
+    "selection": "Earliest clean event per possession irrespective of class; exclude combined/opposite-target-center windows; same rule as the earlier embedding probe",
+    "instruction": "Represent the group activity in this basketball scene.",
+    "system": "Each continuous movement vector belongs to its named player. Player names identify slots within this window. Process all players together to represent the observed basketball scene.",
+    "thinking_enabled": false,
+    "direct_ball_token": false,
+    "qwen_feature": "Final layer hidden state at the last input token after the official non-thinking assistant prefix; no generated answer or reasoning",
+    "random_connector_seed": 42,
+    "shuffled_label_seed": 42,
+    "feature_batch_size": 8,
+    "torch_threads": 8,
+    "classifier": {
+      "optimizer": "LBFGS",
+      "max_iterations": 500,
+      "learning_rate": 1.0,
+      "l2": 0.01,
+      "tolerance_grad": 1e-06,
+      "tolerance_change": 1e-09,
+      "line_search": "strong_wolfe"
+    },
+    "selection_rule": "Fixed configuration, Training-only standardization/class weights/optimization; final converged classifier, no Validation tuning or early stopping",
+    "primary_metric": "balanced_accuracy",
+    "test_policy": "Separate explicit --evaluate-test after classifier artifacts are saved; no refitting or selection on Testing"
+  },
+  "source_backbone_hashes": {
+    "encoder": "134329d275eec9ff872a0a9b648f64c410d543087f3348e7da3aebcf522b784a",
+    "connector": "c747299bbe1a508049fcaacd73efcc2930e18461f872853d9e32af6b401b0b5c",
+    "prepared_manifest": "99f6426f7aef8af7d55236cea6f8715bae6daf30cd34b66e4d6382d9b8a3e5af",
+    "movement_pairs_manifest": "da9307ac53283fbd0759d5285486abf581de78e591b5b67ecd972cd839170ed2",
+    "language_config": "16b72266f38c21172063312ee35d84ddfd585dec200003c3ee764e560fc45b84",
+    "config": "0e39ab48fd835466257d2eb8a729afc00d220c7042db8a330ec5cba0f6cfc26c"
+  },
+  "source_sha256": "af438b3be1d467e52064c521cbb210c3a337b90598ea653ed3a18aef41949d7e",
+  "features_sha256": "662dc837295be22dd90ec6811839460ef46e0a837429e7246d5809edb2b0c829",
+  "testing_accessed": false
+}

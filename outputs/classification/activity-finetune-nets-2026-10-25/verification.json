@@ -1,0 +1,74 @@
+{
+  "branch": "nets",
+  "checkpoint_selection_and_patience_replayed": true,
+  "selected_epoch": 10,
+  "selected_checkpoint_sha256": "bfeeb2574bcf7c6225202214e7e34b0d8bae111aea7b3e3cc982cb2bad7593c2",
+  "original_source_encoder_sha256": "134329d275eec9ff872a0a9b648f64c410d543087f3348e7da3aebcf522b784a",
+  "source_code_and_evaluation_artifact_hashes_match": true,
+  "saved_feature_predictions_and_metrics_reconstructed": true,
+  "Training_scaling_unchanged_between_initial_and_selected_checkpoint": true,
+  "all_requested_component_groups_changed": true,
+  "partition_games_disjoint": true,
+  "testing_accessed": false,
+  "no_new_model_inference_or_fitting": true,
+  "metrics": {
+    "Training": {
+      "samples": 565,
+      "accuracy": 0.8584070796460177,
+      "balanced_accuracy": 0.8269565217391304,
+      "macro_f1": 0.79908968067705,
+      "recall": [
+        0.88,
+        0.7739130434782608
+      ],
+      "precision": [
+        0.9383886255924171,
+        0.6223776223776224
+      ],
+      "f1": [
+        0.908256880733945,
+        0.689922480620155
+      ],
+      "confusion_matrix": [
+        [
+          396,
+          54
+        ],
+        [
+          26,
+          89
+        ]
+      ]
+    },
+    "Validation": {
+      "samples": 184,
+      "accuracy": 0.7934782608695652,
+      "balanced_accuracy": 0.7617535903250189,
+      "macro_f1": 0.7482356330116664,
+      "recall": [
+        0.8296296296296296,
+        0.6938775510204082
+      ],
+      "precision": [
+        0.8818897637795275,
+        0.5964912280701754
+      ],
+      "f1": [
+        0.8549618320610687,
+        0.6415094339622641
+      ],
+      "confusion_matrix": [
+        [
+          112,
+          23
+        ],
+        [
+          15,
+          34
+        ]
+      ]
+    }
+  },
+  "report_sha256": "eeb915b775e7757272a1d7745fa0ef6811cf1b076f9f55a4b5e232c8827680fb",
+  "assembler_sha256": "9539bc07c94635320b42783ecd7ca54026df0d8ba2e03fed18c2ebf4d137696e"
+}

@@ -1,0 +1,152 @@
+{
+  "status": "PROVISIONAL_SCREEN_SELECTED_QUESTION_PACKAGE; weak_reader_confirmation",
+  "package": "clauses_explicit_qa",
+  "answer_vocabulary_compared": false,
+  "answer_grammar": "Existing deterministic canonical targets; no LLM-generated gold",
+  "question_examples": {
+    "ball_defense_distance": "Look only at the later window. Compare the distance from the Ball to the defensive team centre at its last observation with its first observation. Reply decreases, increases, or unchanged, using the stated threshold.",
+    "ball_defense_sequence": "For each overlapping window, compare its own last observation with its own first observation. Describe the distance from the Ball to the defensive team centre. Give Earlier, Middle, and Later clauses in that order, naming the quantity and stating its change within each window. Do not compare endpoints from different windows.",
+    "ball_motion": "For each overlapping window, compare its own last observation with its own first observation. Describe the Ball x-direction and Ball y-direction. Give Earlier, Middle, and Later clauses in that order, naming the quantity and stating its change within each window. Do not compare endpoints from different windows.",
+    "ball_offense_distance": "Look only at the earlier window. Compare the distance from the Ball to the offensive team centre at its last observation with its first observation. Reply decreases, increases, or unchanged, using the stated threshold.",
+    "ball_offense_sequence": "For each overlapping window, compare its own last observation with its own first observation. Describe the distance from the Ball to the offensive team centre. Give Earlier, Middle, and Later clauses in that order, naming the quantity and stating its change within each window. Do not compare endpoints from different windows.",
+    "ball_speed": "Compare the mean Ball speed of the later window with that of the earlier window. Reply slower, faster, or similar, using the stated speed threshold.",
+    "ball_x": "Look only at the later window. From its first to its last observation, does the Ball x coordinate decrease, increase, or stay approximately the same? Reply negative for decrease, positive for increase, or unchanged.",
+    "ball_y": "Look only at the middle window. From its first to its last observation, does the Ball y coordinate decrease, increase, or stay approximately the same? Reply negative for decrease, positive for increase, or unchanged.",
+    "defense_motion_spread": "For each overlapping window, compare its own last observation with its own first observation. Describe the defensive team centre x-direction and defensive team spread. Give Earlier, Middle, and Later clauses in that order, naming the quantity and stating its change within each window. Do not compare endpoints from different windows.",
+    "defense_spread": "Look only at the later window. Compare the defensive team spread at its last observation with its first observation. Reply decreases, increases, or unchanged, using the stated threshold.",
+    "defense_x": "Look only at the middle window. From its first to its last observation, does the defensive team centre x coordinate decrease, increase, or stay approximately the same? Reply negative for decrease, positive for increase, or unchanged.",
+    "defense_y": "Look only at the middle window. From its first to its last observation, does the defensive team centre y coordinate decrease, increase, or stay approximately the same? Reply negative for decrease, positive for increase, or unchanged.",
+    "offense_motion_spread": "For each overlapping window, compare its own last observation with its own first observation. Describe the offensive team centre x-direction and offensive team spread. Give Earlier, Middle, and Later clauses in that order, naming the quantity and stating its change within each window. Do not compare endpoints from different windows.",
+    "offense_spread": "Look only at the later window. Compare the offensive team spread at its last observation with its first observation. Reply decreases, increases, or unchanged, using the stated threshold.",
+    "offense_x": "Look only at the middle window. From its first to its last observation, does the offensive team centre x coordinate decrease, increase, or stay approximately the same? Reply negative for decrease, positive for increase, or unchanged.",
+    "offense_y": "Look only at the earlier window. From its first to its last observation, does the offensive team centre y coordinate decrease, increase, or stay approximately the same? Reply negative for decrease, positive for increase, or unchanged.",
+    "team_distance": "Look only at the middle window. Compare the distance between the offensive and defensive team centres at its last observation with its first observation. Reply decreases, increases, or unchanged, using the stated threshold.",
+    "team_distance_sequence": "For each overlapping window, compare its own last observation with its own first observation. Describe the distance between the two team centres. Give Earlier, Middle, and Later clauses in that order, naming the quantity and stating its change within each window. Do not compare endpoints from different windows."
+  },
+  "rich_answer_frame": "Earlier: [named quantity and within-window change]. Middle: [...]. Later: [...].",
+  "full_numeric_reader_prompt_used_for_alignment": false,
+  "datasets_rewritten": false,
+  "confirmation": {
+    "count": 72,
+    "macro_module_claim_f1": 0.3287037037037037,
+    "all_facts_correct": 20,
+    "all_facts_accuracy": 0.2777777777777778,
+    "strict_canonical_correct": 6,
+    "cap_hits": 13,
+    "mean_generated_tokens": 57.05555555555556,
+    "by_module": {
+      "G1": {
+        "count": 24,
+        "claim_f1": 0.25,
+        "all_facts_correct": 6,
+        "strict_correct": 6
+      },
+      "G2": {
+        "count": 24,
+        "claim_f1": 0.5833333333333334,
+        "all_facts_correct": 14,
+        "strict_correct": 0
+      },
+      "G3": {
+        "count": 24,
+        "claim_f1": 0.15277777777777776,
+        "all_facts_correct": 0,
+        "strict_correct": 0
+      }
+    },
+    "by_family": {
+      "ball_defense_distance": {
+        "count": 4,
+        "claim_f1": 0.0,
+        "all_facts_correct": 0
+      },
+      "ball_defense_sequence": {
+        "count": 4,
+        "claim_f1": 0.25,
+        "all_facts_correct": 0
+      },
+      "ball_motion": {
+        "count": 4,
+        "claim_f1": 0.0,
+        "all_facts_correct": 0
+      },
+      "ball_offense_distance": {
+        "count": 4,
+        "claim_f1": 0.75,
+        "all_facts_correct": 3
+      },
+      "ball_offense_sequence": {
+        "count": 4,
+        "claim_f1": 0.41666666666666663,
+        "all_facts_correct": 0
+      },
+      "ball_speed": {
+        "count": 4,
+        "claim_f1": 0.75,
+        "all_facts_correct": 3
+      },
+      "ball_x": {
+        "count": 4,
+        "claim_f1": 0.5,
+        "all_facts_correct": 2
+      },
+      "ball_y": {
+        "count": 4,
+        "claim_f1": 0.0,
+        "all_facts_correct": 0
+      },
+      "defense_motion_spread": {
+        "count": 4,
+        "claim_f1": 0.0,
+        "all_facts_correct": 0
+      },
+      "defense_spread": {
+        "count": 4,
+        "claim_f1": 0.5,
+        "all_facts_correct": 2
+      },
+      "defense_x": {
+        "count": 4,
+        "claim_f1": 0.25,
+        "all_facts_correct": 1
+      },
+      "defense_y": {
+        "count": 4,
+        "claim_f1": 0.0,
+        "all_facts_correct": 0
+      },
+      "offense_motion_spread": {
+        "count": 4,
+        "claim_f1": 0.0,
+        "all_facts_correct": 0
+      },
+      "offense_spread": {
+        "count": 4,
+        "claim_f1": 0.75,
+        "all_facts_correct": 3
+      },
+      "offense_x": {
+        "count": 4,
+        "claim_f1": 0.0,
+        "all_facts_correct": 0
+      },
+      "offense_y": {
+        "count": 4,
+        "claim_f1": 0.75,
+        "all_facts_correct": 3
+      },
+      "team_distance": {
+        "count": 4,
+        "claim_f1": 0.75,
+        "all_facts_correct": 3
+      },
+      "team_distance_sequence": {
+        "count": 4,
+        "claim_f1": 0.25,
+        "all_facts_correct": 0
+      }
+    }
+  },
+  "training_launched": false,
+  "warning": "Screen winner does not establish reliable temporal reasoning or embedding-alignment gain. Alternate compact answer vocabularies have not been tested."
+}

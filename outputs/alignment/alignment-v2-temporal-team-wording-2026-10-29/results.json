@@ -1,0 +1,394 @@
+{
+  "status": "COMPLETE_NO_TRAINING",
+  "winner": "clauses_explicit_qa",
+  "screening": {
+    "table_original_qa": {
+      "count": 36,
+      "macro_module_claim_f1": 0.3472222222222222,
+      "all_facts_correct": 12,
+      "all_facts_accuracy": 0.3333333333333333,
+      "strict_canonical_correct": 0,
+      "cap_hits": 2,
+      "mean_generated_tokens": 51.138888888888886,
+      "by_module": {
+        "G1": {
+          "count": 12,
+          "claim_f1": 0.5,
+          "all_facts_correct": 6,
+          "strict_correct": 0
+        },
+        "G2": {
+          "count": 12,
+          "claim_f1": 0.5,
+          "all_facts_correct": 6,
+          "strict_correct": 0
+        },
+        "G3": {
+          "count": 12,
+          "claim_f1": 0.041666666666666664,
+          "all_facts_correct": 0,
+          "strict_correct": 0
+        }
+      },
+      "by_family": {
+        "ball_defense_distance": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "ball_defense_sequence": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "ball_motion": {
+          "count": 2,
+          "claim_f1": 0.25,
+          "all_facts_correct": 0
+        },
+        "ball_offense_distance": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "ball_offense_sequence": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "ball_speed": {
+          "count": 2,
+          "claim_f1": 0.5,
+          "all_facts_correct": 1
+        },
+        "ball_x": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "ball_y": {
+          "count": 2,
+          "claim_f1": 1.0,
+          "all_facts_correct": 2
+        },
+        "defense_motion_spread": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "defense_spread": {
+          "count": 2,
+          "claim_f1": 1.0,
+          "all_facts_correct": 2
+        },
+        "defense_x": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "defense_y": {
+          "count": 2,
+          "claim_f1": 1.0,
+          "all_facts_correct": 2
+        },
+        "offense_motion_spread": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "offense_spread": {
+          "count": 2,
+          "claim_f1": 0.5,
+          "all_facts_correct": 1
+        },
+        "offense_x": {
+          "count": 2,
+          "claim_f1": 0.5,
+          "all_facts_correct": 1
+        },
+        "offense_y": {
+          "count": 2,
+          "claim_f1": 0.5,
+          "all_facts_correct": 1
+        },
+        "team_distance": {
+          "count": 2,
+          "claim_f1": 1.0,
+          "all_facts_correct": 2
+        },
+        "team_distance_sequence": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        }
+      }
+    },
+    "clauses_explicit_qa": {
+      "count": 36,
+      "macro_module_claim_f1": 0.40740740740740744,
+      "all_facts_correct": 12,
+      "all_facts_accuracy": 0.3333333333333333,
+      "strict_canonical_correct": 5,
+      "cap_hits": 6,
+      "mean_generated_tokens": 54.611111111111114,
+      "by_module": {
+        "G1": {
+          "count": 12,
+          "claim_f1": 0.4166666666666667,
+          "all_facts_correct": 5,
+          "strict_correct": 5
+        },
+        "G2": {
+          "count": 12,
+          "claim_f1": 0.5833333333333334,
+          "all_facts_correct": 7,
+          "strict_correct": 0
+        },
+        "G3": {
+          "count": 12,
+          "claim_f1": 0.2222222222222222,
+          "all_facts_correct": 0,
+          "strict_correct": 0
+        }
+      },
+      "by_family": {
+        "ball_defense_distance": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "ball_defense_sequence": {
+          "count": 2,
+          "claim_f1": 0.16666666666666666,
+          "all_facts_correct": 0
+        },
+        "ball_motion": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "ball_offense_distance": {
+          "count": 2,
+          "claim_f1": 0.5,
+          "all_facts_correct": 1
+        },
+        "ball_offense_sequence": {
+          "count": 2,
+          "claim_f1": 0.6666666666666666,
+          "all_facts_correct": 0
+        },
+        "ball_speed": {
+          "count": 2,
+          "claim_f1": 0.5,
+          "all_facts_correct": 1
+        },
+        "ball_x": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "ball_y": {
+          "count": 2,
+          "claim_f1": 0.5,
+          "all_facts_correct": 1
+        },
+        "defense_motion_spread": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "defense_spread": {
+          "count": 2,
+          "claim_f1": 1.0,
+          "all_facts_correct": 2
+        },
+        "defense_x": {
+          "count": 2,
+          "claim_f1": 1.0,
+          "all_facts_correct": 2
+        },
+        "defense_y": {
+          "count": 2,
+          "claim_f1": 0.5,
+          "all_facts_correct": 1
+        },
+        "offense_motion_spread": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "offense_spread": {
+          "count": 2,
+          "claim_f1": 0.5,
+          "all_facts_correct": 1
+        },
+        "offense_x": {
+          "count": 2,
+          "claim_f1": 0.5,
+          "all_facts_correct": 1
+        },
+        "offense_y": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "team_distance": {
+          "count": 2,
+          "claim_f1": 1.0,
+          "all_facts_correct": 2
+        },
+        "team_distance_sequence": {
+          "count": 2,
+          "claim_f1": 0.5,
+          "all_facts_correct": 0
+        }
+      }
+    }
+  },
+  "confirmation": {
+    "count": 72,
+    "macro_module_claim_f1": 0.3287037037037037,
+    "all_facts_correct": 20,
+    "all_facts_accuracy": 0.2777777777777778,
+    "strict_canonical_correct": 6,
+    "cap_hits": 13,
+    "mean_generated_tokens": 57.05555555555556,
+    "by_module": {
+      "G1": {
+        "count": 24,
+        "claim_f1": 0.25,
+        "all_facts_correct": 6,
+        "strict_correct": 6
+      },
+      "G2": {
+        "count": 24,
+        "claim_f1": 0.5833333333333334,
+        "all_facts_correct": 14,
+        "strict_correct": 0
+      },
+      "G3": {
+        "count": 24,
+        "claim_f1": 0.15277777777777776,
+        "all_facts_correct": 0,
+        "strict_correct": 0
+      }
+    },
+    "by_family": {
+      "ball_defense_distance": {
+        "count": 4,
+        "claim_f1": 0.0,
+        "all_facts_correct": 0
+      },
+      "ball_defense_sequence": {
+        "count": 4,
+        "claim_f1": 0.25,
+        "all_facts_correct": 0
+      },
+      "ball_motion": {
+        "count": 4,
+        "claim_f1": 0.0,
+        "all_facts_correct": 0
+      },
+      "ball_offense_distance": {
+        "count": 4,
+        "claim_f1": 0.75,
+        "all_facts_correct": 3
+      },
+      "ball_offense_sequence": {
+        "count": 4,
+        "claim_f1": 0.41666666666666663,
+        "all_facts_correct": 0
+      },
+      "ball_speed": {
+        "count": 4,
+        "claim_f1": 0.75,
+        "all_facts_correct": 3
+      },
+      "ball_x": {
+        "count": 4,
+        "claim_f1": 0.5,
+        "all_facts_correct": 2
+      },
+      "ball_y": {
+        "count": 4,
+        "claim_f1": 0.0,
+        "all_facts_correct": 0
+      },
+      "defense_motion_spread": {
+        "count": 4,
+        "claim_f1": 0.0,
+        "all_facts_correct": 0
+      },
+      "defense_spread": {
+        "count": 4,
+        "claim_f1": 0.5,
+        "all_facts_correct": 2
+      },
+      "defense_x": {
+        "count": 4,
+        "claim_f1": 0.25,
+        "all_facts_correct": 1
+      },
+      "defense_y": {
+        "count": 4,
+        "claim_f1": 0.0,
+        "all_facts_correct": 0
+      },
+      "offense_motion_spread": {
+        "count": 4,
+        "claim_f1": 0.0,
+        "all_facts_correct": 0
+      },
+      "offense_spread": {
+        "count": 4,
+        "claim_f1": 0.75,
+        "all_facts_correct": 3
+      },
+      "offense_x": {
+        "count": 4,
+        "claim_f1": 0.0,
+        "all_facts_correct": 0
+      },
+      "offense_y": {
+        "count": 4,
+        "claim_f1": 0.75,
+        "all_facts_correct": 3
+      },
+      "team_distance": {
+        "count": 4,
+        "claim_f1": 0.75,
+        "all_facts_correct": 3
+      },
+      "team_distance_sequence": {
+        "count": 4,
+        "claim_f1": 0.25,
+        "all_facts_correct": 0
+      }
+    }
+  },
+  "language": {
+    "model_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "local_snapshot": "outputs/checkpoints/llm/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "dtype": "float32",
+    "attention_implementation": "eager",
+    "thinking_enabled": false,
+    "frozen": true,
+    "projector": {
+      "input_dim": 96,
+      "hidden_dim": 512
+    },
+    "status": "installed and frozen-load verified; candidate only, reader not yet selected",
+    "note": "Separate V2 candidate. Setup only: no reader screening, generated answers, projector initialization, gradients or training. Interface/precision to review before later screening.",
+    "hidden_size": 2048
+  },
+  "max_sampled_driver_bytes_not_peak": 8801533952,
+  "duration_this_process_seconds": 457.57484962500166,
+  "all144_generations_saved": true,
+  "Qwen_frozen_unchanged": true,
+  "original_hashes_preserved": true,
+  "optimizer_steps": 0,
+  "validation_evaluated": false,
+  "testing_evaluated": false,
+  "thinking_enabled": false
+}

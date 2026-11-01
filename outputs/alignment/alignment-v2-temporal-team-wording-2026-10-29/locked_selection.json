@@ -1,0 +1,249 @@
+{
+  "winner": "clauses_explicit_qa",
+  "screening": {
+    "table_original_qa": {
+      "count": 36,
+      "macro_module_claim_f1": 0.3472222222222222,
+      "all_facts_correct": 12,
+      "all_facts_accuracy": 0.3333333333333333,
+      "strict_canonical_correct": 0,
+      "cap_hits": 2,
+      "mean_generated_tokens": 51.138888888888886,
+      "by_module": {
+        "G1": {
+          "count": 12,
+          "claim_f1": 0.5,
+          "all_facts_correct": 6,
+          "strict_correct": 0
+        },
+        "G2": {
+          "count": 12,
+          "claim_f1": 0.5,
+          "all_facts_correct": 6,
+          "strict_correct": 0
+        },
+        "G3": {
+          "count": 12,
+          "claim_f1": 0.041666666666666664,
+          "all_facts_correct": 0,
+          "strict_correct": 0
+        }
+      },
+      "by_family": {
+        "ball_defense_distance": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "ball_defense_sequence": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "ball_motion": {
+          "count": 2,
+          "claim_f1": 0.25,
+          "all_facts_correct": 0
+        },
+        "ball_offense_distance": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "ball_offense_sequence": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "ball_speed": {
+          "count": 2,
+          "claim_f1": 0.5,
+          "all_facts_correct": 1
+        },
+        "ball_x": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "ball_y": {
+          "count": 2,
+          "claim_f1": 1.0,
+          "all_facts_correct": 2
+        },
+        "defense_motion_spread": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "defense_spread": {
+          "count": 2,
+          "claim_f1": 1.0,
+          "all_facts_correct": 2
+        },
+        "defense_x": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "defense_y": {
+          "count": 2,
+          "claim_f1": 1.0,
+          "all_facts_correct": 2
+        },
+        "offense_motion_spread": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "offense_spread": {
+          "count": 2,
+          "claim_f1": 0.5,
+          "all_facts_correct": 1
+        },
+        "offense_x": {
+          "count": 2,
+          "claim_f1": 0.5,
+          "all_facts_correct": 1
+        },
+        "offense_y": {
+          "count": 2,
+          "claim_f1": 0.5,
+          "all_facts_correct": 1
+        },
+        "team_distance": {
+          "count": 2,
+          "claim_f1": 1.0,
+          "all_facts_correct": 2
+        },
+        "team_distance_sequence": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        }
+      }
+    },
+    "clauses_explicit_qa": {
+      "count": 36,
+      "macro_module_claim_f1": 0.40740740740740744,
+      "all_facts_correct": 12,
+      "all_facts_accuracy": 0.3333333333333333,
+      "strict_canonical_correct": 5,
+      "cap_hits": 6,
+      "mean_generated_tokens": 54.611111111111114,
+      "by_module": {
+        "G1": {
+          "count": 12,
+          "claim_f1": 0.4166666666666667,
+          "all_facts_correct": 5,
+          "strict_correct": 5
+        },
+        "G2": {
+          "count": 12,
+          "claim_f1": 0.5833333333333334,
+          "all_facts_correct": 7,
+          "strict_correct": 0
+        },
+        "G3": {
+          "count": 12,
+          "claim_f1": 0.2222222222222222,
+          "all_facts_correct": 0,
+          "strict_correct": 0
+        }
+      },
+      "by_family": {
+        "ball_defense_distance": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "ball_defense_sequence": {
+          "count": 2,
+          "claim_f1": 0.16666666666666666,
+          "all_facts_correct": 0
+        },
+        "ball_motion": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "ball_offense_distance": {
+          "count": 2,
+          "claim_f1": 0.5,
+          "all_facts_correct": 1
+        },
+        "ball_offense_sequence": {
+          "count": 2,
+          "claim_f1": 0.6666666666666666,
+          "all_facts_correct": 0
+        },
+        "ball_speed": {
+          "count": 2,
+          "claim_f1": 0.5,
+          "all_facts_correct": 1
+        },
+        "ball_x": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "ball_y": {
+          "count": 2,
+          "claim_f1": 0.5,
+          "all_facts_correct": 1
+        },
+        "defense_motion_spread": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "defense_spread": {
+          "count": 2,
+          "claim_f1": 1.0,
+          "all_facts_correct": 2
+        },
+        "defense_x": {
+          "count": 2,
+          "claim_f1": 1.0,
+          "all_facts_correct": 2
+        },
+        "defense_y": {
+          "count": 2,
+          "claim_f1": 0.5,
+          "all_facts_correct": 1
+        },
+        "offense_motion_spread": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "offense_spread": {
+          "count": 2,
+          "claim_f1": 0.5,
+          "all_facts_correct": 1
+        },
+        "offense_x": {
+          "count": 2,
+          "claim_f1": 0.5,
+          "all_facts_correct": 1
+        },
+        "offense_y": {
+          "count": 2,
+          "claim_f1": 0.0,
+          "all_facts_correct": 0
+        },
+        "team_distance": {
+          "count": 2,
+          "claim_f1": 1.0,
+          "all_facts_correct": 2
+        },
+        "team_distance_sequence": {
+          "count": 2,
+          "claim_f1": 0.5,
+          "all_facts_correct": 0
+        }
+      }
+    }
+  },
+  "selection_rule": "Global winner using only screen: macro over G1/G2/G3 of mean per-case factual claim F1; then all-facts-correct fraction; then fewer cap hits; then fewer generated tokens; then declared candidate order. Lock before confirmation, no retuning.",
+  "locked_before_confirmation": true
+}

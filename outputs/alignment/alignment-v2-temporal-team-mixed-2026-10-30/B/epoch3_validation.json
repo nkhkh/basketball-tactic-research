@@ -1,0 +1,38 @@
+{
+  "new": {
+    "G1": {
+      "questions": 250,
+      "mean_example_token_nll": 0.1361323208529502
+    },
+    "G2": {
+      "questions": 250,
+      "mean_example_token_nll": 0.14300115791708232
+    },
+    "G3": {
+      "questions": 250,
+      "mean_example_token_nll": 0.23686268550157547
+    }
+  },
+  "old": {
+    "x_direction": {
+      "questions": 150,
+      "mean_example_token_nll": 1.798017751184525
+    },
+    "y_direction": {
+      "questions": 150,
+      "mean_example_token_nll": 1.2744604040696867
+    },
+    "separation": {
+      "questions": 150,
+      "mean_example_token_nll": 1.8558550751488656
+    },
+    "ball_movement": {
+      "questions": 150,
+      "mean_example_token_nll": 1.3147061377063316
+    },
+    "player_ball": {
+      "questions": 150,
+      "mean_example_token_nll": 1.5769421851728112
+    }
+  }
+}

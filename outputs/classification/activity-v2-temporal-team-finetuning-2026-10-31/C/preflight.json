@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "microbatch": 4,
+  "optimizer_steps": 0,
+  "joint_gradient_norms": {
+    "encoder": {
+      "lstm.weight_ih_l0": 339.4393310546875,
+      "lstm.weight_hh_l0": 43.406219482421875,
+      "lstm.bias_ih_l0": 15.871904373168945,
+      "lstm.bias_hh_l0": 15.871904373168945,
+      "role_projection.weight": 80.48157501220703,
+      "role_projection.bias": 27.10760498046875,
+      "transformer.layers.0.self_attn.in_proj_weight": 18.983203887939453,
+      "transformer.layers.0.self_attn.in_proj_bias": 22.16126251220703,
+      "transformer.layers.0.self_attn.out_proj.weight": 1.5101978778839111,
+      "transformer.layers.0.self_attn.out_proj.bias": 25.79496955871582,
+      "transformer.layers.0.linear1.weight": 12.78160572052002,
+      "transformer.layers.0.linear1.bias": 1.605759620666504,
+      "transformer.layers.0.linear2.weight": 1.8290576934814453,
+      "transformer.layers.0.linear2.bias": 2.8212246894836426,
+      "transformer.layers.0.norm1.weight": 2.4519479274749756,
+      "transformer.layers.0.norm1.bias": 3.2408077716827393,
+      "transformer.layers.0.norm2.weight": 1.9288880825042725,
+      "transformer.layers.0.norm2.bias": 2.723525047302246,
+      "transformer.layers.1.self_attn.in_proj_weight": 15.317492485046387,
+      "transformer.layers.1.self_attn.in_proj_bias": 2.3992116451263428,
+      "transformer.layers.1.self_attn.out_proj.weight": 3.563504457473755,
+      "transformer.layers.1.self_attn.out_proj.bias": 2.438081741333008,
+      "transformer.layers.1.linear1.weight": 5.620030403137207,
+      "transformer.layers.1.linear1.bias": 0.6359822154045105,
+      "transformer.layers.1.linear2.weight": 1.8588601350784302,
+      "transformer.layers.1.linear2.bias": 2.574903964996338,
+      "transformer.layers.1.norm1.weight": 1.9228718280792236,
+      "transformer.layers.1.norm1.bias": 2.5461840629577637,
+      "transformer.layers.1.norm2.weight": 1.7726577520370483,
+      "transformer.layers.1.norm2.bias": 2.2628395557403564
+    },
+    "projector": {
+      "layers.0.weight": 41.67084503173828,
+      "layers.0.bias": 4.436412334442139,
+      "layers.2.weight": 121.71919250488281,
+      "layers.2.bias": 13.467594146728516
+    },
+    "head": {
+      "weight": 178.4444580078125,
+      "bias": 1.3562800884246826
+    }
+  },
+  "initial_feature_batch_single_delta": {
+    "batched_vs_single_Training_first": 0.0007457733154296875
+  },
+  "driver_allocated_sample_bytes": 9907601408,
+  "weights_unchanged": true
+}

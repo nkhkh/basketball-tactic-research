@@ -1,0 +1,16 @@
+{
+  "checks_passed": 3,
+  "test_source_sha256": "890d91b9194375d9b955d52c1cb5601db0a481c4d1b17e8e118ee2875a79576f",
+  "tests": [
+    "observed time ordering/group scaling and gradients",
+    "four trainability combinations with real encoder",
+    "Training-only normalization"
+  ],
+  "data_coverage": {
+    "Training": 565,
+    "Validation": 184,
+    "dropped": 0,
+    "same_prior_selections_and_labels": true
+  },
+  "no_Testing": true
+}

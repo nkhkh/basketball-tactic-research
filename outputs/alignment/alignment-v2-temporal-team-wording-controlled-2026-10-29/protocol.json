@@ -1,0 +1,81 @@
+{
+  "config": {
+    "run_name": "alignment-v2-temporal-team-wording-controlled-2026-10-29",
+    "inventory": "alignment-v2-temporal-team-inventory-2026-10-29",
+    "prior_wording": "alignment-v2-temporal-team-wording-2026-10-29",
+    "screen_per_family": 9,
+    "confirmation_per_family": 12,
+    "answer_forms": [
+      "compact",
+      "short_sentences",
+      "full_sentences"
+    ],
+    "question_forms": [
+      "direct",
+      "explicit_comparison"
+    ],
+    "screen_evidence": "trend_cards",
+    "confirmation_evidence": [
+      "trend_cards",
+      "signed_changes",
+      "endpoints"
+    ],
+    "expected_unique_screen_histories": 162,
+    "expected_unique_confirmation_histories": 216,
+    "maximum_generations": 1620,
+    "selection": "SCORING AMENDMENT BEFORE SELECTION/CONFIRMATION: Per module, screen only: usable accuracy (all facts correct AND requested output-form compliant); then semantic all-facts accuracy; then claim F1; then fewer cap hits; then fewer canonical target tokens; then declared candidate order. Semantic ontology includes up/down/steady; compact forms still require canonical requested categories. No changes on confirmation.",
+    "decoding": {
+      "thinking": false,
+      "do_sample": false,
+      "max_new_tokens": 256,
+      "batch_size": 4,
+      "seed": 42
+    },
+    "model_config": "configs/language_model_v2_qwen3_1_7b.json",
+    "scope": "Text-only wording/rendering and numerical-reasoning diagnostics; never evidence of embedding alignment or classification improvement",
+    "training_authorized": false,
+    "testing_allowed": false,
+    "validation_allowed": false,
+    "downloads_allowed": false
+  },
+  "locked_before_inference": true,
+  "source_hashes": {
+    "configs/temporal_team_wording_controlled.json": "5c41dda87f04e9c2fdd0a359a648a2f0bceddd02871d0c9bd9ac6a07ed76e1a4",
+    "src/evaluation/temporal_team_wording_controlled.py": "275a4d7cce0bb605f950e9c90c264fa79a215326e526104c13a5bf22cba04f8d",
+    "src/evaluation/temporal_team_wording_score.py": "6a5f5f6a73f13f9ab49d3842053ea696f37b35496bed5606fdd63a8ce23691ae",
+    "src/data/temporal_team.py": "682b7fec4260c08a161ca8e4a1a98ba5975773f246dbda223ecfbb65cc2d3f79",
+    "configs/language_model_v2_qwen3_1_7b.json": "15fe7c89790a2d46c395434ba1a28c0b51a5cbe77366e9a9c7b4c4dc90f01520",
+    "src/models/language_v2.py": "184855b2cae161da6be6cb886eaf1e2ee2390cb54d126537cf4b2dd9745c5569",
+    "outputs/alignment/alignment-v2-temporal-team-inventory-2026-10-29/full.Training.jsonl.gz": "b01e2aa38a28920b31c1b2c882ab73ef0586da21ba4d46e5f19ada6289a5dfb7",
+    "outputs/alignment/alignment-v2-temporal-team-inventory-2026-10-29/budget3000.Training.jsonl.gz": "0d77801eee4be2420a2962777b0c5eec4fb920d5a79f8fe19cf9387546af8be8",
+    "outputs/alignment/alignment-v2-temporal-team-wording-2026-10-29/cases.json": "31b15c6d67ee11e187254ff02944d8524b9629e518df23f5499ca3dcb7da0caf",
+    "outputs/checkpoints/encoders/movement-epoch-277-v1/encoder.pt": "134329d275eec9ff872a0a9b648f64c410d543087f3348e7da3aebcf522b784a",
+    "outputs/checkpoints/alignment/alignment-v2-cumulative-qwen1.7b-nonthinking-2026-10-28/stage5/epoch4.pt": "eb4af8781f5071e19986d848e2940b9ab54c2f5844f9b151563e1a4bfe3c7e2c",
+    "outputs/checkpoints/alignment/alignment-v1-relationships-2026-10-25/connector.pt": "c747299bbe1a508049fcaacd73efcc2930e18461f872853d9e32af6b401b0b5c"
+  },
+  "target_token_means": {
+    "compact": {
+      "G1": 2.3333333333333335,
+      "G2": 3.2222222222222223,
+      "G3": 36.407407407407405
+    },
+    "short_sentences": {
+      "G1": 6.333333333333333,
+      "G2": 8.333333333333334,
+      "G3": 33
+    },
+    "full_sentences": {
+      "G1": 11,
+      "G2": 12.166666666666666,
+      "G3": 51.888888888888886
+    }
+  },
+  "all1134_canonical_target_parser_checks_passed": true,
+  "case_design": "162fresh screen histories,216fresh confirmation histories; all raw51-frame intervals disjoint from108prior temporal cases and recorded prior H10 reader intervals; excludes fixed3000budget histories.",
+  "trend_cards_scope": "Oracle thresholded trend meanings intentionally supplied; rendering/instruction-following control, NOT numerical reasoning, motion inference or embedding alignment.",
+  "evidence_diagnostics": "Paired signed changes remove subtraction; endpoints require subtraction. Both still require threshold handling. Never use either facts pathway in embedding training.",
+  "selection_scope": "Per-module practical reader/rendering choice, not proof of optimal MLP supervision or activity benefit.",
+  "new_training_reservation": "These378histories occur in the full inventory, but not in the fixed3000budget. Exclude them from any later full-data training export if preserving this reader reservation.",
+  "parser_limits": "Conservative fixed parser; counts recognized partial-window claims even if incomplete. Unknown paraphrases unscored; exact target and caps reported separately.",
+  "scoring_amendment": "See scoring_amendment.json;448screen responses observed before semantic ontology correction and usable-format ranking. No confirmation or winner existed; all prompts/cases unchanged. Canonical-output checks and source-synonym tests passed. This amendment is exploratory, not blind preregistration."
+}

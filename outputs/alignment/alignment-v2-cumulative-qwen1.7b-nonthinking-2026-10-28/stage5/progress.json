@@ -1,0 +1,686 @@
+[
+  {
+    "epoch": 1,
+    "updates": 300,
+    "online_training_token_nll": 0.33491725601659883,
+    "generation": {
+      "matched": {
+        "ball_movement": {
+          "correct": 82,
+          "count": 150,
+          "accuracy": 0.5466666666666666
+        },
+        "player_ball": {
+          "correct": 56,
+          "count": 150,
+          "accuracy": 0.37333333333333335
+        },
+        "separation": {
+          "correct": 63,
+          "count": 150,
+          "accuracy": 0.42
+        },
+        "x_direction": {
+          "correct": 98,
+          "count": 150,
+          "accuracy": 0.6533333333333333
+        },
+        "y_direction": {
+          "correct": 112,
+          "count": 150,
+          "accuracy": 0.7466666666666667
+        }
+      },
+      "contrasting": {
+        "ball_movement": {
+          "correct": 36,
+          "count": 150,
+          "accuracy": 0.24
+        },
+        "player_ball": {
+          "correct": 41,
+          "count": 150,
+          "accuracy": 0.2733333333333333
+        },
+        "separation": {
+          "correct": 40,
+          "count": 150,
+          "accuracy": 0.26666666666666666
+        },
+        "x_direction": {
+          "correct": 21,
+          "count": 150,
+          "accuracy": 0.14
+        },
+        "y_direction": {
+          "correct": 24,
+          "count": 150,
+          "accuracy": 0.16
+        }
+      },
+      "zero": {
+        "ball_movement": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "player_ball": {
+          "correct": 5,
+          "count": 150,
+          "accuracy": 0.03333333333333333
+        },
+        "separation": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "x_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "y_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        }
+      }
+    },
+    "choice": {
+      "matched": {
+        "ball_movement": {
+          "correct": 82,
+          "count": 150,
+          "accuracy": 0.5466666666666666
+        },
+        "player_ball": {
+          "correct": 61,
+          "count": 150,
+          "accuracy": 0.4066666666666667
+        },
+        "separation": {
+          "correct": 63,
+          "count": 150,
+          "accuracy": 0.42
+        },
+        "x_direction": {
+          "correct": 98,
+          "count": 150,
+          "accuracy": 0.6533333333333333
+        },
+        "y_direction": {
+          "correct": 112,
+          "count": 150,
+          "accuracy": 0.7466666666666667
+        }
+      },
+      "contrasting": {
+        "ball_movement": {
+          "correct": 36,
+          "count": 150,
+          "accuracy": 0.24
+        },
+        "player_ball": {
+          "correct": 45,
+          "count": 150,
+          "accuracy": 0.3
+        },
+        "separation": {
+          "correct": 40,
+          "count": 150,
+          "accuracy": 0.26666666666666666
+        },
+        "x_direction": {
+          "correct": 21,
+          "count": 150,
+          "accuracy": 0.14
+        },
+        "y_direction": {
+          "correct": 24,
+          "count": 150,
+          "accuracy": 0.16
+        }
+      },
+      "zero": {
+        "ball_movement": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "player_ball": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "separation": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "x_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "y_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        }
+      }
+    }
+  },
+  {
+    "epoch": 2,
+    "updates": 600,
+    "online_training_token_nll": 0.262789964610859,
+    "generation": {
+      "matched": {
+        "ball_movement": {
+          "correct": 90,
+          "count": 150,
+          "accuracy": 0.6
+        },
+        "player_ball": {
+          "correct": 59,
+          "count": 150,
+          "accuracy": 0.3933333333333333
+        },
+        "separation": {
+          "correct": 64,
+          "count": 150,
+          "accuracy": 0.4266666666666667
+        },
+        "x_direction": {
+          "correct": 100,
+          "count": 150,
+          "accuracy": 0.6666666666666666
+        },
+        "y_direction": {
+          "correct": 113,
+          "count": 150,
+          "accuracy": 0.7533333333333333
+        }
+      },
+      "contrasting": {
+        "ball_movement": {
+          "correct": 30,
+          "count": 150,
+          "accuracy": 0.2
+        },
+        "player_ball": {
+          "correct": 41,
+          "count": 150,
+          "accuracy": 0.2733333333333333
+        },
+        "separation": {
+          "correct": 38,
+          "count": 150,
+          "accuracy": 0.25333333333333335
+        },
+        "x_direction": {
+          "correct": 21,
+          "count": 150,
+          "accuracy": 0.14
+        },
+        "y_direction": {
+          "correct": 24,
+          "count": 150,
+          "accuracy": 0.16
+        }
+      },
+      "zero": {
+        "ball_movement": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "player_ball": {
+          "correct": 5,
+          "count": 150,
+          "accuracy": 0.03333333333333333
+        },
+        "separation": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "x_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "y_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        }
+      }
+    },
+    "choice": {
+      "matched": {
+        "ball_movement": {
+          "correct": 90,
+          "count": 150,
+          "accuracy": 0.6
+        },
+        "player_ball": {
+          "correct": 64,
+          "count": 150,
+          "accuracy": 0.4266666666666667
+        },
+        "separation": {
+          "correct": 64,
+          "count": 150,
+          "accuracy": 0.4266666666666667
+        },
+        "x_direction": {
+          "correct": 100,
+          "count": 150,
+          "accuracy": 0.6666666666666666
+        },
+        "y_direction": {
+          "correct": 113,
+          "count": 150,
+          "accuracy": 0.7533333333333333
+        }
+      },
+      "contrasting": {
+        "ball_movement": {
+          "correct": 30,
+          "count": 150,
+          "accuracy": 0.2
+        },
+        "player_ball": {
+          "correct": 45,
+          "count": 150,
+          "accuracy": 0.3
+        },
+        "separation": {
+          "correct": 38,
+          "count": 150,
+          "accuracy": 0.25333333333333335
+        },
+        "x_direction": {
+          "correct": 21,
+          "count": 150,
+          "accuracy": 0.14
+        },
+        "y_direction": {
+          "correct": 24,
+          "count": 150,
+          "accuracy": 0.16
+        }
+      },
+      "zero": {
+        "ball_movement": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "player_ball": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "separation": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "x_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "y_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        }
+      }
+    }
+  },
+  {
+    "epoch": 3,
+    "updates": 900,
+    "online_training_token_nll": 0.23805580700775023,
+    "generation": {
+      "matched": {
+        "ball_movement": {
+          "correct": 84,
+          "count": 150,
+          "accuracy": 0.56
+        },
+        "player_ball": {
+          "correct": 51,
+          "count": 150,
+          "accuracy": 0.34
+        },
+        "separation": {
+          "correct": 62,
+          "count": 150,
+          "accuracy": 0.41333333333333333
+        },
+        "x_direction": {
+          "correct": 97,
+          "count": 150,
+          "accuracy": 0.6466666666666666
+        },
+        "y_direction": {
+          "correct": 111,
+          "count": 150,
+          "accuracy": 0.74
+        }
+      },
+      "contrasting": {
+        "ball_movement": {
+          "correct": 27,
+          "count": 150,
+          "accuracy": 0.18
+        },
+        "player_ball": {
+          "correct": 44,
+          "count": 150,
+          "accuracy": 0.29333333333333333
+        },
+        "separation": {
+          "correct": 36,
+          "count": 150,
+          "accuracy": 0.24
+        },
+        "x_direction": {
+          "correct": 21,
+          "count": 150,
+          "accuracy": 0.14
+        },
+        "y_direction": {
+          "correct": 23,
+          "count": 150,
+          "accuracy": 0.15333333333333332
+        }
+      },
+      "zero": {
+        "ball_movement": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "player_ball": {
+          "correct": 5,
+          "count": 150,
+          "accuracy": 0.03333333333333333
+        },
+        "separation": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "x_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "y_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        }
+      }
+    },
+    "choice": {
+      "matched": {
+        "ball_movement": {
+          "correct": 84,
+          "count": 150,
+          "accuracy": 0.56
+        },
+        "player_ball": {
+          "correct": 57,
+          "count": 150,
+          "accuracy": 0.38
+        },
+        "separation": {
+          "correct": 62,
+          "count": 150,
+          "accuracy": 0.41333333333333333
+        },
+        "x_direction": {
+          "correct": 97,
+          "count": 150,
+          "accuracy": 0.6466666666666666
+        },
+        "y_direction": {
+          "correct": 111,
+          "count": 150,
+          "accuracy": 0.74
+        }
+      },
+      "contrasting": {
+        "ball_movement": {
+          "correct": 27,
+          "count": 150,
+          "accuracy": 0.18
+        },
+        "player_ball": {
+          "correct": 46,
+          "count": 150,
+          "accuracy": 0.30666666666666664
+        },
+        "separation": {
+          "correct": 36,
+          "count": 150,
+          "accuracy": 0.24
+        },
+        "x_direction": {
+          "correct": 21,
+          "count": 150,
+          "accuracy": 0.14
+        },
+        "y_direction": {
+          "correct": 23,
+          "count": 150,
+          "accuracy": 0.15333333333333332
+        }
+      },
+      "zero": {
+        "ball_movement": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "player_ball": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "separation": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "x_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "y_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        }
+      }
+    }
+  },
+  {
+    "epoch": 4,
+    "updates": 1200,
+    "online_training_token_nll": 0.22063354392699636,
+    "generation": {
+      "matched": {
+        "ball_movement": {
+          "correct": 88,
+          "count": 150,
+          "accuracy": 0.5866666666666667
+        },
+        "player_ball": {
+          "correct": 55,
+          "count": 150,
+          "accuracy": 0.36666666666666664
+        },
+        "separation": {
+          "correct": 61,
+          "count": 150,
+          "accuracy": 0.4066666666666667
+        },
+        "x_direction": {
+          "correct": 99,
+          "count": 150,
+          "accuracy": 0.66
+        },
+        "y_direction": {
+          "correct": 115,
+          "count": 150,
+          "accuracy": 0.7666666666666667
+        }
+      },
+      "contrasting": {
+        "ball_movement": {
+          "correct": 32,
+          "count": 150,
+          "accuracy": 0.21333333333333335
+        },
+        "player_ball": {
+          "correct": 43,
+          "count": 150,
+          "accuracy": 0.2866666666666667
+        },
+        "separation": {
+          "correct": 40,
+          "count": 150,
+          "accuracy": 0.26666666666666666
+        },
+        "x_direction": {
+          "correct": 19,
+          "count": 150,
+          "accuracy": 0.12666666666666668
+        },
+        "y_direction": {
+          "correct": 19,
+          "count": 150,
+          "accuracy": 0.12666666666666668
+        }
+      },
+      "zero": {
+        "ball_movement": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "player_ball": {
+          "correct": 5,
+          "count": 150,
+          "accuracy": 0.03333333333333333
+        },
+        "separation": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "x_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "y_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        }
+      }
+    },
+    "choice": {
+      "matched": {
+        "ball_movement": {
+          "correct": 88,
+          "count": 150,
+          "accuracy": 0.5866666666666667
+        },
+        "player_ball": {
+          "correct": 59,
+          "count": 150,
+          "accuracy": 0.3933333333333333
+        },
+        "separation": {
+          "correct": 61,
+          "count": 150,
+          "accuracy": 0.4066666666666667
+        },
+        "x_direction": {
+          "correct": 99,
+          "count": 150,
+          "accuracy": 0.66
+        },
+        "y_direction": {
+          "correct": 115,
+          "count": 150,
+          "accuracy": 0.7666666666666667
+        }
+      },
+      "contrasting": {
+        "ball_movement": {
+          "correct": 32,
+          "count": 150,
+          "accuracy": 0.21333333333333335
+        },
+        "player_ball": {
+          "correct": 44,
+          "count": 150,
+          "accuracy": 0.29333333333333333
+        },
+        "separation": {
+          "correct": 41,
+          "count": 150,
+          "accuracy": 0.2733333333333333
+        },
+        "x_direction": {
+          "correct": 19,
+          "count": 150,
+          "accuracy": 0.12666666666666668
+        },
+        "y_direction": {
+          "correct": 19,
+          "count": 150,
+          "accuracy": 0.12666666666666668
+        }
+      },
+      "zero": {
+        "ball_movement": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "player_ball": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "separation": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "x_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        },
+        "y_direction": {
+          "correct": 50,
+          "count": 150,
+          "accuracy": 0.3333333333333333
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,146 @@
+{
+  "status": "PASS",
+  "branches": [
+    {
+      "model": "A",
+      "branch": "head_only",
+      "updates": 923,
+      "selected_epoch": 5,
+      "Validation_BACC": 0.7452003023431595,
+      "initials_frozen_components_scaler_predictions_selection_optimizer_shuffle_verified": true
+    },
+    {
+      "model": "A",
+      "branch": "mlp_head",
+      "updates": 994,
+      "selected_epoch": 6,
+      "Validation_BACC": 0.7191232048374905,
+      "initials_frozen_components_scaler_predictions_selection_optimizer_shuffle_verified": true
+    },
+    {
+      "model": "A",
+      "branch": "encoder_head",
+      "updates": 1207,
+      "selected_epoch": 9,
+      "Validation_BACC": 0.7589569160997732,
+      "initials_frozen_components_scaler_predictions_selection_optimizer_shuffle_verified": true
+    },
+    {
+      "model": "A",
+      "branch": "joint",
+      "updates": 994,
+      "selected_epoch": 6,
+      "Validation_BACC": 0.7692365835222978,
+      "initials_frozen_components_scaler_predictions_selection_optimizer_shuffle_verified": true
+    },
+    {
+      "model": "B",
+      "branch": "head_only",
+      "updates": 1633,
+      "selected_epoch": 15,
+      "Validation_BACC": 0.7572184429327287,
+      "initials_frozen_components_scaler_predictions_selection_optimizer_shuffle_verified": true
+    },
+    {
+      "model": "B",
+      "branch": "mlp_head",
+      "updates": 1136,
+      "selected_epoch": 8,
+      "Validation_BACC": 0.7487528344671202,
+      "initials_frozen_components_scaler_predictions_selection_optimizer_shuffle_verified": true
+    },
+    {
+      "model": "B",
+      "branch": "encoder_head",
+      "updates": 994,
+      "selected_epoch": 6,
+      "Validation_BACC": 0.7571428571428571,
+      "initials_frozen_components_scaler_predictions_selection_optimizer_shuffle_verified": true
+    },
+    {
+      "model": "B",
+      "branch": "joint",
+      "updates": 1775,
+      "selected_epoch": 17,
+      "Validation_BACC": 0.8164777021919879,
+      "initials_frozen_components_scaler_predictions_selection_optimizer_shuffle_verified": true
+    },
+    {
+      "model": "C",
+      "branch": "head_only",
+      "updates": 923,
+      "selected_epoch": 5,
+      "Validation_BACC": 0.7182917611489039,
+      "initials_frozen_components_scaler_predictions_selection_optimizer_shuffle_verified": true
+    },
+    {
+      "model": "C",
+      "branch": "mlp_head",
+      "updates": 994,
+      "selected_epoch": 6,
+      "Validation_BACC": 0.754421768707483,
+      "initials_frozen_components_scaler_predictions_selection_optimizer_shuffle_verified": true
+    },
+    {
+      "model": "C",
+      "branch": "encoder_head",
+      "updates": 1349,
+      "selected_epoch": 11,
+      "Validation_BACC": 0.6968253968253968,
+      "initials_frozen_components_scaler_predictions_selection_optimizer_shuffle_verified": true
+    },
+    {
+      "model": "C",
+      "branch": "joint",
+      "updates": 1349,
+      "selected_epoch": 11,
+      "Validation_BACC": 0.7599395313681028,
+      "initials_frozen_components_scaler_predictions_selection_optimizer_shuffle_verified": true
+    },
+    {
+      "model": "original_v2",
+      "branch": "head_only",
+      "updates": 994,
+      "selected_epoch": 6,
+      "Validation_BACC": 0.6700680272108843,
+      "initials_frozen_components_scaler_predictions_selection_optimizer_shuffle_verified": true
+    },
+    {
+      "model": "original_v2",
+      "branch": "mlp_head",
+      "updates": 710,
+      "selected_epoch": 2,
+      "Validation_BACC": 0.6653061224489796,
+      "initials_frozen_components_scaler_predictions_selection_optimizer_shuffle_verified": true
+    },
+    {
+      "model": "original_v2",
+      "branch": "encoder_head",
+      "updates": 1207,
+      "selected_epoch": 9,
+      "Validation_BACC": 0.708843537414966,
+      "initials_frozen_components_scaler_predictions_selection_optimizer_shuffle_verified": true
+    },
+    {
+      "model": "original_v2",
+      "branch": "joint",
+      "updates": 994,
+      "selected_epoch": 6,
+      "Validation_BACC": 0.7413454270597127,
+      "initials_frozen_components_scaler_predictions_selection_optimizer_shuffle_verified": true
+    }
+  ],
+  "verified_branches": 16,
+  "prediction_counts": {
+    "Training": 9040,
+    "Validation": 2944
+  },
+  "all_initial_heads_identical": true,
+  "all_models_same_scenes_labels_and_observations": true,
+  "all_initial_encoders_original277": true,
+  "all_original_sources_and_alignment_checkpoint_hashes_preserved": true,
+  "checkpoint_selection_and_patience_replayed": true,
+  "Validation_only_not_Testing": true,
+  "gpu_forwards": 0,
+  "optimizer_steps": 0
+}

@@ -1,0 +1,1180 @@
+{
+  "status": "complete",
+  "runs": [
+    {
+      "name": "10pct-subset42-aligned",
+      "fraction": 0.1,
+      "subset_seed": 42,
+      "branch": "aligned",
+      "metrics": {
+        "Training_selected": {
+          "samples": 58,
+          "accuracy": 0.9310344827586207,
+          "balanced_accuracy": 0.9565217391304348,
+          "macro_f1": 0.9058441558441559,
+          "recall": [
+            0.9130434782608695,
+            1.0
+          ],
+          "precision": [
+            1.0,
+            0.75
+          ],
+          "f1": [
+            0.9545454545454546,
+            0.8571428571428571
+          ],
+          "confusion_matrix": [
+            [
+              42,
+              4
+            ],
+            [
+              0,
+              12
+            ]
+          ]
+        },
+        "Validation": {
+          "samples": 184,
+          "accuracy": 0.6195652173913043,
+          "balanced_accuracy": 0.5977324263038548,
+          "macro_f1": 0.5742993125330513,
+          "recall": [
+            0.6444444444444445,
+            0.5510204081632653
+          ],
+          "precision": [
+            0.7981651376146789,
+            0.36
+          ],
+          "f1": [
+            0.7131147540983607,
+            0.43548387096774194
+          ],
+          "confusion_matrix": [
+            [
+              87,
+              48
+            ],
+            [
+              22,
+              27
+            ]
+          ]
+        }
+      },
+      "scenes": 58
+    },
+    {
+      "name": "10pct-subset42-fresh",
+      "fraction": 0.1,
+      "subset_seed": 42,
+      "branch": "fresh",
+      "metrics": {
+        "Training_selected": {
+          "samples": 58,
+          "accuracy": 0.9655172413793104,
+          "balanced_accuracy": 0.9782608695652174,
+          "macro_f1": 0.9504273504273504,
+          "recall": [
+            0.9565217391304348,
+            1.0
+          ],
+          "precision": [
+            1.0,
+            0.8571428571428571
+          ],
+          "f1": [
+            0.9777777777777777,
+            0.9230769230769231
+          ],
+          "confusion_matrix": [
+            [
+              44,
+              2
+            ],
+            [
+              0,
+              12
+            ]
+          ]
+        },
+        "Validation": {
+          "samples": 184,
+          "accuracy": 0.5597826086956522,
+          "balanced_accuracy": 0.537490551776266,
+          "macro_f1": 0.5165904446823002,
+          "recall": [
+            0.5851851851851851,
+            0.4897959183673469
+          ],
+          "precision": [
+            0.7596153846153846,
+            0.3
+          ],
+          "f1": [
+            0.6610878661087866,
+            0.37209302325581395
+          ],
+          "confusion_matrix": [
+            [
+              79,
+              56
+            ],
+            [
+              25,
+              24
+            ]
+          ]
+        }
+      },
+      "scenes": 58
+    },
+    {
+      "name": "10pct-subset7-aligned",
+      "fraction": 0.1,
+      "subset_seed": 7,
+      "branch": "aligned",
+      "metrics": {
+        "Training_selected": {
+          "samples": 58,
+          "accuracy": 0.9310344827586207,
+          "balanced_accuracy": 0.9565217391304348,
+          "macro_f1": 0.9058441558441559,
+          "recall": [
+            0.9130434782608695,
+            1.0
+          ],
+          "precision": [
+            1.0,
+            0.75
+          ],
+          "f1": [
+            0.9545454545454546,
+            0.8571428571428571
+          ],
+          "confusion_matrix": [
+            [
+              42,
+              4
+            ],
+            [
+              0,
+              12
+            ]
+          ]
+        },
+        "Validation": {
+          "samples": 184,
+          "accuracy": 0.5652173913043478,
+          "balanced_accuracy": 0.5541950113378684,
+          "macro_f1": 0.5274781715459682,
+          "recall": [
+            0.5777777777777777,
+            0.5306122448979592
+          ],
+          "precision": [
+            0.7722772277227723,
+            0.3132530120481928
+          ],
+          "f1": [
+            0.6610169491525424,
+            0.3939393939393939
+          ],
+          "confusion_matrix": [
+            [
+              78,
+              57
+            ],
+            [
+              23,
+              26
+            ]
+          ]
+        }
+      },
+      "scenes": 58
+    },
+    {
+      "name": "10pct-subset7-fresh",
+      "fraction": 0.1,
+      "subset_seed": 7,
+      "branch": "fresh",
+      "metrics": {
+        "Training_selected": {
+          "samples": 58,
+          "accuracy": 0.9137931034482759,
+          "balanced_accuracy": 0.9456521739130435,
+          "macro_f1": 0.8850574712643677,
+          "recall": [
+            0.8913043478260869,
+            1.0
+          ],
+          "precision": [
+            1.0,
+            0.7058823529411765
+          ],
+          "f1": [
+            0.9425287356321839,
+            0.8275862068965517
+          ],
+          "confusion_matrix": [
+            [
+              41,
+              5
+            ],
+            [
+              0,
+              12
+            ]
+          ]
+        },
+        "Validation": {
+          "samples": 184,
+          "accuracy": 0.46195652173913043,
+          "balanced_accuracy": 0.44482237339380193,
+          "macro_f1": 0.42772768684615625,
+          "recall": [
+            0.48148148148148145,
+            0.40816326530612246
+          ],
+          "precision": [
+            0.6914893617021277,
+            0.2222222222222222
+          ],
+          "f1": [
+            0.5676855895196506,
+            0.28776978417266186
+          ],
+          "confusion_matrix": [
+            [
+              65,
+              70
+            ],
+            [
+              29,
+              20
+            ]
+          ]
+        }
+      },
+      "scenes": 58
+    },
+    {
+      "name": "10pct-subset123-aligned",
+      "fraction": 0.1,
+      "subset_seed": 123,
+      "branch": "aligned",
+      "metrics": {
+        "Training_selected": {
+          "samples": 58,
+          "accuracy": 0.9310344827586207,
+          "balanced_accuracy": 0.9565217391304348,
+          "macro_f1": 0.9058441558441559,
+          "recall": [
+            0.9130434782608695,
+            1.0
+          ],
+          "precision": [
+            1.0,
+            0.75
+          ],
+          "f1": [
+            0.9545454545454546,
+            0.8571428571428571
+          ],
+          "confusion_matrix": [
+            [
+              42,
+              4
+            ],
+            [
+              0,
+              12
+            ]
+          ]
+        },
+        "Validation": {
+          "samples": 184,
+          "accuracy": 0.625,
+          "balanced_accuracy": 0.5949357520786092,
+          "macro_f1": 0.5751999196975274,
+          "recall": [
+            0.6592592592592592,
+            0.5306122448979592
+          ],
+          "precision": [
+            0.7946428571428571,
+            0.3611111111111111
+          ],
+          "f1": [
+            0.7206477732793523,
+            0.4297520661157025
+          ],
+          "confusion_matrix": [
+            [
+              89,
+              46
+            ],
+            [
+              23,
+              26
+            ]
+          ]
+        }
+      },
+      "scenes": 58
+    },
+    {
+      "name": "10pct-subset123-fresh",
+      "fraction": 0.1,
+      "subset_seed": 123,
+      "branch": "fresh",
+      "metrics": {
+        "Training_selected": {
+          "samples": 58,
+          "accuracy": 0.9137931034482759,
+          "balanced_accuracy": 0.9456521739130435,
+          "macro_f1": 0.8850574712643677,
+          "recall": [
+            0.8913043478260869,
+            1.0
+          ],
+          "precision": [
+            1.0,
+            0.7058823529411765
+          ],
+          "f1": [
+            0.9425287356321839,
+            0.8275862068965517
+          ],
+          "confusion_matrix": [
+            [
+              41,
+              5
+            ],
+            [
+              0,
+              12
+            ]
+          ]
+        },
+        "Validation": {
+          "samples": 184,
+          "accuracy": 0.46195652173913043,
+          "balanced_accuracy": 0.44482237339380193,
+          "macro_f1": 0.42772768684615625,
+          "recall": [
+            0.48148148148148145,
+            0.40816326530612246
+          ],
+          "precision": [
+            0.6914893617021277,
+            0.2222222222222222
+          ],
+          "f1": [
+            0.5676855895196506,
+            0.28776978417266186
+          ],
+          "confusion_matrix": [
+            [
+              65,
+              70
+            ],
+            [
+              29,
+              20
+            ]
+          ]
+        }
+      },
+      "scenes": 58
+    },
+    {
+      "name": "25pct-subset42-aligned",
+      "fraction": 0.25,
+      "subset_seed": 42,
+      "branch": "aligned",
+      "metrics": {
+        "Training_selected": {
+          "samples": 140,
+          "accuracy": 0.8142857142857143,
+          "balanced_accuracy": 0.8839285714285714,
+          "macro_f1": 0.7758068489775807,
+          "recall": [
+            0.7678571428571429,
+            1.0
+          ],
+          "precision": [
+            1.0,
+            0.5185185185185185
+          ],
+          "f1": [
+            0.8686868686868687,
+            0.6829268292682927
+          ],
+          "confusion_matrix": [
+            [
+              86,
+              26
+            ],
+            [
+              0,
+              28
+            ]
+          ]
+        },
+        "Validation": {
+          "samples": 184,
+          "accuracy": 0.6304347826086957,
+          "balanced_accuracy": 0.6571428571428571,
+          "macro_f1": 0.6057971014492753,
+          "recall": [
+            0.6,
+            0.7142857142857143
+          ],
+          "precision": [
+            0.8526315789473684,
+            0.39325842696629215
+          ],
+          "f1": [
+            0.7043478260869566,
+            0.5072463768115942
+          ],
+          "confusion_matrix": [
+            [
+              81,
+              54
+            ],
+            [
+              14,
+              35
+            ]
+          ]
+        }
+      },
+      "scenes": 140
+    },
+    {
+      "name": "25pct-subset42-fresh",
+      "fraction": 0.25,
+      "subset_seed": 42,
+      "branch": "fresh",
+      "metrics": {
+        "Training_selected": {
+          "samples": 140,
+          "accuracy": 0.8642857142857143,
+          "balanced_accuracy": 0.9151785714285714,
+          "macro_f1": 0.8269918699186992,
+          "recall": [
+            0.8303571428571429,
+            1.0
+          ],
+          "precision": [
+            1.0,
+            0.5957446808510638
+          ],
+          "f1": [
+            0.9073170731707317,
+            0.7466666666666667
+          ],
+          "confusion_matrix": [
+            [
+              93,
+              19
+            ],
+            [
+              0,
+              28
+            ]
+          ]
+        },
+        "Validation": {
+          "samples": 184,
+          "accuracy": 0.483695652173913,
+          "balanced_accuracy": 0.518140589569161,
+          "macro_f1": 0.4686122511019912,
+          "recall": [
+            0.4444444444444444,
+            0.5918367346938775
+          ],
+          "precision": [
+            0.75,
+            0.27884615384615385
+          ],
+          "f1": [
+            0.5581395348837209,
+            0.3790849673202614
+          ],
+          "confusion_matrix": [
+            [
+              60,
+              75
+            ],
+            [
+              20,
+              29
+            ]
+          ]
+        }
+      },
+      "scenes": 140
+    },
+    {
+      "name": "25pct-subset7-aligned",
+      "fraction": 0.25,
+      "subset_seed": 7,
+      "branch": "aligned",
+      "metrics": {
+        "Training_selected": {
+          "samples": 140,
+          "accuracy": 0.8428571428571429,
+          "balanced_accuracy": 0.9017857142857143,
+          "macro_f1": 0.8045189134298045,
+          "recall": [
+            0.8035714285714286,
+            1.0
+          ],
+          "precision": [
+            1.0,
+            0.56
+          ],
+          "f1": [
+            0.8910891089108911,
+            0.717948717948718
+          ],
+          "confusion_matrix": [
+            [
+              90,
+              22
+            ],
+            [
+              0,
+              28
+            ]
+          ]
+        },
+        "Validation": {
+          "samples": 184,
+          "accuracy": 0.6304347826086957,
+          "balanced_accuracy": 0.6311413454270598,
+          "macro_f1": 0.5956043956043956,
+          "recall": [
+            0.6296296296296297,
+            0.6326530612244898
+          ],
+          "precision": [
+            0.8252427184466019,
+            0.38271604938271603
+          ],
+          "f1": [
+            0.7142857142857143,
+            0.47692307692307695
+          ],
+          "confusion_matrix": [
+            [
+              85,
+              50
+            ],
+            [
+              18,
+              31
+            ]
+          ]
+        }
+      },
+      "scenes": 140
+    },
+    {
+      "name": "25pct-subset7-fresh",
+      "fraction": 0.25,
+      "subset_seed": 7,
+      "branch": "fresh",
+      "metrics": {
+        "Training_selected": {
+          "samples": 140,
+          "accuracy": 0.8785714285714286,
+          "balanced_accuracy": 0.9241071428571428,
+          "macro_f1": 0.8424988419032493,
+          "recall": [
+            0.8482142857142857,
+            1.0
+          ],
+          "precision": [
+            1.0,
+            0.6222222222222222
+          ],
+          "f1": [
+            0.9178743961352657,
+            0.7671232876712328
+          ],
+          "confusion_matrix": [
+            [
+              95,
+              17
+            ],
+            [
+              0,
+              28
+            ]
+          ]
+        },
+        "Validation": {
+          "samples": 184,
+          "accuracy": 0.4782608695652174,
+          "balanced_accuracy": 0.42993197278911566,
+          "macro_f1": 0.425,
+          "recall": [
+            0.5333333333333333,
+            0.32653061224489793
+          ],
+          "precision": [
+            0.6857142857142857,
+            0.20253164556962025
+          ],
+          "f1": [
+            0.6,
+            0.25
+          ],
+          "confusion_matrix": [
+            [
+              72,
+              63
+            ],
+            [
+              33,
+              16
+            ]
+          ]
+        }
+      },
+      "scenes": 140
+    },
+    {
+      "name": "25pct-subset123-aligned",
+      "fraction": 0.25,
+      "subset_seed": 123,
+      "branch": "aligned",
+      "metrics": {
+        "Training_selected": {
+          "samples": 140,
+          "accuracy": 0.8571428571428571,
+          "balanced_accuracy": 0.9107142857142857,
+          "macro_f1": 0.8194014447884417,
+          "recall": [
+            0.8214285714285714,
+            1.0
+          ],
+          "precision": [
+            1.0,
+            0.5833333333333334
+          ],
+          "f1": [
+            0.9019607843137255,
+            0.7368421052631579
+          ],
+          "confusion_matrix": [
+            [
+              92,
+              20
+            ],
+            [
+              0,
+              28
+            ]
+          ]
+        },
+        "Validation": {
+          "samples": 184,
+          "accuracy": 0.625,
+          "balanced_accuracy": 0.6144368858654573,
+          "macro_f1": 0.585192929721959,
+          "recall": [
+            0.6370370370370371,
+            0.5918367346938775
+          ],
+          "precision": [
+            0.8113207547169812,
+            0.3717948717948718
+          ],
+          "f1": [
+            0.7136929460580913,
+            0.4566929133858268
+          ],
+          "confusion_matrix": [
+            [
+              86,
+              49
+            ],
+            [
+              20,
+              29
+            ]
+          ]
+        }
+      },
+      "scenes": 140
+    },
+    {
+      "name": "25pct-subset123-fresh",
+      "fraction": 0.25,
+      "subset_seed": 123,
+      "branch": "fresh",
+      "metrics": {
+        "Training_selected": {
+          "samples": 140,
+          "accuracy": 0.8857142857142857,
+          "balanced_accuracy": 0.9285714285714286,
+          "macro_f1": 0.8504273504273505,
+          "recall": [
+            0.8571428571428571,
+            1.0
+          ],
+          "precision": [
+            1.0,
+            0.6363636363636364
+          ],
+          "f1": [
+            0.9230769230769231,
+            0.7777777777777778
+          ],
+          "confusion_matrix": [
+            [
+              96,
+              16
+            ],
+            [
+              0,
+              28
+            ]
+          ]
+        },
+        "Validation": {
+          "samples": 184,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.4512471655328798,
+          "macro_f1": 0.4448379902925358,
+          "recall": [
+            0.5555555555555556,
+            0.3469387755102041
+          ],
+          "precision": [
+            0.7009345794392523,
+            0.22077922077922077
+          ],
+          "f1": [
+            0.6198347107438017,
+            0.2698412698412698
+          ],
+          "confusion_matrix": [
+            [
+              75,
+              60
+            ],
+            [
+              32,
+              17
+            ]
+          ]
+        }
+      },
+      "scenes": 140
+    },
+    {
+      "name": "50pct-subset42-aligned",
+      "fraction": 0.5,
+      "subset_seed": 42,
+      "branch": "aligned",
+      "metrics": {
+        "Training_selected": {
+          "samples": 281,
+          "accuracy": 0.797153024911032,
+          "balanced_accuracy": 0.85968828320802,
+          "macro_f1": 0.7571894186310922,
+          "recall": [
+            0.7544642857142857,
+            0.9649122807017544
+          ],
+          "precision": [
+            0.9883040935672515,
+            0.5
+          ],
+          "f1": [
+            0.8556962025316456,
+            0.6586826347305389
+          ],
+          "confusion_matrix": [
+            [
+              169,
+              55
+            ],
+            [
+              2,
+              55
+            ]
+          ]
+        },
+        "Validation": {
+          "samples": 184,
+          "accuracy": 0.5815217391304348,
+          "balanced_accuracy": 0.5523053665910809,
+          "macro_f1": 0.5335637860082305,
+          "recall": [
+            0.6148148148148148,
+            0.4897959183673469
+          ],
+          "precision": [
+            0.7685185185185185,
+            0.3157894736842105
+          ],
+          "f1": [
+            0.6831275720164609,
+            0.384
+          ],
+          "confusion_matrix": [
+            [
+              83,
+              52
+            ],
+            [
+              25,
+              24
+            ]
+          ]
+        }
+      },
+      "scenes": 281
+    },
+    {
+      "name": "50pct-subset42-fresh",
+      "fraction": 0.5,
+      "subset_seed": 42,
+      "branch": "fresh",
+      "metrics": {
+        "Training_selected": {
+          "samples": 281,
+          "accuracy": 0.7864768683274022,
+          "balanced_accuracy": 0.8529918546365916,
+          "macro_f1": 0.746998799519808,
+          "recall": [
+            0.7410714285714286,
+            0.9649122807017544
+          ],
+          "precision": [
+            0.9880952380952381,
+            0.48672566371681414
+          ],
+          "f1": [
+            0.8469387755102041,
+            0.6470588235294118
+          ],
+          "confusion_matrix": [
+            [
+              166,
+              58
+            ],
+            [
+              2,
+              55
+            ]
+          ]
+        },
+        "Validation": {
+          "samples": 184,
+          "accuracy": 0.483695652173913,
+          "balanced_accuracy": 0.4856386999244142,
+          "macro_f1": 0.4567210567210567,
+          "recall": [
+            0.48148148148148145,
+            0.4897959183673469
+          ],
+          "precision": [
+            0.7222222222222222,
+            0.2553191489361702
+          ],
+          "f1": [
+            0.5777777777777777,
+            0.3356643356643357
+          ],
+          "confusion_matrix": [
+            [
+              65,
+              70
+            ],
+            [
+              25,
+              24
+            ]
+          ]
+        }
+      },
+      "scenes": 281
+    },
+    {
+      "name": "50pct-subset7-aligned",
+      "fraction": 0.5,
+      "subset_seed": 7,
+      "branch": "aligned",
+      "metrics": {
+        "Training_selected": {
+          "samples": 281,
+          "accuracy": 0.8327402135231317,
+          "balanced_accuracy": 0.8885494987468672,
+          "macro_f1": 0.7938886027747866,
+          "recall": [
+            0.7946428571428571,
+            0.9824561403508771
+          ],
+          "precision": [
+            0.994413407821229,
+            0.5490196078431373
+          ],
+          "f1": [
+            0.8833746898263027,
+            0.7044025157232704
+          ],
+          "confusion_matrix": [
+            [
+              178,
+              46
+            ],
+            [
+              1,
+              56
+            ]
+          ]
+        },
+        "Validation": {
+          "samples": 184,
+          "accuracy": 0.6739130434782609,
+          "balanced_accuracy": 0.6477702191987906,
+          "macro_f1": 0.6257627118644068,
+          "recall": [
+            0.7037037037037037,
+            0.5918367346938775
+          ],
+          "precision": [
+            0.8260869565217391,
+            0.42028985507246375
+          ],
+          "f1": [
+            0.76,
+            0.4915254237288136
+          ],
+          "confusion_matrix": [
+            [
+              95,
+              40
+            ],
+            [
+              20,
+              29
+            ]
+          ]
+        }
+      },
+      "scenes": 281
+    },
+    {
+      "name": "50pct-subset7-fresh",
+      "fraction": 0.5,
+      "subset_seed": 7,
+      "branch": "fresh",
+      "metrics": {
+        "Training_selected": {
+          "samples": 281,
+          "accuracy": 0.8256227758007118,
+          "balanced_accuracy": 0.890625,
+          "macro_f1": 0.7882897427618125,
+          "recall": [
+            0.78125,
+            1.0
+          ],
+          "precision": [
+            1.0,
+            0.5377358490566038
+          ],
+          "f1": [
+            0.8771929824561403,
+            0.6993865030674846
+          ],
+          "confusion_matrix": [
+            [
+              175,
+              49
+            ],
+            [
+              0,
+              57
+            ]
+          ]
+        },
+        "Validation": {
+          "samples": 184,
+          "accuracy": 0.5543478260869565,
+          "balanced_accuracy": 0.5402872260015117,
+          "macro_f1": 0.5156651258346174,
+          "recall": [
+            0.5703703703703704,
+            0.5102040816326531
+          ],
+          "precision": [
+            0.7623762376237624,
+            0.30120481927710846
+          ],
+          "f1": [
+            0.652542372881356,
+            0.3787878787878788
+          ],
+          "confusion_matrix": [
+            [
+              77,
+              58
+            ],
+            [
+              24,
+              25
+            ]
+          ]
+        }
+      },
+      "scenes": 281
+    },
+    {
+      "name": "50pct-subset123-aligned",
+      "fraction": 0.5,
+      "subset_seed": 123,
+      "branch": "aligned",
+      "metrics": {
+        "Training_selected": {
+          "samples": 281,
+          "accuracy": 0.7900355871886121,
+          "balanced_accuracy": 0.8356046365914787,
+          "macro_f1": 0.7450835678152437,
+          "recall": [
+            0.7589285714285714,
+            0.9122807017543859
+          ],
+          "precision": [
+            0.9714285714285714,
+            0.49056603773584906
+          ],
+          "f1": [
+            0.8521303258145363,
+            0.6380368098159509
+          ],
+          "confusion_matrix": [
+            [
+              170,
+              54
+            ],
+            [
+              5,
+              52
+            ]
+          ]
+        },
+        "Validation": {
+          "samples": 184,
+          "accuracy": 0.625,
+          "balanced_accuracy": 0.6209372637944066,
+          "macro_f1": 0.5882066750997372,
+          "recall": [
+            0.6296296296296297,
+            0.6122448979591837
+          ],
+          "precision": [
+            0.8173076923076923,
+            0.375
+          ],
+          "f1": [
+            0.7112970711297071,
+            0.46511627906976744
+          ],
+          "confusion_matrix": [
+            [
+              85,
+              50
+            ],
+            [
+              19,
+              30
+            ]
+          ]
+        }
+      },
+      "scenes": 281
+    },
+    {
+      "name": "50pct-subset123-fresh",
+      "fraction": 0.5,
+      "subset_seed": 123,
+      "branch": "fresh",
+      "metrics": {
+        "Training_selected": {
+          "samples": 281,
+          "accuracy": 0.8718861209964412,
+          "balanced_accuracy": 0.9196428571428572,
+          "macro_f1": 0.8363106796116505,
+          "recall": [
+            0.8392857142857143,
+            1.0
+          ],
+          "precision": [
+            1.0,
+            0.6129032258064516
+          ],
+          "f1": [
+            0.912621359223301,
+            0.76
+          ],
+          "confusion_matrix": [
+            [
+              188,
+              36
+            ],
+            [
+              0,
+              57
+            ]
+          ]
+        },
+        "Validation": {
+          "samples": 184,
+          "accuracy": 0.483695652173913,
+          "balanced_accuracy": 0.4726379440665155,
+          "macro_f1": 0.45084980050893786,
+          "recall": [
+            0.4962962962962963,
+            0.4489795918367347
+          ],
+          "precision": [
+            0.7127659574468085,
+            0.24444444444444444
+          ],
+          "f1": [
+            0.5851528384279476,
+            0.31654676258992803
+          ],
+          "confusion_matrix": [
+            [
+              67,
+              68
+            ],
+            [
+              27,
+              22
+            ]
+          ]
+        }
+      },
+      "scenes": 281
+    }
+  ],
+  "artifact_sha256": "70f74c4bcc30ea7cab5e84cfcfe7f1ae90abf104c7dc19a3f8da4b35d9b07d7f",
+  "source_sha256": "e9dbe46fe1af672809df9bd295a87449c847d71291bedb40cef3b2f4cf2d182b",
+  "posthoc": true,
+  "testing_accessed": false,
+  "limits": "18CPUfloat32 head-only controls from cached original aligned/fresh Qwen features. Same subsets/initialhead/scaling/batches/eight epochs/headAdam/clipping as GPU MLP+head; only head learns. CPUvsMPS arithmetic can differ slightly. Chosen after seeing overfitting; explanatory control, not independent confirmation. No new backbone inference or weights."
+}

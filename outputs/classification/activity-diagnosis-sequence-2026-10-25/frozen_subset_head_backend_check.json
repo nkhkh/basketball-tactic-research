@@ -1,0 +1,43 @@
+{
+  "checks": [
+    {
+      "name": "10pct-subset42-aligned",
+      "Validation_prediction_differences": 0,
+      "Training_prediction_differences": 0,
+      "max_abs_head_parameter_difference": 1.4901161193847656e-08
+    },
+    {
+      "name": "10pct-subset42-fresh",
+      "Validation_prediction_differences": 0,
+      "Training_prediction_differences": 0,
+      "max_abs_head_parameter_difference": 1.1175870895385742e-08
+    },
+    {
+      "name": "25pct-subset42-aligned",
+      "Validation_prediction_differences": 0,
+      "Training_prediction_differences": 0,
+      "max_abs_head_parameter_difference": 1.862645149230957e-08
+    },
+    {
+      "name": "25pct-subset42-fresh",
+      "Validation_prediction_differences": 0,
+      "Training_prediction_differences": 0,
+      "max_abs_head_parameter_difference": 3.725290298461914e-08
+    },
+    {
+      "name": "50pct-subset42-aligned",
+      "Validation_prediction_differences": 0,
+      "Training_prediction_differences": 0,
+      "max_abs_head_parameter_difference": 1.6763806343078613e-08
+    },
+    {
+      "name": "50pct-subset42-fresh",
+      "Validation_prediction_differences": 0,
+      "Training_prediction_differences": 0,
+      "max_abs_head_parameter_difference": 2.9802322387695312e-08
+    }
+  ],
+  "source_sha256": "a015e7cdd6403ae61029e77f25a9cc4124f266c2dbefe6a66c83401542a54dd3",
+  "source_head_artifact_sha256": "70f74c4bcc30ea7cab5e84cfcfe7f1ae90abf104c7dc19a3f8da4b35d9b07d7f",
+  "scope": "Six head-only MPS replays, subsetseed42 across3budgets and2initial feature sets, same recorded batches. CPU/MPS roundoff control, not new independent experiments. No new backbone inference, Testing or original weights."
+}

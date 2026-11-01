@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "no_optimizer_steps": true,
+  "checks": [
+    {
+      "family": "x_direction",
+      "answer_tokens": 3,
+      "gradient_norms": [
+        9.675009727478027,
+        0.8580832481384277,
+        17.544435501098633,
+        1.9043052196502686
+      ]
+    },
+    {
+      "family": "y_direction",
+      "answer_tokens": 2,
+      "gradient_norms": [
+        27.995046615600586,
+        2.4688868522644043,
+        54.15294647216797,
+        6.182494163513184
+      ]
+    }
+  ],
+  "batched_generation_matches_single": true,
+  "generation_batch": 8,
+  "fresh_initialization": false,
+  "source_sha256": "90a2948edf0d3e79447baff77f469732ca2d3a8d639f39674058c30dee212209"
+}

@@ -1,0 +1,22 @@
+{
+  "version": "2026-10-25",
+  "seed": 42,
+  "max_epochs": 30,
+  "early_stopping_patience": 8,
+  "min_delta_balanced_accuracy": 0.001,
+  "batch_size": 8,
+  "microbatch_size": 4,
+  "encoder_learning_rate": 0.00001,
+  "connector_learning_rate": 0.00001,
+  "head_learning_rate": 0.001,
+  "head_l2": 0.01,
+  "gradient_clip_each_component": 1.0,
+  "optimizer": "Adam, separate learning rates, no weight decay; explicit head L2",
+  "initialization": "Independent copies of original epoch277 encoder for both branches, original V1 MLP for joint, fresh seed42 normal(.01) linear head/bias0",
+  "head": "Linear 288to2 for NETS-style pooled encoder; linear1024to2 after frozen Qwen for joint",
+  "normalization": "Each branch's initial Training feature mean/population std; fixed during task fine-tuning. No Validation fitting.",
+  "encoder_dropout": "Use saved model dropout0.1 during training; eval mode for Validation and saved readouts",
+  "selection": "Highest Validation balanced accuracy; exact ties lower weighted CE. Patience resets only on balanced accuracy improvement>0.001. No Testing.",
+  "scope": "Same565Training/184Validation selection as earlier experiments. Trainable movement encoder without no_grad/freeze wrapper. NETS-style pool preserves explicit ball; joint retains ten separate player tokens and indirect ball context, matching V1 interface. Qwen fixed.",
+  "budget_note": "Validation-selected fine-tuning up to30epochs, differs from earlier fixed8epoch diagnostic. No claim of equal realized compute, convergence or faithful paper reproduction."
+}

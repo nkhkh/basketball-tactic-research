@@ -1,0 +1,626 @@
+[
+  {
+    "scene_id": "114086:100574:observed51",
+    "partition": "Training",
+    "game_id": "114086",
+    "family": "ball_x",
+    "question": "In the later window, what is the net x-direction of the Ball?",
+    "answer": "The Ball moves in the negative x direction.",
+    "claims": [
+      {
+        "quantity": "ball_x",
+        "window": "Later",
+        "first": -14.084543143044662,
+        "last": -15.622436843832022,
+        "delta": -1.5378937007873592,
+        "threshold": 0.5,
+        "target": "negative"
+      }
+    ],
+    "pattern": "negative",
+    "embedding_input": "temporal_team_9",
+    "numeric_facts_in_embedding_input": false,
+    "module": "G1",
+    "qa_id": "114086:100574:observed51:G1:ball_x"
+  },
+  {
+    "scene_id": "114086:100574:observed51",
+    "partition": "Training",
+    "game_id": "114086",
+    "family": "ball_y",
+    "question": "In the earlier window, what is the net y-direction of the Ball?",
+    "answer": "The Ball moves in the positive y direction.",
+    "claims": [
+      {
+        "quantity": "ball_y",
+        "window": "Earlier",
+        "first": -0.23108454826935695,
+        "last": 3.619176509186391,
+        "delta": 3.8502610574557483,
+        "threshold": 0.5,
+        "target": "positive"
+      }
+    ],
+    "pattern": "positive",
+    "embedding_input": "temporal_team_9",
+    "numeric_facts_in_embedding_input": false,
+    "module": "G1",
+    "qa_id": "114086:100574:observed51:G1:ball_y"
+  },
+  {
+    "scene_id": "114086:100574:observed51",
+    "partition": "Training",
+    "game_id": "114086",
+    "family": "defense_x",
+    "question": "In the earlier window, what is the net x-direction of the defensive team centre?",
+    "answer": "The defensive team centre stays approximately unchanged along x.",
+    "claims": [
+      {
+        "quantity": "defense_x",
+        "window": "Earlier",
+        "first": -25.482898622047244,
+        "last": -25.936064632545936,
+        "delta": -0.4531660104986912,
+        "threshold": 0.5,
+        "target": "unchanged"
+      }
+    ],
+    "pattern": "unchanged",
+    "embedding_input": "temporal_team_9",
+    "numeric_facts_in_embedding_input": false,
+    "module": "G1",
+    "qa_id": "114086:100574:observed51:G1:defense_x"
+  },
+  {
+    "scene_id": "114086:100574:observed51",
+    "partition": "Training",
+    "game_id": "114086",
+    "family": "defense_y",
+    "question": "In the earlier window, what is the net y-direction of the defensive team centre?",
+    "answer": "The defensive team centre moves in the positive y direction.",
+    "claims": [
+      {
+        "quantity": "defense_y",
+        "window": "Earlier",
+        "first": -4.871598691765092,
+        "last": -2.1001220062335717,
+        "delta": 2.7714766855315203,
+        "threshold": 0.5,
+        "target": "positive"
+      }
+    ],
+    "pattern": "positive",
+    "embedding_input": "temporal_team_9",
+    "numeric_facts_in_embedding_input": false,
+    "module": "G1",
+    "qa_id": "114086:100574:observed51:G1:defense_y"
+  },
+  {
+    "scene_id": "114086:100574:observed51",
+    "partition": "Training",
+    "game_id": "114086",
+    "family": "offense_x",
+    "question": "In the earlier window, what is the net x-direction of the offensive team centre?",
+    "answer": "The offensive team centre moves in the negative x direction.",
+    "claims": [
+      {
+        "quantity": "offense_x",
+        "window": "Earlier",
+        "first": -21.05376476377953,
+        "last": -22.63753895997376,
+        "delta": -1.5837741961942307,
+        "threshold": 0.5,
+        "target": "negative"
+      }
+    ],
+    "pattern": "negative",
+    "embedding_input": "temporal_team_9",
+    "numeric_facts_in_embedding_input": false,
+    "module": "G1",
+    "qa_id": "114086:100574:observed51:G1:offense_x"
+  },
+  {
+    "scene_id": "114086:100574:observed51",
+    "partition": "Training",
+    "game_id": "114086",
+    "family": "offense_y",
+    "question": "In the middle window, what is the net y-direction of the offensive team centre?",
+    "answer": "The offensive team centre moves in the positive y direction.",
+    "claims": [
+      {
+        "quantity": "offense_y",
+        "window": "Middle",
+        "first": -3.401924994361077,
+        "last": -1.1946870898950182,
+        "delta": 2.207237904466059,
+        "threshold": 0.5,
+        "target": "positive"
+      }
+    ],
+    "pattern": "positive",
+    "embedding_input": "temporal_team_9",
+    "numeric_facts_in_embedding_input": false,
+    "module": "G1",
+    "qa_id": "114086:100574:observed51:G1:offense_y"
+  },
+  {
+    "scene_id": "114086:100574:observed51",
+    "partition": "Training",
+    "game_id": "114086",
+    "family": "ball_defense_distance",
+    "question": "From the first to the last observation of the earlier window, how does the distance from the Ball to the defensive team centre change?",
+    "answer": "The distance from the Ball to the defensive team centre decreases.",
+    "claims": [
+      {
+        "quantity": "ball_defense_distance",
+        "window": "Earlier",
+        "first": 14.045389767664345,
+        "last": 12.323504589829847,
+        "delta": -1.7218851778344977,
+        "threshold": 0.5,
+        "target": "decreases"
+      }
+    ],
+    "pattern": "decreases",
+    "embedding_input": "temporal_team_9",
+    "numeric_facts_in_embedding_input": false,
+    "module": "G2",
+    "qa_id": "114086:100574:observed51:G2:ball_defense_distance"
+  },
+  {
+    "scene_id": "114086:100574:observed51",
+    "partition": "Training",
+    "game_id": "114086",
+    "family": "ball_offense_distance",
+    "question": "From the first to the last observation of the earlier window, how does the distance from the Ball to the offensive team centre change?",
+    "answer": "The distance from the Ball to the offensive team centre stays approximately unchanged.",
+    "claims": [
+      {
+        "quantity": "ball_offense_distance",
+        "window": "Earlier",
+        "first": 9.65943744635202,
+        "last": 9.614904677522102,
+        "delta": -0.04453276882991908,
+        "threshold": 0.5,
+        "target": "unchanged"
+      }
+    ],
+    "pattern": "unchanged",
+    "embedding_input": "temporal_team_9",
+    "numeric_facts_in_embedding_input": false,
+    "module": "G2",
+    "qa_id": "114086:100574:observed51:G2:ball_offense_distance"
+  },
+  {
+    "scene_id": "114086:100574:observed51",
+    "partition": "Training",
+    "game_id": "114086",
+    "family": "ball_speed",
+    "question": "Compared with the earlier window, is the mean Ball speed in the later window slower, faster, or similar?",
+    "answer": "The mean Ball speed in the later window is faster compared with the earlier window.",
+    "claims": [
+      {
+        "quantity": "ball_mean_speed",
+        "windows": [
+          "Earlier",
+          "Later"
+        ],
+        "first": 4.4089466470218595,
+        "last": 9.214335269667867,
+        "delta": 4.805388622646007,
+        "threshold": 0.5,
+        "target": "faster"
+      }
+    ],
+    "pattern": "faster",
+    "embedding_input": "temporal_team_9",
+    "numeric_facts_in_embedding_input": false,
+    "module": "G2",
+    "qa_id": "114086:100574:observed51:G2:ball_speed"
+  },
+  {
+    "scene_id": "114086:100574:observed51",
+    "partition": "Training",
+    "game_id": "114086",
+    "family": "defense_spread",
+    "question": "From the first to the last observation of the middle window, how does the defensive team spread change?",
+    "answer": "The defensive team becomes more spread out.",
+    "claims": [
+      {
+        "quantity": "defense_spread",
+        "window": "Middle",
+        "first": 10.99770088325006,
+        "last": 12.156774849325872,
+        "delta": 1.1590739660758125,
+        "threshold": 0.25,
+        "target": "increases"
+      }
+    ],
+    "pattern": "increases",
+    "embedding_input": "temporal_team_9",
+    "numeric_facts_in_embedding_input": false,
+    "module": "G2",
+    "qa_id": "114086:100574:observed51:G2:defense_spread"
+  },
+  {
+    "scene_id": "114086:100574:observed51",
+    "partition": "Training",
+    "game_id": "114086",
+    "family": "offense_spread",
+    "question": "From the first to the last observation of the later window, how does the offensive team spread change?",
+    "answer": "The offensive team becomes more spread out.",
+    "claims": [
+      {
+        "quantity": "offense_spread",
+        "window": "Later",
+        "first": 16.83788695063686,
+        "last": 18.21292806372852,
+        "delta": 1.3750411130916582,
+        "threshold": 0.25,
+        "target": "increases"
+      }
+    ],
+    "pattern": "increases",
+    "embedding_input": "temporal_team_9",
+    "numeric_facts_in_embedding_input": false,
+    "module": "G2",
+    "qa_id": "114086:100574:observed51:G2:offense_spread"
+  },
+  {
+    "scene_id": "114086:100574:observed51",
+    "partition": "Training",
+    "game_id": "114086",
+    "family": "team_distance",
+    "question": "From the first to the last observation of the later window, how does the distance between the two team centres change?",
+    "answer": "The distance between the two team centres stays approximately unchanged.",
+    "claims": [
+      {
+        "quantity": "team_distance",
+        "window": "Later",
+        "first": 3.521404366413793,
+        "last": 3.378886451521473,
+        "delta": -0.1425179148923199,
+        "threshold": 0.5,
+        "target": "unchanged"
+      }
+    ],
+    "pattern": "unchanged",
+    "embedding_input": "temporal_team_9",
+    "numeric_facts_in_embedding_input": false,
+    "module": "G2",
+    "qa_id": "114086:100574:observed51:G2:team_distance"
+  },
+  {
+    "scene_id": "114086:100574:observed51",
+    "partition": "Training",
+    "game_id": "114086",
+    "family": "ball_defense_sequence",
+    "question": "Describe the Ball distance to the defensive team centre within the earlier, middle, and later windows, in that order.",
+    "answer": "Earlier: Ball-to-defensive-centre distance decreases. Middle: Ball-to-defensive-centre distance decreases. Later: Ball-to-defensive-centre distance increases.",
+    "claims": [
+      {
+        "quantity": "ball_defense_distance",
+        "window": "Earlier",
+        "first": 14.045389767664345,
+        "last": 12.323504589829847,
+        "delta": -1.7218851778344977,
+        "threshold": 0.5,
+        "target": "decreases"
+      },
+      {
+        "quantity": "ball_defense_distance",
+        "window": "Middle",
+        "first": 13.335812923057393,
+        "last": 12.224589615928824,
+        "delta": -1.1112233071285686,
+        "threshold": 0.5,
+        "target": "decreases"
+      },
+      {
+        "quantity": "ball_defense_distance",
+        "window": "Later",
+        "first": 12.73202769114689,
+        "last": 14.172828983916057,
+        "delta": 1.4408012927691676,
+        "threshold": 0.5,
+        "target": "increases"
+      }
+    ],
+    "pattern": "decreases|decreases|increases",
+    "embedding_input": "temporal_team_9",
+    "numeric_facts_in_embedding_input": false,
+    "module": "G3",
+    "qa_id": "114086:100574:observed51:G3:ball_defense_sequence"
+  },
+  {
+    "scene_id": "114086:100625:observed51",
+    "partition": "Training",
+    "game_id": "114086",
+    "family": "ball_motion",
+    "question": "Describe the Ball x- and y-directions within the earlier, middle, and later windows, in that order.",
+    "answer": "Earlier: Ball x increases; Ball y unchanged. Middle: Ball x increases; Ball y decreases. Later: Ball x increases; Ball y decreases.",
+    "claims": [
+      {
+        "quantity": "ball_x",
+        "window": "Earlier",
+        "first": -16.286294291338475,
+        "last": -13.90512221128609,
+        "delta": 2.3811720800523855,
+        "threshold": 0.5,
+        "target": "positive"
+      },
+      {
+        "quantity": "ball_y",
+        "window": "Earlier",
+        "first": 11.707215797243947,
+        "last": 11.233031906167978,
+        "delta": -0.4741838910759686,
+        "threshold": 0.5,
+        "target": "unchanged"
+      },
+      {
+        "quantity": "ball_x",
+        "window": "Middle",
+        "first": -17.173146325459317,
+        "last": -13.73339074803147,
+        "delta": 3.4397555774278477,
+        "threshold": 0.5,
+        "target": "positive"
+      },
+      {
+        "quantity": "ball_y",
+        "window": "Middle",
+        "first": 14.46901656824147,
+        "last": 0.18230448244751393,
+        "delta": -14.286712085793956,
+        "threshold": 0.5,
+        "target": "negative"
+      },
+      {
+        "quantity": "ball_x",
+        "window": "Later",
+        "first": -15.712147309711249,
+        "last": -13.049028051181045,
+        "delta": 2.6631192585302035,
+        "threshold": 0.5,
+        "target": "positive"
+      },
+      {
+        "quantity": "ball_y",
+        "window": "Later",
+        "first": 15.353305446194215,
+        "last": 0.9869753219324345,
+        "delta": -14.366330124261781,
+        "threshold": 0.5,
+        "target": "negative"
+      }
+    ],
+    "pattern": "positive|unchanged|positive|negative|positive|negative",
+    "embedding_input": "temporal_team_9",
+    "numeric_facts_in_embedding_input": false,
+    "module": "G3",
+    "qa_id": "114086:100625:observed51:G3:ball_motion"
+  },
+  {
+    "scene_id": "114086:100574:observed51",
+    "partition": "Training",
+    "game_id": "114086",
+    "family": "ball_offense_sequence",
+    "question": "Describe the Ball distance to the offensive team centre within the earlier, middle, and later windows, in that order.",
+    "answer": "Earlier: Ball-to-offensive-centre distance unchanged. Middle: Ball-to-offensive-centre distance increases. Later: Ball-to-offensive-centre distance increases.",
+    "claims": [
+      {
+        "quantity": "ball_offense_distance",
+        "window": "Earlier",
+        "first": 9.65943744635202,
+        "last": 9.614904677522102,
+        "delta": -0.04453276882991908,
+        "threshold": 0.5,
+        "target": "unchanged"
+      },
+      {
+        "quantity": "ball_offense_distance",
+        "window": "Middle",
+        "first": 9.558402793607033,
+        "last": 11.378340654395098,
+        "delta": 1.8199378607880643,
+        "threshold": 0.5,
+        "target": "increases"
+      },
+      {
+        "quantity": "ball_offense_distance",
+        "window": "Later",
+        "first": 9.546948057205567,
+        "last": 14.351733562423597,
+        "delta": 4.80478550521803,
+        "threshold": 0.5,
+        "target": "increases"
+      }
+    ],
+    "pattern": "unchanged|increases|increases",
+    "embedding_input": "temporal_team_9",
+    "numeric_facts_in_embedding_input": false,
+    "module": "G3",
+    "qa_id": "114086:100574:observed51:G3:ball_offense_sequence"
+  },
+  {
+    "scene_id": "114086:100574:observed51",
+    "partition": "Training",
+    "game_id": "114086",
+    "family": "defense_motion_spread",
+    "question": "Describe the defensive team centre x-direction and team spread within the earlier, middle, and later windows, in that order.",
+    "answer": "Earlier: Defensive centre x unchanged; Defensive spread increases. Middle: Defensive centre x unchanged; Defensive spread increases. Later: Defensive centre x decreases; Defensive spread increases.",
+    "claims": [
+      {
+        "quantity": "defense_x",
+        "window": "Earlier",
+        "first": -25.482898622047244,
+        "last": -25.936064632545936,
+        "delta": -0.4531660104986912,
+        "threshold": 0.5,
+        "target": "unchanged"
+      },
+      {
+        "quantity": "defense_spread",
+        "window": "Earlier",
+        "first": 10.632689462047047,
+        "last": 11.81375537863313,
+        "delta": 1.1810659165860837,
+        "threshold": 0.25,
+        "target": "increases"
+      },
+      {
+        "quantity": "defense_x",
+        "window": "Middle",
+        "first": -25.523396489501312,
+        "last": -25.826874179790018,
+        "delta": -0.3034776902887053,
+        "threshold": 0.5,
+        "target": "unchanged"
+      },
+      {
+        "quantity": "defense_spread",
+        "window": "Middle",
+        "first": 10.99770088325006,
+        "last": 12.156774849325872,
+        "delta": 1.1590739660758125,
+        "threshold": 0.25,
+        "target": "increases"
+      },
+      {
+        "quantity": "defense_x",
+        "window": "Later",
+        "first": -25.727936351706052,
+        "last": -26.34411909448819,
+        "delta": -0.6161827427821365,
+        "threshold": 0.5,
+        "target": "negative"
+      },
+      {
+        "quantity": "defense_spread",
+        "window": "Later",
+        "first": 11.437119632887295,
+        "last": 12.387424697585109,
+        "delta": 0.9503050646978135,
+        "threshold": 0.25,
+        "target": "increases"
+      }
+    ],
+    "pattern": "unchanged|increases|unchanged|increases|negative|increases",
+    "embedding_input": "temporal_team_9",
+    "numeric_facts_in_embedding_input": false,
+    "module": "G3",
+    "qa_id": "114086:100574:observed51:G3:defense_motion_spread"
+  },
+  {
+    "scene_id": "114086:100625:observed51",
+    "partition": "Training",
+    "game_id": "114086",
+    "family": "offense_motion_spread",
+    "question": "Describe the offensive team centre x-direction and team spread within the earlier, middle, and later windows, in that order.",
+    "answer": "Earlier: Offensive centre x decreases; Offensive spread increases. Middle: Offensive centre x decreases; Offensive spread increases. Later: Offensive centre x unchanged; Offensive spread unchanged.",
+    "claims": [
+      {
+        "quantity": "offense_x",
+        "window": "Earlier",
+        "first": -24.29051837270337,
+        "last": -25.8545562664042,
+        "delta": -1.564037893700828,
+        "threshold": 0.5,
+        "target": "negative"
+      },
+      {
+        "quantity": "offense_spread",
+        "window": "Earlier",
+        "first": 18.453511241998942,
+        "last": 20.086065833898317,
+        "delta": 1.6325545918993747,
+        "threshold": 0.25,
+        "target": "increases"
+      },
+      {
+        "quantity": "offense_x",
+        "window": "Middle",
+        "first": -25.244525098425196,
+        "last": -26.04730561023622,
+        "delta": -0.8027805118110223,
+        "threshold": 0.5,
+        "target": "negative"
+      },
+      {
+        "quantity": "offense_spread",
+        "window": "Middle",
+        "first": 19.309298485653073,
+        "last": 20.11426586925947,
+        "delta": 0.804967383606396,
+        "threshold": 0.25,
+        "target": "increases"
+      },
+      {
+        "quantity": "offense_x",
+        "window": "Later",
+        "first": -25.68333743438321,
+        "last": -26.024493520341206,
+        "delta": -0.34115608595799785,
+        "threshold": 0.5,
+        "target": "unchanged"
+      },
+      {
+        "quantity": "offense_spread",
+        "window": "Later",
+        "first": 19.833746093845036,
+        "last": 19.77599130032074,
+        "delta": -0.05775479352429613,
+        "threshold": 0.25,
+        "target": "unchanged"
+      }
+    ],
+    "pattern": "negative|increases|negative|increases|unchanged|unchanged",
+    "embedding_input": "temporal_team_9",
+    "numeric_facts_in_embedding_input": false,
+    "module": "G3",
+    "qa_id": "114086:100625:observed51:G3:offense_motion_spread"
+  },
+  {
+    "scene_id": "114086:100574:observed51",
+    "partition": "Training",
+    "game_id": "114086",
+    "family": "team_distance_sequence",
+    "question": "Describe the distance between the two team centres within the earlier, middle, and later windows, in that order.",
+    "answer": "Earlier: Distance between the two team centres decreases. Middle: Distance between the two team centres decreases. Later: Distance between the two team centres unchanged.",
+    "claims": [
+      {
+        "quantity": "team_distance",
+        "window": "Earlier",
+        "first": 4.487082294491115,
+        "last": 3.301828059001795,
+        "delta": -1.18525423548932,
+        "threshold": 0.5,
+        "target": "decreases"
+      },
+      {
+        "quantity": "team_distance",
+        "window": "Middle",
+        "first": 3.936249155055296,
+        "last": 3.1167753309450976,
+        "delta": -0.8194738241101982,
+        "threshold": 0.5,
+        "target": "decreases"
+      },
+      {
+        "quantity": "team_distance",
+        "window": "Later",
+        "first": 3.521404366413793,
+        "last": 3.378886451521473,
+        "delta": -0.1425179148923199,
+        "threshold": 0.5,
+        "target": "unchanged"
+      }
+    ],
+    "pattern": "decreases|decreases|unchanged",
+    "embedding_input": "temporal_team_9",
+    "numeric_facts_in_embedding_input": false,
+    "module": "G3",
+    "qa_id": "114086:100574:observed51:G3:team_distance_sequence"
+  }
+]

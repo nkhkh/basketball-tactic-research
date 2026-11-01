@@ -1,0 +1,55 @@
+{
+  "status": "complete",
+  "branches": [
+    {
+      "branch": "head_only",
+      "best_epoch": 5,
+      "stopped_epoch": 13,
+      "selected_updates": 355,
+      "total_updates": 923,
+      "identical_original_starts_verified": true,
+      "optimizer_steps_and_shuffle_verified": true
+    },
+    {
+      "branch": "mlp_head",
+      "best_epoch": 1,
+      "stopped_epoch": 9,
+      "selected_updates": 71,
+      "total_updates": 639,
+      "identical_original_starts_verified": true,
+      "optimizer_steps_and_shuffle_verified": true
+    },
+    {
+      "branch": "encoder_head",
+      "best_epoch": 5,
+      "stopped_epoch": 13,
+      "selected_updates": 355,
+      "total_updates": 923,
+      "identical_original_starts_verified": true,
+      "optimizer_steps_and_shuffle_verified": true
+    },
+    {
+      "branch": "joint",
+      "best_epoch": 1,
+      "stopped_epoch": 9,
+      "selected_updates": 71,
+      "total_updates": 639,
+      "identical_original_starts_verified": true,
+      "optimizer_steps_and_shuffle_verified": true
+    }
+  ],
+  "all_initial_features_sha256": "cc30b8b5af9480a9f8ae208dfe1bb9a31af06bdb951d21436c3558a9b9d5ca44",
+  "joint_preflight_no_optimizer": true,
+  "freeze_policy_unit_test_passed": true,
+  "saved_metric_selection_replay_passed": true,
+  "all_four_original_starts_and_normalization_verified": true,
+  "optimizer_counters_and_shuffle_verified": true,
+  "all_original_source_hashes_match": true,
+  "additional_sources_sha256": {
+    "src/evaluation/activity_v2_supervised_report.py": "38d92b9ce349b65dd3419c08426892d1e5b6344dbed89059ec0fadf256895059",
+    "tests/test_activity_v2_finetuning.py": "1aa976cdbd5299c430ae3e6b4cfdcfdd7b71fe92974dc210da7b5ca3deb31d0f",
+    "notebooks/movement_pretraining.py": "d57f91af5f6363aec0843c0134c59e6f3b81755f4cfe64ac801a2e0f4c52e4e4"
+  },
+  "report_sha256": "1ed6cc6a731d9b4124668841d7dbb4a61b447abe8b247f29f0e425cc9b0db9ce",
+  "testing_accessed": false
+}

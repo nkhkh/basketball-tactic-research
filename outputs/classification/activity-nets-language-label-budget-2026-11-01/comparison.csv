@@ -1,0 +1,6 @@
+fit_id,method,seed,Training_count,fraction,selected_epoch,stopped_epoch,updates,Validation_BACC,Validation_macroF1,Testing_BACC,Testing_macroF1,Testing_picks_recall,Testing_handoffs_recall
+nets-seed42-pct005,nets,42,28,0.05,2,9,36,0.6504157218442933,0.656920696631888,,,,
+ours-seed42-pct005,ours,42,28,0.05,1,9,36,0.6452758881330309,0.526039970392302,,,,
+nets-seed42-pct010,nets,42,58,0.1,4,11,88,0.6169312169312169,0.6295302013422819,,,,
+ours-seed42-pct010,ours,42,58,0.1,1,9,72,0.6550264550264551,0.6661718621144648,,,,
+nets-seed42-pct025,nets,42,140,0.25,9,17,306,0.6467120181405895,0.6521739130434783,,,,

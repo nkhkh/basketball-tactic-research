@@ -1,0 +1,86 @@
+{
+  "verified_completed_stages": [
+    {
+      "stage": 1,
+      "verified": true,
+      "checkpoint_sha256": "842b8413b3b51f147748885b263266324e0bb3b89a60b243fb752fbed427f4b9",
+      "review": {
+        "heuristics_pass": true,
+        "details": {
+          "choice/x_direction/change_pp": 4.0000000000000036,
+          "choice/y_direction/change_pp": 5.333333333333334,
+          "choice/separation/change_pp": 0.0,
+          "choice/new": {
+            "initial": 0.3466666666666667,
+            "final": 0.5466666666666666,
+            "gain_pp": 19.999999999999996,
+            "zero": 0.3333333333333333,
+            "contrasting": 0.22666666666666666,
+            "old_retention_pass": true,
+            "gain_pass": true,
+            "input_controls_pass": true
+          },
+          "generation/x_direction/change_pp": 3.3333333333333437,
+          "generation/y_direction/change_pp": 5.333333333333334,
+          "generation/separation/change_pp": 0.666666666666671,
+          "generation/new": {
+            "initial": 0.3466666666666667,
+            "final": 0.5466666666666666,
+            "gain_pp": 19.999999999999996,
+            "zero": 0.3333333333333333,
+            "contrasting": 0.22666666666666666,
+            "old_retention_pass": true,
+            "gain_pass": true,
+            "input_controls_pass": true
+          }
+        },
+        "next_action": "Review accepted stage1 for stage2",
+        "limits": "Development heuristics; both scoring methods reported; not significance or a benchmark."
+      }
+    },
+    {
+      "stage": 2,
+      "verified": true,
+      "checkpoint_sha256": "3beb8777a799e8774c4dad5bfd6f9a14d33403976d4de875794ee42463bb9f78",
+      "review": {
+        "heuristics_pass": false,
+        "details": {
+          "generation": {
+            "old_family_changes_pp": {
+              "x_direction": -0.666666666666671,
+              "y_direction": 2.6666666666666727,
+              "separation": 4.666666666666663,
+              "ball_movement": 0.666666666666671
+            },
+            "initial": 0.34,
+            "final": 0.4266666666666667,
+            "gain_pp": 8.666666666666668,
+            "zero": 0.3333333333333333,
+            "contrasting": 0.24666666666666667,
+            "old_retention_pass": true,
+            "gain_pass": false,
+            "input_controls_pass": false
+          },
+          "choice": {
+            "old_family_changes_pp": {
+              "x_direction": -0.6666666666666599,
+              "y_direction": 2.6666666666666727,
+              "separation": 4.666666666666663,
+              "ball_movement": 0.666666666666671
+            },
+            "initial": 0.34,
+            "final": 0.42,
+            "gain_pp": 7.9999999999999964,
+            "zero": 0.3333333333333333,
+            "contrasting": 0.24666666666666667,
+            "old_retention_pass": true,
+            "gain_pass": false,
+            "input_controls_pass": false
+          }
+        },
+        "limits": "Declared development retention/input-use heuristics; one seed and reused Validation, not significance."
+      }
+    }
+  ],
+  "no_new_model_inference_or_fitting": true
+}

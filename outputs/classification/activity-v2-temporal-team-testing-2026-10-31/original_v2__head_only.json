@@ -1,0 +1,185 @@
+{
+  "status": "complete",
+  "model": "original_v2",
+  "branch": "head_only",
+  "selected_Validation_epoch": 6,
+  "checkpoint": "outputs/checkpoints/classification/activity-v2-temporal-team-finetuning-2026-10-31/original_v2/head_only/best.pt",
+  "checkpoint_sha256": "c844ca0e4fc48c14bd16e6d712a9737373f97c652451751294bcc20c8b7c657d",
+  "Validation": {
+    "samples": 184,
+    "accuracy": 0.6684782608695652,
+    "balanced_accuracy": 0.6700680272108843,
+    "macro_f1": 0.633286503087529,
+    "recall": [
+      0.6666666666666666,
+      0.673469387755102
+    ],
+    "precision": [
+      0.8490566037735849,
+      0.4230769230769231
+    ],
+    "f1": [
+      0.7468879668049793,
+      0.5196850393700787
+    ],
+    "confusion_matrix": [
+      [
+        90,
+        45
+      ],
+      [
+        16,
+        33
+      ]
+    ],
+    "weighted_cross_entropy": 0.8945134282112122,
+    "by_game": {
+      "179612": {
+        "samples": 85,
+        "accuracy": 0.6470588235294118,
+        "balanced_accuracy": 0.6720945083014048,
+        "macro_f1": 0.6357142857142857,
+        "recall": [
+          0.603448275862069,
+          0.7407407407407407
+        ],
+        "precision": [
+          0.8333333333333334,
+          0.46511627906976744
+        ],
+        "f1": [
+          0.7,
+          0.5714285714285714
+        ],
+        "confusion_matrix": [
+          [
+            35,
+            23
+          ],
+          [
+            7,
+            20
+          ]
+        ]
+      },
+      "184439": {
+        "samples": 99,
+        "accuracy": 0.6868686868686869,
+        "balanced_accuracy": 0.6525974025974026,
+        "macro_f1": 0.6181410974244121,
+        "recall": [
+          0.7142857142857143,
+          0.5909090909090909
+        ],
+        "precision": [
+          0.859375,
+          0.37142857142857144
+        ],
+        "f1": [
+          0.7801418439716312,
+          0.45614035087719296
+        ],
+        "confusion_matrix": [
+          [
+            55,
+            22
+          ],
+          [
+            9,
+            13
+          ]
+        ]
+      }
+    }
+  },
+  "Testing": {
+    "samples": 178,
+    "accuracy": 0.702247191011236,
+    "balanced_accuracy": 0.6809256661991585,
+    "macro_f1": 0.583653294496668,
+    "recall": [
+      0.7096774193548387,
+      0.6521739130434783
+    ],
+    "precision": [
+      0.9322033898305084,
+      0.25
+    ],
+    "f1": [
+      0.8058608058608059,
+      0.3614457831325301
+    ],
+    "confusion_matrix": [
+      [
+        110,
+        45
+      ],
+      [
+        8,
+        15
+      ]
+    ],
+    "by_game": {
+      "188630": {
+        "samples": 90,
+        "accuracy": 0.6666666666666666,
+        "balanced_accuracy": 0.64,
+        "macro_f1": 0.5738636363636364,
+        "recall": [
+          0.68,
+          0.6
+        ],
+        "precision": [
+          0.8947368421052632,
+          0.2727272727272727
+        ],
+        "f1": [
+          0.7727272727272727,
+          0.375
+        ],
+        "confusion_matrix": [
+          [
+            51,
+            24
+          ],
+          [
+            6,
+            9
+          ]
+        ]
+      },
+      "191313": {
+        "samples": 88,
+        "accuracy": 0.7386363636363636,
+        "balanced_accuracy": 0.74375,
+        "macro_f1": 0.5898682877406282,
+        "recall": [
+          0.7375,
+          0.75
+        ],
+        "precision": [
+          0.9672131147540983,
+          0.2222222222222222
+        ],
+        "f1": [
+          0.8368794326241135,
+          0.34285714285714286
+        ],
+        "confusion_matrix": [
+          [
+            59,
+            21
+          ],
+          [
+            2,
+            6
+          ]
+        ]
+      }
+    }
+  },
+  "optimizer_steps": 0,
+  "all_components_frozen_unchanged": true,
+  "evaluation": "outputs/checkpoints/classification/activity-v2-temporal-team-testing-2026-10-31/original_v2__head_only.pt",
+  "evaluation_sha256": "b7096b59b7e22307856cc18ceda2809a292032e7046819702ff43a9628919302"
+}

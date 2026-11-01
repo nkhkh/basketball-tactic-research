@@ -1,0 +1,1823 @@
+{
+  "status": "complete",
+  "branch": "mlp_head",
+  "config": {
+    "run_name": "activity-v2-temporal-team-finetuning-2026-10-31",
+    "reference_run": "alignment-v2-temporal-team-mixed-2026-10-30",
+    "source_stage": 5,
+    "branches": [
+      "head_only",
+      "mlp_head",
+      "encoder_head",
+      "joint"
+    ],
+    "seed": 42,
+    "max_epochs": 30,
+    "early_stopping_patience": 8,
+    "min_delta_balanced_accuracy": 0.001,
+    "batch_size": 8,
+    "microbatch_size": 4,
+    "preflight_oom_fallback_microbatch": 1,
+    "encoder_learning_rate": 1e-05,
+    "connector_learning_rate": 1e-05,
+    "head_learning_rate": 0.001,
+    "head_l2": 0.01,
+    "gradient_clip_each_component": 1.0,
+    "optimizer": "Adam, no weight decay; explicit head L2",
+    "head_initialization": "seed42 normal(.01), bias0; identical2048to2 tensors across branches",
+    "normalization": "Per-alignment-model initial full565Training feature mean/population std, common to its four branches and fixed throughout; no Validation scaling",
+    "selection": "Highest Validation BACC, exact ties lower weighted CE. Patience resets only on >.001 BACC improvement; max30epochs/patience8 as prior V1 fine-tuning",
+    "initialization": "Each of16 branches independently starts original encoder277 and its fixed alignment-only MLP; identical head tensors. Never chain task-tuned branches.",
+    "input": "Three overlapping H10 windows from 17 observed frames, contextual offense/defense sums /5 and separate Ball each window; nine named vectors; final-layer last-input width2048, non-thinking",
+    "label_budget": "All565Training (450picks/115handoffs),184Validation (135/49); six/two games. Not the prior140label comparison",
+    "trainability": {
+      "head_only": [
+        "head"
+      ],
+      "mlp_head": [
+        "projector",
+        "head"
+      ],
+      "encoder_head": [
+        "encoder",
+        "head"
+      ],
+      "joint": [
+        "encoder",
+        "projector",
+        "head"
+      ]
+    },
+    "qwen_frozen": true,
+    "encoder_dropout_when_trainable": 0.1,
+    "recovery_every_updates": 10,
+    "testing_allowed": false,
+    "thinking_enabled": false,
+    "limits": "One seed; reused Validation selects checkpoints; full565 labels, not140. OriginalV2 rerun with matched temporal/team inputs. No Testing or claim of model-size causality. Full16-branch study may take many hours.",
+    "models": [
+      "A",
+      "B",
+      "C",
+      "original_v2"
+    ],
+    "encoder_path": "outputs/checkpoints/encoders/movement-epoch-277-v1/encoder.pt",
+    "encoder_sha256": "134329d275eec9ff872a0a9b648f64c410d543087f3348e7da3aebcf522b784a",
+    "temporal_interface": {
+      "instruction": "Represent the group activity in this basketball scene.",
+      "system": "Each continuous movement vector belongs to its named window and group. Earlier, Middle and Later are overlapping observed windows. Each has an offensive team vector, a defensive team vector and a separate Ball vector. Process the observed movements together to represent the basketball scene."
+    },
+    "source_checkpoints": {
+      "A": {
+        "path": "outputs/checkpoints/alignment/alignment-v2-temporal-team-mixed-2026-10-30/A/epoch4.pt",
+        "sha256": "6bcd3d0a4c6b3e49f2e1bca784e831c5eabc7f5bd55808e2ae3f85f62bc0313f"
+      },
+      "B": {
+        "path": "outputs/checkpoints/alignment/alignment-v2-temporal-team-mixed-2026-10-30/B/epoch4.pt",
+        "sha256": "a719d1148ff55501b6e82bb53c29e2d47a65eb3ca64cf13de5f659b0bb08ced2"
+      },
+      "C": {
+        "path": "outputs/checkpoints/alignment/alignment-v2-temporal-team-mixed-2026-10-30/C/epoch4.pt",
+        "sha256": "47c8aded119010c916473bd0e7afbce6ea6d01b8129e5466723b179c3ca05feb"
+      },
+      "original_v2": {
+        "path": "outputs/checkpoints/alignment/alignment-v2-cumulative-qwen1.7b-nonthinking-2026-10-28/stage5/epoch4.pt",
+        "sha256": "eb4af8781f5071e19986d848e2940b9ab54c2f5844f9b151563e1a4bfe3c7e2c"
+      }
+    },
+    "current_model": "C",
+    "actual_microbatch_size": 4
+  },
+  "trainable": [
+    "projector",
+    "head"
+  ],
+  "counts": {
+    "Training": {
+      "candidates": 1000,
+      "clean": 895,
+      "selected": 565,
+      "classes": {
+        "picks": 450,
+        "handoffs": 115
+      },
+      "by_game": {
+        "114086": {
+          "picks": 77,
+          "handoffs": 20
+        },
+        "114099": {
+          "picks": 80,
+          "handoffs": 7
+        },
+        "114169": {
+          "handoffs": 18,
+          "picks": 80
+        },
+        "114234": {
+          "picks": 67,
+          "handoffs": 24
+        },
+        "114243": {
+          "handoffs": 29,
+          "picks": 69
+        },
+        "178442": {
+          "picks": 77,
+          "handoffs": 17
+        }
+      }
+    },
+    "Validation": {
+      "candidates": 349,
+      "clean": 330,
+      "selected": 184,
+      "classes": {
+        "handoffs": 49,
+        "picks": 135
+      },
+      "by_game": {
+        "179612": {
+          "handoffs": 27,
+          "picks": 58
+        },
+        "184439": {
+          "picks": 77,
+          "handoffs": 22
+        }
+      }
+    }
+  },
+  "results": {
+    "Training": {
+      "samples": 565,
+      "accuracy": 0.8141592920353983,
+      "balanced_accuracy": 0.8509661835748792,
+      "macro_f1": 0.7689161554192229,
+      "recall": [
+        0.7888888888888889,
+        0.9130434782608695
+      ],
+      "precision": [
+        0.9726027397260274,
+        0.525
+      ],
+      "f1": [
+        0.8711656441717791,
+        0.6666666666666666
+      ],
+      "confusion_matrix": [
+        [
+          355,
+          95
+        ],
+        [
+          10,
+          105
+        ]
+      ],
+      "weighted_cross_entropy": 0.403021901845932,
+      "by_game": {
+        "114086": {
+          "samples": 97,
+          "accuracy": 0.8762886597938144,
+          "balanced_accuracy": 0.922077922077922,
+          "macro_f1": 0.8423618634886241,
+          "recall": [
+            0.8441558441558441,
+            1.0
+          ],
+          "precision": [
+            1.0,
+            0.625
+          ],
+          "f1": [
+            0.9154929577464789,
+            0.7692307692307693
+          ],
+          "confusion_matrix": [
+            [
+              65,
+              12
+            ],
+            [
+              0,
+              20
+            ]
+          ]
+        },
+        "114099": {
+          "samples": 87,
+          "accuracy": 0.7701149425287356,
+          "balanced_accuracy": 0.875,
+          "macro_f1": 0.634453781512605,
+          "recall": [
+            0.75,
+            1.0
+          ],
+          "precision": [
+            1.0,
+            0.25925925925925924
+          ],
+          "f1": [
+            0.8571428571428571,
+            0.4117647058823529
+          ],
+          "confusion_matrix": [
+            [
+              60,
+              20
+            ],
+            [
+              0,
+              7
+            ]
+          ]
+        },
+        "114169": {
+          "samples": 98,
+          "accuracy": 0.7448979591836735,
+          "balanced_accuracy": 0.7145833333333333,
+          "macro_f1": 0.6598639455782314,
+          "recall": [
+            0.7625,
+            0.6666666666666666
+          ],
+          "precision": [
+            0.9104477611940298,
+            0.3870967741935484
+          ],
+          "f1": [
+            0.8299319727891157,
+            0.4897959183673469
+          ],
+          "confusion_matrix": [
+            [
+              61,
+              19
+            ],
+            [
+              6,
+              12
+            ]
+          ]
+        },
+        "114234": {
+          "samples": 91,
+          "accuracy": 0.8351648351648352,
+          "balanced_accuracy": 0.861318407960199,
+          "macro_f1": 0.8119057461761059,
+          "recall": [
+            0.8059701492537313,
+            0.9166666666666666
+          ],
+          "precision": [
+            0.9642857142857143,
+            0.6285714285714286
+          ],
+          "f1": [
+            0.8780487804878049,
+            0.7457627118644068
+          ],
+          "confusion_matrix": [
+            [
+              54,
+              13
+            ],
+            [
+              2,
+              22
+            ]
+          ]
+        },
+        "114243": {
+          "samples": 98,
+          "accuracy": 0.8061224489795918,
+          "balanced_accuracy": 0.842328835582209,
+          "macro_f1": 0.7926272413409066,
+          "recall": [
+            0.7536231884057971,
+            0.9310344827586207
+          ],
+          "precision": [
+            0.9629629629629629,
+            0.6136363636363636
+          ],
+          "f1": [
+            0.8455284552845529,
+            0.7397260273972602
+          ],
+          "confusion_matrix": [
+            [
+              52,
+              17
+            ],
+            [
+              2,
+              27
+            ]
+          ]
+        },
+        "178442": {
+          "samples": 94,
+          "accuracy": 0.851063829787234,
+          "balanced_accuracy": 0.9090909090909092,
+          "macro_f1": 0.8041666666666667,
+          "recall": [
+            0.8181818181818182,
+            1.0
+          ],
+          "precision": [
+            1.0,
+            0.5483870967741935
+          ],
+          "f1": [
+            0.9,
+            0.7083333333333334
+          ],
+          "confusion_matrix": [
+            [
+              63,
+              14
+            ],
+            [
+              0,
+              17
+            ]
+          ]
+        }
+      }
+    },
+    "Validation": {
+      "samples": 184,
+      "accuracy": 0.7445652173913043,
+      "balanced_accuracy": 0.754421768707483,
+      "macro_f1": 0.7130247220839556,
+      "recall": [
+        0.7333333333333333,
+        0.7755102040816326
+      ],
+      "precision": [
+        0.9,
+        0.5135135135135135
+      ],
+      "f1": [
+        0.8081632653061225,
+        0.6178861788617886
+      ],
+      "confusion_matrix": [
+        [
+          99,
+          36
+        ],
+        [
+          11,
+          38
+        ]
+      ],
+      "weighted_cross_entropy": 0.664914071559906,
+      "by_game": {
+        "179612": {
+          "samples": 85,
+          "accuracy": 0.7294117647058823,
+          "balanced_accuracy": 0.752234993614304,
+          "macro_f1": 0.7167077235183307,
+          "recall": [
+            0.6896551724137931,
+            0.8148148148148148
+          ],
+          "precision": [
+            0.8888888888888888,
+            0.55
+          ],
+          "f1": [
+            0.7766990291262136,
+            0.6567164179104478
+          ],
+          "confusion_matrix": [
+            [
+              40,
+              18
+            ],
+            [
+              5,
+              22
+            ]
+          ]
+        },
+        "184439": {
+          "samples": 99,
+          "accuracy": 0.7575757575757576,
+          "balanced_accuracy": 0.7467532467532467,
+          "macro_f1": 0.7012072434607646,
+          "recall": [
+            0.7662337662337663,
+            0.7272727272727273
+          ],
+          "precision": [
+            0.9076923076923077,
+            0.47058823529411764
+          ],
+          "f1": [
+            0.8309859154929577,
+            0.5714285714285714
+          ],
+          "confusion_matrix": [
+            [
+              59,
+              18
+            ],
+            [
+              6,
+              16
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "updates": 71,
+      "training_online_objective": 1.1597672340061072,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.4673913043478261,
+        "balanced_accuracy": 0.6110355253212396,
+        "macro_f1": 0.46713947990543736,
+        "recall": [
+          0.3037037037037037,
+          0.9183673469387755
+        ],
+        "precision": [
+          0.9111111111111111,
+          0.3237410071942446
+        ],
+        "f1": [
+          0.45555555555555555,
+          0.4787234042553192
+        ],
+        "confusion_matrix": [
+          [
+            41,
+            94
+          ],
+          [
+            4,
+            45
+          ]
+        ],
+        "weighted_cross_entropy": 0.986802875995636,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.4823529411764706,
+            "balanced_accuracy": 0.6008939974457216,
+            "macro_f1": 0.4764837625979843,
+            "recall": [
+              0.27586206896551724,
+              0.9259259259259259
+            ],
+            "precision": [
+              0.8888888888888888,
+              0.373134328358209
+            ],
+            "f1": [
+              0.42105263157894735,
+              0.5319148936170213
+            ],
+            "confusion_matrix": [
+              [
+                16,
+                42
+              ],
+              [
+                2,
+                25
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.45454545454545453,
+            "balanced_accuracy": 0.6168831168831168,
+            "macro_f1": 0.4531505728314239,
+            "recall": [
+              0.3246753246753247,
+              0.9090909090909091
+            ],
+            "precision": [
+              0.9259259259259259,
+              0.2777777777777778
+            ],
+            "f1": [
+              0.4807692307692308,
+              0.425531914893617
+            ],
+            "confusion_matrix": [
+              [
+                25,
+                52
+              ],
+              [
+                2,
+                20
+              ]
+            ]
+          }
+        }
+      },
+      "best_epoch": 1,
+      "patience_used": 0
+    },
+    {
+      "epoch": 2,
+      "updates": 142,
+      "training_online_objective": 0.8371211967265404,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.657608695652174,
+        "balanced_accuracy": 0.6496598639455782,
+        "macro_f1": 0.6183703703703703,
+        "recall": [
+          0.6666666666666666,
+          0.6326530612244898
+        ],
+        "precision": [
+          0.8333333333333334,
+          0.40789473684210525
+        ],
+        "f1": [
+          0.7407407407407407,
+          0.496
+        ],
+        "confusion_matrix": [
+          [
+            90,
+            45
+          ],
+          [
+            18,
+            31
+          ]
+        ],
+        "weighted_cross_entropy": 0.8803948760032654,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.6823529411764706,
+            "balanced_accuracy": 0.6979565772669221,
+            "macro_f1": 0.6674395015215187,
+            "recall": [
+              0.6551724137931034,
+              0.7407407407407407
+            ],
+            "precision": [
+              0.8444444444444444,
+              0.5
+            ],
+            "f1": [
+              0.7378640776699029,
+              0.5970149253731343
+            ],
+            "confusion_matrix": [
+              [
+                38,
+                20
+              ],
+              [
+                7,
+                20
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.6363636363636364,
+            "balanced_accuracy": 0.5876623376623377,
+            "macro_f1": 0.5610837438423646,
+            "recall": [
+              0.6753246753246753,
+              0.5
+            ],
+            "precision": [
+              0.8253968253968254,
+              0.3055555555555556
+            ],
+            "f1": [
+              0.7428571428571429,
+              0.3793103448275862
+            ],
+            "confusion_matrix": [
+              [
+                52,
+                25
+              ],
+              [
+                11,
+                11
+              ]
+            ]
+          }
+        }
+      },
+      "best_epoch": 2,
+      "patience_used": 0
+    },
+    {
+      "epoch": 3,
+      "updates": 213,
+      "training_online_objective": 0.7024468738646378,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.7608695652173914,
+        "balanced_accuracy": 0.5705215419501134,
+        "macro_f1": 0.5619047619047619,
+        "recall": [
+          0.9777777777777777,
+          0.16326530612244897
+        ],
+        "precision": [
+          0.7630057803468208,
+          0.7272727272727273
+        ],
+        "f1": [
+          0.8571428571428571,
+          0.26666666666666666
+        ],
+        "confusion_matrix": [
+          [
+            132,
+            3
+          ],
+          [
+            41,
+            8
+          ]
+        ],
+        "weighted_cross_entropy": 1.8594698905944824,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.7176470588235294,
+            "balanced_accuracy": 0.5654533844189016,
+            "macro_f1": 0.5380434782608696,
+            "recall": [
+              0.9827586206896551,
+              0.14814814814814814
+            ],
+            "precision": [
+              0.7125,
+              0.8
+            ],
+            "f1": [
+              0.8260869565217391,
+              0.25
+            ],
+            "confusion_matrix": [
+              [
+                57,
+                1
+              ],
+              [
+                23,
+                4
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.797979797979798,
+            "balanced_accuracy": 0.577922077922078,
+            "macro_f1": 0.5840336134453781,
+            "recall": [
+              0.974025974025974,
+              0.18181818181818182
+            ],
+            "precision": [
+              0.8064516129032258,
+              0.6666666666666666
+            ],
+            "f1": [
+              0.8823529411764706,
+              0.2857142857142857
+            ],
+            "confusion_matrix": [
+              [
+                75,
+                2
+              ],
+              [
+                18,
+                4
+              ]
+            ]
+          }
+        }
+      },
+      "best_epoch": 2,
+      "patience_used": 1
+    },
+    {
+      "epoch": 4,
+      "updates": 284,
+      "training_online_objective": 0.7958886917371847,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.6684782608695652,
+        "balanced_accuracy": 0.6570672713529857,
+        "macro_f1": 0.6275427244068359,
+        "recall": [
+          0.6814814814814815,
+          0.6326530612244898
+        ],
+        "precision": [
+          0.8363636363636363,
+          0.4189189189189189
+        ],
+        "f1": [
+          0.7510204081632653,
+          0.5040650406504065
+        ],
+        "confusion_matrix": [
+          [
+            92,
+            43
+          ],
+          [
+            18,
+            31
+          ]
+        ],
+        "weighted_cross_entropy": 0.9800758957862854,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.7176470588235294,
+            "balanced_accuracy": 0.7040229885057472,
+            "macro_f1": 0.6909090909090909,
+            "recall": [
+              0.7413793103448276,
+              0.6666666666666666
+            ],
+            "precision": [
+              0.8269230769230769,
+              0.5454545454545454
+            ],
+            "f1": [
+              0.7818181818181819,
+              0.6
+            ],
+            "confusion_matrix": [
+              [
+                43,
+                15
+              ],
+              [
+                9,
+                18
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.6262626262626263,
+            "balanced_accuracy": 0.6136363636363636,
+            "macro_f1": 0.5693121693121693,
+            "recall": [
+              0.6363636363636364,
+              0.5909090909090909
+            ],
+            "precision": [
+              0.8448275862068966,
+              0.3170731707317073
+            ],
+            "f1": [
+              0.725925925925926,
+              0.4126984126984127
+            ],
+            "confusion_matrix": [
+              [
+                49,
+                28
+              ],
+              [
+                9,
+                13
+              ]
+            ]
+          }
+        }
+      },
+      "best_epoch": 4,
+      "patience_used": 0
+    },
+    {
+      "epoch": 5,
+      "updates": 355,
+      "training_online_objective": 0.8544651458837442,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.7608695652173914,
+        "balanced_accuracy": 0.5575207860922147,
+        "macro_f1": 0.5366300366300366,
+        "recall": [
+          0.9925925925925926,
+          0.12244897959183673
+        ],
+        "precision": [
+          0.7570621468926554,
+          0.8571428571428571
+        ],
+        "f1": [
+          0.8589743589743589,
+          0.21428571428571427
+        ],
+        "confusion_matrix": [
+          [
+            134,
+            1
+          ],
+          [
+            43,
+            6
+          ]
+        ],
+        "weighted_cross_entropy": 2.4679813385009766,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.7176470588235294,
+            "balanced_accuracy": 0.5555555555555556,
+            "macro_f1": 0.5142857142857143,
+            "recall": [
+              1.0,
+              0.1111111111111111
+            ],
+            "precision": [
+              0.7073170731707317,
+              1.0
+            ],
+            "f1": [
+              0.8285714285714286,
+              0.2
+            ],
+            "confusion_matrix": [
+              [
+                58,
+                0
+              ],
+              [
+                24,
+                3
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.797979797979798,
+            "balanced_accuracy": 0.5616883116883117,
+            "macro_f1": 0.5572450805008945,
+            "recall": [
+              0.987012987012987,
+              0.13636363636363635
+            ],
+            "precision": [
+              0.8,
+              0.75
+            ],
+            "f1": [
+              0.8837209302325582,
+              0.23076923076923078
+            ],
+            "confusion_matrix": [
+              [
+                76,
+                1
+              ],
+              [
+                19,
+                3
+              ]
+            ]
+          }
+        }
+      },
+      "best_epoch": 4,
+      "patience_used": 1
+    },
+    {
+      "epoch": 6,
+      "updates": 426,
+      "training_online_objective": 0.7152311869434745,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.7445652173913043,
+        "balanced_accuracy": 0.754421768707483,
+        "macro_f1": 0.7130247220839556,
+        "recall": [
+          0.7333333333333333,
+          0.7755102040816326
+        ],
+        "precision": [
+          0.9,
+          0.5135135135135135
+        ],
+        "f1": [
+          0.8081632653061225,
+          0.6178861788617886
+        ],
+        "confusion_matrix": [
+          [
+            99,
+            36
+          ],
+          [
+            11,
+            38
+          ]
+        ],
+        "weighted_cross_entropy": 0.664914071559906,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.7294117647058823,
+            "balanced_accuracy": 0.752234993614304,
+            "macro_f1": 0.7167077235183307,
+            "recall": [
+              0.6896551724137931,
+              0.8148148148148148
+            ],
+            "precision": [
+              0.8888888888888888,
+              0.55
+            ],
+            "f1": [
+              0.7766990291262136,
+              0.6567164179104478
+            ],
+            "confusion_matrix": [
+              [
+                40,
+                18
+              ],
+              [
+                5,
+                22
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.7575757575757576,
+            "balanced_accuracy": 0.7467532467532467,
+            "macro_f1": 0.7012072434607646,
+            "recall": [
+              0.7662337662337663,
+              0.7272727272727273
+            ],
+            "precision": [
+              0.9076923076923077,
+              0.47058823529411764
+            ],
+            "f1": [
+              0.8309859154929577,
+              0.5714285714285714
+            ],
+            "confusion_matrix": [
+              [
+                59,
+                18
+              ],
+              [
+                6,
+                16
+              ]
+            ]
+          }
+        }
+      },
+      "best_epoch": 6,
+      "patience_used": 0
+    },
+    {
+      "epoch": 7,
+      "updates": 497,
+      "training_online_objective": 0.6653477832398789,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.717391304347826,
+        "balanced_accuracy": 0.7164021164021164,
+        "macro_f1": 0.6811941889910702,
+        "recall": [
+          0.7185185185185186,
+          0.7142857142857143
+        ],
+        "precision": [
+          0.8738738738738738,
+          0.4794520547945205
+        ],
+        "f1": [
+          0.7886178861788617,
+          0.5737704918032787
+        ],
+        "confusion_matrix": [
+          [
+            97,
+            38
+          ],
+          [
+            14,
+            35
+          ]
+        ],
+        "weighted_cross_entropy": 0.9192577004432678,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.7647058823529411,
+            "balanced_accuracy": 0.7879948914431674,
+            "macro_f1": 0.7523310023310024,
+            "recall": [
+              0.7241379310344828,
+              0.8518518518518519
+            ],
+            "precision": [
+              0.9130434782608695,
+              0.5897435897435898
+            ],
+            "f1": [
+              0.8076923076923077,
+              0.696969696969697
+            ],
+            "confusion_matrix": [
+              [
+                42,
+                16
+              ],
+              [
+                4,
+                23
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.6767676767676768,
+            "balanced_accuracy": 0.6298701298701299,
+            "macro_f1": 0.6016096579476861,
+            "recall": [
+              0.7142857142857143,
+              0.5454545454545454
+            ],
+            "precision": [
+              0.8461538461538461,
+              0.35294117647058826
+            ],
+            "f1": [
+              0.7746478873239436,
+              0.42857142857142855
+            ],
+            "confusion_matrix": [
+              [
+                55,
+                22
+              ],
+              [
+                10,
+                12
+              ]
+            ]
+          }
+        }
+      },
+      "best_epoch": 6,
+      "patience_used": 1
+    },
+    {
+      "epoch": 8,
+      "updates": 568,
+      "training_online_objective": 0.5307351845596784,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.6358695652173914,
+        "balanced_accuracy": 0.6738473167044595,
+        "macro_f1": 0.6148342550067173,
+        "recall": [
+          0.5925925925925926,
+          0.7551020408163265
+        ],
+        "precision": [
+          0.8695652173913043,
+          0.40217391304347827
+        ],
+        "f1": [
+          0.7048458149779736,
+          0.524822695035461
+        ],
+        "confusion_matrix": [
+          [
+            80,
+            55
+          ],
+          [
+            12,
+            37
+          ]
+        ],
+        "weighted_cross_entropy": 0.9129481315612793,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.6705882352941176,
+            "balanced_accuracy": 0.7190293742017879,
+            "macro_f1": 0.6649774774774775,
+            "recall": [
+              0.5862068965517241,
+              0.8518518518518519
+            ],
+            "precision": [
+              0.8947368421052632,
+              0.48936170212765956
+            ],
+            "f1": [
+              0.7083333333333334,
+              0.6216216216216216
+            ],
+            "confusion_matrix": [
+              [
+                34,
+                24
+              ],
+              [
+                4,
+                23
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.6060606060606061,
+            "balanced_accuracy": 0.6168831168831168,
+            "macro_f1": 0.5601002620485359,
+            "recall": [
+              0.5974025974025974,
+              0.6363636363636364
+            ],
+            "precision": [
+              0.8518518518518519,
+              0.3111111111111111
+            ],
+            "f1": [
+              0.7022900763358778,
+              0.417910447761194
+            ],
+            "confusion_matrix": [
+              [
+                46,
+                31
+              ],
+              [
+                8,
+                14
+              ]
+            ]
+          }
+        }
+      },
+      "best_epoch": 6,
+      "patience_used": 2
+    },
+    {
+      "epoch": 9,
+      "updates": 639,
+      "training_online_objective": 0.5326249836117044,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.7010869565217391,
+        "balanced_accuracy": 0.7312925170068028,
+        "macro_f1": 0.6762118061110223,
+        "recall": [
+          0.6666666666666666,
+          0.7959183673469388
+        ],
+        "precision": [
+          0.9,
+          0.4642857142857143
+        ],
+        "f1": [
+          0.7659574468085106,
+          0.5864661654135338
+        ],
+        "confusion_matrix": [
+          [
+            90,
+            45
+          ],
+          [
+            10,
+            39
+          ]
+        ],
+        "weighted_cross_entropy": 0.9021974205970764,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.788235294117647,
+            "balanced_accuracy": 0.8151340996168582,
+            "macro_f1": 0.7770979020979021,
+            "recall": [
+              0.7413793103448276,
+              0.8888888888888888
+            ],
+            "precision": [
+              0.9347826086956522,
+              0.6153846153846154
+            ],
+            "f1": [
+              0.8269230769230769,
+              0.7272727272727273
+            ],
+            "confusion_matrix": [
+              [
+                43,
+                15
+              ],
+              [
+                3,
+                24
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.6262626262626263,
+            "balanced_accuracy": 0.6461038961038961,
+            "macro_f1": 0.5826592229691239,
+            "recall": [
+              0.6103896103896104,
+              0.6818181818181818
+            ],
+            "precision": [
+              0.8703703703703703,
+              0.3333333333333333
+            ],
+            "f1": [
+              0.7175572519083969,
+              0.44776119402985076
+            ],
+            "confusion_matrix": [
+              [
+                47,
+                30
+              ],
+              [
+                7,
+                15
+              ]
+            ]
+          }
+        }
+      },
+      "best_epoch": 6,
+      "patience_used": 3
+    },
+    {
+      "epoch": 10,
+      "updates": 710,
+      "training_online_objective": 0.7033791955156324,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.7880434782608695,
+        "balanced_accuracy": 0.628042328042328,
+        "macro_f1": 0.6441711707244508,
+        "recall": [
+          0.9703703703703703,
+          0.2857142857142857
+        ],
+        "precision": [
+          0.7891566265060241,
+          0.7777777777777778
+        ],
+        "f1": [
+          0.8704318936877077,
+          0.417910447761194
+        ],
+        "confusion_matrix": [
+          [
+            131,
+            4
+          ],
+          [
+            35,
+            14
+          ]
+        ],
+        "weighted_cross_entropy": 3.369445323944092,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.788235294117647,
+            "balanced_accuracy": 0.6765644955300127,
+            "macro_f1": 0.6949760765550239,
+            "recall": [
+              0.9827586206896551,
+              0.37037037037037035
+            ],
+            "precision": [
+              0.7702702702702703,
+              0.9090909090909091
+            ],
+            "f1": [
+              0.8636363636363636,
+              0.5263157894736842
+            ],
+            "confusion_matrix": [
+              [
+                57,
+                1
+              ],
+              [
+                17,
+                10
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.7878787878787878,
+            "balanced_accuracy": 0.5714285714285714,
+            "macro_f1": 0.5758008569679658,
+            "recall": [
+              0.961038961038961,
+              0.18181818181818182
+            ],
+            "precision": [
+              0.8043478260869565,
+              0.5714285714285714
+            ],
+            "f1": [
+              0.8757396449704142,
+              0.27586206896551724
+            ],
+            "confusion_matrix": [
+              [
+                74,
+                3
+              ],
+              [
+                18,
+                4
+              ]
+            ]
+          }
+        }
+      },
+      "best_epoch": 6,
+      "patience_used": 4
+    },
+    {
+      "epoch": 11,
+      "updates": 781,
+      "training_online_objective": 0.5074336830030214,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.7554347826086957,
+        "balanced_accuracy": 0.6318216175359033,
+        "macro_f1": 0.6438250096786682,
+        "recall": [
+          0.8962962962962963,
+          0.3673469387755102
+        ],
+        "precision": [
+          0.7960526315789473,
+          0.5625
+        ],
+        "f1": [
+          0.8432055749128919,
+          0.4444444444444444
+        ],
+        "confusion_matrix": [
+          [
+            121,
+            14
+          ],
+          [
+            31,
+            18
+          ]
+        ],
+        "weighted_cross_entropy": 1.3080129623413086,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.7529411764705882,
+            "balanced_accuracy": 0.6704980842911877,
+            "macro_f1": 0.6826666666666666,
+            "recall": [
+              0.896551724137931,
+              0.4444444444444444
+            ],
+            "precision": [
+              0.7761194029850746,
+              0.6666666666666666
+            ],
+            "f1": [
+              0.832,
+              0.5333333333333333
+            ],
+            "confusion_matrix": [
+              [
+                52,
+                6
+              ],
+              [
+                15,
+                12
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.7575757575757576,
+            "balanced_accuracy": 0.5844155844155844,
+            "macro_f1": 0.5925925925925926,
+            "recall": [
+              0.8961038961038961,
+              0.2727272727272727
+            ],
+            "precision": [
+              0.8117647058823529,
+              0.42857142857142855
+            ],
+            "f1": [
+              0.8518518518518519,
+              0.3333333333333333
+            ],
+            "confusion_matrix": [
+              [
+                69,
+                8
+              ],
+              [
+                16,
+                6
+              ]
+            ]
+          }
+        }
+      },
+      "best_epoch": 6,
+      "patience_used": 5
+    },
+    {
+      "epoch": 12,
+      "updates": 852,
+      "training_online_objective": 0.42449511024411446,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.7228260869565217,
+        "balanced_accuracy": 0.6486016628873772,
+        "macro_f1": 0.6476287033907852,
+        "recall": [
+          0.8074074074074075,
+          0.4897959183673469
+        ],
+        "precision": [
+          0.8134328358208955,
+          0.48
+        ],
+        "f1": [
+          0.8104089219330854,
+          0.48484848484848486
+        ],
+        "confusion_matrix": [
+          [
+            109,
+            26
+          ],
+          [
+            25,
+            24
+          ]
+        ],
+        "weighted_cross_entropy": 1.4553712606430054,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.7529411764705882,
+            "balanced_accuracy": 0.7001915708812261,
+            "macro_f1": 0.7058823529411764,
+            "recall": [
+              0.8448275862068966,
+              0.5555555555555556
+            ],
+            "precision": [
+              0.8032786885245902,
+              0.625
+            ],
+            "f1": [
+              0.8235294117647058,
+              0.5882352941176471
+            ],
+            "confusion_matrix": [
+              [
+                49,
+                9
+              ],
+              [
+                12,
+                15
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.696969696969697,
+            "balanced_accuracy": 0.5941558441558442,
+            "macro_f1": 0.5875,
+            "recall": [
+              0.7792207792207793,
+              0.4090909090909091
+            ],
+            "precision": [
+              0.821917808219178,
+              0.34615384615384615
+            ],
+            "f1": [
+              0.8,
+              0.375
+            ],
+            "confusion_matrix": [
+              [
+                60,
+                17
+              ],
+              [
+                13,
+                9
+              ]
+            ]
+          }
+        }
+      },
+      "best_epoch": 6,
+      "patience_used": 6
+    },
+    {
+      "epoch": 13,
+      "updates": 923,
+      "training_online_objective": 0.28157012410369114,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.75,
+        "balanced_accuracy": 0.673620559334845,
+        "macro_f1": 0.6758578431372549,
+        "recall": [
+          0.837037037037037,
+          0.5102040816326531
+        ],
+        "precision": [
+          0.8248175182481752,
+          0.5319148936170213
+        ],
+        "f1": [
+          0.8308823529411765,
+          0.5208333333333334
+        ],
+        "confusion_matrix": [
+          [
+            113,
+            22
+          ],
+          [
+            24,
+            25
+          ]
+        ],
+        "weighted_cross_entropy": 1.614791750907898,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.7647058823529411,
+            "balanced_accuracy": 0.7286079182630907,
+            "macro_f1": 0.7286079182630907,
+            "recall": [
+              0.8275862068965517,
+              0.6296296296296297
+            ],
+            "precision": [
+              0.8275862068965517,
+              0.6296296296296297
+            ],
+            "f1": [
+              0.8275862068965517,
+              0.6296296296296297
+            ],
+            "confusion_matrix": [
+              [
+                48,
+                10
+              ],
+              [
+                10,
+                17
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.7373737373737373,
+            "balanced_accuracy": 0.6038961038961039,
+            "macro_f1": 0.6071428571428572,
+            "recall": [
+              0.8441558441558441,
+              0.36363636363636365
+            ],
+            "precision": [
+              0.8227848101265823,
+              0.4
+            ],
+            "f1": [
+              0.8333333333333334,
+              0.38095238095238093
+            ],
+            "confusion_matrix": [
+              [
+                65,
+                12
+              ],
+              [
+                14,
+                8
+              ]
+            ]
+          }
+        }
+      },
+      "best_epoch": 6,
+      "patience_used": 7
+    },
+    {
+      "epoch": 14,
+      "updates": 994,
+      "training_online_objective": 0.6208538052786906,
+      "Validation": {
+        "samples": 184,
+        "accuracy": 0.7445652173913043,
+        "balanced_accuracy": 0.5464096749811035,
+        "macro_f1": 0.5256431353189622,
+        "recall": [
+          0.9703703703703703,
+          0.12244897959183673
+        ],
+        "precision": [
+          0.7528735632183908,
+          0.6
+        ],
+        "f1": [
+          0.8478964401294499,
+          0.2033898305084746
+        ],
+        "confusion_matrix": [
+          [
+            131,
+            4
+          ],
+          [
+            43,
+            6
+          ]
+        ],
+        "weighted_cross_entropy": 3.210667848587036,
+        "by_game": {
+          "179612": {
+            "samples": 85,
+            "accuracy": 0.6941176470588235,
+            "balanced_accuracy": 0.5284163473818646,
+            "macro_f1": 0.4738095238095238,
+            "recall": [
+              0.9827586206896551,
+              0.07407407407407407
+            ],
+            "precision": [
+              0.6951219512195121,
+              0.6666666666666666
+            ],
+            "f1": [
+              0.8142857142857143,
+              0.13333333333333333
+            ],
+            "confusion_matrix": [
+              [
+                57,
+                1
+              ],
+              [
+                25,
+                2
+              ]
+            ]
+          },
+          "184439": {
+            "samples": 99,
+            "accuracy": 0.7878787878787878,
+            "balanced_accuracy": 0.5714285714285714,
+            "macro_f1": 0.5758008569679658,
+            "recall": [
+              0.961038961038961,
+              0.18181818181818182
+            ],
+            "precision": [
+              0.8043478260869565,
+              0.5714285714285714
+            ],
+            "f1": [
+              0.8757396449704142,
+              0.27586206896551724
+            ],
+            "confusion_matrix": [
+              [
+                74,
+                3
+              ],
+              [
+                18,
+                4
+              ]
+            ]
+          }
+        }
+      },
+      "best_epoch": 6,
+      "patience_used": 8
+    }
+  ],
+  "selected_epoch": 6,
+  "last_epoch": 14,
+  "updates": 994,
+  "selected_updates": 426,
+  "first_gradients": {
+    "projector": {
+      "layers.0.weight": 0.3191106617450714,
+      "layers.0.bias": 0.033652808517217636,
+      "layers.2.weight": 0.9415686130523682,
+      "layers.2.bias": 0.10239225625991821
+    },
+    "head": {
+      "weight": 0.998592734336853,
+      "bias": 0.05303177982568741
+    }
+  },
+  "parameter_change_l2": {
+    "encoder": {
+      "role_one_hot": 0.0,
+      "lstm.weight_ih_l0": 0.0,
+      "lstm.weight_hh_l0": 0.0,
+      "lstm.bias_ih_l0": 0.0,
+      "lstm.bias_hh_l0": 0.0,
+      "role_projection.weight": 0.0,
+      "role_projection.bias": 0.0,
+      "transformer.layers.0.self_attn.in_proj_weight": 0.0,
+      "transformer.layers.0.self_attn.in_proj_bias": 0.0,
+      "transformer.layers.0.self_attn.out_proj.weight": 0.0,
+      "transformer.layers.0.self_attn.out_proj.bias": 0.0,
+      "transformer.layers.0.linear1.weight": 0.0,
+      "transformer.layers.0.linear1.bias": 0.0,
+      "transformer.layers.0.linear2.weight": 0.0,
+      "transformer.layers.0.linear2.bias": 0.0,
+      "transformer.layers.0.norm1.weight": 0.0,
+      "transformer.layers.0.norm1.bias": 0.0,
+      "transformer.layers.0.norm2.weight": 0.0,
+      "transformer.layers.0.norm2.bias": 0.0,
+      "transformer.layers.1.self_attn.in_proj_weight": 0.0,
+      "transformer.layers.1.self_attn.in_proj_bias": 0.0,
+      "transformer.layers.1.self_attn.out_proj.weight": 0.0,
+      "transformer.layers.1.self_attn.out_proj.bias": 0.0,
+      "transformer.layers.1.linear1.weight": 0.0,
+      "transformer.layers.1.linear1.bias": 0.0,
+      "transformer.layers.1.linear2.weight": 0.0,
+      "transformer.layers.1.linear2.bias": 0.0,
+      "transformer.layers.1.norm1.weight": 0.0,
+      "transformer.layers.1.norm1.bias": 0.0,
+      "transformer.layers.1.norm2.weight": 0.0,
+      "transformer.layers.1.norm2.bias": 0.0
+    },
+    "projector": {
+      "layers.0.weight": 0.037010468542575836,
+      "layers.0.bias": 0.00264773634262383,
+      "layers.2.weight": 0.14719446003437042,
+      "layers.2.bias": 0.004068863112479448
+    },
+    "head": {
+      "weight": 0.788270890712738,
+      "bias": 0.020590148866176605
+    }
+  },
+  "Qwen_frozen_unchanged": true,
+  "all_original_sources_preserved": true,
+  "best_checkpoint_sha256": "6ebfaed97e10a60eeed4ada300046646ef53382692d9372848320b48dedf0019",
+  "evaluation_sha256": "7fb81e5b6b147064e88336d1162b3bf36aedf429db12f665d51039f26253ccce",
+  "testing_accessed": false,
+  "device": "mps"
+}

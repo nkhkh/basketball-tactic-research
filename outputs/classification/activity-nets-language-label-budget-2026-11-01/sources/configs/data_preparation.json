@@ -1,0 +1,32 @@
+{
+  "provisional": true,
+  "assignments": {
+    "114086": "Training",
+    "114099": "Training",
+    "114169": "Training",
+    "114234": "Training",
+    "114243": "Training",
+    "178442": "Training",
+    "179612": "Validation",
+    "184439": "Validation",
+    "188630": "Testing",
+    "191313": "Testing"
+  },
+  "rules": {
+    "shape": [
+      51,
+      11,
+      2
+    ],
+    "fps": 25,
+    "units": "feet",
+    "canonical_attack": "negative x",
+    "slots": "five offense IDs sorted, five defense IDs sorted, ball",
+    "halfcourt": "all ten players strictly x<0 throughout; ball complete but unrestricted",
+    "quality": "detected and extrapolated accepted; no interpolation",
+    "movement_stride": 51,
+    "role_source": "provider possession metadata",
+    "scaling": "none fitted; geometry rotation only",
+    "overlap": "movement grid disjoint; event windows may overlap within a game only"
+  }
+}

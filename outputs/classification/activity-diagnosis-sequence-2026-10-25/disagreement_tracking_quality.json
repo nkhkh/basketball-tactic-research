@@ -1,0 +1,953 @@
+{
+  "groups": {
+    "geometry_right_Qwen_wrong": {
+      "count": 46,
+      "player_detected_fraction_mean": 0.9845652178577755,
+      "ball_detected_fraction_mean": 0.0,
+      "windows_with_any_ball_extrapolation": 46
+    },
+    "Qwen_right_geometry_wrong": {
+      "count": 16,
+      "player_detected_fraction_mean": 0.9681249968707561,
+      "ball_detected_fraction_mean": 0.0,
+      "windows_with_any_ball_extrapolation": 16
+    },
+    "both_wrong": {
+      "count": 19,
+      "player_detected_fraction_mean": 0.9821052645382128,
+      "ball_detected_fraction_mean": 0.0,
+      "windows_with_any_ball_extrapolation": 19
+    },
+    "both_right": {
+      "count": 103,
+      "player_detected_fraction_mean": 0.989708738998302,
+      "ball_detected_fraction_mean": 0.0,
+      "windows_with_any_ball_extrapolation": 103
+    }
+  },
+  "per_window": [
+    {
+      "window_id": 8042,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7934,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8044,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7936,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7937,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7938,
+      "player_detected_fraction": 0.9700000286102295,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8046,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8047,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8048,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8049,
+      "player_detected_fraction": 0.9300000071525574,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8050,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8051,
+      "player_detected_fraction": 0.949999988079071,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7943,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8053,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8055,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7946,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7947,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8056,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8057,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7950,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7952,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8059,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7954,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7956,
+      "player_detected_fraction": 0.9800000190734863,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7958,
+      "player_detected_fraction": 0.9900000095367432,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7959,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8060,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7962,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7964,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7967,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7968,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7969,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7972,
+      "player_detected_fraction": 0.8999999761581421,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7974,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7975,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7976,
+      "player_detected_fraction": 0.9800000190734863,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7978,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7981,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8063,
+      "player_detected_fraction": 0.9800000190734863,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7982,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8065,
+      "player_detected_fraction": 0.949999988079071,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7983,
+      "player_detected_fraction": 0.9399999976158142,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7984,
+      "player_detected_fraction": 0.8899999856948853,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7987,
+      "player_detected_fraction": 0.9300000071525574,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7988,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7989,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7990,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8068,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7994,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7996,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 7997,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8000,
+      "player_detected_fraction": 0.9100000262260437,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8001,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8003,
+      "player_detected_fraction": 0.8999999761581421,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8005,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8069,
+      "player_detected_fraction": 0.9900000095367432,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8008,
+      "player_detected_fraction": 0.7200000286102295,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8070,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8072,
+      "player_detected_fraction": 0.9700000286102295,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8010,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8013,
+      "player_detected_fraction": 0.9800000190734863,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8014,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8016,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8017,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8018,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8019,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8020,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8074,
+      "player_detected_fraction": 0.949999988079071,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8022,
+      "player_detected_fraction": 0.8999999761581421,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8076,
+      "player_detected_fraction": 0.9300000071525574,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8025,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8026,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8079,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8081,
+      "player_detected_fraction": 0.9700000286102295,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8082,
+      "player_detected_fraction": 0.8999999761581421,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8028,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8029,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8084,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8034,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8036,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8038,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8086,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8039,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8040,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8041,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8908,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8909,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8912,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8913,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8914,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9062,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8916,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9063,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8918,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8919,
+      "player_detected_fraction": 0.949999988079071,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8921,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8924,
+      "player_detected_fraction": 0.9800000190734863,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9069,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9071,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8926,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9072,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8928,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9074,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8930,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8931,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8933,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9076,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8935,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8936,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9078,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9079,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8939,
+      "player_detected_fraction": 0.8299999833106995,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8941,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8943,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8944,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9080,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8948,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8950,
+      "player_detected_fraction": 0.8999999761581421,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8953,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9083,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8955,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8956,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8960,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8961,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8962,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8963,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8965,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8969,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9086,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8971,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8973,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8975,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9088,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8976,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8979,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9089,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8983,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8985,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8986,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8987,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9090,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8992,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9091,
+      "player_detected_fraction": 0.9300000071525574,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8996,
+      "player_detected_fraction": 0.9399999976158142,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 8998,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9001,
+      "player_detected_fraction": 0.9700000286102295,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9002,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9004,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9008,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9009,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9093,
+      "player_detected_fraction": 0.8999999761581421,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9011,
+      "player_detected_fraction": 0.9599999785423279,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9013,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9015,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9016,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9018,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9021,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9022,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9095,
+      "player_detected_fraction": 0.9300000071525574,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9024,
+      "player_detected_fraction": 0.9800000190734863,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9027,
+      "player_detected_fraction": 0.9200000166893005,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9028,
+      "player_detected_fraction": 0.9800000190734863,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9029,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9030,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9097,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9098,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9032,
+      "player_detected_fraction": 0.8899999856948853,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9033,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9034,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9037,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9038,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9040,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9100,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9043,
+      "player_detected_fraction": 0.9399999976158142,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9045,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9047,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9102,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9050,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9053,
+      "player_detected_fraction": 0.9700000286102295,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9055,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9057,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9058,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9060,
+      "player_detected_fraction": 1.0,
+      "ball_detected_fraction": 0.0
+    },
+    {
+      "window_id": 9061,
+      "player_detected_fraction": 0.8999999761581421,
+      "ball_detected_fraction": 0.0
+    }
+  ],
+  "probes_sha256": "b59e1b04c31824d092b2b231c8273d6f5b24e284f346e4fd963305e820552839",
+  "source_sha256": "97ca8afd6eacf30a56def52f1ac484f903968e4ffad7464e3cdc84561eb2c13d",
+  "limits": "Provider detected flags across the10 selected observations only; false means not detected/extrapolated according to existing preparation. Descriptive association, not independent accuracy/annotation verification. All coordinates remain complete. No Training/model updates/Testing or new preprocessing."
+}

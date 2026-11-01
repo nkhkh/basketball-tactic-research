@@ -1,5 +1,456 @@
 # Using the research workspace
 
+## PAIRED NETS/LANGUAGE TRAIN-VAL-TEST STUDY AUTHORIZED/RUNNING — 1 November
+
+User explicitlyauthorized startingTraining,Validation,Testing and comparingNETS/ourclassification pluspartitionexplanation. Run activity-nets-language-label-budget-2026-11-01 hostsession91958 ACTIVE: caffeinate -i .venv/bin/python -m src.training.activity_label_budget --train --resume && .venv/bin/python -m src.evaluation.activity_label_budget_report --audit. Bothpipelinepreflightspassed/commonmicro4; GPUQwenfrozenunchanged, sampled9.94GB,firstnewmicro4forwardbackward1.055s(notETAguarantee).4CPUchecks passednested/gameclasspairedsubsets/NETSpermutationandencodergradient/weightedmicrobatchCEequivalence/nonlinearheadL2scope. FirstNETS5%seed42fitcompleteVal65.04selected2/stopped9 (36updates),savedpredictionsreplayed. Ours5%seed42hascompletedfirstepoch>=4updates,recoveryAdamcountersverified. launch_verification.json saved. Consultlive.json forcurrentstate.
+
+30independentfits=2methods×5budgets×3seeds42/7/123; orderseedthenbudgetthenNETS/ours. Fixed6Traininggames565scenes,2Valgames184(135/49),2Testinggames178(155/23). ActualTrainingcounts28/58/140/281/565; classcounts22/6,46/12,112/28,224/57,450/115. Same nestedselectedindices acrossmethods; originalencoder277 resetperfit,oursBalignment-onlyMLPreset; noactivitytunedstarts/carryover. Matched17timestamps/threeH10windows/sum5teams,separateBall. NETS864→512ReLU→2head+encoderlearn;oursBMLP+encoder+2048→2headlearn,Qwenfrozen. Selectedsubsetonlymean/std+classweights;full184Valusedforselectionatallbudgets(costdisclosed). AdamLRs1e-5encoder/projector,.001head,L2allheadLinearweights.01,clip1,batch8micro4,max30epoch/patience8/minBACCdelta.001,tiesCE. Source/protocol/preflight/cachehashesexecutionlockedbeforeoptimizer. Originalweights/datasetspreserved. Recoveryevery10updates+epoch includesoptimizer/order/CPU+MPSRNG/patience; SIGINTdiscardpartialaccumulation,rollbackunsavedupdates, resumeonlyafterprocessended,neverspawnduplicate.
+
+Afterall30selectedbestcheckpointslocked, SAMEJOB automaticallyloadsTestingandinfersall30, noTestingfit/selection; userauthorization supersedespriorseparatestep requirement. Testingpreviouslydisclosed so development-informed, notuntouchedconfirmation. ThenautomaticindependentCPUaudit/reports/CSV/pairedmeanSD/PNG+PDFlearningcurves. Sources src.training.activity_label_budget,src.evaluation.activity_label_budget_report; report NETS_VS_LANGUAGE_LABEL_BUDGET_RESULTS.md/notebook63 saved-only. No geometry/randomprojectorcontrol/fullQAalignment/newdownload/thinking/promotion/push. Earlierdesign-onlynotesbelow supersededfortheauthorized30fits.
+
+## TWO-PIPELINE LABEL-BUDGET DESIGN/DATA READY — 1 November; NO TRAINING
+
+User requesteddesign matchedNETSvsourB classificationbudgetstudy. Read NETS_VS_LANGUAGE_LABEL_BUDGET_DESIGN.md/configs/activity_nets_language_label_budget.json. Primary2methods: NETSencoder277+864→512ReLU→2nonlinearclassifier trainsencoder/head; oursencoder277+Balignment-onlyMLP+frozenQwen+2048head trainsencoder/MLP/head. Same17timestamps/3H10windows/team-sum5scale, independentoriginalstarts, noactivity-adapted565labelcopies.5/10/25/50/100%actualcounts28/58/140/281/565, picks22/46/112/224/450,handoffs6/12/28/57/115. Existingwithin-game/classnestedsubset_indices,seeds42/7/123; identicalsubsetsacrossmethods;30plannedfits,15subsetmanifests,max24660updatesbeforepatience. Seedsvarysubset/head/shuffle,notalignmentseeds. FixedpriorAdamLR/30epoch/patience8policy; selectedsubsetonlyinitialfeaturemean/stdandclassweights,full184Valforselection(costreported). NoautomaticTesting;178Testingalreadydisclosed. Geometry/noalignmentcontroloutsideprimarymatrix.
+
+Preparation outputs/classification/activity-nets-language-label-budget-2026-11-01 includesprotocol/subsets/schedule/selection/sourcehashes/preparation/verification. Raw17timestampcoordinatescachedignoredcheckpoints/data.pt. Source src.data.activity_label_budget_preparation; readout src.models.activity_label_budget.nets_temporal_features.2CPUchecks passednested/paired/gameclasscoverage plusrealencoder864readout/permutationinvariance/gradientflow onsyntheticinputs (nooptimizer). Independentreplaycache/IDs/counts/sourceoriginalhashesPASS. NoQwenforward/studyoptimizer/scaler/Testingtracking/newtraining. Studytrainingdriverstilltoimplement/reviewplusMPSpreflight/runtimehashlockbeforelaunch; donotclaim30runsactive. Existingresultsweightsunchanged; full80690QAalignmentdeferred.
+
+## PRIMARY HYPOTHESIS CLARIFIED — 31 October; NETS LABEL EFFICIENCY DESIGN
+
+User clarified primarybenchmark is NETS-style classification vsdata/labelbudget, geometrysecondary, generatedLLManswersnotmainclaim. Paper reread https://arxiv.org/pdf/2209.00451 sections4/6 Tables2/5; availableonline,nouploadneeded. See V2_NETS_LABEL_EFFICIENCY_NEXT_PLAN.md. CurrentBvsoriginalV2 supportsnewgroup/temporalalignmentrecipe, notlanguagevsNETS: originalV2alreadyaligned,andhistoricalNETS76.18Valshorter10snapcontextnotmatched. Paper632games/869905sequences,3classes,1800manual900fit900test, sequentialpretrain/weak/manualTable5perclassF1.951/.938/.902; notcomparabletoourbinaryprovider-labelBACC. Proposednextdesignmatched17timestamp864-wideNETS-stylehead (frozenandtrainableencoder),randomprojector+Qwennoalignmentcontrol,andBalignment-only atsame10/25/50/100percent labelsubsets,repeatedseeds. Neverreusefull565activity-adaptedcopiesforlowlabelpoints. Keepalignmenttrackingbudgetfixed,varyonebudgetatatime; full80690QAaslaterseparatescaleexperiment. ExistingTestingdisclosed; strongerconfirmationneedsfreshgames/transparentgame-leveldesign. Classifieralreadyuseshiddenrepresentationwithoutgeneratedanswers; canfocuspaperonclassificationandlabel-efficiency,notexplanation/reasoningclaims. RemovingQwenitselfrequiresseparateablation. No newtraining/dataexpansion/Testingdownload/promotion/push launched.
+
+## HELD-OUT TESTING COMPLETE — 31 October; ALL16CLASSIFIERS
+
+UserexplicitlyauthorizedTesting and comparisonofnewmodels; geometrydeferred. Run activity-v2-temporal-team-testing-2026-10-31 hostsession59292 exit0, all16inference-onlybranchescomplete, no processremains.178Testing scenes(155picks/23handoffs)from2games disjointTraining/Validation; originalselector,17observedtimestamps,9groupvectors. All16bestValidationcheckpoints/epochs/scalers/heads lockedbeforeTestingopened; nofit/calibration/selection/optimizer. TestingBACC rows(head_only/mlp_head/encoder_head/joint): A79.28/81.80/82.44/79.78%; B79.37/77.45/72.45/82.76%; C75.26/77.52/77.77/72.37%; matchedoriginalV268.09/72.20/76.16/74.54%. PreviouslyValidation-leadingBjoint82.76vsoriginaljoint74.54(+8.22pp), picksrecall91.61%(142/155),handoff73.91%(17/23),CM[[142,13],[6,17]]. Bjointonly0.32ppaboveAencoder_head(1extra pickcorrect,same17handoff); do notclaimrobustwinner/significance. Only23handoffs:onehandoffchangesBACC2.17pp. Allnewheadonlymodelsaboveoriginalsameinterface. Somefine-tuningrankingschangedonTesting.
+
+Saved-only src.evaluation.activity_temporal_team_testing_report --audit PASS:2848Testingpredictions/logits/metrics/pergamevalues replayed; selectedcheckpoint/scaler/head/source/datahashespreserved,0optimizersteps. Protocol/executionlock/selection/results/complete/completion_verification/perbranchrawfeatureslogitspredictionssaved. Report V2_TEMPORAL_TEAM_TESTING_RESULTS.md/notebook62; comparison.csv inoutputdirectory. Geometry/NETS andoldV1interfacesnotincluded; onlythe16matchednewclassificationmodels. Originaltraining/Validationweightsandresultspreserved. Testingnowdisclosed: futuremodelchoicesinformedbyscoresmusttreatitdevelopment, notuntouchedfinalTestingforfuturefull-datachanges. Noautomaticpromotion/newtraining/geometry/download/thinking/push. EarlierRUNNING/noTestingnotesbelowhistorical/superseded.
+
+## HELD-OUT TESTING EXPLICITLY AUTHORIZED/RUNNING — 31 October
+
+User explicitlyrequested Testing with newmodels and comparison across savedmodels, geometrydeferred. This overrides priorTestingprohibition for this fixedinferenceonlyrun. Run activity-v2-temporal-team-testing-2026-10-31 hostsession59292: caffeinate -i .venv/bin/python -m src.evaluation.activity_temporal_team_testing --evaluate.16 existingValidation-selectedbestcheckpoints A/B/C/originalV2 ×head_only/mlp_head/encoder_head/joint. Checkpoints/epochs/scalers/heads and input/metricprotocol hashedandlockedbeforeTestingaccess; nofit/calibration/selection/optimizer. Earlierpre-evaluationlockarchivepreserved aftercode-onlyrecoverycleanupbeforeTestingopened.
+
+Testing178scenes155picks/23handoffs,2games, disjointTraining/Validation. Samefixedearliestcleaneventperpossessionselector,17observedtimestamps/threeH10windows,nineteamBallvectors/sum5scale. Allmodulesfrozen,existingTrainingmean/std/heads unchanged. Per-game/classrecall/F1/confusionmetricsandrawfeatures/logits/predictionssaved. No geometry/NETS/newtraining/download/thinking/promotion/push. Testingnowdisclosed; anyfuturechoicesbasedonscoresmusttreatitdevelopment, notuntouchedfinalTestingforsubsequentlychangedmodels. OnehandoffchangesBACC2.17pp,small2gameTestinguncertainty. Source src/evaluation/activity_temporal_team_testing.py; report V2_TEMPORAL_TEAM_TESTING_RESULTS.md/notebook62; saved-onlyaudit/report src.evaluation.activity_temporal_team_testing_report --audit aftercomplete. Chunkrecovery .partial.pt; resumeonlyafterprocessended via --evaluate --resume,verifylocks,neverspawn duplicate; completedresultsreused. No checkpointselectedusingTesting.
+
+## TEMPORAL/TEAM CLASSIFICATION COMPLETE — 31 October; ALL16BRANCHES
+
+Hostsession18211 finishednormally; no training process remains. Run activity-v2-temporal-team-finetuning-2026-10-31 all16independent full565Training/184Validation branches complete. BACC rows(head_only/mlp_head/encoder_head/joint): A74.52/71.91/75.90/76.92%; B75.72/74.88/75.71/81.65%; C71.83/75.44/69.68/75.99%; matchedoriginalV267.01/66.53/70.88/74.13%. Highestobserved Bjoint81.65% (+7.51ppvsmatchedoriginaljoint), selected17/stopped25; picksrecall83.70%,handoff79.59%,CM[[113,22],[10,39]]. BjointTraining96.24%,Val81.65; developmentoverfit/selectionlimits. Newheadonlyallbeatmatchedoriginal, bestB+8.71pp. Bjointbeatsoriginaljointbothgames85.57vs71.26,78.25vs75.97. Onealignmentseed/reusedValidation; no significance/Testing/automaticpromotion claim; noisolatedtemporalcausality(Dnotrun). HistoricalV1/NETSreferencesnotmatchedcausalbaselines.
+
+Saved-only independentaudit src.evaluation.activity_temporal_team_audit PASS:16originalencoder/model-specificMLP starts,identicalheads,Training-onlyfixedscalers,selection/patience,alloptimizersteps/shuffle/frozencomponentstates/sourcecheckpointoriginalhashes and11984predictionsreplayed. Completionverification underoutputs/classification/<run>. Report V2_TEMPORAL_TEAM_CLASSIFICATION_RESULTS.md/notebook61. Allsupervisedcopiesseparate, originalalignment/encoderpreserved. No newQA/forecastretentionevaluation,Testing/download/thinking/push/promotion or furthertrainingqueued. User requestedresultsinvestigationafterrun; reportnowincludesfirstcomparison; deeperfollowupcontrolsneednewexecution, notautomatic. HistoricalRUNNINGnotesbelow superseded.
+
+## TEMPORAL/TEAM CLASSIFICATION AUTHORIZED AND LAUNCHED — 31 October
+
+First launch verified: A GPUpreflightpassed/micro4; Ahead_onlycomplete selected5/stopped13,BACC74.52%,predictionsindependentlyreplayed; Amlp_headalreadytraining/recoverycheckpointverified>=30updates. Qwenfrozen/sourcehashespreserved. Other15branchresultsnotyetallavailable. User requested classification with usual fine-tuning combinations and later investigation. Run activity-v2-temporal-team-finetuning-2026-10-31; hostsession18211 ACTIVE: caffeinate -i .venv/bin/python -m src.training.activity_temporal_team_finetuning --train. Sixteen independent branches: A/B/C/newalignment plus originalalignment-onlyV2 matchedreference, each head_only / mlp_head / encoder_head / joint. SequentialmodelorderA,B,C,original_v2. All565Training(450/115) /184Validation(135/49) priorselections/labels preserved,0dropped,6/2games. Raw51framepreparedrecords supplysame17observedtimestamps/3H10windows; ninegroupvectors,sum/5team,Ballunchanged; finalQwenlastinput2048. Qwenfrozennonthinkingfloat32/eager. Originalencoder277+model-specific fixedalignmentMLP freshindependentstarts, nevertaskadapted/chained. MatchedoriginalV2usesnewobservations/interface; historical68.96/60.71notmatchedcausalbaselines.
+
+Priorfull-labelsupervisedpolicy: max30epochs,patience8,BACCmin_delta.001; selectedhighestValBACC,exacttieslowerweightedCE. Encoder/MLPlr1e-5,headlr.001,Adam/noWD,headL2.01,eachcomponentclip1,batch8,micro4OOMfallback1. Identicalseed42headnormal(.01)/bias0andbatchorders. Eachmodel'sinitialfullTrainingmean/popstdsharedacrossits4branches,fixed,noValscaling. LabelclassweightsTrainingonly. NoTesting/thinking/download/promotion/push. CPU3meaningfulchecks passed; full17timestampdata coverageaudited. Per-modelGPUjointgradient/memory/initialfeaturebatchvsindividualpreflightbeforeoptimizer; verify savedpreflight/progress for actual state, notlaunchalone. Config configs/activity_temporal_team_finetuning.json, runner src/training/activity_temporal_team_finetuning.py, report V2_TEMPORAL_TEAM_CLASSIFICATION_RESULTS.md/notebook61 saved-only src.evaluation.activity_temporal_team_report. Originalalignment/encoderweights and completedQAresults preserved; supervisedcopiesignoredseparatecheckpoints. Recoveryevery10updates+epoch with optimizer/order/CPU+MPS RNG/selectionpatience; onSIGINT rollbackunsavedupdates, never savepartialgradient. Resumeonlyafterprocessendedwith --train --resume, verifyhashes, neverduplicate. Do noteditlockedrunner/config. Noautomaticnewexperimentafter16branches; investigatepredictions/metricsaftercompletion. One seed/reusedValidation developmentstudy; noforecast/QAretentionclaimaftertaskfinetuning.
+
+## THREE TEMPORAL/TEAM ALIGNMENT RUNS COMPLETE — 31 October
+
+Run alignment-v2-temporal-team-mixed-2026-10-30 complete: A/B/C4epochs2000updates each,6000total; all2250generatedValidationanswers saved and primary/secondaryscores independently replayed. All3fixedfinalcheckpoint hashes,finiteweights,4Adamsteps2000/arm and lockedsource/cache/originalhashes verified; completion_verification.json PASS. No training process remains. Full-description accuracies G1/G2/G3: A49.2/40.0/1.2%, B49.2/41.2/1.2%, C44.4/40.4/2.4%. G3partialclaimF1 A27.16/B36.60/C35.91%. Secondarycommaaudit identicalsummary. No reliable temporaldescriptions demonstrated; parserlimits remain, observedrealerrors too. AoldQAteacherforcedloss largelypreserved; Bdegraded; CnevertrainedoldQA so notforgettingclaim. B/CsimilarnewQAperformance; no clearfreshwinner (G3sixcorrectC vsthreeA/B). Onealignmentseed/reusedValidation, descriptivecomparisononly. No classification/zero/shuffle/Dcontrols yet; noinputdependence/temporalcausality/activitygainclaim. Report V2_TEMPORAL_TEAM_TRAINING_RESULTS.md/notebook60. No additionaltrainingqueued; noTesting/download/thinking/promotion/push. HistoricalRUNNINGnotesbelow superseded.
+
+## THREE TEMPORAL/TEAM MLP RUNS AUTHORIZED AND LAUNCHED — 30 October
+
+Verified first A recovery checkpoint: epoch1/update25,150new+150old questions, all4AdamWsteps25, finite changed MLP and all original/cache/source hashes preserved. launch_verification.json saved. Active process continues. User requested starting the three main recipes now. Run alignment-v2-temporal-team-mixed-2026-10-30, host session73525: caffeinate -i .venv/bin/python -m src.training.alignment_temporal_team --train --resume. Initial Validation A started; consult live.json/checkpoints for actual optimizer progress, do not infer updates from launch. Three sequential arms A V2+alloldreplay, B sameV2newonly, C freshseed42newonly. D deferred, not launched. All3000newG1/G2/G3 mixed fromfirstepoch,9tokens for everynewQA; A all3000oldQA retained on originalindividualinputs. Frozenoriginalencoder277/frozenpinned1.7B nonthinkingfloat32/eager; MLP96→512→2048 only. Fixedteam-sum /5, Ball unchanged; rawcache unchanged.4epochs,500updates/epoch,2000/arm,6000total. Everynewquestiononce/epoch; A everyoldonce/epoch. Batch6new(2/module),A+6old,micro1; meananswer+EOS tokenCE perexample then meanexamples; A equalold/newweight. AdamWlr5e-5/wd.01/clip1 commonallarms. Anewloss coefficienthalfB/C; recipesnotcost-neutralcausalcomparison.
+
+Config configs/alignment_v2_temporal_team_training.json, source src/training/alignment_temporal_team.py / src/models/temporal_team_language.py. Preflightpassed18newfamilies/all9vectorgradients,5oldfamilies,freshgradients,prefixmask/EOS,unchangedweights,shortbatchedgeneration.3CPUchecks passed bydirectinvocation(pytestnotinstalled,noinstalls). Sampledriver9.95GB,mediannewforwardbackward.469s,rough6.3htrainingonlyplusevaluation. Protocol/source/preflighthashes lockedbeforeoptimizer under outputs/alignment/<run>. Exactrecoverylast.pt every25updates+epoch,optimizer+epochposition/deterministicorders; neverstartduplicateprocess. Resumeonlyafterexistingprocessendedandhashesverified; do noteditlockedcore/config. SIGINTsavescompletedupdates/discardsincompleteaccumulation. Fixedfinalepoch,noQAearlystop/nobestValselection. Initial/per-epochNLL750new+750old; finalgreedy750newmax256,rawresponses+primary/secondaryclauseparser. Nozero/shuffle/Dcausalitycontrols,classificationnotyet run. Report V2_TEMPORAL_TEAM_TRAINING_RESULTS.md/notebook60 saved-onlyrenderer src.evaluation.temporal_team_training_report. NoTesting/download/thinking/encoderfinetune/promotion/push. Originalweights/datasets/cachepreserved. This launchsupersedes prior no-training/deferredstatus for these3arms only.
+
+## TEMPORAL SUPERVISION IN ALL TRAINING — 30 October; SCHEDULE CORRECTION
+
+User corrected the proposed late temporal stage: all new G1/G2/G3 QA must be mixed from the first epoch. A/B/C use9temporal group vectors for all newQA, with specific-window basic questions plus ordered G3descriptions throughout. D alone collapses time as control. A retains all3000old individualQA on originalinputs; B/C/D no replay. No sequential G1→G2→G3 curriculum. Existing dataset/answers/cache unchanged. See configs/alignment_v2_temporal_team_plan.json and V2_TEMPORAL_TEAM_DESCRIPTION_DATASETS.md. Exactbatch/epochs/loss/scaling/runtime stillpending; nooptimizer/traininglaunched. Supersedes earlier cumulative-stage schedule statements below.
+
+## NEW DESCRIPTION DATASETS EXPORTED — 29 October; TRAINING TOMORROW, NOT TODAY
+
+User authorized applying new wording to new team/temporal QA; no training today. Read V2_TEMPORAL_TEAM_DESCRIPTION_DATASETS.md. Version outputs/alignment/alignment-v2-temporal-team-descriptions-2026-10-29: budget3000 Training/Validation 3000/750 unchanged IDs/order/non-answer fields, full 80690/27130 QA (5437/1831 histories). Full Training excludes additional378 controlled-reader histories/5610QA; original108 reader histories already excluded. Fullsentences G1/G2, short named Earlier/Middle/Later clauses G3; direct questions retained; exactG3question optimum unresolved. All111570 exportedrows canonical semantics/form checked and independently read back; original/source/cache hashes preserved. Old individual/full/budget datasets unchanged. Shared original9x96cache reused; claims/pattern audit-only, never prompt inputs. No LLM/encoder forwards, scaling/gradient/optimizer/training. Manifest/examples/verification/sourcearchives saved. Tomorrow30October on user resume: finish input/scaling/loss/gradient/memory/runtime and lock exact cumulative4-arm schedule before optimizer; no automatic execution. Historical counts/budgets remain superseded; originalencoder277/alignment-onlyV2 starts, not activity-adapted copies.
+
+## CONTROLLED WORDING INVESTIGATION COMPLETE — 29 October; NO MLP TRAINING
+
+User authorized redesigned wording study. Finalhostsession23362 exit0;1620saved continuations from378fresh Training histories:162screen histories x6crossed question/answer forms=972responses,216confirmation histories x3paired evidencelevels=648responses. Read V2_TEMPORAL_TEAM_WORDING_CONTROLLED_RESULTS.md/notebook58, configs/temporal_team_wording_controlled.json. Original144-case wording recommendation WITHDRAWN; oldrawresults preserved. Newstudy output outputs/alignment/alignment-v2-temporal-team-wording-controlled-2026-10-29 contains protocol,cases,allocation,reservation,answers,lockedselection,results,selected_wording,completion_verification,secondary_clause_audit andsourcearchives. Greedy nonthinking frozen1.7B float32/eager,max256,batch4; no encoder/MLP/optimizer/Validation/Testing/download.
+
+Working answer-form choices: fullsentencesG1/G2, short ordered named-quantity sentencesG3. Primaryscreen picks direct questions allmodules. Under oracletrendcards, confirmation primary usable72/72G1,57/72G2,47/72G3; semantic72/58/47. Secondary posthoc comma-clause audit recognizes60/72G3 (all72have no caps); further conservative-parser misses remain. Answer-form choices unchanged byclauseaudit. G1/G2directquestions robust; G3questionchoice switches toexplicitcomparison undersecondaryscreen, so exactG3phrasing NOTresolved. OnlyoriginaldirectG3prompt confirmed; keep asreference, not uniquelybest. Do NOTpromote posthoc alternate asconfirmed.
+
+Oracletrendcards intentionallyprovide qualitativegoldmeaning: rendering/instruction-following only, notnumericreasoning/movement/embedding ability. Confirmation signedchanges semanticG1/G2/G3=17/34/4of72; endpoints37/37/8of72. NoG3caps on anylevel. Numericalprocessing/outputfollowing remainweak evenwithdeltas; endpointsnotconsistentlyworse, so donotblame solelysubtraction. These are NOTtrainedMLPQA/classification results. No readerfacts/numericstats permitted in actualembeddinginput.
+
+Scoringtransparency: interruptedoriginalhost41036 at448saved screenresponses because scorer omitted predefinedup/down/steady semantics. Archivedoriginalprotocol/code/scores; retainedallresponse text/tokens/prompts, correctedsemantics vsformatcompliance BEFOREwinner/confirmation, resumed23362. Primaryselectionuses usable(facts+format)accuracy; exploratoryamendment explicitlydisclosed, notblindpreregistration. Posthocclauseaudit separate, neverchangesprimaryresponses/scores/choices.5controlledscorertests+2clauseaudittests passed;1134canonicalrenderingsprechecked. Savedprompts/tokens/scores, choices, sourcehashes, old448responses andfreshrawintervals independentlyreplayed.
+
+All378histories outside fixed3000Training budget and raw-overlap-disjoint from recordedpriorreader intervals; fullinventorystillcontains them, so futurefull-trainingexport mustaccountforreservation. Existing full/budgetQAfiles untouched. selected_wording.json records workingrecipe and G3phrasinguncertainty; datasetsnotrewritten, budget/input/loss/scalingpreflights stilltocompletebeforeoptimizer. Investigationcomplete; noautomatictraining, furtherwordingsweep, thinking/modelchange/promotion/push. Earlier RUNNING and wordingrecommendation notes below superseded.
+
+## TEMPORAL TEAM WORDING INVESTIGATION COMPLETE — 29 October; NO MLP TRAINING
+
+User authorized QA wording investigation. Hostsession97908 exit0;144fixed Training-only greedy non-thinking Qwen1.7B generations complete:36screen histories x2packages +72separate confirmation using only the screen-selected package. Read V2_TEMPORAL_TEAM_WORDING_RESULTS.md, notebook57. Output outputs/alignment/alignment-v2-temporal-team-wording-2026-10-29 contains lockedprotocol/requests/cases/answers/selection/results/completion_verification/selected_wording.json. No extra generation, prompt/parser retuning or automatictraining.
+
+Screen selected clauses_explicit_qa: factualclaimF140.74% vs table_original_qa34.72%; both12/36fullycorrect. Comparison changes numerical presentation, quantitynames and questionphrasing together; identical underlyingfacts/answergrammar. Confirmation total20/72fullycorrect, strictcanonical6/72, macroclaimF132.87%. G1movement6/24(25%), G2relations14/24(58.33%), G3temporal0/24fullycorrect (partialclaimF115.28%). All13confirmationcaps wereG3. Model often outputs calculations, ignores unchanged thresholds, reverses directions or copies wrong endpoints; targetgoldmax66tokens but generatedcap128. Posthoc completed single-distanceG3endpointquotes21/33match requestedsource quantity/window. Conservative fixedparser may miss paraphrases;144token/prompt/score replays,screenchoice/sourcehashes/originalweights verified;4meaningful parser tests and108canonicaltarget checks passed.
+
+Workingchoice is explicit first-to-last-within-window questions with named team centres. This is PROVISIONAL, not reliable reader validation, not new embedding-QA/classification evidence, and not proof MLP training cannot work. Answer-vocabulary alternatives/compactstructured targets were NOT compared. selected_wording.json stores question examples, existing canonical answers unchanged. Full/budgetdatasets NOT rewritten, wording_finalized=false, optimizerbudget unlocked. No arbitrary90%gate or model switch introduced. Future compact-answer test would be a separately declared follow-up, not a demonstrated winner. No Validation/Testing, downloads, encoderinference, MLP/optimizer/training/promotion/push. No automatic continuation. Previous 'RUNNING'/'reader not run' notes below describe historical preparation.
+
+## EXPANDED TEMPORAL TEAM DATASETS READY — 29 October; NO TRAINING
+
+User requested new-representation Training/Validation data and budget comparison. Read V2_TEMPORAL_TEAM_DATASETS.md, notebook56, configs/alignment_v2_temporal_team_inventory.json. New source src.data.temporal_team_inventory and saved-only audit src.evaluation.temporal_team_inventory_audit. Full eligible inventory:86300TrainingQA from5815unique histories,27130ValidationQA from1831histories. All5923Training source intervals accounted for:5815data+108reserved Training-only reader histories. All1831Validation intervals covered. Whole-game splits unchanged; no Testingtracking/activitylabelselection. Multiple questions per history; QA count is not independent scene count.
+
+Separate nested budget3000files contain3000Training/750Validation QA,1000/250 perG1/G2/G3,oneuniquehistoryperquestion,retain allinitial1800/450draft questions with identical fields/answers. Counts match finalV1/V2 only; observations, token/answer lengths and3-vs5stage curricula differ, so NOT equalcompute or representation-only causal comparison. Both versions share one frozen9x96feature cache. Initial pool/QA artifacts untouched. Outputs outputs/alignment/alignment-v2-temporal-team-inventory-2026-10-29 include compressedfull/budgetQA,scenes,inventory,readerreservation,receipt,verification,sourcehashes; cache under outputs/checkpoints/alignment/same-name/features.pt. Source and cache hashes, allnumericclaims, nestedsets, originaldrafts, group equations and2250reusedcontexts verified;6unitchecks pass. Datasetwording/thresholds remain draft; richG3eligibility intentionallyrequiresvaryingtrends. No scaler fitted, no MLP/LLM/optimizer or newclassification.
+
+Next remains bounded Training-only wording investigation using original reserved36screen cases x2formats +72newconfirmation onlyselectedformat (144cap), when requested. No new reader or training launched. Fullinventory natural pattern frequencies are NOT automatically a locked training distribution; balance/sceneweights/lossweights and measuredruntimebudget still tofix. Old600/module/14400update figures are historical provisional illustrations superseded by available inventory, NOT optimizer authorization. Originalencoder277/alignment-onlyV2 remain alignment starts; never use activity-adapted copies. No Testing/download/thinking/automaticrun/promotion/push.
+
+## TEMPORAL TEAM PREPARATION COMPLETE — 29 October; NO TRAINING/READER RUN
+
+User requested team pooling and QA preparation before training. Read V2_TEMPORAL_TEAM_PREPARATION.md, notebook55, config alignment_v2_temporal_team_preparation.json. Source module src.data.temporal_team used raw audited non-activity-selected stable51-frame intervals, Training/Validation only;5923/1831candidates. Three overlappingH10windows0..27/12..39/21..48,17unique observed timestamps. Original frozen encoder277 CPU inference, contextual offense sum/defense sum/separateBall per window,9x96cached vectors; no MLP/LLM/optimizer.2358unique intervals:1800TrainQA+450ValQA+108Training-only reader cases. G1/G2/G3 each600Train/150Val,6families each. Rich targets retain chronological window trends; no activity/possession/individual receiving-player labels.
+
+Output outputs/alignment/alignment-v2-temporal-team-preparation-2026-10-29 includes QA JSONL, scenes, inventory, unrun reader cases/requests, embedding layout, receipt/verification/source hashes. Separate feature cache under outputs/checkpoints/alignment/same-name/features.pt. Scalar replay verifies5109claims; permutation maxdelta1.91e-6;4meaningful unit tests pass. Targetfloat64/float32 categories match; draft thresholds/wording NOT finalized. AllselectedBall detectionflagsfalse; answers describe provided trajectories, not verified motion. Mean offense/defense sum norms43.31/51.19 versus individual11.28; NO scaling applied, review before warm-start optimizer. New intervals disjoint within preparation; prior-reader source overlap audited separately, not independent benchmark.
+
+Next is reviewing examples and the bounded Training-only wording screen/confirmation when requested.36screen cases x2formats +72newconfirm with selectedformat =144generationcap. reader_requests contains both unrun confirmation alternatives; NEVER run both. No Qwen inference, backward/gradient check, training, activity evaluation, Testing, download or automation occurred in this preparation. Main temporal4-arm training schedule remains unlocked/unlaunched. Earlier design-only plan now has completed preparation but its other steps remain future. Supervised study below is complete; never use its task-tuned copies as alignment starts.
+
+## V2 SUPERVISED STUDY COMPLETE — 29 October
+
+User resumed joint; host session65876 exited0. All four independent full565Training/184Validation branches complete, saved predictions/selection/patience replayed. Validation balanced accuracy: head_only68.96% (selected5/stopped13), mlp_head66.25% (1/9), encoder_head67.83% (5/13), joint62.35% (1/9,639updates). Joint resumed exactly at update20, no completed branch repeated. Joint picks recall85.93%, handoff38.78%; -6.61pp versus head-only. No adaptation branch beat head-only in this one-seed, reused-Validation development study. Do not compare directly to earlier140label60.71% or claim model-size causality.
+
+Report V2_SUPERVISED_FINETUNING_RESULTS.md, notebook54 and saved learning_curves.png. complete.json, completion_verification.json and pause.json status=complete under outputs/classification/activity-v2-supervised-finetuning-2026-10-28. Independent audit verifies all original starts, shared Training scaling, optimizer counters/shuffle, frozen components and source hashes. Original alignment/encoder checkpoints and immutable joint pause backup preserved. No Testing/download/thinking/promotion/push. No further training queued. Temporal/team plan remains UNLAUNCHED and separate; start it from original encoder277/alignment-onlyV2, never these all-label task-tuned copies. Historical pause/running notes below are superseded.
+
+## NEXT SESSION: TEMPORAL TEAM PLAN FOR29OCTOBER — design only
+
+User requested documenting tomorrow's experiment; NO new training/inference or automatic run started. Read V2_TEMPORAL_TEAM_TOMORROW_PLAN.md and configs/alignment_v2_temporal_team_plan.json (NOT executable), notebook53. This supersedes earlier static/fresh-only team-pooling suggestions. The completed V2 and layer-study findings remain unchanged.
+
+Includes all3agreed ideas: three observed windows, NETS-style team sums+separate Ball, and richer temporal descriptions. Frozen epoch277encoder/Transformer and frozen1.7B non-thinking; retain final-layer28 last-input readout. Same96→512→2048MLP architecture: group sums remain96wide,9tokens across3windows. Individual replay uses original individual-token inputs.
+
+Three main arms: A copyV2+all3000oldQA+cumulativegroups; B sameV2start+groups only (inherits oldtraining); C freshseed42+groups only (genuinelygroup-only). D collapsed-time control matched toB, sameobservations/newQA but3aggregatedgroupvectors. Explicitly separate this control's extra cost from the three main arms. Do NOT confuse warm group-only with fresh group-only.
+
+Tomorrow first: source/window+target audit, bounded Training-only wording/presentation screen/confirmation, then non-optimizer gradient/memory/shape checks and LOCK exact executable schedule before optimizer. Proposed3overlappingH10windows need real longer observations; existingH10records alone do not supply them. Use observedframes only, stableIDs/roles, no activity-informed QA selection or label leakage. Named-player/possession claims unsupported by pooledinputs prohibited. No numerical/statistical answer hints in primary embedding inputs.
+
+Counts600Train/150Val pernewmodule G1/G2/G3 and4epochs/module are PROVISIONAL pending data/cost audit. Illustrative4arms total14400updates/93600questionpresentations, not promised one-day runtime. LR/lossweighting/etc not yet locked; no2epochoptimizerpilot. Alloldquestions retained forA, groupedexposurematchedacrossarms. Same140labelsubsets42/7/123 and184Val scenes foractivity if contextcoverage permits; commonintersection/recomputecontrols ifnot. Original60.71%V2anchor has shortercontext, not matchedcausalbaseline. No newTesting/download/thinking/encoderfinetune/promotion/push. No automation scheduled; resume only on user request.
+
+
+## V2 LAYER READOUT COMPARISON COMPLETE — point2
+
+User authorized testing point2 (which LLM layer). Run activity-v2-layer-readouts-2026-10-28, GPU session87650 exit0. No alignment retraining; stage5 V2 MLP, original encoder and1.7B frozen, same non-thinking11object prefix. Last input position after blocks14/21/28; same frozen final RMSNorm applied to intermediate states, final normalized once.2048dimensions each. Recomputed final features exactly match original (maxdelta0); three original final-layer heads reused, six new full intermediate heads fitted using identical initial heads/batches/140label subsets/eight epochs144updates.
+
+Training-only leave-one-game-out CV across6games on selected140labels per seed:54foldheads; chose layer21 for42/7/123 before candidate Validation scoring. Validation BACC means±subsetSD: layer14 57.15±7.62%,layer21 57.61±8.90%,original layer28 60.71±8.03%. Training-selected procedure57.61%, -3.09pp vsfixed final. Both intermediates below original on ALL3subsets. No demonstrated readout gain; keep existing final-layer reference, no model promotion or best-Validation layer choice. Only3depths/one norm convention tested, not proof all other readouts fail.
+
+Report V2_LAYER_READOUT_RESULTS.md; notebook52 saved-only plus HTML. All9full/54CV predictions/metrics replayed; independent summaries/scalers/fold coverage/choices checked;2meaningful unit tests and original-head replay passed. New source/config archived with hashes; V1/V2 original checkpoints and sources unchanged. No Testing/download/thinking/temporal/teaminput change/automatic continuation. Points1and3 (temporal inputs/richer supervision) remain future design, not launched.
+
+
+## V2 COMPLETE — 28 October 2026; ALL FIVE STAGES + CLASSIFICATION
+
+User returned and explicitly resumed. Session52239 completed exit0 after exact
+checkpoint recovery: interrupted stage4epoch2 Validation repeated, no completed
+training updates repeated. All5700alignment updates/22epochs and27classifier
+heads complete. All5fixed final checkpoints, QA/control predictions and27head
+predictions/metrics replay verified. Sources and V1 originals preserved.
+
+Primary Validation BACC mean±label-subset SD: V2scope3 57.80±7.05%,scope4
+58.17±7.41%,scope5 60.71±8.03%; matching0.6B 59.13±1.31%,56.72±3.14%,
+58.17±2.53%. Differences -1.33/+1.45/+2.53pp. Fullscope wins2/3paired subsets,
+with substantial variability; no general larger-model or significance claim.
+V2 final generated QA x66%,y76.67%,pair40.67%,Ball58.67%,playerBall36.67%;
+playerBall choice39.33%. Ball-stage fixed final Ball58%. Better activity mean
+does not establish reliable relationship QA. Geometry control72.83% remains higher.
+
+Read V2_INCREMENTAL_RESULTS.md and notebook51. Complete receipt:
+outputs/alignment/alignment-v2-cumulative-qwen1.7b-nonthinking-2026-10-28/complete.json.
+Training/classification finished; no process or automatic continuation remains.
+Thinking stays future V3; no Testing/download/promotion/push. Historical pause,
+reader holds and running notes below are superseded. Original pause backup kept.
+
+
+## V2 PAUSED BY USER — 28 October 2026; SAFE SHUTDOWN
+
+User explicitly requested stopping to go home/turn off machine and resume later.
+Training session45696 STOPPED via SIGINT,exit130; no training process/automatic
+continuation remains. Do NOT resume until the user returns and requests it.
+Full previous five-stage non-thinking training/classification authorization remains
+for later continuation. Thinking remains V3. Current run/counters saved to disk.
+
+Verified3900/5700updates: stages1/2/3 complete (900+1200+1200), stage4(Ball)epoch2
+Training completed at600/1200stageupdates. Stage4epoch2 Validation was interrupted;
+no epoch2_evaluation.json exists. Resume repeats only that evaluation, not training
+updates. Then600morestage4updates,1200stage5updates,and matched classification.
+No V2 classification yet. Latest COMPLETE stage4 Val is epoch1:Ball52.67%,x68%,
+y72.67%,pair38%. Do not label these epoch2/final results.
+
+Run:alignment-v2-cumulative-qwen1.7b-nonthinking-2026-10-28. Main recovery:
+outputs/checkpoints/alignment/<run>/stage4/last.pt. Immutable extra backup same
+folder paused-stage4-epoch2-update600.pt. SHA256:
+63455e472a2a5add2539f399e52b45e1ccf1f43c33265ca3df558f5e2dd676e8.
+Finite MLP, all4AdamW steps600, saved moments, shuffle/order verified. next_position
+2400=len(order). All hashed sources/configs/data and V1 originals unchanged.
+Pause receipt:outputs/alignment/<run>/pause.json. Guide:V2_RESUME.md.
+
+On explicit resume: verify pause/checkpoint/source hashes, update pause.json
+status to resumed, then hostGPU command:
+.venv/bin/python -m src.training.alignment_v2_cumulative --train --resume
+Do not edit hashed core code/config/dependencies before resume; no fresh restart,
+no V1 warm start, no repeated completed stages. Runner restores optimizer/order/
+shuffle and continues all5stages plus classification. No new download required.
+Notebook51/reportV2_INCREMENTAL_RESULTS.md show pause; pause.json is authoritative.
+No Testing/thinking/V3/modelpromotion/push; original checkpoints preserved.
+
+
+## FULL V2 NON-THINKING CURRICULUM AUTHORIZED/RUNNING — 28 October 2026
+
+User explicitly corrected scope: train ALL movements incrementally like0.6B,
+then compare classification. Thinking mode is V3. This supersedes the reader-gated
+hold, x-only proposal, and suggestions to move to4B. No more permission/reader
+checks are needed to proceed through the five fixed stages despite weak QA.
+Current locked config:configs/alignment_v2_cumulative_1_7b.json. Main runner:
+src/training/alignment_v2_cumulative.py --train (host session45696 ACTIVE).
+
+Installed pinnedQwen3-1.7B revision70d244cc86ccca08cf5af4e1e306ecf908b1ad5e,
+float32/eager,thinkingOFF,word+EOS answers,original encoder277 frozen. NEW seed42
+96→512→2048 MLP1,100,288params; never load learned V1 weights. Stage1 fresh only;
+all later stages continue prior fixed final weights with NEW AdamW per stage.
+x600/150QA,6epochs,batch4,lr1e-4,900updates; addy1200/300,4epochs,batch4,lr5e-5,
+1200; addpairs1800/450,4epochs,batch6,lr5e-5,1200; addBall2400/600,4epochs,batch8,
+lr1e-5,1200; addplayerBall3000/750,4epochs,batch10,lr1e-5,1200. Micro1,wd.01,
+clip1,seed42 throughout.5700totalupdates,22epochs,all37200questionpresentations.
+All earlier questions retained, once per epoch; two/family per mixed batch (x-only
+four). Source selections/questions/donors exactly match V1 at all matching scopes.
+No QA quality gates, early stopping or Validation best-epoch selection. Only
+execution/data/nonfinite faults stop this explicitly authorized full experiment.
+
+Full3750Training/Validation histories/float32 targets audited; frozenencoder features
+cached. First-stage initial Validation x50/150=33.33%; first125updates complete,
+Training onlineNLL1.93→1.07. Results pending. ActualMPS batched-vs-single generation
+checked; CPU left-padding generation and exact whole-scope replay tests passed.
+Answer-only vocabulary logits equal native masked loss/gradients (prior realMPS
+check) and CPU padding/gradient unit test passed. No prefix/answer hints or reasoning
+cache. Locked protocol/code/source snapshots under outputs/alignment/alignment-v2-
+cumulative-qwen1.7b-nonthinking-2026-10-28. Recovery last.pt saved every25updates;
+use --train --resume after verifying process ended, never overwrite/restart completed
+stages. Recovery restores optimizer, batch order/position and shuffle state.
+
+After ALL stages, the same driver runs activity_v2_cumulative.py: freeze all
+backbones/MLP, train onlyheads at scopes3/4/5, same140-label subsets42/7/123,
+8epochs/144updates,own selected-Training scaling,Adam/L2/clipping/batches/initRULE.
+Qwen_last2048 and before/afterpool6144 widths differ from0.6B1024/3072; cannot use
+identical head tensors or claim pure model-size causality. Same explicit11object
+Ball input/order; compare scope3→V1original,scope4→V1Ball,scope5→V1playerBall,
+reusing prior completed0.6B reports. All3 scopes included regardless of QA score.
+No new label fractions, no Testing, no downloads, no thinking/V3 or promotion/push.
+Report V2_INCREMENTAL_RESULTS.md (saved-only generator alignment_v2_cumulative_report),
+notebook51 being prepared. Continue authorized run through classification/reporting;
+do not stop after x or at a low QA heuristic score. All originals preserved.
+
+
+## V2 reader review COMPLETE; MLP training ON HOLD — 28 October 2026
+
+User requested starting fresh-MLP training. We ran planned reader and non-training
+gradient preflights first; reader failed. User explicitly selected "Review the
+reader first (recommended)" instead of overriding the gate. No optimizer steps
+or actual MLP training occurred. No automatic training or other-model download.
+
+Pinned installedQwen3-1.7B,float32/eager,non-thinking word interface. Initial fixed
+Training-only54screen+90confirmation cases: generated x5/15(33.33%),y5/15(33.33%),
+pair0/15,Ball15/30(50%),playerBall0/15. Strict90%overall-per-family/80%per-class
+heuristic failed. Reader review: exact-word copy7/7; simple synthetic controls18;
+max32 on same90 did not improve strict scores (pair14/15capped,playerBall13/15).
+Word+EOS likelihood: x33.33%,y33.33%,pair40%,Ball50%,playerBall53.33%. Not solely
+formatting, and not a proof1.7B cannot support embedding training or other modes.
+
+One FINAL locked paired endpoint-vs-calculated-delta test used90NEW Training IDs,
+excluding earlier144,32tokens/same system/question. Endpoint x33.33%,y40%,pair0,
+Ball50%,playerBall0. Delta x33.33%,y66.67%,pair0,Ball66.67%,playerBall0. Neither
+format passed; all20direction-family unchanged cases missed even with delta.
+Delta is privileged computed text, never supplied to embedding training. No broad
+thinking sweep, sampling search or extra prompt search followed.234unique real
+Training histories plus25synthetic controls; reused confirmations not independent
+experiments. Same Training games/possible nearby windows, not a benchmark.
+
+Real gradient/memory preflight PASSED: fresh seed42 96→512→2048 MLP1,100,288params,
+no learned V1 weights. One/two-object gradients through frozenQwen reached MLP
+and both vectors; initial parameters unchanged,0optimizersteps. Native loss vs
+answer-token-only logits delta1.95e-7; max MLPgradient delta4.81e-7. Sampled driver
+allocation up to8.20GB, not a continuous peak; original encoder/Qwen/V1 untouched.
+CPU native-loss/gradient/padding equivalence unit test passed. Fresh initial-only
+checkpoint retained under ignored gradient-preflight folder; NOT learned weights.
+
+Report V2_READER_PREFLIGHT.md, notebook50; source/metric verification under
+outputs/alignment/alignment-v2-qwen1.7b-{reader,reader-review,reader-delta,gradient-
+preflight}-2026-10-28/. Source snapshots and exact outputs preserved. Prepared
+configs/alignment_v2_player_x_1_7b.json: full600Train/150Val xQA,6fixedepochs,
+900updates,batch4/micro1,AdamWlr1e-4/wd.01/clip1, but NOT executed; full training
+runner still pending model/interface selection. Do not mistake preflight gradients
+or random initial checkpoint for trained V2. Sessions25527/79478/7431/48483 exit0.
+No Testing/Validation QA inference/activity/newdownload/V2optimizer/promotion/push.
+Next recommendation: review model/interface selection (planned4B-Instruct reader
+is a candidate; not installed/authorized automatically). Training remains on hold.
+
+
+## Qwen3-1.7B setup COMPLETE; STOP HERE — 28 October 2026
+
+User authorized installation only and explicitly deferred next steps until later.
+Qwen/Qwen3-1.7B revision70d244cc86ccca08cf5af4e1e306ecf908b1ad5e is locally installed,
+verified against both weight shards' HF size/SHA256 metadata, and successfully
+loaded frozen/eval on hostMPS in float32/eager. Hidden2048,parameters1,720,574,976.
+Separate config:configs/language_model_v2_qwen3_1_7b.json. Local-only loader:
+src.models.language_v2.load_frozen_v2_language(root,device='mps'). V1 config and
+original encoder/MLP hashes unchanged. Do not replace configs/language_model.json.
+
+Setup receipt:outputs/llm_setup/qwen3-1.7b-2026-10-28/setup.json; guide:
+QWEN3_1_7B_SETUP.md. Both chat templates tokenized only: ZERO forward passes,
+generated answers, reader-screen cases, projector initializations, gradients,
+optimizer steps or Training/Validation/Testing evaluation. No model service active.
+Qwen1.7 is installed for the next V2 steps; final backbone/interface/precision
+selection remains pending the planned Training-only screen. No gradient-memory
+feasibility claim yet. Fresh V2 MLP must be newly initialized, never warm-start V1.
+
+Session40892 interrupted cleanly(exit130) when initial Xet transfer stalled;
+fixed env flags before Hub import, resumed pinned files viaHTTP on session1683,
+completed exit0 in565.70s (excluding initial attempt). One HTTP timeout
+resumed automatically; final integrity/load/freeze/preservation checks passed.
+No next reader, training, download or automatic continuation is queued. Stop after
+this setup as user requested; resume next steps only on a new user instruction.
+
+
+## Stage2 activity comparison INCLUDED — 28 October 2026
+
+User explicitly requested including stage2 after clarifying that stage1 already
+adds Ball x/y QA and stage2 adds player–Ball distance QA. This supersedes the
+initial QA-gated exclusion for ACTIVITY evaluation only; QA review failure stays.
+New src/evaluation/activity_ball_stage2.py --fit completed,host session99794exit0.
+No alignment/encoder/MLP/Qwen updates. Reused original/stage1 features and18head
+fits exactly; only stage2 extraction and9heads added (3readouts×3subsetseeds).
+Same explicit Ball input/order,140-label subsets42/7/123, identical initial heads,
+batches, own Training-only scaling,8epochs/144updates; no Validation selection.
+
+Primary Validation BACC mean±subsetSD: originalV1+Ball59.13±1.31%, stage1+Ball
+56.72±3.14%, stage2+Ball58.17±2.53%. Stage2 seeds42/7/123:60.98/57.46/56.07%.
+Stage2 beats stage1 on all3 subsets (+1.45pp mean), but only1of3 beats original
+V1 (-0.96pp mean); no demonstrated mean activity gain over original V1. Historical
+10-player V1 reference63.42%, geometry72.83%,movement+ball57.81% remain unchanged.
+Before/after-Qwen pooled head means stage2:57.15/50.20%; readout/capacity caveats
+unchanged. These are label-subset seeds, not3MLPinitializations or a new benchmark.
+
+Full merged comparison lives under outputs/classification/ and ignored checkpoint
+folders named alignment-v1-ball-old-interface-2026-10-28-with-stage2. Earlier two-
+checkpoint comparison and all QA/checkpoints preserved unchanged. Report generator
+prefers merged results automatically; V1_BALL_EXTENSION_RESULTS.md/notebook49 show
+all three checkpoints. Saved-metric replay verifies27heads and exact reuse of18old
+heads/features/scaling/batches/initials. Source hash/selection/frozen checks passed.
+No Testing/downloads/V2/promotion/push or additional training queued.
+
+
+## V1 cumulative Ball extension COMPLETE — 28 October 2026
+
+User authorized execution and reporting. Both full cumulative stages completed,
+4 fixed epochs/1200 updates each; no pilot, no Validation-selected checkpoint.
+Original encoder277/Qwen0.6B frozen; only separate MLP copies learned. Original
+V1 prompts/questions/targets/donors preserved exactly; old interface/thinking OFF.
+Stage1: all1800old+600Ball,2400Train/600Val,batch8/micro1. 2525.33s (42.1min).
+Generated Validation Ball52/150(34.67%)→82/150(54.67%); x97→102(68%), y105→113
+(75.33%), pair63→64(42.67%). Choice Ball82,x103,y113,pair64. Ball zero50/150,
+contrast34/150. Stage1 QA review PASSED; original source scores reproduced exactly.
+Stage2: accepted stage1 copy, retain all2400+600player–Ball,3000Train/750Val,
+batch10/micro1.3239.19s(54.0min). Final generation x101/150(67.33%),y117(78%),
+pair71(47.33%),Ball83(55.33%),playerBall64(42.67%) vs51(34%) initially. Choice
+playerBall63(42%). PlayerBall zero50/150,contrast37/150; old retention PASSED,
+but new gain8.67pp and advantage over zero9.33pp are below declared10pp criteria.
+Stage2 review FAILED these development heuristics; no extra epochs/earlier selection.
+
+Conditional classification used accepted stage1 and ORIGINAL V1, both with exact
+same explicit A1–A5/D1–D5/Ball input/order. Unaccepted stage2 excluded; QA still
+fully reported. Frozen encoder/MLP/Qwen; only heads learn. Exact140-label subsets
+42/7/123, original head tensors, own selected-Training scaling,8epochs/144updates.
+Primary Validation BACC mean±subsetSD: originalV1+Ball59.13±1.31% (57.66/59.59/
+60.14),stage1+Ball56.72±3.14% (59.60/57.18/53.38): -2.41pp mean, improvement
+only1of3 subsets. Historical10-player V1 head-only63.42%, same-subset geometry
+72.83%,movement+ball57.81%; baseline fitting procedures differ. Before/after-Qwen
+pooled head means original56.35/51.28%,stage1 55.88/52.89%;3072-wide pooled heads
+vs1024primary, not an information-loss proof. Better Ball QA gave no activity gain.
+Keep original V1 as research reference; neither new checkpoint replaces it.
+
+Read V1_BALL_EXTENSION_RESULTS.md and notebook49. Outputs under alignment and
+classification/alignment-v1-ball-old-interface-2026-10-28; separate ignored weights.
+Both stages' full source-coordinate/float32 targets, counts, exact replay, closed
+contrasting cycles, masks/names/gradients/frozen/original hashes checked. Final
+checkpoints reloaded; AdamW all4MLP tensors exactly1200steps/stage. All saved QA
+predictions/controls and all18heads' predictions/metrics independently replayed.
+27 meaningful unit checks passed; runtime/config/test sources archived with hashes
+and execution metadata. Notebook static and full read-only HTML export passed (session88705 exit0).
+Sessions12807/66165/40524 exited0. No Testing/downloads/thinking/V2/promotion/push,
+no automatic training/reader/classification queued. V2 fresh-MLP plan remains future.
+
+
+## CURRENT plan for tomorrow, 28 October — full cumulative V1 ball extension
+
+User explicitly rejected the separate two-epoch pilot. Do NOT run the earlier
+450-old/150-new subset or any preliminary optimizer phase. Follow V1's original
+cumulative approach: ALL existing questions plus new questions, mixed in every
+epoch. Current files: V1_BALL_CONTINUATION_PLAN.md and
+configs/alignment_v1_ball_old_interface_plan.json; notebook47 is read-only.
+
+After non-training implementation/preflight, stage1 copies ORIGINAL V1 MLP and
+trains all1800old+600Ball x/y QA:2400Train/600Val,4fixedepochs,1200updates,
+effective batch8/micro1 with2player-x+2player-y+2player-pair+2Ball per batch.
+Stage2 starts accepted stage1 and retains all2400QA while adding600player–ball:
+3000Train/750Val,4fixedepochs/1200updates,batch10/micro1,2perfamily. Every example
+once/epoch. Fresh AdamW per stage,lr1e-5,wd.01,clip1,seed42; fixed final epoch,
+no Validation best-epoch choice. Preserve old questions/targets/donor history IDs.
+Original encoder277/Qwen remain frozen; only separate MLP copies learn.
+
+Keep original non-thinking interface and word answers. No reasoning or A/B/C
+training. Old-interface numerical-text checks failed, so success remains an
+empirical embedding-training hypothesis; do not assign thinking95.8/90percent
+scores to this interface. Monitor old/new QA and matched/zero/contrasting controls
+before/after, with per-family retention each epoch. Review final stage1 before
+stage2; no automatic unrelated branch if results fail.
+
+Then compare classifier-only activity performance using exact existing140-label
+subsets/seeds42/7/123 and frozen-head procedure, same explicit Ball input/order
+for V1/stage1/stage2; retain old10-player V1 reference and movement+ball/geometry
+controls. No activity/future metadata in QA. No Testing, downloads, extra label
+sweeps, proximity/temporal training, thinking branch, model promotion or push.
+Original checkpoints preserved. Training runner still to implement; no training
+or automatic execution scheduled by this plan update. Earlier pilot and thinking
+proposals below are historical and superseded by this clarification.
+
+
+
+## V2 plan prepared — after V1 review; NEW independently initialized MLP
+
+User confirmed V1 is an extension and V2 trains a NEW MLP for a selected larger
+backbone. Current separate V2 plan: V2_TRAINING_PLAN.md and
+configs/alignment_v2_training_plan.json, read-only notebook48. Tomorrow's V1
+cumulative old-interface plan remains unchanged and comes first.
+
+After V1 extension/classification is concluded and reviewed, screen1.7B first,
+then4B-Instruct-2507 only if needed, using fixed Training facts/questions and
+separate Training confirmation, declared decoding/seeds/accuracy/latency/memory.
+No larger model is selected/downloaded yet; no automatic execution scheduled.
+Prefer a reliable feasible short-answer reader, not forced long thinking. If no
+candidate passes, review selection before committing to alignment.
+
+Primary V2 MLP starts FRESH with seed42; do NOT load learned V1 weights, even
+partially. Original frozen epoch277encoder reused; selected LLM frozen. MLP
+96->512->selected hidden width (expected2048or2560), shared separately per object.
+Define/pin interface/tokenizer/revision and check input-gradient memory first.
+Non-training preflight only, no separate two-epoch pilot. Reuse same QA scope/sets
+as V1, all earlier questions retained at each incremental stage.
+
+Reference curriculum matches actual V1 lineage: x600QA/6epochs/batch4/900updates/
+lr1e-4; add y=>1200QA/4epochs/batch4/1200updates/lr5e-5; add pair=>1800QA/
+4epochs/batch6/1200updates/lr5e-5; addBall=>2400QA/4epochs/batch8/1200updates/
+lr1e-5; addplayerBall=>3000QA/4epochs/batch10/1200updates/lr1e-5. Total5700
+reference updates. Fresh optimizer per stage, weights continue accepted V2 stage,
+NOT reinitialized after first. Budgets provisional until model/resource selection,
+then lock before optimizer run; no Validation best-epoch tuning.
+
+Classify with frozen encoder/MLP/LLM and matched existing140-label subsets/seeds,
+head procedure, Ball access/order and movement+ball/geometry/before-after probes.
+Compare matching completed QA scope if V1 stopped early. QA gains are not activity
+benefit; different widths/capacity/post-training mean no pure model-size claim.
+No Testing/activity leakage in QA, advanced temporal/proximity stage, special-token
+training, partial V1 warm start, task-aware MLP adaptation, or extra sweep queued.
+This replaces earlier same-backbone/thinking-bridge V2 proposals, preserving their
+measured findings. No new inference/training/download occurred in preparing it.
+
+
+## Ball relationship text checks and V2 design — 27 October 2026
+
+Completed Training-only text checks: thinking mode gave23/24Ball-direction and
+27/30player–ball-distance answers on54new histories; unchanged short-answer mode
+failed. See BALL_RELATIONSHIP_V2_PLAN.md, configs/alignment_ball_v2_plan.json and
+read-only notebook46. Proposed sequence: small Ball-interface pilot, then Ball
+movement plus old replay, then player–ball QA plus all replay. Only a copied
+original V1 MLP would learn; encoder/Qwen stay frozen. Thinking bridge/preflight
+still need implementation and verification. No MLP training, Testing, download or
+automatic continuation launched. Full limitations and exact budgets in the plan.
+
+
 ## Small-Qwen investigation — section31
 
 Completed read-only account of1253 repeated diagnostic responses. No inference or
@@ -288,3 +739,86 @@ prediction and classification from Qwen hidden states; consider V2 alignment
 training afterward. It explains why movement-fact accuracy is an intermediate
 measure, the group-input interface still to define, and matched downstream
 controls. Read-only documentation; no experiments, V2 or download started.
+
+## First V1 activity classification — 25 October 2026
+
+Section34 reads the completed classifier reports and full beginner explanation in
+ACTIVITY_CLASSIFICATION_V1.md. All565 Training scenes,184Validation,178Testing;
+only linear heads trained on frozen V1/Qwen representations. Primary balanced
+accuracy64.0%Validation/60.6%Testing, below movement+ball70.3%/72.7% and geometry
+78.8%/82.0%. Training100% does not establish generalization. Testing evaluated once
+after saved heads; no tuning or new V2. Section displays class counts, all baselines,
+confusion matrices, inspected summary figure, histories, source labels/provenance
+and actual Testing predictions. Opening does not load Qwen, infer, fit or evaluate.
+Reports: outputs/classification/activity-v1-2026-10-25/. Local features/heads remain
+under ignored checkpoints/classification/. Direct LLM activity answers untested.
+
+## V1 paper-guided investigation — 25 October 2026
+
+Section35 reads Training/Validation-only source review/diagnostics and
+ACTIVITY_V1_INVESTIGATION.md. Important distinction: SensorLLM's official task
+stage also trains its projector; our original head-only test was restricted.
+Shows Training-gameCV choices, readout/input controls, ordering fragility,
+scale control and the matched copied-MLP task diagnostic (68.5%Validation vs64.9%
+frozen control, still below stronger references). Original V1 preserved, no new
+Testing or V2 alignment. Opening never trains or loads Qwen. Completed reports
+under outputs/classification/activity-v1-investigation-2026-10-25/.
+
+## Alignment usefulness control — 25 October 2026
+
+Section36 compares the task-trained aligned start68.5%Validation balancedaccuracy
+with fresh-connector task-only59.0%, same trained movementencoder/frozenQwen and
+8epochbudget/all565Traininglabels. Handoffs25/49vs11/49; ordinaryaccuracy76.6%vs76.1%
+(nearlyequal). Shows initial evidence under this schedule, not general significance
+or superior languagepipeline vs movement+ball70.3%/geometry78.8%. See
+ALIGNMENT_USEFULNESS_CONTROL.md and comparison.json under outputs/classification/
+activity-no-alignment-2026-10-25/. No Testing, V2, new download or queued experiments.
+Notebook opening only reads saved data; original models preserved.
+
+## Labeled-data encoder/joint fine-tuning — 25 October 2026
+
+Sections37and38 present the two SEPARATE completed runs requested by the user.
+NETS-style encoder+pooled head: bestepoch10/stopped18,Validation balancedaccuracy
+76.2%,handoffs34/49. Joint encoder+V1MLP+head with Qwen fixed: bestepoch6/stopped14,
+64.95%,handoffs23/49. Both use565Training/184Validation, independent original starts,
+max30/patience8 with Validation selection; no Testing. Separate histories/plots/
+confusions/game scores/provenance and full explanation ACTIVITY_FINETUNING.md.
+Opening reads reports only, never trains. Original checkpoints preserved, new
+fine-tuned weights are activity-supervised and cannot be called label-free starts.
+Joint run is our extension, not exact SensorLLM. No further run/download queued.
+
+## Encoder adaptation with the translator frozen, and experiment overview
+
+Section39 reads ACTIVITY_FROZEN_MLP.md and the separately saved frozen-MLP run.
+The encoder/classifier learn; V1 MLP/Qwen stay frozen, with gradients passing
+through their operations. Section40 groups all saved activity/probe comparisons,
+including the initial random-encoder controls and the exploratory diagnostics.
+It reads activity-experiment-overview-2026-10-25.json; it never runs models,
+optimizers, data preparation or Testing. Historical Testing is kept in its
+original report rather than assigned to later checkpoints. Start training only
+through the explicit authorized CLI, not opening the notebook.
+
+## Diagnostic sequence: sections 41–44
+
+Section41 compares linear access to activity information at the original encoder,
+V1 MLP and Qwen, with the same Training-game classifier selection and optional
+fold-fitted PCA32. Geometry with/without direct ball features is a separate control.
+Section42 browses24deterministically selected disagreement examples; trajectories
+and player–ball distances are descriptive coordinate evidence, not possession labels.
+Section43 reads the reduced-label aligned/fresh comparison: three nested LABEL
+SUBSET seeds at58/140/281scenes, fixed8epochs, frozen encoder/Qwen, original V1 or
+fresh MLP plus identical fresh head. The100%point reuses the original eight-epoch
+pair. Error bars describe subset variability only, not confidence across games.
+Section44 embeds ACTIVITY_DIAGNOSIS_SEQUENCE.md with methods, actual findings,
+tracking-quality caveats and a proposed targeted V2. No automatic V2 is started.
+All cells read saved JSON/images; no model/optimizer/data rebuild or Testing runs.
+
+
+## Section 45: next-chat V2 plan
+
+Section 45 records the 27 October 2026 decision to plan V2 from the original
+V1 MLP, keeping the movement encoder and Qwen frozen initially. It explains the
+results motivating this choice, replay of old QA, ball/temporal relationship
+examples, text sanity checks before training, and matched downstream controls.
+It is documentation only. The next task is designing questions and calculating
+real Training examples; no V2 training starts when the notebook is opened.

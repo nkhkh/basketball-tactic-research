@@ -1,0 +1,214 @@
+{
+  "config": {
+    "epochs": 8,
+    "batch_size": 8,
+    "microbatch_size": 2,
+    "seed": 42,
+    "head_learning_rate": 0.001,
+    "connector_learning_rate": 1e-05,
+    "head_l2": 0.01,
+    "gradient_clip": 1.0,
+    "clipping": "Clip head and connector separately; same head limit in frozen control",
+    "checkpoint_rule": "Final fixed eighth epoch; no Validation during updates, stopping or selection",
+    "initialization": "Same fresh seed42 normal(.01) linear head for both branches; copied aligned V1 connector; Training scaling from original V1 Qwen features held fixed",
+    "scope": "Diagnostic supervised task adaptation, not V2 movement-language alignment. All565 Training activity labels reused; original V1 and all classifiers preserved; no Testing, larger model or encoder/LLM updates"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "updates": 71,
+      "online_mean_weighted_objective": 0.7603372055282948,
+      "control_online_mean_weighted_objective": 0.7931531923757472
+    },
+    {
+      "epoch": 2,
+      "updates": 142,
+      "online_mean_weighted_objective": 0.6349491797072787,
+      "control_online_mean_weighted_objective": 0.6988008486133226
+    },
+    {
+      "epoch": 3,
+      "updates": 213,
+      "online_mean_weighted_objective": 0.517625952671564,
+      "control_online_mean_weighted_objective": 0.58182079292519
+    },
+    {
+      "epoch": 4,
+      "updates": 284,
+      "online_mean_weighted_objective": 0.45841205691318515,
+      "control_online_mean_weighted_objective": 0.5802786501360612
+    },
+    {
+      "epoch": 5,
+      "updates": 355,
+      "online_mean_weighted_objective": 0.3289447931845413,
+      "control_online_mean_weighted_objective": 0.5439005005107799
+    },
+    {
+      "epoch": 6,
+      "updates": 426,
+      "online_mean_weighted_objective": 0.27679895019421785,
+      "control_online_mean_weighted_objective": 0.5074544809233974
+    },
+    {
+      "epoch": 7,
+      "updates": 497,
+      "online_mean_weighted_objective": 0.2123426728549805,
+      "control_online_mean_weighted_objective": 0.4505707015034179
+    },
+    {
+      "epoch": 8,
+      "updates": 568,
+      "online_mean_weighted_objective": 0.13207005761662988,
+      "control_online_mean_weighted_objective": 0.45904557753196906
+    }
+  ],
+  "results": {
+    "Training": {
+      "task_adapted": {
+        "samples": 565,
+        "accuracy": 0.9734513274336283,
+        "balanced_accuracy": 0.9768599033816425,
+        "macro_f1": 0.9604432226054731,
+        "recall": [
+          0.9711111111111111,
+          0.9826086956521739
+        ],
+        "precision": [
+          0.9954441913439636,
+          0.8968253968253969
+        ],
+        "f1": [
+          0.983127109111361,
+          0.9377593360995851
+        ],
+        "confusion_matrix": [
+          [
+            437,
+            13
+          ],
+          [
+            2,
+            113
+          ]
+        ]
+      },
+      "matched_frozen_control": {
+        "samples": 565,
+        "accuracy": 0.8194690265486726,
+        "balanced_accuracy": 0.8607729468599034,
+        "macro_f1": 0.7759540322831462,
+        "recall": [
+          0.7911111111111111,
+          0.9304347826086956
+        ],
+        "precision": [
+          0.978021978021978,
+          0.5323383084577115
+        ],
+        "f1": [
+          0.8746928746928747,
+          0.6772151898734177
+        ],
+        "confusion_matrix": [
+          [
+            356,
+            94
+          ],
+          [
+            8,
+            107
+          ]
+        ]
+      }
+    },
+    "Validation": {
+      "task_adapted": {
+        "samples": 184,
+        "accuracy": 0.7663043478260869,
+        "balanced_accuracy": 0.6847316704459562,
+        "macro_f1": 0.6906353861192571,
+        "recall": [
+          0.8592592592592593,
+          0.5102040816326531
+        ],
+        "precision": [
+          0.8285714285714286,
+          0.5681818181818182
+        ],
+        "f1": [
+          0.8436363636363636,
+          0.5376344086021505
+        ],
+        "confusion_matrix": [
+          [
+            116,
+            19
+          ],
+          [
+            24,
+            25
+          ]
+        ]
+      },
+      "matched_frozen_control": {
+        "samples": 184,
+        "accuracy": 0.6847826086956522,
+        "balanced_accuracy": 0.6486772486772487,
+        "macro_f1": 0.6314408067412626,
+        "recall": [
+          0.725925925925926,
+          0.5714285714285714
+        ],
+        "precision": [
+          0.8235294117647058,
+          0.4307692307692308
+        ],
+        "f1": [
+          0.7716535433070866,
+          0.49122807017543857
+        ],
+        "confusion_matrix": [
+          [
+            98,
+            37
+          ],
+          [
+            21,
+            28
+          ]
+        ]
+      }
+    }
+  },
+  "updates_per_branch": 568,
+  "first_projector_gradient_norms": {
+    "layers.0.weight": 0.4670872986316681,
+    "layers.0.bias": 0.04128248617053032,
+    "layers.2.weight": 0.8756287693977356,
+    "layers.2.bias": 0.11575473845005035
+  },
+  "copied_projector_parameter_change_l2": {
+    "layers.0.weight": 0.06475912779569626,
+    "layers.0.bias": 0.005686766002327204,
+    "layers.2.weight": 0.22762665152549744,
+    "layers.2.bias": 0.008546746335923672
+  },
+  "original_v1_encoder_connector_classifier_unchanged": true,
+  "LLM_and_movement_encoder_frozen_unchanged": true,
+  "testing_accessed": false,
+  "validation_used_for_updates_or_stopping": false,
+  "duration_seconds": 544.9780128750135,
+  "backbone_hashes": {
+    "encoder": "134329d275eec9ff872a0a9b648f64c410d543087f3348e7da3aebcf522b784a",
+    "connector": "c747299bbe1a508049fcaacd73efcc2930e18461f872853d9e32af6b401b0b5c",
+    "prepared_manifest": "99f6426f7aef8af7d55236cea6f8715bae6daf30cd34b66e4d6382d9b8a3e5af",
+    "movement_pairs_manifest": "da9307ac53283fbd0759d5285486abf581de78e591b5b67ecd972cd839170ed2",
+    "language_config": "16b72266f38c21172063312ee35d84ddfd585dec200003c3ee764e560fc45b84",
+    "config": "0e39ab48fd835466257d2eb8a729afc00d220c7042db8a330ec5cba0f6cfc26c"
+  },
+  "source_classifier_sha256": "16635719cbd043a71dff57443085b13bdfeb4b8db3d3e020abaef0b8bdc5de04",
+  "artifact_sha256": "7f7bf502388fdea09becfca59f499cd76d69bbea4144c15530ceb43607faa7ba",
+  "source_sha256": "9397028e843ea9386508396fb35f206120d3066ac037921b39548e4d79490242",
+  "limits": "One seed, fixed8epochs; Training labels reused. Controlled fresh-head initialization/batches/headoptimizer/scaling; only adapted branch updates copied MLP. No claim of converged or faithful SensorLLM reproduction. No Validation during updates, final evaluation only. No Testing or larger model."
+}

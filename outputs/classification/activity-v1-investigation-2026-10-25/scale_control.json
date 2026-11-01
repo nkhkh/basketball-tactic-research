@@ -1,0 +1,70 @@
+{
+  "status": "post_hoc_single_factor_control_complete",
+  "factor": 0.08909602350235873,
+  "Training_projected_median_norm": 10.497642517089844,
+  "reference_vocabulary_median_norm": 0.9352982044219971,
+  "results": {
+    "Training": {
+      "samples": 565,
+      "accuracy": 0.9982300884955753,
+      "balanced_accuracy": 0.9988888888888889,
+      "macro_f1": 0.9972793243093576,
+      "recall": [
+        0.9977777777777778,
+        1.0
+      ],
+      "precision": [
+        1.0,
+        0.9913793103448276
+      ],
+      "f1": [
+        0.9988876529477196,
+        0.9956709956709957
+      ],
+      "confusion_matrix": [
+        [
+          449,
+          1
+        ],
+        [
+          0,
+          115
+        ]
+      ]
+    },
+    "Validation": {
+      "samples": 184,
+      "accuracy": 0.6521739130434783,
+      "balanced_accuracy": 0.5289493575207861,
+      "macro_f1": 0.5293365307753797,
+      "recall": [
+        0.7925925925925926,
+        0.2653061224489796
+      ],
+      "precision": [
+        0.7482517482517482,
+        0.3170731707317073
+      ],
+      "f1": [
+        0.7697841726618705,
+        0.28888888888888886
+      ],
+      "confusion_matrix": [
+        [
+          107,
+          28
+        ],
+        [
+          36,
+          13
+        ]
+      ]
+    }
+  },
+  "testing_accessed": false,
+  "model_weight_updates": 0,
+  "classifier_final_max_abs_gradient": 2.50319520809621e-06,
+  "duration_seconds": 30.704886500025168,
+  "source_sha256": "30a541a33924b7f21db984184e2407439a86fcbfc3eb1c38fc1902b0e5031e86",
+  "limits": "One calibration factor chosen from Training/model statistics after observing large norms; no independent confirmation. Continuous tokens need not match word norms, so scale disparity alone is not a bug or causal diagnosis."
+}

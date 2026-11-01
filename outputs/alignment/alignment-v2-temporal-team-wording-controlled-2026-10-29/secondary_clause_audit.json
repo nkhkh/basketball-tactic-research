@@ -1,0 +1,6080 @@
+{
+  "scope": "POST_HOC structural audit, no winner change; original primary scores preserved",
+  "rule": "Comma before explicit offensive/defensive/Ball quantity is treated as a clause separator, with every word unchanged.",
+  "confirmation": {
+    "trend_cards": {
+      "G1": {
+        "count": 72,
+        "family_macro_accuracy": 1,
+        "usable_accuracy": 1,
+        "usable_correct": 72,
+        "format_compliant": 72,
+        "family_macro_claim_f1": 1.0,
+        "fully_correct": 72,
+        "exact_target_correct": 0,
+        "caps": 0,
+        "by_family": {
+          "ball_x": {
+            "count": 12,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "ball_y": {
+            "count": 12,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "defense_x": {
+            "count": 12,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "defense_y": {
+            "count": 12,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "offense_x": {
+            "count": 12,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "offense_y": {
+            "count": 12,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          }
+        }
+      },
+      "G2": {
+        "count": 72,
+        "family_macro_accuracy": 0.8055555555555556,
+        "usable_accuracy": 0.7916666666666666,
+        "usable_correct": 57,
+        "format_compliant": 65,
+        "family_macro_claim_f1": 0.8055555555555556,
+        "fully_correct": 58,
+        "exact_target_correct": 0,
+        "caps": 0,
+        "by_family": {
+          "ball_defense_distance": {
+            "count": 12,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "ball_offense_distance": {
+            "count": 12,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "ball_speed": {
+            "count": 12,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "defense_spread": {
+            "count": 12,
+            "accuracy": 0.5833333333333334,
+            "claim_f1": 0.5833333333333334
+          },
+          "offense_spread": {
+            "count": 12,
+            "accuracy": 0.3333333333333333,
+            "claim_f1": 0.3333333333333333
+          },
+          "team_distance": {
+            "count": 12,
+            "accuracy": 0.9166666666666666,
+            "claim_f1": 0.9166666666666666
+          }
+        }
+      },
+      "G3": {
+        "count": 72,
+        "family_macro_accuracy": 0.8333333333333333,
+        "usable_accuracy": 0.8333333333333334,
+        "usable_correct": 60,
+        "format_compliant": 70,
+        "family_macro_claim_f1": 0.924537037037037,
+        "fully_correct": 60,
+        "exact_target_correct": 0,
+        "caps": 0,
+        "by_family": {
+          "ball_defense_sequence": {
+            "count": 12,
+            "accuracy": 0.6666666666666666,
+            "claim_f1": 0.8833333333333333
+          },
+          "ball_motion": {
+            "count": 12,
+            "accuracy": 0.9166666666666666,
+            "claim_f1": 0.9861111111111112
+          },
+          "ball_offense_sequence": {
+            "count": 12,
+            "accuracy": 0.6666666666666666,
+            "claim_f1": 0.8583333333333334
+          },
+          "defense_motion_spread": {
+            "count": 12,
+            "accuracy": 0.9166666666666666,
+            "claim_f1": 0.9861111111111112
+          },
+          "offense_motion_spread": {
+            "count": 12,
+            "accuracy": 1,
+            "claim_f1": 1.0
+          },
+          "team_distance_sequence": {
+            "count": 12,
+            "accuracy": 0.8333333333333334,
+            "claim_f1": 0.8333333333333334
+          }
+        }
+      }
+    },
+    "signed_changes": {
+      "G1": {
+        "count": 72,
+        "family_macro_accuracy": 0.2361111111111111,
+        "usable_accuracy": 0,
+        "usable_correct": 0,
+        "format_compliant": 2,
+        "family_macro_claim_f1": 0.2361111111111111,
+        "fully_correct": 17,
+        "exact_target_correct": 0,
+        "caps": 0,
+        "by_family": {
+          "ball_x": {
+            "count": 12,
+            "accuracy": 0.25,
+            "claim_f1": 0.25
+          },
+          "ball_y": {
+            "count": 12,
+            "accuracy": 0.25,
+            "claim_f1": 0.25
+          },
+          "defense_x": {
+            "count": 12,
+            "accuracy": 0.25,
+            "claim_f1": 0.25
+          },
+          "defense_y": {
+            "count": 12,
+            "accuracy": 0.16666666666666666,
+            "claim_f1": 0.16666666666666666
+          },
+          "offense_x": {
+            "count": 12,
+            "accuracy": 0.3333333333333333,
+            "claim_f1": 0.3333333333333333
+          },
+          "offense_y": {
+            "count": 12,
+            "accuracy": 0.16666666666666666,
+            "claim_f1": 0.16666666666666666
+          }
+        }
+      },
+      "G2": {
+        "count": 72,
+        "family_macro_accuracy": 0.4722222222222222,
+        "usable_accuracy": 0.20833333333333334,
+        "usable_correct": 15,
+        "format_compliant": 27,
+        "family_macro_claim_f1": 0.4722222222222222,
+        "fully_correct": 34,
+        "exact_target_correct": 0,
+        "caps": 0,
+        "by_family": {
+          "ball_defense_distance": {
+            "count": 12,
+            "accuracy": 0.5833333333333334,
+            "claim_f1": 0.5833333333333334
+          },
+          "ball_offense_distance": {
+            "count": 12,
+            "accuracy": 0.5833333333333334,
+            "claim_f1": 0.5833333333333334
+          },
+          "ball_speed": {
+            "count": 12,
+            "accuracy": 0.3333333333333333,
+            "claim_f1": 0.3333333333333333
+          },
+          "defense_spread": {
+            "count": 12,
+            "accuracy": 0.4166666666666667,
+            "claim_f1": 0.4166666666666667
+          },
+          "offense_spread": {
+            "count": 12,
+            "accuracy": 0.5,
+            "claim_f1": 0.5
+          },
+          "team_distance": {
+            "count": 12,
+            "accuracy": 0.4166666666666667,
+            "claim_f1": 0.4166666666666667
+          }
+        }
+      },
+      "G3": {
+        "count": 72,
+        "family_macro_accuracy": 0.05555555555555555,
+        "usable_accuracy": 0.041666666666666664,
+        "usable_correct": 3,
+        "format_compliant": 68,
+        "family_macro_claim_f1": 0.5248456790123457,
+        "fully_correct": 4,
+        "exact_target_correct": 1,
+        "caps": 0,
+        "by_family": {
+          "ball_defense_sequence": {
+            "count": 12,
+            "accuracy": 0.08333333333333333,
+            "claim_f1": 0.49444444444444446
+          },
+          "ball_motion": {
+            "count": 12,
+            "accuracy": 0,
+            "claim_f1": 0.6666666666666666
+          },
+          "ball_offense_sequence": {
+            "count": 12,
+            "accuracy": 0,
+            "claim_f1": 0.37222222222222223
+          },
+          "defense_motion_spread": {
+            "count": 12,
+            "accuracy": 0.08333333333333333,
+            "claim_f1": 0.5555555555555556
+          },
+          "offense_motion_spread": {
+            "count": 12,
+            "accuracy": 0,
+            "claim_f1": 0.47685185185185186
+          },
+          "team_distance_sequence": {
+            "count": 12,
+            "accuracy": 0.16666666666666666,
+            "claim_f1": 0.5833333333333333
+          }
+        }
+      }
+    },
+    "endpoints": {
+      "G1": {
+        "count": 72,
+        "family_macro_accuracy": 0.5138888888888888,
+        "usable_accuracy": 0.027777777777777776,
+        "usable_correct": 2,
+        "format_compliant": 4,
+        "family_macro_claim_f1": 0.5277777777777778,
+        "fully_correct": 37,
+        "exact_target_correct": 0,
+        "caps": 1,
+        "by_family": {
+          "ball_x": {
+            "count": 12,
+            "accuracy": 0.5833333333333334,
+            "claim_f1": 0.5833333333333334
+          },
+          "ball_y": {
+            "count": 12,
+            "accuracy": 0.5,
+            "claim_f1": 0.5
+          },
+          "defense_x": {
+            "count": 12,
+            "accuracy": 0.4166666666666667,
+            "claim_f1": 0.5
+          },
+          "defense_y": {
+            "count": 12,
+            "accuracy": 0.3333333333333333,
+            "claim_f1": 0.3333333333333333
+          },
+          "offense_x": {
+            "count": 12,
+            "accuracy": 0.6666666666666666,
+            "claim_f1": 0.6666666666666666
+          },
+          "offense_y": {
+            "count": 12,
+            "accuracy": 0.5833333333333334,
+            "claim_f1": 0.5833333333333334
+          }
+        }
+      },
+      "G2": {
+        "count": 72,
+        "family_macro_accuracy": 0.5138888888888888,
+        "usable_accuracy": 0.09722222222222222,
+        "usable_correct": 7,
+        "format_compliant": 13,
+        "family_macro_claim_f1": 0.5138888888888888,
+        "fully_correct": 37,
+        "exact_target_correct": 0,
+        "caps": 2,
+        "by_family": {
+          "ball_defense_distance": {
+            "count": 12,
+            "accuracy": 0.5,
+            "claim_f1": 0.5
+          },
+          "ball_offense_distance": {
+            "count": 12,
+            "accuracy": 0.5833333333333334,
+            "claim_f1": 0.5833333333333334
+          },
+          "ball_speed": {
+            "count": 12,
+            "accuracy": 0.4166666666666667,
+            "claim_f1": 0.4166666666666667
+          },
+          "defense_spread": {
+            "count": 12,
+            "accuracy": 0.6666666666666666,
+            "claim_f1": 0.6666666666666666
+          },
+          "offense_spread": {
+            "count": 12,
+            "accuracy": 0.5,
+            "claim_f1": 0.5
+          },
+          "team_distance": {
+            "count": 12,
+            "accuracy": 0.4166666666666667,
+            "claim_f1": 0.4166666666666667
+          }
+        }
+      },
+      "G3": {
+        "count": 72,
+        "family_macro_accuracy": 0.1111111111111111,
+        "usable_accuracy": 0.1111111111111111,
+        "usable_correct": 8,
+        "format_compliant": 67,
+        "family_macro_claim_f1": 0.5671296296296297,
+        "fully_correct": 8,
+        "exact_target_correct": 0,
+        "caps": 0,
+        "by_family": {
+          "ball_defense_sequence": {
+            "count": 12,
+            "accuracy": 0.16666666666666666,
+            "claim_f1": 0.611111111111111
+          },
+          "ball_motion": {
+            "count": 12,
+            "accuracy": 0.16666666666666666,
+            "claim_f1": 0.6527777777777778
+          },
+          "ball_offense_sequence": {
+            "count": 12,
+            "accuracy": 0,
+            "claim_f1": 0.3333333333333333
+          },
+          "defense_motion_spread": {
+            "count": 12,
+            "accuracy": 0,
+            "claim_f1": 0.5416666666666666
+          },
+          "offense_motion_spread": {
+            "count": 12,
+            "accuracy": 0,
+            "claim_f1": 0.5972222222222222
+          },
+          "team_distance_sequence": {
+            "count": 12,
+            "accuracy": 0.3333333333333333,
+            "claim_f1": 0.6666666666666666
+          }
+        }
+      }
+    }
+  },
+  "screen_choices_as_robustness_check_only": {
+    "G1": {
+      "question_form": "direct",
+      "answer_form": "full_sentences"
+    },
+    "G2": {
+      "question_form": "direct",
+      "answer_form": "full_sentences"
+    },
+    "G3": {
+      "question_form": "explicit_comparison",
+      "answer_form": "short_sentences"
+    }
+  },
+  "screen_choices_match_primary": false,
+  "differences": [
+    {
+      "case_id": "114234:142714:observed51:offense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "direct",
+      "answer_form": "short_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.5,
+        "correct_claims": 3,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "unchanged"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "decreases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "unchanged"
+          }
+        ]
+      },
+      "answer": "Earlier: offensive team centre x coordinate increases, offensive team spread decreases  \nMiddle: offensive team centre x coordinate increases, offensive team spread remains steady  \nLater: offensive team centre x coordinate is unchanged, offensive team spread remains steady"
+    },
+    {
+      "case_id": "114099:114842:observed51:offense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "direct",
+      "answer_form": "short_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.3333333333333333,
+        "correct_claims": 2,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "unchanged"
+          }
+        ]
+      },
+      "answer": "Earlier: offensive team centre x coordinate increases, offensive team spread increases  \nMiddle: offensive team centre x coordinate increases, offensive team spread remains steady  \nLater: offensive team centre x coordinate increases, offensive team spread remains steady"
+    },
+    {
+      "case_id": "114099:14550:observed51:offense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "direct",
+      "answer_form": "short_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.5,
+        "correct_claims": 3,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "decreases"
+          }
+        ]
+      },
+      "answer": "Earlier: offensive team centre x coordinate increases, offensive team spread increases  \nMiddle: offensive team centre x coordinate increases, offensive team spread remains steady  \nLater: offensive team centre x coordinate increases, offensive team spread decreases"
+    },
+    {
+      "case_id": "114169:153182:observed51:defense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "direct",
+      "answer_form": "short_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.5,
+        "correct_claims": 3,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "decreases"
+          }
+        ]
+      },
+      "answer": "Earlier: defensive team centre x coordinate increases, defensive team spread is unchanged  \nMiddle: defensive team centre x coordinate increases, defensive team spread is unchanged  \nLater: defensive team centre x coordinate is unchanged, defensive team spread decreases"
+    },
+    {
+      "case_id": "114086:106702:observed51:defense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "direct",
+      "answer_form": "short_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.5,
+        "correct_claims": 3,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "increases"
+          }
+        ]
+      },
+      "answer": "Earlier: defensive team centre x coordinate decreases, defensive team spread is unchanged  \nMiddle: defensive team centre x coordinate decreases, defensive team spread increases  \nLater: defensive team centre x coordinate decreases, defensive team spread increases"
+    },
+    {
+      "case_id": "114234:643:observed51:defense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "direct",
+      "answer_form": "short_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.5,
+        "correct_claims": 3,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "increases"
+          }
+        ]
+      },
+      "answer": "Earlier: defensive team centre x coordinate decreases, defensive team spread increases  \nMiddle: defensive team centre x coordinate decreases, defensive team spread increases  \nLater: defensive team centre x coordinate is unchanged, defensive team spread increases"
+    },
+    {
+      "case_id": "114243:98287:observed51:defense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "direct",
+      "answer_form": "short_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.8333333333333334,
+        "correct_claims": 5,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "decreases"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "decreases"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "decreases"
+          }
+        ]
+      },
+      "answer": "Earlier: defensive team centre x coordinate increases, defensive team spread increases  \nMiddle: defensive team centre x coordinate is unchanged, defensive team spread decreases  \nLater: defensive team centre x coordinate decreases, defensive team spread decreases"
+    },
+    {
+      "case_id": "114234:136676:observed51:defense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "direct",
+      "answer_form": "short_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.6666666666666666,
+        "correct_claims": 4,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "increases"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "increases"
+          }
+        ]
+      },
+      "answer": "Earlier: defensive team centre x coordinate decreases, defensive team spread is unchanged  \nMiddle: defensive team centre x coordinate is unchanged, defensive team spread increases  \nLater: defensive team centre x coordinate increases, defensive team spread increases"
+    },
+    {
+      "case_id": "114243:92386:observed51:ball_motion",
+      "evidence": "trend_cards",
+      "question_form": "direct",
+      "answer_form": "full_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.8333333333333334,
+        "correct_claims": 5,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "positive"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "positive"
+          }
+        ]
+      },
+      "answer": "Earlier: Ball x-coordinate decreased, Ball y-coordinate decreased. Middle: Ball x-coordinate remained steady, Ball y-coordinate decreased. Later: Ball x-coordinate increased, Ball y-coordinate increased."
+    },
+    {
+      "case_id": "114169:140339:observed51:ball_motion",
+      "evidence": "trend_cards",
+      "question_form": "direct",
+      "answer_form": "full_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.3333333333333333,
+        "correct_claims": 2,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "positive"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "positive"
+          }
+        ]
+      },
+      "answer": "Earlier: Ball x-coordinate is steady, Ball y-coordinate is down.  \nMiddle: Ball x-coordinate is up, Ball y-coordinate is steady.  \nLater: Ball x-coordinate is up, Ball y-coordinate is up."
+    },
+    {
+      "case_id": "114234:153385:observed51:ball_motion",
+      "evidence": "trend_cards",
+      "question_form": "direct",
+      "answer_form": "full_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.6666666666666666,
+        "correct_claims": 4,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "unchanged"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "unchanged"
+          }
+        ]
+      },
+      "answer": "Earlier: Ball x-coordinate trend is up, Ball y-coordinate trend is down. Middle: Ball x-coordinate trend is steady, Ball y-coordinate trend is steady. Later: Ball x-coordinate trend is steady, Ball y-coordinate trend is steady."
+    },
+    {
+      "case_id": "178442:93873:observed51:ball_motion",
+      "evidence": "trend_cards",
+      "question_form": "direct",
+      "answer_form": "full_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.3333333333333333,
+        "correct_claims": 2,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "positive"
+          }
+        ]
+      },
+      "answer": "Earlier: Ball x-coordinate trend is up, Ball y-coordinate trend is down. Middle: Ball x-coordinate trend is down, Ball y-coordinate trend is down. Later: Ball x-coordinate trend is down, Ball y-coordinate trend is up."
+    },
+    {
+      "case_id": "114243:57769:observed51:ball_motion",
+      "evidence": "trend_cards",
+      "question_form": "direct",
+      "answer_form": "full_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.3333333333333333,
+        "correct_claims": 2,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "negative"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "negative"
+          }
+        ]
+      },
+      "answer": "Earlier: Ball x-coordinate is steady, Ball y-coordinate is down.  \nMiddle: Ball x-coordinate is steady, Ball y-coordinate is down.  \nLater: Ball x-coordinate is down, Ball y-coordinate is down."
+    },
+    {
+      "case_id": "114234:142714:observed51:offense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "short_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.6666666666666666,
+        "correct_claims": 4,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "unchanged"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "decreases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "unchanged"
+          }
+        ]
+      },
+      "answer": "Earlier: offensive team centre x coordinate increases, offensive team spread decreases  \nMiddle: offensive team centre x coordinate increases, offensive team spread remains the same  \nLater: offensive team centre x coordinate is unchanged, offensive team spread remains the same"
+    },
+    {
+      "case_id": "114099:114842:observed51:offense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "short_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.6666666666666666,
+        "correct_claims": 4,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "unchanged"
+          }
+        ]
+      },
+      "answer": "Earlier: offensive team centre x coordinate increases, offensive team spread increases  \nMiddle: offensive team centre x coordinate increases, offensive team spread is unchanged  \nLater: offensive team centre x coordinate increases, offensive team spread is unchanged"
+    },
+    {
+      "case_id": "114169:128666:observed51:offense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "short_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.5,
+        "correct_claims": 3,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.8333333333333334,
+        "correct_claims": 5,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "decreases"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "unchanged"
+          }
+        ]
+      },
+      "answer": "Earlier: offensive team centre x coordinate decreases, offensive team spread is unchanged  \nMiddle: offensive team centre x coordinate increases, offensive team spread decreases  \nLater: offensive team centre x coordinate increases, offensive team spread is unchanged"
+    },
+    {
+      "case_id": "114099:14550:observed51:offense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "short_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.5,
+        "correct_claims": 3,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "decreases"
+          }
+        ]
+      },
+      "answer": "Earlier: offensive team centre x coordinate increases, offensive team spread increases  \nMiddle: offensive team centre x coordinate increases, offensive team spread remains steady  \nLater: offensive team centre x coordinate increases, offensive team spread decreases"
+    },
+    {
+      "case_id": "114169:153182:observed51:defense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "short_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.5,
+        "correct_claims": 3,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "decreases"
+          }
+        ]
+      },
+      "answer": "Earlier: defensive team centre x coordinate increases, defensive team spread is unchanged  \nMiddle: defensive team centre x coordinate increases, defensive team spread is unchanged  \nLater: defensive team centre x coordinate is unchanged, defensive team spread decreases"
+    },
+    {
+      "case_id": "114086:106702:observed51:defense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "short_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.5,
+        "correct_claims": 3,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "increases"
+          }
+        ]
+      },
+      "answer": "Earlier: defensive team centre x coordinate decreases, defensive team spread is unchanged  \nMiddle: defensive team centre x coordinate decreases, defensive team spread increases  \nLater: defensive team centre x coordinate decreases, defensive team spread increases"
+    },
+    {
+      "case_id": "114234:643:observed51:defense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "short_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.5,
+        "correct_claims": 3,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "increases"
+          }
+        ]
+      },
+      "answer": "Earlier: defensive team centre x coordinate decreases, defensive team spread increases  \nMiddle: defensive team centre x coordinate decreases, defensive team spread increases  \nLater: defensive team centre x coordinate is unchanged, defensive team spread increases"
+    },
+    {
+      "case_id": "114243:98287:observed51:defense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "short_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.8333333333333334,
+        "correct_claims": 5,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "decreases"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "decreases"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "decreases"
+          }
+        ]
+      },
+      "answer": "Earlier: defensive team centre x coordinate increases, defensive team spread increases  \nMiddle: defensive team centre x coordinate is unchanged, defensive team spread decreases  \nLater: defensive team centre x coordinate decreases, defensive team spread decreases"
+    },
+    {
+      "case_id": "114234:136676:observed51:defense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "short_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.6666666666666666,
+        "correct_claims": 4,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "increases"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "increases"
+          }
+        ]
+      },
+      "answer": "Earlier: defensive team centre x coordinate decreases, defensive team spread is unchanged  \nMiddle: defensive team centre x coordinate is unchanged, defensive team spread increases  \nLater: defensive team centre x coordinate increases, defensive team spread increases"
+    },
+    {
+      "case_id": "114243:92386:observed51:ball_motion",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "short_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.6666666666666666,
+        "correct_claims": 4,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "positive"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "positive"
+          }
+        ]
+      },
+      "answer": "Earlier: Ball x coordinate down, Ball y coordinate down  \nMiddle: Ball x coordinate steady, Ball y coordinate down  \nLater: Ball x coordinate up, Ball y coordinate up"
+    },
+    {
+      "case_id": "114234:33432:observed51:ball_motion",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "short_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.0,
+        "correct_claims": 0,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "negative"
+          }
+        ]
+      },
+      "answer": "Earlier: Ball x coordinate down, Ball y coordinate up  \nMiddle: Ball x coordinate down, Ball y coordinate up  \nLater: Ball x coordinate up, Ball y coordinate down"
+    },
+    {
+      "case_id": "114169:41332:observed51:ball_motion",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "short_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.3333333333333333,
+        "correct_claims": 2,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "negative"
+          }
+        ]
+      },
+      "answer": "Earlier: Ball x coordinate down, Ball y coordinate up  \nMiddle: Ball x coordinate down, Ball y coordinate down  \nLater: Ball x coordinate up, Ball y coordinate down"
+    },
+    {
+      "case_id": "114086:5461:observed51:ball_motion",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "short_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.3333333333333333,
+        "correct_claims": 2,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "negative"
+          }
+        ]
+      },
+      "answer": "Earlier: Ball x coordinate down, Ball y coordinate down  \nMiddle: Ball x coordinate up, Ball y coordinate down  \nLater: Ball x coordinate up, Ball y coordinate down"
+    },
+    {
+      "case_id": "114086:99333:observed51:offense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "full_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.6666666666666666,
+        "correct_claims": 4,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "decreases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "decreases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "decreases"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "decreases"
+          }
+        ]
+      },
+      "answer": "Earlier: offensive team centre x coordinate decreased, offensive team spread decreased  \nMiddle: offensive team centre x coordinate increased, offensive team spread decreased  \nLater: offensive team centre x coordinate increased, offensive team spread decreased"
+    },
+    {
+      "case_id": "114234:142714:observed51:offense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "full_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.5,
+        "correct_claims": 3,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "unchanged"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "decreases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "unchanged"
+          }
+        ]
+      },
+      "answer": "Earlier: offensive team centre x coordinate increased, offensive team spread decreased  \nMiddle: offensive team centre x coordinate increased, offensive team spread remained steady  \nLater: offensive team centre x coordinate remained steady, offensive team spread remained steady"
+    },
+    {
+      "case_id": "114086:16016:observed51:offense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "full_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.5,
+        "correct_claims": 3,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "decreases"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "increases"
+          }
+        ]
+      },
+      "answer": "Earlier: offensive team centre x coordinate stayed steady, offensive team spread decreased.  \nMiddle: offensive team centre x coordinate decreased, offensive team spread increased.  \nLater: offensive team centre x coordinate decreased, offensive team spread increased."
+    },
+    {
+      "case_id": "114099:114842:observed51:offense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "full_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.3333333333333333,
+        "correct_claims": 2,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "unchanged"
+          }
+        ]
+      },
+      "answer": "Earlier: offensive team centre x coordinate increased, offensive team spread increased  \nMiddle: offensive team centre x coordinate increased, offensive team spread remained steady  \nLater: offensive team centre x coordinate increased, offensive team spread remained steady"
+    },
+    {
+      "case_id": "114086:82622:observed51:offense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "full_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.8333333333333334,
+        "correct_claims": 5,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "increases"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "decreases"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "increases"
+          }
+        ]
+      },
+      "answer": "Earlier: offensive team centre x coordinate stayed steady, offensive team spread decreased.  \nMiddle: offensive team centre x coordinate increased, offensive team spread increased.  \nLater: offensive team centre x coordinate increased, offensive team spread increased."
+    },
+    {
+      "case_id": "114086:47037:observed51:offense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "full_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.5,
+        "correct_claims": 3,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "decreases"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.6666666666666666,
+        "correct_claims": 4,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "decreases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "decreases"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "increases"
+          }
+        ]
+      },
+      "answer": "Earlier: offensive team centre x coordinate increased, offensive team spread decreased  \nMiddle: offensive team centre x coordinate decreased, offensive team spread decreased  \nLater: offensive team centre x coordinate decreased, offensive team spread increased"
+    },
+    {
+      "case_id": "114169:128666:observed51:offense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "full_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.16666666666666666,
+        "correct_claims": 1,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.8333333333333334,
+        "correct_claims": 5,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "decreases"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "unchanged"
+          }
+        ]
+      },
+      "answer": "Earlier: offensive team centre x coordinate decreased, offensive team spread remained steady  \nMiddle: offensive team centre x coordinate increased, offensive team spread decreased  \nLater: offensive team centre x coordinate increased, offensive team spread remained steady"
+    },
+    {
+      "case_id": "114099:14550:observed51:offense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "full_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.5,
+        "correct_claims": 3,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "decreases"
+          }
+        ]
+      },
+      "answer": "Earlier: offensive team centre x coordinate increased, offensive team spread increased  \nMiddle: offensive team centre x coordinate increased, offensive team spread remained steady  \nLater: offensive team centre x coordinate increased, offensive team spread decreased"
+    },
+    {
+      "case_id": "114169:153182:observed51:defense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "full_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.16666666666666666,
+        "correct_claims": 1,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "decreases"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          }
+        ]
+      },
+      "answer": "Earlier: defensive team centre x coordinate increased, defensive team spread remained steady  \nMiddle: defensive team centre x coordinate increased, defensive team spread remained steady  \nLater: defensive team centre x coordinate remained steady, defensive team spread decreased"
+    },
+    {
+      "case_id": "114086:106702:observed51:defense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "full_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.3333333333333333,
+        "correct_claims": 2,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "increases"
+          }
+        ]
+      },
+      "answer": "Earlier: defensive team centre x coordinate decreased, defensive team spread remained steady  \nMiddle: defensive team centre x coordinate decreased, defensive team spread increased  \nLater: defensive team centre x coordinate decreased, defensive team spread increased"
+    },
+    {
+      "case_id": "114234:643:observed51:defense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "full_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.36363636363636365,
+        "correct_claims": 2,
+        "expected_claims": 6,
+        "parsed_claims": 5,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "unchanged"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.7272727272727273,
+        "correct_claims": 4,
+        "expected_claims": 6,
+        "parsed_claims": 5,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "unchanged"
+          }
+        ]
+      },
+      "answer": "Earlier: defensive team centre x coordinate decreased, defensive team spread increased  \nMiddle: defensive team centre x coordinate decreased, defensive team spread increased  \nLater: defensive team centre x coordinate remained the same, defensive team spread remained the same"
+    },
+    {
+      "case_id": "114243:98287:observed51:defense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "full_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.7272727272727273,
+        "correct_claims": 4,
+        "expected_claims": 6,
+        "parsed_claims": 5,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "decreases"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.9090909090909091,
+        "correct_claims": 5,
+        "expected_claims": 6,
+        "parsed_claims": 5,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "decreases"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "decreases"
+          }
+        ]
+      },
+      "answer": "Earlier: defensive team centre x coordinate increased, defensive team spread increased  \nMiddle: defensive team centre x coordinate remained the same, defensive team spread decreased  \nLater: defensive team centre x coordinate decreased, defensive team spread decreased"
+    },
+    {
+      "case_id": "114234:136676:observed51:defense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "full_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.5,
+        "correct_claims": 3,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "increases"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "increases"
+          }
+        ]
+      },
+      "answer": "Earlier: defensive team centre x coordinate decreased, defensive team spread remained steady  \nMiddle: defensive team centre x coordinate remained steady, defensive team spread increased  \nLater: defensive team centre x coordinate increased, defensive team spread increased"
+    },
+    {
+      "case_id": "114243:92386:observed51:ball_motion",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "full_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.6666666666666666,
+        "correct_claims": 4,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "positive"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "positive"
+          }
+        ]
+      },
+      "answer": "Earlier: Ball x coordinate down, Ball y coordinate down  \nMiddle: Ball x coordinate steady, Ball y coordinate down  \nLater: Ball x coordinate up, Ball y coordinate up"
+    },
+    {
+      "case_id": "114169:140339:observed51:ball_motion",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "full_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.3333333333333333,
+        "correct_claims": 2,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "positive"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "positive"
+          }
+        ]
+      },
+      "answer": "Earlier: Ball x coordinate stayed steady, Ball y coordinate went down.  \nMiddle: Ball x coordinate went up, Ball y coordinate stayed steady.  \nLater: Ball x coordinate went up, Ball y coordinate went up."
+    },
+    {
+      "case_id": "114234:33432:observed51:ball_motion",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "full_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.0,
+        "correct_claims": 0,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "negative"
+          }
+        ]
+      },
+      "answer": "Earlier: Ball x coordinate down, Ball y coordinate up  \nMiddle: Ball x coordinate down, Ball y coordinate up  \nLater: Ball x coordinate up, Ball y coordinate down"
+    },
+    {
+      "case_id": "114169:41332:observed51:ball_motion",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "full_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": false,
+        "usable_answer": false,
+        "claim_f1": 0.3333333333333333,
+        "correct_claims": 2,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": false,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": false,
+        "format_compliant": false,
+        "usable_answer": false,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": false,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "negative"
+          }
+        ]
+      },
+      "answer": "Earlier: Ball x coordinate down, Ball y coordinate up  \nEarlier: Ball x coordinate down, Ball y coordinate up  \nMiddle: Ball x coordinate down, Ball y coordinate down  \nMiddle: Ball x coordinate down, Ball y coordinate down  \nLater: Ball x coordinate up, Ball y coordinate down  \nLater: Ball x coordinate up, Ball y coordinate down"
+    },
+    {
+      "case_id": "114243:57769:observed51:ball_motion",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "full_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.3333333333333333,
+        "correct_claims": 2,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "negative"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "negative"
+          }
+        ]
+      },
+      "answer": "Earlier: Ball x coordinate stayed steady, Ball y coordinate stayed down. Middle: Ball x coordinate stayed steady, Ball y coordinate stayed down. Later: Ball x coordinate stayed down, Ball y coordinate stayed down."
+    },
+    {
+      "case_id": "114086:5461:observed51:ball_motion",
+      "evidence": "trend_cards",
+      "question_form": "explicit_comparison",
+      "answer_form": "full_sentences",
+      "stage": "screen",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.3333333333333333,
+        "correct_claims": 2,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "negative"
+          }
+        ]
+      },
+      "answer": "Earlier: Ball x coordinate down, Ball y coordinate down  \nMiddle: Ball x coordinate up, Ball y coordinate down  \nLater: Ball x coordinate up, Ball y coordinate down"
+    },
+    {
+      "case_id": "114243:112022:observed51:offense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "direct",
+      "answer_form": "short_sentences",
+      "stage": "confirmation",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.8333333333333334,
+        "correct_claims": 5,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "offense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "offense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "offense_spread",
+            "value": "unchanged"
+          }
+        ]
+      },
+      "answer": "Earlier: offensive team centre x coordinate increases, offensive team spread increases  \nMiddle: offensive team centre x coordinate increases, offensive team spread increases  \nLater: offensive team centre x coordinate increases, offensive team spread is unchanged"
+    },
+    {
+      "case_id": "178442:74894:observed51:defense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "direct",
+      "answer_form": "short_sentences",
+      "stage": "confirmation",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.8333333333333334,
+        "correct_claims": 5,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "increases"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "decreases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "increases"
+          }
+        ]
+      },
+      "answer": "Earlier: defensive team centre x coordinate increases, defensive team spread decreases  \nMiddle: defensive team centre x coordinate increases, defensive team spread increases  \nLater: defensive team centre x coordinate increases, defensive team spread increases"
+    },
+    {
+      "case_id": "114243:74529:observed51:defense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "direct",
+      "answer_form": "short_sentences",
+      "stage": "confirmation",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.8333333333333334,
+        "correct_claims": 5,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "decreases"
+          }
+        ]
+      },
+      "answer": "Earlier: defensive team centre x coordinate increases, defensive team spread increases  \nMiddle: defensive team centre x coordinate increases, defensive team spread increases  \nLater: defensive team centre x coordinate is unchanged, defensive team spread decreases"
+    },
+    {
+      "case_id": "114099:138660:observed51:defense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "direct",
+      "answer_form": "short_sentences",
+      "stage": "confirmation",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.5,
+        "correct_claims": 3,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "unchanged"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "unchanged"
+          }
+        ]
+      },
+      "answer": "Earlier: defensive team centre x coordinate decreases, defensive team spread increases  \nMiddle: defensive team centre x coordinate decreases, defensive team spread remains steady  \nLater: defensive team centre x coordinate is unchanged, defensive team spread remains steady"
+    },
+    {
+      "case_id": "178442:74792:observed51:defense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "direct",
+      "answer_form": "short_sentences",
+      "stage": "confirmation",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.3333333333333333,
+        "correct_claims": 2,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "decreases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "decreases"
+          }
+        ]
+      },
+      "answer": "Earlier: defensive team centre x coordinate increases, defensive team spread decreases  \nMiddle: defensive team centre x coordinate increases, defensive team spread remains steady  \nLater: defensive team centre x coordinate increases, defensive team spread decreases"
+    },
+    {
+      "case_id": "114243:129001:observed51:defense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "direct",
+      "answer_form": "short_sentences",
+      "stage": "confirmation",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.5,
+        "correct_claims": 3,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "decreases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "increases"
+          }
+        ]
+      },
+      "answer": "Earlier: defensive team centre x coordinate increases, defensive team spread decreases  \nMiddle: defensive team centre x coordinate is unchanged, defensive team spread increases  \nLater: defensive team centre x coordinate decreases, defensive team spread increases"
+    },
+    {
+      "case_id": "114086:33261:observed51:defense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "direct",
+      "answer_form": "short_sentences",
+      "stage": "confirmation",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.6666666666666666,
+        "correct_claims": 4,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "decreases"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "decreases"
+          }
+        ]
+      },
+      "answer": "Earlier: defensive team centre x coordinate increases, defensive team spread increases  \nMiddle: defensive team centre x coordinate increases, defensive team spread decreases  \nLater: defensive team centre x coordinate is unchanged, defensive team spread decreases"
+    },
+    {
+      "case_id": "114243:144636:observed51:defense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "direct",
+      "answer_form": "short_sentences",
+      "stage": "confirmation",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.6666666666666666,
+        "correct_claims": 4,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "decreases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "decreases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "increases"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "increases"
+          }
+        ]
+      },
+      "answer": "Earlier: defensive team centre x coordinate decreases, defensive team spread decreases  \nMiddle: defensive team centre x coordinate decreases, defensive team spread increases  \nLater: defensive team centre x coordinate decreases, defensive team spread increases"
+    },
+    {
+      "case_id": "114086:69887:observed51:defense_motion_spread",
+      "evidence": "trend_cards",
+      "question_form": "direct",
+      "answer_form": "short_sentences",
+      "stage": "confirmation",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.5,
+        "correct_claims": 3,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "unchanged"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "defense_spread",
+            "value": "decreases"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "defense_spread",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "defense_spread",
+            "value": "unchanged"
+          }
+        ]
+      },
+      "answer": "Earlier: defensive team centre x coordinate increases, defensive team spread decreases  \nMiddle: defensive team centre x coordinate increases, defensive team spread remains steady  \nLater: defensive team centre x coordinate is unchanged, defensive team spread remains steady"
+    },
+    {
+      "case_id": "178442:4052:observed51:ball_motion",
+      "evidence": "trend_cards",
+      "question_form": "direct",
+      "answer_form": "short_sentences",
+      "stage": "confirmation",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.6666666666666666,
+        "correct_claims": 4,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "unchanged"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "unchanged"
+          }
+        ]
+      },
+      "answer": "Earlier: Ball x coordinate increases, Ball y coordinate decreases  \nMiddle: Ball x coordinate decreases, Ball y coordinate remains steady  \nLater: Ball x coordinate decreases, Ball y coordinate remains steady"
+    },
+    {
+      "case_id": "114169:99290:observed51:ball_motion",
+      "evidence": "trend_cards",
+      "question_form": "direct",
+      "answer_form": "short_sentences",
+      "stage": "confirmation",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.8333333333333334,
+        "correct_claims": 5,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "unchanged"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "unchanged"
+          }
+        ]
+      },
+      "answer": "Earlier: Ball x coordinate increases, Ball y coordinate decreases  \nMiddle: Ball x coordinate increases, Ball y coordinate decreases  \nLater: Ball x coordinate increases, Ball y coordinate remains steady"
+    },
+    {
+      "case_id": "178442:137756:observed51:ball_motion",
+      "evidence": "trend_cards",
+      "question_form": "direct",
+      "answer_form": "short_sentences",
+      "stage": "confirmation",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.6666666666666666,
+        "correct_claims": 4,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "negative"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "unchanged"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "negative"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "negative"
+          }
+        ]
+      },
+      "answer": "Earlier: Ball x coordinate increases, Ball y coordinate remains steady  \nMiddle: Ball x coordinate remains steady, Ball y coordinate decreases  \nLater: Ball x coordinate decreases, Ball y coordinate decreases"
+    },
+    {
+      "case_id": "114086:82469:observed51:ball_motion",
+      "evidence": "trend_cards",
+      "question_form": "direct",
+      "answer_form": "short_sentences",
+      "stage": "confirmation",
+      "primary_score": {
+        "all_facts_correct": false,
+        "format_compliant": true,
+        "usable_answer": false,
+        "claim_f1": 0.8333333333333334,
+        "correct_claims": 5,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "AMBIGUOUS"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "negative"
+          }
+        ]
+      },
+      "clause_audit_score": {
+        "all_facts_correct": true,
+        "format_compliant": true,
+        "usable_answer": true,
+        "claim_f1": 1.0,
+        "correct_claims": 6,
+        "expected_claims": 6,
+        "parsed_claims": 6,
+        "window_order_correct": true,
+        "windows_complete": true,
+        "cap_hit": false,
+        "exact_target": false,
+        "parsed": [
+          {
+            "window": "Earlier",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Earlier",
+            "quantity": "ball_y",
+            "value": "negative"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Middle",
+            "quantity": "ball_y",
+            "value": "unchanged"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_x",
+            "value": "positive"
+          },
+          {
+            "window": "Later",
+            "quantity": "ball_y",
+            "value": "negative"
+          }
+        ]
+      },
+      "answer": "Earlier: Ball x coordinate increases, Ball y coordinate decreases.  \nMiddle: Ball x coordinate increases, Ball y coordinate remains steady.  \nLater: Ball x coordinate increases, Ball y coordinate decreases."
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "config": {
+    "run_name": "activity-v2-supervised-finetuning-2026-10-28",
+    "reference_run": "alignment-v2-cumulative-qwen1.7b-nonthinking-2026-10-28",
+    "source_stage": 5,
+    "branches": [
+      "head_only",
+      "mlp_head",
+      "encoder_head",
+      "joint"
+    ],
+    "seed": 42,
+    "max_epochs": 30,
+    "early_stopping_patience": 8,
+    "min_delta_balanced_accuracy": 0.001,
+    "batch_size": 8,
+    "microbatch_size": 4,
+    "preflight_oom_fallback_microbatch": 1,
+    "encoder_learning_rate": 1e-05,
+    "connector_learning_rate": 1e-05,
+    "head_learning_rate": 0.001,
+    "head_l2": 0.01,
+    "gradient_clip_each_component": 1.0,
+    "optimizer": "Adam, no weight decay; explicit head L2",
+    "head_initialization": "seed42 normal(.01), bias0; identical2048to2 tensors across branches",
+    "normalization": "Common initial full565Training feature mean/population std, fixed throughout all branches",
+    "selection": "Highest Validation BACC, exact ties lower weighted CE. Patience resets only on >.001 BACC improvement; max30epochs/patience8 as prior V1 fine-tuning",
+    "initialization": "Each branch independently starts original epoch277encoder and completed V2stage5MLP; no task-tuned starts or branch chaining",
+    "input": "Same current V2 eleven named objects A1-A5,D1-D5,Ball; original ten-snapshot offsets; final-layer last-input readout, non-thinking",
+    "label_budget": "All565Training (450picks/115handoffs),184Validation (135/49); six/two games. Not the prior140label comparison",
+    "trainability": {
+      "head_only": [
+        "head"
+      ],
+      "mlp_head": [
+        "projector",
+        "head"
+      ],
+      "encoder_head": [
+        "encoder",
+        "head"
+      ],
+      "joint": [
+        "encoder",
+        "projector",
+        "head"
+      ]
+    },
+    "qwen_frozen": true,
+    "encoder_dropout_when_trainable": 0.1,
+    "recovery_every_updates": 10,
+    "testing_allowed": false,
+    "thinking_enabled": false,
+    "limits": "One seed; reused Validation selected checkpoints. Historical V1 uses1024wide heads and ten-player Qwen input without direct Ball; current V2 uses2048 and explicit Ball. V1 MLP-only fixed8epoch runs have a different schedule. Do not claim pure model-size causality or compare full565scores directly to140label60.71%. Existing NETS-only baseline reused, no duplicate retraining. Tomorrow temporal alignment remains separate.",
+    "actual_microbatch_size": 4
+  },
+  "counts": {
+    "Training": {
+      "candidates": 1000,
+      "clean": 895,
+      "selected": 565,
+      "classes": {
+        "picks": 450,
+        "handoffs": 115
+      },
+      "by_game": {
+        "114086": {
+          "picks": 77,
+          "handoffs": 20
+        },
+        "114099": {
+          "picks": 80,
+          "handoffs": 7
+        },
+        "114169": {
+          "handoffs": 18,
+          "picks": 80
+        },
+        "114234": {
+          "picks": 67,
+          "handoffs": 24
+        },
+        "114243": {
+          "handoffs": 29,
+          "picks": 69
+        },
+        "178442": {
+          "picks": 77,
+          "handoffs": 17
+        }
+      }
+    },
+    "Validation": {
+      "candidates": 349,
+      "clean": 330,
+      "selected": 184,
+      "classes": {
+        "handoffs": 49,
+        "picks": 135
+      },
+      "by_game": {
+        "179612": {
+          "handoffs": 27,
+          "picks": 58
+        },
+        "184439": {
+          "picks": 77,
+          "handoffs": 22
+        }
+      }
+    }
+  },
+  "interface": {
+    "run_name": "activity-v1-2026-10-25",
+    "alignment_run": "alignment-v1-relationships-2026-10-25",
+    "classes": [
+      "picks",
+      "handoffs"
+    ],
+    "input_offsets": [
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30,
+      33,
+      36,
+      39
+    ],
+    "selection": "Earliest clean event per possession irrespective of class; exclude combined/opposite-target-center windows; same rule as the earlier embedding probe",
+    "instruction": "Represent the group activity in this basketball scene.",
+    "system": "Each continuous movement vector belongs to its named player. Player names identify slots within this window. Process all players together to represent the observed basketball scene.",
+    "thinking_enabled": false,
+    "direct_ball_token": false,
+    "qwen_feature": "Final layer hidden state at the last input token after the official non-thinking assistant prefix; no generated answer or reasoning",
+    "random_connector_seed": 42,
+    "shuffled_label_seed": 42,
+    "feature_batch_size": 8,
+    "torch_threads": 8,
+    "classifier": {
+      "optimizer": "LBFGS",
+      "max_iterations": 500,
+      "learning_rate": 1.0,
+      "l2": 0.01,
+      "tolerance_grad": 1e-06,
+      "tolerance_change": 1e-09,
+      "line_search": "strong_wolfe"
+    },
+    "selection_rule": "Fixed configuration, Training-only standardization/class weights/optimization; final converged classifier, no Validation tuning or early stopping",
+    "primary_metric": "balanced_accuracy",
+    "test_policy": "Separate explicit --evaluate-test after classifier artifacts are saved; no refitting or selection on Testing"
+  },
+  "direct_Ball": true,
+  "normalization": "common initial565Training only; fixed",
+  "Qwen_frozen": true,
+  "Testing_accessed": false,
+  "V1_historical_input_difference": "V1fine-tuning used ten named players, current V2 uses eleven objects"
+}

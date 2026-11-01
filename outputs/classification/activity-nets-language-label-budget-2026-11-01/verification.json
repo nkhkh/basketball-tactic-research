@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "paired_subsets": 15,
+  "planned_fits": 30,
+  "coordinate_cache_and_selected_IDs_replayed": true,
+  "source_and_original_checkpoint_hashes_preserved": true,
+  "maximum_updates": 24660,
+  "two_CPU_gradient_permutation_subset_checks_passed": true,
+  "CPU_gradient_test_uses_throwaway_encoder_and_synthetic_inputs": true,
+  "optimizer_steps": 0,
+  "Qwen_forwards": 0,
+  "Testing_tracking_loaded": false,
+  "additional_design_sources": {
+    "src/models/activity_label_budget.py": "ba56f6176a2e2c3fb018bd79f616b7f5f4d987b0d5af7a70d36764f7f300157c",
+    "tests/test_activity_label_budget_design.py": "30ba076e6da12a4fa8da1e788316f20693d533f54172fed18ca05f9b2410b16b",
+    "NETS_VS_LANGUAGE_LABEL_BUDGET_DESIGN.md": "b4bc35790d6b015a6d20ffaa51c67e07fef22757d1f37fbb190534472214f0df"
+  },
+  "runtime_training_driver_status": "pending implementation and GPU preflight; design/data ready",
+  "NETS_head": "864->512ReLU->2; CPUgradient/permutation/paired tests passed"
+}

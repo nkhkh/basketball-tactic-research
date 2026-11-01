@@ -1,0 +1,1524 @@
+{
+  "status": "candidate allocation only; training NOT launched; family eligibility depends on text/embedding gates",
+  "source_v1_selection_sha256": "d2288bdc7ffb5fa1b0dae485a4c9a4946cc6d63e8c8e8f0affb05b00c1419606",
+  "manifest_sha256": "da9307ac53283fbd0759d5285486abf581de78e591b5b67ecd972cd839170ed2",
+  "counts": {
+    "Training": {
+      "ball_direction": 600,
+      "distance_change": 600,
+      "relative_proximity": 600,
+      "temporal_proximity": 600
+    },
+    "Validation": {
+      "ball_direction": 150,
+      "distance_change": 150,
+      "relative_proximity": 150,
+      "temporal_proximity": 144
+    }
+  },
+  "shortfalls": [],
+  "availability": [
+    {
+      "partition": "Training",
+      "family": "ball_direction",
+      "objects": [
+        10
+      ],
+      "axis": 0,
+      "target": "negative",
+      "eligible_unused": 4089,
+      "requested": 100
+    },
+    {
+      "partition": "Training",
+      "family": "ball_direction",
+      "objects": [
+        10
+      ],
+      "axis": 0,
+      "target": "positive",
+      "eligible_unused": 2008,
+      "requested": 100
+    },
+    {
+      "partition": "Training",
+      "family": "ball_direction",
+      "objects": [
+        10
+      ],
+      "axis": 0,
+      "target": "unchanged",
+      "eligible_unused": 791,
+      "requested": 100
+    },
+    {
+      "partition": "Training",
+      "family": "ball_direction",
+      "objects": [
+        10
+      ],
+      "axis": 1,
+      "target": "negative",
+      "eligible_unused": 2838,
+      "requested": 100
+    },
+    {
+      "partition": "Training",
+      "family": "ball_direction",
+      "objects": [
+        10
+      ],
+      "axis": 1,
+      "target": "positive",
+      "eligible_unused": 2791,
+      "requested": 100
+    },
+    {
+      "partition": "Training",
+      "family": "ball_direction",
+      "objects": [
+        10
+      ],
+      "axis": 1,
+      "target": "unchanged",
+      "eligible_unused": 897,
+      "requested": 100
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        0,
+        10
+      ],
+      "axis": 0,
+      "target": "closer",
+      "eligible_unused": 2875,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        0,
+        10
+      ],
+      "axis": 0,
+      "target": "farther",
+      "eligible_unused": 2611,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        0,
+        10
+      ],
+      "axis": 0,
+      "target": "unchanged",
+      "eligible_unused": 773,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        1,
+        10
+      ],
+      "axis": 0,
+      "target": "closer",
+      "eligible_unused": 2817,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        1,
+        10
+      ],
+      "axis": 0,
+      "target": "farther",
+      "eligible_unused": 2611,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        1,
+        10
+      ],
+      "axis": 0,
+      "target": "unchanged",
+      "eligible_unused": 812,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        2,
+        10
+      ],
+      "axis": 0,
+      "target": "closer",
+      "eligible_unused": 2878,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        2,
+        10
+      ],
+      "axis": 0,
+      "target": "farther",
+      "eligible_unused": 2612,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        2,
+        10
+      ],
+      "axis": 0,
+      "target": "unchanged",
+      "eligible_unused": 712,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        3,
+        10
+      ],
+      "axis": 0,
+      "target": "closer",
+      "eligible_unused": 3004,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        3,
+        10
+      ],
+      "axis": 0,
+      "target": "farther",
+      "eligible_unused": 2522,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        3,
+        10
+      ],
+      "axis": 0,
+      "target": "unchanged",
+      "eligible_unused": 630,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        4,
+        10
+      ],
+      "axis": 0,
+      "target": "closer",
+      "eligible_unused": 2769,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        4,
+        10
+      ],
+      "axis": 0,
+      "target": "farther",
+      "eligible_unused": 2564,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        4,
+        10
+      ],
+      "axis": 0,
+      "target": "unchanged",
+      "eligible_unused": 765,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        5,
+        10
+      ],
+      "axis": 0,
+      "target": "closer",
+      "eligible_unused": 3041,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        5,
+        10
+      ],
+      "axis": 0,
+      "target": "farther",
+      "eligible_unused": 2364,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        5,
+        10
+      ],
+      "axis": 0,
+      "target": "unchanged",
+      "eligible_unused": 645,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        6,
+        10
+      ],
+      "axis": 0,
+      "target": "closer",
+      "eligible_unused": 2964,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        6,
+        10
+      ],
+      "axis": 0,
+      "target": "farther",
+      "eligible_unused": 2345,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        6,
+        10
+      ],
+      "axis": 0,
+      "target": "unchanged",
+      "eligible_unused": 667,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        7,
+        10
+      ],
+      "axis": 0,
+      "target": "closer",
+      "eligible_unused": 3042,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        7,
+        10
+      ],
+      "axis": 0,
+      "target": "farther",
+      "eligible_unused": 2240,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        7,
+        10
+      ],
+      "axis": 0,
+      "target": "unchanged",
+      "eligible_unused": 634,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        8,
+        10
+      ],
+      "axis": 0,
+      "target": "closer",
+      "eligible_unused": 3009,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        8,
+        10
+      ],
+      "axis": 0,
+      "target": "farther",
+      "eligible_unused": 2232,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        8,
+        10
+      ],
+      "axis": 0,
+      "target": "unchanged",
+      "eligible_unused": 614,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        9,
+        10
+      ],
+      "axis": 0,
+      "target": "closer",
+      "eligible_unused": 3020,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        9,
+        10
+      ],
+      "axis": 0,
+      "target": "farther",
+      "eligible_unused": 2138,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "distance_change",
+      "objects": [
+        9,
+        10
+      ],
+      "axis": 0,
+      "target": "unchanged",
+      "eligible_unused": 630,
+      "requested": 20
+    },
+    {
+      "partition": "Training",
+      "family": "relative_proximity",
+      "objects": [
+        0,
+        1
+      ],
+      "axis": 0,
+      "target": "A1",
+      "eligible_unused": 2905,
+      "requested": 40
+    },
+    {
+      "partition": "Training",
+      "family": "relative_proximity",
+      "objects": [
+        0,
+        1
+      ],
+      "axis": 0,
+      "target": "A2",
+      "eligible_unused": 3162,
+      "requested": 40
+    },
+    {
+      "partition": "Training",
+      "family": "relative_proximity",
+      "objects": [
+        0,
+        1
+      ],
+      "axis": 0,
+      "target": "tie",
+      "eligible_unused": 126,
+      "requested": 40
+    },
+    {
+      "partition": "Training",
+      "family": "relative_proximity",
+      "objects": [
+        1,
+        2
+      ],
+      "axis": 0,
+      "target": "A2",
+      "eligible_unused": 3280,
+      "requested": 40
+    },
+    {
+      "partition": "Training",
+      "family": "relative_proximity",
+      "objects": [
+        1,
+        2
+      ],
+      "axis": 0,
+      "target": "A3",
+      "eligible_unused": 2689,
+      "requested": 40
+    },
+    {
+      "partition": "Training",
+      "family": "relative_proximity",
+      "objects": [
+        1,
+        2
+      ],
+      "axis": 0,
+      "target": "tie",
+      "eligible_unused": 125,
+      "requested": 40
+    },
+    {
+      "partition": "Training",
+      "family": "relative_proximity",
+      "objects": [
+        2,
+        3
+      ],
+      "axis": 0,
+      "target": "A3",
+      "eligible_unused": 2862,
+      "requested": 40
+    },
+    {
+      "partition": "Training",
+      "family": "relative_proximity",
+      "objects": [
+        2,
+        3
+      ],
+      "axis": 0,
+      "target": "A4",
+      "eligible_unused": 2950,
+      "requested": 40
+    },
+    {
+      "partition": "Training",
+      "family": "relative_proximity",
+      "objects": [
+        2,
+        3
+      ],
+      "axis": 0,
+      "target": "tie",
+      "eligible_unused": 136,
+      "requested": 40
+    },
+    {
+      "partition": "Training",
+      "family": "relative_proximity",
+      "objects": [
+        3,
+        4
+      ],
+      "axis": 0,
+      "target": "A4",
+      "eligible_unused": 2574,
+      "requested": 40
+    },
+    {
+      "partition": "Training",
+      "family": "relative_proximity",
+      "objects": [
+        3,
+        4
+      ],
+      "axis": 0,
+      "target": "A5",
+      "eligible_unused": 3149,
+      "requested": 40
+    },
+    {
+      "partition": "Training",
+      "family": "relative_proximity",
+      "objects": [
+        3,
+        4
+      ],
+      "axis": 0,
+      "target": "tie",
+      "eligible_unused": 120,
+      "requested": 40
+    },
+    {
+      "partition": "Training",
+      "family": "relative_proximity",
+      "objects": [
+        4,
+        0
+      ],
+      "axis": 0,
+      "target": "A5",
+      "eligible_unused": 2916,
+      "requested": 40
+    },
+    {
+      "partition": "Training",
+      "family": "relative_proximity",
+      "objects": [
+        4,
+        0
+      ],
+      "axis": 0,
+      "target": "A1",
+      "eligible_unused": 2718,
+      "requested": 40
+    },
+    {
+      "partition": "Training",
+      "family": "relative_proximity",
+      "objects": [
+        4,
+        0
+      ],
+      "axis": 0,
+      "target": "tie",
+      "eligible_unused": 112,
+      "requested": 40
+    },
+    {
+      "partition": "Training",
+      "family": "temporal_proximity",
+      "objects": [
+        0,
+        1
+      ],
+      "axis": 0,
+      "target": "A1 A1",
+      "eligible_unused": 2200,
+      "requested": 50
+    },
+    {
+      "partition": "Training",
+      "family": "temporal_proximity",
+      "objects": [
+        0,
+        1
+      ],
+      "axis": 0,
+      "target": "A1 A2",
+      "eligible_unused": 356,
+      "requested": 50
+    },
+    {
+      "partition": "Training",
+      "family": "temporal_proximity",
+      "objects": [
+        0,
+        1
+      ],
+      "axis": 0,
+      "target": "A2 A1",
+      "eligible_unused": 343,
+      "requested": 50
+    },
+    {
+      "partition": "Training",
+      "family": "temporal_proximity",
+      "objects": [
+        0,
+        1
+      ],
+      "axis": 0,
+      "target": "A2 A2",
+      "eligible_unused": 2435,
+      "requested": 50
+    },
+    {
+      "partition": "Training",
+      "family": "temporal_proximity",
+      "objects": [
+        1,
+        2
+      ],
+      "axis": 0,
+      "target": "A2 A2",
+      "eligible_unused": 2531,
+      "requested": 50
+    },
+    {
+      "partition": "Training",
+      "family": "temporal_proximity",
+      "objects": [
+        1,
+        2
+      ],
+      "axis": 0,
+      "target": "A2 A3",
+      "eligible_unused": 330,
+      "requested": 50
+    },
+    {
+      "partition": "Training",
+      "family": "temporal_proximity",
+      "objects": [
+        1,
+        2
+      ],
+      "axis": 0,
+      "target": "A3 A2",
+      "eligible_unused": 332,
+      "requested": 50
+    },
+    {
+      "partition": "Training",
+      "family": "temporal_proximity",
+      "objects": [
+        1,
+        2
+      ],
+      "axis": 0,
+      "target": "A3 A3",
+      "eligible_unused": 1988,
+      "requested": 50
+    },
+    {
+      "partition": "Training",
+      "family": "temporal_proximity",
+      "objects": [
+        2,
+        3
+      ],
+      "axis": 0,
+      "target": "A3 A3",
+      "eligible_unused": 2108,
+      "requested": 50
+    },
+    {
+      "partition": "Training",
+      "family": "temporal_proximity",
+      "objects": [
+        2,
+        3
+      ],
+      "axis": 0,
+      "target": "A3 A4",
+      "eligible_unused": 324,
+      "requested": 50
+    },
+    {
+      "partition": "Training",
+      "family": "temporal_proximity",
+      "objects": [
+        2,
+        3
+      ],
+      "axis": 0,
+      "target": "A4 A3",
+      "eligible_unused": 312,
+      "requested": 50
+    },
+    {
+      "partition": "Training",
+      "family": "temporal_proximity",
+      "objects": [
+        2,
+        3
+      ],
+      "axis": 0,
+      "target": "A4 A4",
+      "eligible_unused": 2185,
+      "requested": 50
+    },
+    {
+      "partition": "Validation",
+      "family": "ball_direction",
+      "objects": [
+        10
+      ],
+      "axis": 0,
+      "target": "negative",
+      "eligible_unused": 1317,
+      "requested": 25
+    },
+    {
+      "partition": "Validation",
+      "family": "ball_direction",
+      "objects": [
+        10
+      ],
+      "axis": 0,
+      "target": "positive",
+      "eligible_unused": 614,
+      "requested": 25
+    },
+    {
+      "partition": "Validation",
+      "family": "ball_direction",
+      "objects": [
+        10
+      ],
+      "axis": 0,
+      "target": "unchanged",
+      "eligible_unused": 275,
+      "requested": 25
+    },
+    {
+      "partition": "Validation",
+      "family": "ball_direction",
+      "objects": [
+        10
+      ],
+      "axis": 1,
+      "target": "negative",
+      "eligible_unused": 951,
+      "requested": 25
+    },
+    {
+      "partition": "Validation",
+      "family": "ball_direction",
+      "objects": [
+        10
+      ],
+      "axis": 1,
+      "target": "positive",
+      "eligible_unused": 926,
+      "requested": 25
+    },
+    {
+      "partition": "Validation",
+      "family": "ball_direction",
+      "objects": [
+        10
+      ],
+      "axis": 1,
+      "target": "unchanged",
+      "eligible_unused": 258,
+      "requested": 25
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        0,
+        10
+      ],
+      "axis": 0,
+      "target": "closer",
+      "eligible_unused": 982,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        0,
+        10
+      ],
+      "axis": 0,
+      "target": "farther",
+      "eligible_unused": 857,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        0,
+        10
+      ],
+      "axis": 0,
+      "target": "unchanged",
+      "eligible_unused": 225,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        1,
+        10
+      ],
+      "axis": 0,
+      "target": "closer",
+      "eligible_unused": 971,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        1,
+        10
+      ],
+      "axis": 0,
+      "target": "farther",
+      "eligible_unused": 906,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        1,
+        10
+      ],
+      "axis": 0,
+      "target": "unchanged",
+      "eligible_unused": 209,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        2,
+        10
+      ],
+      "axis": 0,
+      "target": "closer",
+      "eligible_unused": 958,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        2,
+        10
+      ],
+      "axis": 0,
+      "target": "farther",
+      "eligible_unused": 906,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        2,
+        10
+      ],
+      "axis": 0,
+      "target": "unchanged",
+      "eligible_unused": 214,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        3,
+        10
+      ],
+      "axis": 0,
+      "target": "closer",
+      "eligible_unused": 915,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        3,
+        10
+      ],
+      "axis": 0,
+      "target": "farther",
+      "eligible_unused": 856,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        3,
+        10
+      ],
+      "axis": 0,
+      "target": "unchanged",
+      "eligible_unused": 271,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        4,
+        10
+      ],
+      "axis": 0,
+      "target": "closer",
+      "eligible_unused": 900,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        4,
+        10
+      ],
+      "axis": 0,
+      "target": "farther",
+      "eligible_unused": 784,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        4,
+        10
+      ],
+      "axis": 0,
+      "target": "unchanged",
+      "eligible_unused": 288,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        5,
+        10
+      ],
+      "axis": 0,
+      "target": "closer",
+      "eligible_unused": 1025,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        5,
+        10
+      ],
+      "axis": 0,
+      "target": "farther",
+      "eligible_unused": 769,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        5,
+        10
+      ],
+      "axis": 0,
+      "target": "unchanged",
+      "eligible_unused": 202,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        6,
+        10
+      ],
+      "axis": 0,
+      "target": "closer",
+      "eligible_unused": 1006,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        6,
+        10
+      ],
+      "axis": 0,
+      "target": "farther",
+      "eligible_unused": 741,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        6,
+        10
+      ],
+      "axis": 0,
+      "target": "unchanged",
+      "eligible_unused": 214,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        7,
+        10
+      ],
+      "axis": 0,
+      "target": "closer",
+      "eligible_unused": 1039,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        7,
+        10
+      ],
+      "axis": 0,
+      "target": "farther",
+      "eligible_unused": 725,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        7,
+        10
+      ],
+      "axis": 0,
+      "target": "unchanged",
+      "eligible_unused": 220,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        8,
+        10
+      ],
+      "axis": 0,
+      "target": "closer",
+      "eligible_unused": 1023,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        8,
+        10
+      ],
+      "axis": 0,
+      "target": "farther",
+      "eligible_unused": 748,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        8,
+        10
+      ],
+      "axis": 0,
+      "target": "unchanged",
+      "eligible_unused": 199,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        9,
+        10
+      ],
+      "axis": 0,
+      "target": "closer",
+      "eligible_unused": 992,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        9,
+        10
+      ],
+      "axis": 0,
+      "target": "farther",
+      "eligible_unused": 772,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "distance_change",
+      "objects": [
+        9,
+        10
+      ],
+      "axis": 0,
+      "target": "unchanged",
+      "eligible_unused": 202,
+      "requested": 5
+    },
+    {
+      "partition": "Validation",
+      "family": "relative_proximity",
+      "objects": [
+        0,
+        1
+      ],
+      "axis": 0,
+      "target": "A1",
+      "eligible_unused": 982,
+      "requested": 10
+    },
+    {
+      "partition": "Validation",
+      "family": "relative_proximity",
+      "objects": [
+        0,
+        1
+      ],
+      "axis": 0,
+      "target": "A2",
+      "eligible_unused": 1049,
+      "requested": 10
+    },
+    {
+      "partition": "Validation",
+      "family": "relative_proximity",
+      "objects": [
+        0,
+        1
+      ],
+      "axis": 0,
+      "target": "tie",
+      "eligible_unused": 44,
+      "requested": 10
+    },
+    {
+      "partition": "Validation",
+      "family": "relative_proximity",
+      "objects": [
+        1,
+        2
+      ],
+      "axis": 0,
+      "target": "A2",
+      "eligible_unused": 1043,
+      "requested": 10
+    },
+    {
+      "partition": "Validation",
+      "family": "relative_proximity",
+      "objects": [
+        1,
+        2
+      ],
+      "axis": 0,
+      "target": "A3",
+      "eligible_unused": 964,
+      "requested": 10
+    },
+    {
+      "partition": "Validation",
+      "family": "relative_proximity",
+      "objects": [
+        1,
+        2
+      ],
+      "axis": 0,
+      "target": "tie",
+      "eligible_unused": 47,
+      "requested": 10
+    },
+    {
+      "partition": "Validation",
+      "family": "relative_proximity",
+      "objects": [
+        2,
+        3
+      ],
+      "axis": 0,
+      "target": "A3",
+      "eligible_unused": 781,
+      "requested": 10
+    },
+    {
+      "partition": "Validation",
+      "family": "relative_proximity",
+      "objects": [
+        2,
+        3
+      ],
+      "axis": 0,
+      "target": "A4",
+      "eligible_unused": 1199,
+      "requested": 10
+    },
+    {
+      "partition": "Validation",
+      "family": "relative_proximity",
+      "objects": [
+        2,
+        3
+      ],
+      "axis": 0,
+      "target": "tie",
+      "eligible_unused": 48,
+      "requested": 10
+    },
+    {
+      "partition": "Validation",
+      "family": "relative_proximity",
+      "objects": [
+        3,
+        4
+      ],
+      "axis": 0,
+      "target": "A4",
+      "eligible_unused": 943,
+      "requested": 10
+    },
+    {
+      "partition": "Validation",
+      "family": "relative_proximity",
+      "objects": [
+        3,
+        4
+      ],
+      "axis": 0,
+      "target": "A5",
+      "eligible_unused": 1036,
+      "requested": 10
+    },
+    {
+      "partition": "Validation",
+      "family": "relative_proximity",
+      "objects": [
+        3,
+        4
+      ],
+      "axis": 0,
+      "target": "tie",
+      "eligible_unused": 26,
+      "requested": 10
+    },
+    {
+      "partition": "Validation",
+      "family": "relative_proximity",
+      "objects": [
+        4,
+        0
+      ],
+      "axis": 0,
+      "target": "A5",
+      "eligible_unused": 1133,
+      "requested": 10
+    },
+    {
+      "partition": "Validation",
+      "family": "relative_proximity",
+      "objects": [
+        4,
+        0
+      ],
+      "axis": 0,
+      "target": "A1",
+      "eligible_unused": 789,
+      "requested": 10
+    },
+    {
+      "partition": "Validation",
+      "family": "relative_proximity",
+      "objects": [
+        4,
+        0
+      ],
+      "axis": 0,
+      "target": "tie",
+      "eligible_unused": 53,
+      "requested": 10
+    },
+    {
+      "partition": "Validation",
+      "family": "temporal_proximity",
+      "objects": [
+        0,
+        1
+      ],
+      "axis": 0,
+      "target": "A1 A1",
+      "eligible_unused": 749,
+      "requested": 12
+    },
+    {
+      "partition": "Validation",
+      "family": "temporal_proximity",
+      "objects": [
+        0,
+        1
+      ],
+      "axis": 0,
+      "target": "A1 A2",
+      "eligible_unused": 125,
+      "requested": 12
+    },
+    {
+      "partition": "Validation",
+      "family": "temporal_proximity",
+      "objects": [
+        0,
+        1
+      ],
+      "axis": 0,
+      "target": "A2 A1",
+      "eligible_unused": 133,
+      "requested": 12
+    },
+    {
+      "partition": "Validation",
+      "family": "temporal_proximity",
+      "objects": [
+        0,
+        1
+      ],
+      "axis": 0,
+      "target": "A2 A2",
+      "eligible_unused": 816,
+      "requested": 12
+    },
+    {
+      "partition": "Validation",
+      "family": "temporal_proximity",
+      "objects": [
+        1,
+        2
+      ],
+      "axis": 0,
+      "target": "A2 A2",
+      "eligible_unused": 815,
+      "requested": 12
+    },
+    {
+      "partition": "Validation",
+      "family": "temporal_proximity",
+      "objects": [
+        1,
+        2
+      ],
+      "axis": 0,
+      "target": "A2 A3",
+      "eligible_unused": 115,
+      "requested": 12
+    },
+    {
+      "partition": "Validation",
+      "family": "temporal_proximity",
+      "objects": [
+        1,
+        2
+      ],
+      "axis": 0,
+      "target": "A3 A2",
+      "eligible_unused": 112,
+      "requested": 12
+    },
+    {
+      "partition": "Validation",
+      "family": "temporal_proximity",
+      "objects": [
+        1,
+        2
+      ],
+      "axis": 0,
+      "target": "A3 A3",
+      "eligible_unused": 745,
+      "requested": 12
+    },
+    {
+      "partition": "Validation",
+      "family": "temporal_proximity",
+      "objects": [
+        2,
+        3
+      ],
+      "axis": 0,
+      "target": "A3 A3",
+      "eligible_unused": 598,
+      "requested": 12
+    },
+    {
+      "partition": "Validation",
+      "family": "temporal_proximity",
+      "objects": [
+        2,
+        3
+      ],
+      "axis": 0,
+      "target": "A3 A4",
+      "eligible_unused": 110,
+      "requested": 12
+    },
+    {
+      "partition": "Validation",
+      "family": "temporal_proximity",
+      "objects": [
+        2,
+        3
+      ],
+      "axis": 0,
+      "target": "A4 A3",
+      "eligible_unused": 102,
+      "requested": 12
+    },
+    {
+      "partition": "Validation",
+      "family": "temporal_proximity",
+      "objects": [
+        2,
+        3
+      ],
+      "axis": 0,
+      "target": "A4 A4",
+      "eligible_unused": 957,
+      "requested": 12
+    }
+  ],
+  "records_file": "candidate_selection.json.gz",
+  "records_sha256": "3808e64fc0faba84a0c213b348b25801507fd33e4585c5eba4ebe7c6390b265d"
+}
