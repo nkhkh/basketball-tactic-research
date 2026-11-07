@@ -1,0 +1,104 @@
+{
+  "status": "complete",
+  "fit_spec": {
+    "fit_id": "aligned_bypass-seed7-pct005",
+    "method": "aligned_bypass",
+    "subset_key": "seed7-pct005",
+    "seed": 7,
+    "Training_count": 28,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "maximum_updates": 120,
+    "activity_tuned_start": false
+  },
+  "Testing": {
+    "samples": 178,
+    "accuracy": 0.7921348314606742,
+    "balanced_accuracy": 0.5474053295932679,
+    "macro_f1": 0.546512428561592,
+    "recall": [
+      0.8774193548387097,
+      0.21739130434782608
+    ],
+    "precision": [
+      0.8831168831168831,
+      0.20833333333333334
+    ],
+    "f1": [
+      0.8802588996763754,
+      0.2127659574468085
+    ],
+    "confusion_matrix": [
+      [
+        136,
+        19
+      ],
+      [
+        18,
+        5
+      ]
+    ],
+    "by_game": {
+      "188630": {
+        "samples": 90,
+        "accuracy": 0.7222222222222222,
+        "balanced_accuracy": 0.5133333333333333,
+        "macro_f1": 0.5128815760987226,
+        "recall": [
+          0.8266666666666667,
+          0.2
+        ],
+        "precision": [
+          0.8378378378378378,
+          0.1875
+        ],
+        "f1": [
+          0.8322147651006712,
+          0.1935483870967742
+        ],
+        "confusion_matrix": [
+          [
+            62,
+            13
+          ],
+          [
+            12,
+            3
+          ]
+        ]
+      },
+      "191313": {
+        "samples": 88,
+        "accuracy": 0.8636363636363636,
+        "balanced_accuracy": 0.5875,
+        "macro_f1": 0.5875,
+        "recall": [
+          0.925,
+          0.25
+        ],
+        "precision": [
+          0.925,
+          0.25
+        ],
+        "f1": [
+          0.925,
+          0.25
+        ],
+        "confusion_matrix": [
+          [
+            74,
+            6
+          ],
+          [
+            6,
+            2
+          ]
+        ]
+      }
+    }
+  },
+  "selected_epoch": 4,
+  "selected_checkpoint_sha256": "3569aa3382483c380372594b96920edc88300484fc57a34658d93ee97504e2ea",
+  "optimizer_steps": 0,
+  "evaluation_sha256": "4dbdbaf7eff7813196aa8c9804ae0495e32e5e5fb073fef3ebcc1ac02c1b7528"
+}

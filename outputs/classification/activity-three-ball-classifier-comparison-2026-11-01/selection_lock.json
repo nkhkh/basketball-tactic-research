@@ -1,0 +1,704 @@
+[
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "nets_style",
+      "seed": 42,
+      "pct": 5,
+      "subset_key": "seed42-pct005",
+      "fit_id": "alignment_only-nets_style-seed42-pct005"
+    },
+    "selected_epoch": 1,
+    "best_sha256": "178491517881a1fd2239cd47f133045243b096d229de495db9ea7df50e5ff0bd",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-nets_style-seed42-pct005/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "previous_single",
+      "seed": 42,
+      "pct": 5,
+      "subset_key": "seed42-pct005",
+      "fit_id": "alignment_only-previous_single-seed42-pct005"
+    },
+    "selected_epoch": 1,
+    "best_sha256": "a892a9f3a603febdeebad139dc6648db98e707232b8530bbdd5471c33add507d",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-previous_single-seed42-pct005/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "three_ball",
+      "seed": 42,
+      "pct": 5,
+      "subset_key": "seed42-pct005",
+      "fit_id": "alignment_only-three_ball-seed42-pct005"
+    },
+    "selected_epoch": 7,
+    "best_sha256": "beba7e43fa2a818cdd052fd9a7b84e6a7de1b6aef9e804277666f7f80f185b13",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-three_ball-seed42-pct005/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "nets_style",
+      "seed": 42,
+      "pct": 10,
+      "subset_key": "seed42-pct010",
+      "fit_id": "alignment_only-nets_style-seed42-pct010"
+    },
+    "selected_epoch": 3,
+    "best_sha256": "05e04229efa6c35b75971c4225655ab14a84e22ec9a045461b2b2e6331825f0d",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-nets_style-seed42-pct010/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "previous_single",
+      "seed": 42,
+      "pct": 10,
+      "subset_key": "seed42-pct010",
+      "fit_id": "alignment_only-previous_single-seed42-pct010"
+    },
+    "selected_epoch": 1,
+    "best_sha256": "887c3822a552650f8ef983aee501ad161a11d77085745a4e5fa816e8353dce0a",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-previous_single-seed42-pct010/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "three_ball",
+      "seed": 42,
+      "pct": 10,
+      "subset_key": "seed42-pct010",
+      "fit_id": "alignment_only-three_ball-seed42-pct010"
+    },
+    "selected_epoch": 1,
+    "best_sha256": "388377c3e2ecf2726e29505873a56b207ecd4ce5f67e7cba4befcc68786b3c76",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-three_ball-seed42-pct010/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "nets_style",
+      "seed": 42,
+      "pct": 25,
+      "subset_key": "seed42-pct025",
+      "fit_id": "alignment_only-nets_style-seed42-pct025"
+    },
+    "selected_epoch": 1,
+    "best_sha256": "c4bd2f33c75a63d452220c7cec1b6c79d585dfe218c37d60860c82b350384356",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-nets_style-seed42-pct025/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "previous_single",
+      "seed": 42,
+      "pct": 25,
+      "subset_key": "seed42-pct025",
+      "fit_id": "alignment_only-previous_single-seed42-pct025"
+    },
+    "selected_epoch": 9,
+    "best_sha256": "e58b8daf4c6522d76afec8e2584db36f49b958e316b154b2a879f2b983873567",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-previous_single-seed42-pct025/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "three_ball",
+      "seed": 42,
+      "pct": 25,
+      "subset_key": "seed42-pct025",
+      "fit_id": "alignment_only-three_ball-seed42-pct025"
+    },
+    "selected_epoch": 3,
+    "best_sha256": "2b210b24e85b6ca7bf2c8f728831130d9e5a7545bae79a9310704d03caabb370",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-three_ball-seed42-pct025/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "nets_style",
+      "seed": 42,
+      "pct": 50,
+      "subset_key": "seed42-pct050",
+      "fit_id": "alignment_only-nets_style-seed42-pct050"
+    },
+    "selected_epoch": 9,
+    "best_sha256": "89f73eb859373da5db6f2d0017d29eb9cd4f2d6198d74a053b933cb719568fa8",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-nets_style-seed42-pct050/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "previous_single",
+      "seed": 42,
+      "pct": 50,
+      "subset_key": "seed42-pct050",
+      "fit_id": "alignment_only-previous_single-seed42-pct050"
+    },
+    "selected_epoch": 2,
+    "best_sha256": "41a5af2588e8ea415f3ff88cd15f163315ed0a7465ffeeccb21fc828bcf17f7f",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-previous_single-seed42-pct050/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "three_ball",
+      "seed": 42,
+      "pct": 50,
+      "subset_key": "seed42-pct050",
+      "fit_id": "alignment_only-three_ball-seed42-pct050"
+    },
+    "selected_epoch": 7,
+    "best_sha256": "1437870ecf01e6e610c8fcb68a04df9b5c81e27b320f03c06e93ecc8d1b45fd6",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-three_ball-seed42-pct050/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "nets_style",
+      "seed": 42,
+      "pct": 100,
+      "subset_key": "seed42-pct100",
+      "fit_id": "alignment_only-nets_style-seed42-pct100"
+    },
+    "selected_epoch": 17,
+    "best_sha256": "e2e9a888d329f8fdd2c2334d924cfeffc6ca77a547f45e248e724422cdb106d1",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-nets_style-seed42-pct100/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "previous_single",
+      "seed": 42,
+      "pct": 100,
+      "subset_key": "seed42-pct100",
+      "fit_id": "alignment_only-previous_single-seed42-pct100"
+    },
+    "selected_epoch": 15,
+    "best_sha256": "9070b09c89bb7b75a714f5a197837500406ea9578882ea7428fb279fb0fa0abf",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-previous_single-seed42-pct100/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "three_ball",
+      "seed": 42,
+      "pct": 100,
+      "subset_key": "seed42-pct100",
+      "fit_id": "alignment_only-three_ball-seed42-pct100"
+    },
+    "selected_epoch": 15,
+    "best_sha256": "c8e16a757acb0409845af74a762cd2772bc81bf9da551e6e35efd3e2a17abdde",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-three_ball-seed42-pct100/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "nets_style",
+      "seed": 7,
+      "pct": 5,
+      "subset_key": "seed7-pct005",
+      "fit_id": "alignment_only-nets_style-seed7-pct005"
+    },
+    "selected_epoch": 1,
+    "best_sha256": "c823740fbce3e0872493a8d72239d5f6f72c48b027f002734eacda52630da3a3",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-nets_style-seed7-pct005/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "previous_single",
+      "seed": 7,
+      "pct": 5,
+      "subset_key": "seed7-pct005",
+      "fit_id": "alignment_only-previous_single-seed7-pct005"
+    },
+    "selected_epoch": 1,
+    "best_sha256": "bef4aecbbdbd27aa08c5dcdf964a1122d65f6ef16165a8673cef441795f148dd",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-previous_single-seed7-pct005/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "three_ball",
+      "seed": 7,
+      "pct": 5,
+      "subset_key": "seed7-pct005",
+      "fit_id": "alignment_only-three_ball-seed7-pct005"
+    },
+    "selected_epoch": 1,
+    "best_sha256": "caa07007f8d9d48d4efcfad25875aad9fd8a34b9f45287b990c66bce337f766d",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-three_ball-seed7-pct005/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "nets_style",
+      "seed": 7,
+      "pct": 10,
+      "subset_key": "seed7-pct010",
+      "fit_id": "alignment_only-nets_style-seed7-pct010"
+    },
+    "selected_epoch": 3,
+    "best_sha256": "04fff4f06d73858bc16e5568ce5872e63a24df9dc19cf52be23fc6abbbfba047",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-nets_style-seed7-pct010/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "previous_single",
+      "seed": 7,
+      "pct": 10,
+      "subset_key": "seed7-pct010",
+      "fit_id": "alignment_only-previous_single-seed7-pct010"
+    },
+    "selected_epoch": 1,
+    "best_sha256": "9ccd19052b165af7ee612691d341684a59a4184ebfd90d57b99ceb47cf72f411",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-previous_single-seed7-pct010/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "three_ball",
+      "seed": 7,
+      "pct": 10,
+      "subset_key": "seed7-pct010",
+      "fit_id": "alignment_only-three_ball-seed7-pct010"
+    },
+    "selected_epoch": 2,
+    "best_sha256": "d65a61da618d2074bb39018675e293ee2eacabdecde739df9c9f1b5b4a1cfd4e",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-three_ball-seed7-pct010/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "nets_style",
+      "seed": 7,
+      "pct": 25,
+      "subset_key": "seed7-pct025",
+      "fit_id": "alignment_only-nets_style-seed7-pct025"
+    },
+    "selected_epoch": 7,
+    "best_sha256": "040e0ca6016e4b5a0ec30af8de3f0dd3618415c9ea1762998009562c918bddc9",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-nets_style-seed7-pct025/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "previous_single",
+      "seed": 7,
+      "pct": 25,
+      "subset_key": "seed7-pct025",
+      "fit_id": "alignment_only-previous_single-seed7-pct025"
+    },
+    "selected_epoch": 1,
+    "best_sha256": "095c1848b864d36c63c89522fbaffb8f35f3570544bd0ff73ac9831df71a8170",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-previous_single-seed7-pct025/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "three_ball",
+      "seed": 7,
+      "pct": 25,
+      "subset_key": "seed7-pct025",
+      "fit_id": "alignment_only-three_ball-seed7-pct025"
+    },
+    "selected_epoch": 2,
+    "best_sha256": "df0afb17e07d4d88bc4705b06138723956657c801b1fbd18d0f000f4b1882cd9",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-three_ball-seed7-pct025/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "nets_style",
+      "seed": 7,
+      "pct": 50,
+      "subset_key": "seed7-pct050",
+      "fit_id": "alignment_only-nets_style-seed7-pct050"
+    },
+    "selected_epoch": 1,
+    "best_sha256": "492cf78b3fc255b75a320c93b825f2cc2ded0d938c53b3984b0ccceca230f825",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-nets_style-seed7-pct050/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "previous_single",
+      "seed": 7,
+      "pct": 50,
+      "subset_key": "seed7-pct050",
+      "fit_id": "alignment_only-previous_single-seed7-pct050"
+    },
+    "selected_epoch": 4,
+    "best_sha256": "26681da4b9d8e236954e0cb2711b5f418bcd6253cf7d0f4e1126700b1f26168a",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-previous_single-seed7-pct050/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "three_ball",
+      "seed": 7,
+      "pct": 50,
+      "subset_key": "seed7-pct050",
+      "fit_id": "alignment_only-three_ball-seed7-pct050"
+    },
+    "selected_epoch": 21,
+    "best_sha256": "9b09e9506be92cfd1fe5b3d9d9fff87d54088cde7c093e6fecf3ba891cfa5875",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-three_ball-seed7-pct050/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "nets_style",
+      "seed": 7,
+      "pct": 100,
+      "subset_key": "seed7-pct100",
+      "fit_id": "alignment_only-nets_style-seed7-pct100"
+    },
+    "selected_epoch": 20,
+    "best_sha256": "4964d31103a9dc80cd79096eefe9d1134e016f00484c3c9f472393df788813f6",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-nets_style-seed7-pct100/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "previous_single",
+      "seed": 7,
+      "pct": 100,
+      "subset_key": "seed7-pct100",
+      "fit_id": "alignment_only-previous_single-seed7-pct100"
+    },
+    "selected_epoch": 8,
+    "best_sha256": "177ca7934465290442140935bf0a2431d667be78890a7fefc8d7d6f8155c429a",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-previous_single-seed7-pct100/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "three_ball",
+      "seed": 7,
+      "pct": 100,
+      "subset_key": "seed7-pct100",
+      "fit_id": "alignment_only-three_ball-seed7-pct100"
+    },
+    "selected_epoch": 5,
+    "best_sha256": "c47f6891e03f71df012f72b2c4d8c94cda930a40ba204822158981a0476007b9",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-three_ball-seed7-pct100/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "nets_style",
+      "seed": 123,
+      "pct": 5,
+      "subset_key": "seed123-pct005",
+      "fit_id": "alignment_only-nets_style-seed123-pct005"
+    },
+    "selected_epoch": 1,
+    "best_sha256": "4a3a7f1850c3a58b98e8b9ed17708bbfb0fbd90265b5edf8fa7c69c0783e22d0",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-nets_style-seed123-pct005/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "previous_single",
+      "seed": 123,
+      "pct": 5,
+      "subset_key": "seed123-pct005",
+      "fit_id": "alignment_only-previous_single-seed123-pct005"
+    },
+    "selected_epoch": 3,
+    "best_sha256": "54287ea23e238e65efc62cf5664f914f8330771773a5cf75bb802e4688115b60",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-previous_single-seed123-pct005/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "three_ball",
+      "seed": 123,
+      "pct": 5,
+      "subset_key": "seed123-pct005",
+      "fit_id": "alignment_only-three_ball-seed123-pct005"
+    },
+    "selected_epoch": 4,
+    "best_sha256": "22a90324ac5a7c21b75d00c33fb7e6f83c5d1f4bb37086ca0be9b97b51321e61",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-three_ball-seed123-pct005/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "nets_style",
+      "seed": 123,
+      "pct": 10,
+      "subset_key": "seed123-pct010",
+      "fit_id": "alignment_only-nets_style-seed123-pct010"
+    },
+    "selected_epoch": 12,
+    "best_sha256": "2b10821df3864c40cc0d26aa8425e5f9e22c87f60e6bf0c13282241d08391c00",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-nets_style-seed123-pct010/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "previous_single",
+      "seed": 123,
+      "pct": 10,
+      "subset_key": "seed123-pct010",
+      "fit_id": "alignment_only-previous_single-seed123-pct010"
+    },
+    "selected_epoch": 2,
+    "best_sha256": "dbb98806501ffa739a3016a325945dd6140b7779c31217ef831eeaddf3c49314",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-previous_single-seed123-pct010/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "three_ball",
+      "seed": 123,
+      "pct": 10,
+      "subset_key": "seed123-pct010",
+      "fit_id": "alignment_only-three_ball-seed123-pct010"
+    },
+    "selected_epoch": 2,
+    "best_sha256": "ad5cf838f367c74e750997356a6446bda683e74f9aabdc127ef477f2792a3dfe",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-three_ball-seed123-pct010/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "nets_style",
+      "seed": 123,
+      "pct": 25,
+      "subset_key": "seed123-pct025",
+      "fit_id": "alignment_only-nets_style-seed123-pct025"
+    },
+    "selected_epoch": 15,
+    "best_sha256": "35515dfd9e3636903e224485c3ea79928e128f44883953bfdaa8857e4ef02c78",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-nets_style-seed123-pct025/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "previous_single",
+      "seed": 123,
+      "pct": 25,
+      "subset_key": "seed123-pct025",
+      "fit_id": "alignment_only-previous_single-seed123-pct025"
+    },
+    "selected_epoch": 8,
+    "best_sha256": "04eaf1000d51d0c2b35bed371412563189fd577a5ed0f027458c86cd307b6679",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-previous_single-seed123-pct025/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "three_ball",
+      "seed": 123,
+      "pct": 25,
+      "subset_key": "seed123-pct025",
+      "fit_id": "alignment_only-three_ball-seed123-pct025"
+    },
+    "selected_epoch": 10,
+    "best_sha256": "042c11a654ab7e70cfbbd92810c9e280c45a242c7d975e2e22be30c42ca955b9",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-three_ball-seed123-pct025/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "nets_style",
+      "seed": 123,
+      "pct": 50,
+      "subset_key": "seed123-pct050",
+      "fit_id": "alignment_only-nets_style-seed123-pct050"
+    },
+    "selected_epoch": 2,
+    "best_sha256": "19868bc560e2aafc0057adf9098655d22e6b2551ae65acf4f0dd99666a429a9e",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-nets_style-seed123-pct050/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "previous_single",
+      "seed": 123,
+      "pct": 50,
+      "subset_key": "seed123-pct050",
+      "fit_id": "alignment_only-previous_single-seed123-pct050"
+    },
+    "selected_epoch": 1,
+    "best_sha256": "7f860b41cfec2711aa8d5d197767020a07414b9976aaa1ffecc92820f32e2f5e",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-previous_single-seed123-pct050/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "three_ball",
+      "seed": 123,
+      "pct": 50,
+      "subset_key": "seed123-pct050",
+      "fit_id": "alignment_only-three_ball-seed123-pct050"
+    },
+    "selected_epoch": 16,
+    "best_sha256": "4251739027ce1294e8fd5d8c888aa061afd5f38392c59ca833505e903995ff2f",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-three_ball-seed123-pct050/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "nets_style",
+      "seed": 123,
+      "pct": 100,
+      "subset_key": "seed123-pct100",
+      "fit_id": "alignment_only-nets_style-seed123-pct100"
+    },
+    "selected_epoch": 9,
+    "best_sha256": "6f97bd8eae7e8558578f873bd0e918abc2962d6b5dc831086c29a860938b4f65",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-nets_style-seed123-pct100/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "previous_single",
+      "seed": 123,
+      "pct": 100,
+      "subset_key": "seed123-pct100",
+      "fit_id": "alignment_only-previous_single-seed123-pct100"
+    },
+    "selected_epoch": 14,
+    "best_sha256": "ffd3d31fb02c84acdfe70c51505d7065f5d861e14430d17b97a1c97f539829cc",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-previous_single-seed123-pct100/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "alignment_only",
+      "method": "three_ball",
+      "seed": 123,
+      "pct": 100,
+      "subset_key": "seed123-pct100",
+      "fit_id": "alignment_only-three_ball-seed123-pct100"
+    },
+    "selected_epoch": 10,
+    "best_sha256": "0109cab3d1d0ff10c9bcde1d9db4aeed81cd04872a77e840ea34dc52d6ac457a",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/alignment_only-three_ball-seed123-pct100/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "activity_adapted",
+      "method": "nets_style",
+      "seed": 42,
+      "pct": 100,
+      "subset_key": "seed42-pct100",
+      "fit_id": "activity_adapted-nets_style-seed42-pct100"
+    },
+    "selected_epoch": 19,
+    "best_sha256": "8333e7b3f2df1b063e4fe470ef13fbc71a65b6048bc79e617a9f3a510e316797",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/activity_adapted-nets_style-seed42-pct100/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "activity_adapted",
+      "method": "previous_single",
+      "seed": 42,
+      "pct": 100,
+      "subset_key": "seed42-pct100",
+      "fit_id": "activity_adapted-previous_single-seed42-pct100"
+    },
+    "selected_epoch": 13,
+    "best_sha256": "d65f8e43a836440c838f4301722e470d8abc5fce868d3f2ea3e2904b6f46d68e",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/activity_adapted-previous_single-seed42-pct100/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "activity_adapted",
+      "method": "three_ball",
+      "seed": 42,
+      "pct": 100,
+      "subset_key": "seed42-pct100",
+      "fit_id": "activity_adapted-three_ball-seed42-pct100"
+    },
+    "selected_epoch": 5,
+    "best_sha256": "526b300b30a962d28f9e9a1302c7ca132d948e278927d2669c46580082dfcfe0",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/activity_adapted-three_ball-seed42-pct100/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "activity_adapted",
+      "method": "nets_style",
+      "seed": 7,
+      "pct": 100,
+      "subset_key": "seed7-pct100",
+      "fit_id": "activity_adapted-nets_style-seed7-pct100"
+    },
+    "selected_epoch": 8,
+    "best_sha256": "7902c546dd771a1cb0d21e649e012d6b9b50ce3ec21486039b6fb060341ea8ba",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/activity_adapted-nets_style-seed7-pct100/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "activity_adapted",
+      "method": "previous_single",
+      "seed": 7,
+      "pct": 100,
+      "subset_key": "seed7-pct100",
+      "fit_id": "activity_adapted-previous_single-seed7-pct100"
+    },
+    "selected_epoch": 4,
+    "best_sha256": "67c3012ef000c792750a1b2b0503db293701138e6a1bcea30e7625461caecc2a",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/activity_adapted-previous_single-seed7-pct100/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "activity_adapted",
+      "method": "three_ball",
+      "seed": 7,
+      "pct": 100,
+      "subset_key": "seed7-pct100",
+      "fit_id": "activity_adapted-three_ball-seed7-pct100"
+    },
+    "selected_epoch": 4,
+    "best_sha256": "5dd83bbaf9fec48aca2d0a66f5021a5afabdf75344a91f69a4c525672dde807d",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/activity_adapted-three_ball-seed7-pct100/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "activity_adapted",
+      "method": "nets_style",
+      "seed": 123,
+      "pct": 100,
+      "subset_key": "seed123-pct100",
+      "fit_id": "activity_adapted-nets_style-seed123-pct100"
+    },
+    "selected_epoch": 10,
+    "best_sha256": "6ee305a86111efedc4412e2b2d7d6565205c39ce9b2b0edbd47f981259bef98f",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/activity_adapted-nets_style-seed123-pct100/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "activity_adapted",
+      "method": "previous_single",
+      "seed": 123,
+      "pct": 100,
+      "subset_key": "seed123-pct100",
+      "fit_id": "activity_adapted-previous_single-seed123-pct100"
+    },
+    "selected_epoch": 8,
+    "best_sha256": "0eb83fd4649d24a12d3d60b83d5342e28c721d81df5bce1e360d78fe63844fd4",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/activity_adapted-previous_single-seed123-pct100/best.pt"
+  },
+  {
+    "fit": {
+      "scope": "activity_adapted",
+      "method": "three_ball",
+      "seed": 123,
+      "pct": 100,
+      "subset_key": "seed123-pct100",
+      "fit_id": "activity_adapted-three_ball-seed123-pct100"
+    },
+    "selected_epoch": 10,
+    "best_sha256": "b3b15d29f88d065a5299a20a42a8d026ea45cffa01ecbf07a1bb52adc01cb323",
+    "checkpoint": "outputs/checkpoints/classification/activity-three-ball-classifier-comparison-2026-11-01/fits/activity_adapted-three_ball-seed123-pct100/best.pt"
+  }
+]

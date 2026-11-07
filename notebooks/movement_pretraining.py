@@ -3229,5 +3229,121 @@ def _(mo, trial_root):
     return
 
 
+@app.cell
+def _(mo, trial_root):
+    _label_budget_investigation = trial_root / "NETS_VS_LANGUAGE_RESULTS_INVESTIGATION.md"
+    mo.stop(not _label_budget_investigation.exists(), mo.md("## 64. NETS/language result investigation\nNo saved investigation yet."))
+    mo.vstack([
+        mo.md("## 64. Class trade-offs, seed instability and scene errors\nPost-hoc saved-result diagnostics only; no fitting or model inference."),
+        mo.md(_label_budget_investigation.read_text())
+    ])
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    ## 65. Interactive misclassified-play review
+
+    Open [the running play-review notebook](http://127.0.0.1:2718) for animated
+    court replays, budget/model/seed filters and all six paired predictions.
+    Source: `notebooks/classification_error_review.py`. Saved results only;
+    no model inference or training. Section 64 distinguishes verified checks
+    from unresolved explanations.
+    """)
+    return
+
+
+@app.cell
+def _(mo, trial_root):
+    _review_path = trial_root / "EMBEDDING_RELATIONSHIP_REVIEW.md"
+    mo.stop(not _review_path.exists(), mo.md("No completed embedding review yet."))
+    _diagnostic = trial_root / "outputs/classification/activity-nets-language-label-budget-2026-11-01/diagnostics"
+    mo.vstack([
+        mo.md("""
+        ## 66. Frozen embedding review — completed
+
+        **Pooling is not the main failure point identified by these probes.**
+        Precise local geometry is less recoverable from the current final Qwen
+        embedding than from its nine input vectors. Keeping the three contextual
+        Ball outputs improves distance recovery in the original alignment and
+        all three supervised seeds. The middle layer is not a universal winner.
+
+        Across our three seeds, linear distance-recovery R² is **0.080** for the
+        current last-input readout, **0.120** for nine Qwen outputs and **0.121**
+        for the three Ball outputs. **These are geometry-recovery scores, not
+        new pick/handoff accuracies.** Scores remain modest, and alternatives
+        have not yet been tested as activity classifiers.
+
+        Models stayed frozen; probes fit only Training geometry. Six Training-game
+        folds chose readout strength;184Validation scenes measured recovery.
+        Testing was not loaded. Full protocols/results: `EMBEDDING_RELATIONSHIP_REVIEW.md`.
+        """),
+        mo.image(_diagnostic / "embedding_retention_stages.png"),
+        mo.image(_diagnostic / "embedding_token_readouts.png"),
+    ])
+    return
+
+
+@app.cell
+def _(mo, trial_root):
+    import csv as _csv
+    _run = trial_root / "outputs/classification/activity-three-ball-classifier-comparison-2026-11-01"
+    mo.stop(not (_run / "completion_verification.json").exists(), mo.md("Three-output classification has no completed audit yet."))
+    with (_run / "comparison.csv").open() as _stream:
+        _rows = list(_csv.DictReader(_stream))
+    _table = []
+    for _pct in [5, 10, 25, 50, 100]:
+        _r = {x["method"]: x for x in _rows if x["scope"] == "alignment_only" and int(x["pct"]) == _pct}
+        _table.append({"Training budget": f"{_pct}%", "Training scenes": int(_r["three_ball"]["Training_count"]),
+                       **{_name: f"{float(_r[_method]['Testing_BACC_mean'])*100:.2f}%" for _name, _method in [("NETS-style", "nets_style"), ("Previous single", "previous_single"), ("Three Ball", "three_ball")]}})
+    mo.vstack([
+        mo.md("""
+        ## 67. Three Ball outputs: classification completed
+
+        **54 fits and Testing evaluations complete; independent audit passed.**
+        This table compares classifier-only training with frozen original upstream
+        models, averaged over seeds42/7/123. It uses the same nested Training
+        subsets and Validation/Testing scenes for all three methods.
+
+        At full Training data, three Ball outputs reach **85.33% ± 1.33 Testing
+        balanced accuracy**, versus **78.03% ± 2.61** for the previous single
+        output and **78.60% ± 4.68** for NETS-style. All three full-data seed
+        comparisons improve. The advantage over NETS trades lower pick recall
+        for higher handoff recall; ordinary accuracy remains higher for NETS.
+
+        These classifier-only baselines differ from the previous jointly adapted
+        pipeline comparison (**NETS76.51%, ours78.52% mean Testing BACC**).
+        The separate adapted-feature three-Ball refit averages84.63% ±6.46,
+        with seed scores88.88/77.19/87.83, so its gain is less consistent.
+        No model was promoted. Testing was already inspected development data.
+        Full report: `THREE_BALL_CLASSIFICATION_COMPARISON.md`.
+        """),
+        mo.ui.table(_table, selection=None),
+        mo.image(_run / "learning_curves.png"),
+    ])
+    return
+
+
+@app.cell
+def _(mo, trial_root):
+    _joint_dir = trial_root / "outputs/classification/activity-three-ball-joint-label-budget-2026-11-01"
+    mo.stop(not (_joint_dir / "schedule.json").exists(), mo.md("Joint three-output comparison is not prepared."))
+    from src.evaluation.activity_three_ball_joint_report import render as _joint_three_render
+    mo.vstack([
+        mo.md("""
+        ## 68. Joint fine-tuning: three Ball outputs
+
+        This is the new comparison with encoder and MLP fine-tuning enabled.
+        Fifteen independent new fits use the same five Training budgets and
+        seeds42/7/123 as the thirty completed NETS/single-output references.
+        Qwen remains frozen. The classifier-only results above remain separate.
+        This cell reads saved progress; it starts no model or training.
+        """),
+        mo.md(_joint_three_render(trial_root)),
+    ])
+    return
+
+
 if __name__ == "__main__":
     app.run()

@@ -1,0 +1,32 @@
+{
+  "created_UTC": "2026-11-01T16:40:16.673746+00:00",
+  "scope": "All4language models: alignment-only plus selected3full-data seeds; same565Training/184Validationgeometry targets; noTesting",
+  "motivation": "Prior frozen-stage review found lower precise-distance recovery after single last-input Qwen readout. Targeted posthoc readout followup, not blind Validation/model selection.",
+  "readouts_predeclared": [
+    "last_input_replay",
+    "nine_vector_hidden_concat",
+    "three_ball_hidden_concat",
+    "last_ball_hidden",
+    "mean_nine_vector_hidden",
+    "layer14_last_input",
+    "layer21_last_input"
+  ],
+  "layers": "Qwen hidden_states[14]/[21], plus final normalized last_hidden_state at actual vector positions. Final vector order Earlier/Middle/Later x Offense/Defense/Ball.",
+  "fit": "Same six held-Training-game CV folds, same kernel/scaling/alpha grid, per-target-family selection. No Validation strength selection or activity-head fitting.",
+  "alphas": [
+    1e-06,
+    1e-05,
+    0.0001,
+    0.001,
+    0.01,
+    0.1
+  ],
+  "inference": "Frozen pinnedQwen1.7B nonthinkingfloat32/eager, batch4, local files only, no generation or gradients",
+  "replay_tolerance": {
+    "atol": 0.002,
+    "rtol": 0.002
+  },
+  "limits": "Position concatenation raises width2048to18432; capacity/position/count change together. Autoregressive vector outputs see different prefix lengths. Recoverability is not activity classification gain or causal proof of loss.",
+  "original_model_optimizer_steps": 0,
+  "Testing_opened": false
+}

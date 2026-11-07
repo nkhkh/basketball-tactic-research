@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "fit_id": "unaligned_qwen-seed42-pct005",
+  "updates": 20,
+  "epoch": 6,
+  "position": 0,
+  "all_Adam_counters_match": true,
+  "finite_weights_and_optimizer": true,
+  "encoder_projector_head_parameters_changed": true,
+  "original_encoder_and_freshMLP_start_verified": true,
+  "CPU_MPS_shuffle_RNG_and_patience_saved": true,
+  "runtime_and_reference_hashes_preserved": true,
+  "reference_files_verified": 319,
+  "Testing_not_opened": true,
+  "checkpoint_sha256": "2859b8bb7bab61f079ba63c5a0259a0cb8293b8926decbc9a39e4d84b135cedb",
+  "parameter_changes": {
+    "encoder": {
+      "lstm.weight_ih_l0": 0.001113992533646524,
+      "lstm.weight_hh_l0": 0.006377181503921747,
+      "lstm.bias_ih_l0": 0.0007765043410472572,
+      "lstm.bias_hh_l0": 0.0007764983456581831,
+      "role_projection.weight": 0.003942779265344143,
+      "role_projection.bias": 0.00046373828081414104,
+      "transformer.layers.0.self_attn.in_proj_weight": 0.008903921581804752,
+      "transformer.layers.0.self_attn.in_proj_bias": 0.0007101499359123409,
+      "transformer.layers.0.self_attn.out_proj.weight": 0.004847744945436716,
+      "transformer.layers.0.self_attn.out_proj.bias": 0.00045179403969086707,
+      "transformer.layers.0.linear1.weight": 0.007245850283652544,
+      "transformer.layers.0.linear1.bias": 0.000700299278832972,
+      "transformer.layers.0.linear2.weight": 0.007083640433847904,
+      "transformer.layers.0.linear2.bias": 0.00046638643834739923,
+      "transformer.layers.0.norm1.weight": 0.00045013436465524137,
+      "transformer.layers.0.norm1.bias": 0.0004490794090088457,
+      "transformer.layers.0.norm2.weight": 0.000503180839587003,
+      "transformer.layers.0.norm2.bias": 0.0004520700022112578,
+      "transformer.layers.1.self_attn.in_proj_weight": 0.008214466273784637,
+      "transformer.layers.1.self_attn.in_proj_bias": 0.0006256837514229119,
+      "transformer.layers.1.self_attn.out_proj.weight": 0.005002486053854227,
+      "transformer.layers.1.self_attn.out_proj.bias": 0.00043121835915371776,
+      "transformer.layers.1.linear1.weight": 0.0073923105373978615,
+      "transformer.layers.1.linear1.bias": 0.0007209543837234378,
+      "transformer.layers.1.linear2.weight": 0.007357399445027113,
+      "transformer.layers.1.linear2.bias": 0.00046901311725378036,
+      "transformer.layers.1.norm1.weight": 0.0005276122828945518,
+      "transformer.layers.1.norm1.bias": 0.00046370222116820514,
+      "transformer.layers.1.norm2.weight": 0.0005519600817933679,
+      "transformer.layers.1.norm2.bias": 0.00046020408626645803
+    },
+    "head": {
+      "weight": 0.5777761936187744,
+      "bias": 0.013175707310438156
+    },
+    "projector": {
+      "layers.0.weight": 0.01191095169633627,
+      "layers.0.bias": 0.0011103498982265592,
+      "layers.2.weight": 0.05401192978024483,
+      "layers.2.bias": 0.002262405352666974
+    }
+  }
+}

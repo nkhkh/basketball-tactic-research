@@ -1,0 +1,94 @@
+{
+  "name": "alignment-v2-temporal-team-full-2026-11-02",
+  "status": "DESIGN_ONLY_NOT_EXECUTABLE_NOT_LAUNCHED",
+  "date_local": "2026-11-02",
+  "timezone": "Asia/Beirut",
+  "dependency": "Finish/recover the active15-fitthreeBalljointstudy first; oneGPUtrainer only",
+  "recipe": "B: same pre-groupV2warmstart, groupQAonly, noindividualreplay",
+  "dataset": "outputs/alignment/alignment-v2-temporal-team-descriptions-2026-10-29",
+  "Training_file": "full.Training.jsonl.gz",
+  "Validation_file": "full.Validation.jsonl.gz",
+  "Training_QA": 80690,
+  "Training_histories": 5437,
+  "Validation_QA": 27130,
+  "Validation_histories": 1831,
+  "Training_module_counts": {
+    "G1": 32127,
+    "G2": 32072,
+    "G3": 16491
+  },
+  "warm_checkpoint": "outputs/checkpoints/alignment/alignment-v2-cumulative-qwen1.7b-nonthinking-2026-10-28/stage5/epoch4.pt",
+  "warm_sha256": "eb4af8781f5071e19986d848e2940b9ab54c2f5844f9b151563e1a4bfe3c7e2c",
+  "encoder": "outputs/checkpoints/encoders/movement-epoch-277-v1/encoder.pt",
+  "encoder_sha256": "134329d275eec9ff872a0a9b648f64c410d543087f3348e7da3aebcf522b784a",
+  "alignment_trainable": [
+    "MLP"
+  ],
+  "alignment_frozen": [
+    "encoder",
+    "Qwen"
+  ],
+  "MLP_shape": [
+    96,
+    512,
+    2048
+  ],
+  "llm": "Qwen3-1.7B frozen nonthinking float32 eager",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "alignment_input": "9x96 scaledgroupvectors; threeobservedwindows; teams /5, Ballunchanged",
+  "proposed_passes": 4,
+  "primary_checkpoint": "Fixedpass4, noTestingselection",
+  "nominal_batch": 6,
+  "final_batch": 8,
+  "microbatch": 1,
+  "updates_per_pass": 13448,
+  "total_updates": 53792,
+  "total_QA_exposures": 322760,
+  "sampler": "Fullcoveragewithoutreplacement, all3groupsineachupdate, G3throughout; deterministicmixedschedule; final2remaindermergedto8",
+  "loss": "Per-exampleanswer+EOStokenmeanCE; groupmeans; equalmeanofG1/G2/G3; prefixmasked",
+  "optimizer": "AdamW",
+  "learning_rate": 5e-05,
+  "weight_decay": 0.01,
+  "gradient_clip": 1.0,
+  "seed": 42,
+  "schedule_needs_implementation_and_preflight": true,
+  "execution_protocol_locked": false,
+  "prior_seconds_per_QA_FB": 0.46921856253175065,
+  "rough_four_pass_Training_hours": 42.06805090076329,
+  "runtime_excludes": "Validation/generation/IO/downstreamclassification; measuretomorrow beforeoptimizer",
+  "alignment_evaluation": "FullValidationNLLinitial/eachpass; finalgreedyfixed750ValQAmax256; noactivitylabels",
+  "recovery_every_updates": 25,
+  "preserve": [
+    "optimizer",
+    "order/position",
+    "CPU+MPSRNG",
+    "initial/sourcehashes",
+    "passcheckpoints"
+  ],
+  "classification_followup": "15jointfits,same5budgets/3seedsascurrent; threeBall6144head; sourceoriginalencoder+fixedfullalignmentMLPperfit; noactivitytunedstarts",
+  "reference_reuse": [
+    "30originaljointNETS/singlefits",
+    "15smallQAthreeBalljointfitsaftercompletion"
+  ],
+  "Testing_followup": "Afterall15newValcheckpointslocked; existingdisclosed178sceneTest,nooptimizer/selection",
+  "automatic_execution": false,
+  "new_training_launched_today": false,
+  "downloads_allowed": false,
+  "thinking_allowed": false,
+  "promotion_allowed": false,
+  "microbatch_benchmark_before_lock": {
+    "reference": 1,
+    "candidates_if_implemented": [
+      2,
+      3,
+      6
+    ],
+    "requirements": [
+      "unchangedeffectivebatchandgroupobjective",
+      "padding/prefix/EOSparity",
+      "output/gradientparity",
+      "stablememory"
+    ],
+    "larger_microbatch_not_yet_selected": true
+  }
+}

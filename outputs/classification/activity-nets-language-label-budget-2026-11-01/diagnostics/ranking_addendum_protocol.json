@@ -1,0 +1,8 @@
+{
+  "scope": "Posthocextension: saved-logit ROC-AUC/AP and savedfeaturedrift; complementarydiagnostics, not replacement primarymetric",
+  "thresholds_changed": false,
+  "models_refitted": false,
+  "Testing_checkpoint_selection": false,
+  "score": "handofflogit minus picklogit; tie-awarepairROC_AUC and tie-groupedaverageprecision",
+  "reason": "Distinguishranking/discrimination from the fixedargmaxclass-recall operatingtradeoff; no new threshold chosen"
+}

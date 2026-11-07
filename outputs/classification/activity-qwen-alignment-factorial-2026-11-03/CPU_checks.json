@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "tests": 6,
+  "runner": "python -m unittest tests.test_activity_component_ablation tests.test_activity_three_ball_joint -q",
+  "coverage": [
+    "causal prefix availability and all9input gradients",
+    "encoder/projector/head gradients without Qwen",
+    "random init source reproduction and inherited policy",
+    "weighted microbatch equivalence and Adam resume",
+    "inherited chronological Qwen readout gradient path",
+    "inherited original joint policy parity"
+  ],
+  "test_source_hashes": {
+    "tests/test_activity_component_ablation.py": "522661e60e46455d7bf1321ff7b8ec4f547ed50420a7cd74edb7b7172c4194d4",
+    "tests/test_activity_three_ball_joint.py": "d60380ba38eeb01e6fe7ed89b3ae8e99b75894e20e1ed1f54a3953f6e42b41fe"
+  }
+}

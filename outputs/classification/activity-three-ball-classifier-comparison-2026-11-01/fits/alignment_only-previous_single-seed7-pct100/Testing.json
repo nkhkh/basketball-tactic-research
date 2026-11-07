@@ -1,0 +1,100 @@
+{
+  "fit_spec": {
+    "scope": "alignment_only",
+    "method": "previous_single",
+    "seed": 7,
+    "pct": 100,
+    "subset_key": "seed7-pct100",
+    "fit_id": "alignment_only-previous_single-seed7-pct100"
+  },
+  "Testing": {
+    "samples": 178,
+    "accuracy": 0.7584269662921348,
+    "balanced_accuracy": 0.7502103786816269,
+    "macro_f1": 0.6437182888795792,
+    "recall": [
+      0.7612903225806451,
+      0.7391304347826086
+    ],
+    "precision": [
+      0.9516129032258065,
+      0.3148148148148148
+    ],
+    "f1": [
+      0.8458781362007168,
+      0.44155844155844154
+    ],
+    "confusion_matrix": [
+      [
+        118,
+        37
+      ],
+      [
+        6,
+        17
+      ]
+    ],
+    "weighted_cross_entropy": 0.5553299188613892,
+    "by_game": {
+      "188630": {
+        "samples": 90,
+        "accuracy": 0.7111111111111111,
+        "balanced_accuracy": 0.6933333333333334,
+        "macro_f1": 0.6203763789746918,
+        "recall": [
+          0.72,
+          0.6666666666666666
+        ],
+        "precision": [
+          0.9152542372881356,
+          0.3225806451612903
+        ],
+        "f1": [
+          0.8059701492537313,
+          0.43478260869565216
+        ],
+        "confusion_matrix": [
+          [
+            54,
+            21
+          ],
+          [
+            5,
+            10
+          ]
+        ]
+      },
+      "191313": {
+        "samples": 88,
+        "accuracy": 0.8068181818181818,
+        "balanced_accuracy": 0.8375,
+        "macro_f1": 0.6671857619577308,
+        "recall": [
+          0.8,
+          0.875
+        ],
+        "precision": [
+          0.9846153846153847,
+          0.30434782608695654
+        ],
+        "f1": [
+          0.8827586206896552,
+          0.45161290322580644
+        ],
+        "confusion_matrix": [
+          [
+            64,
+            16
+          ],
+          [
+            1,
+            7
+          ]
+        ]
+      }
+    }
+  },
+  "selected_checkpoint_sha256": "177ca7934465290442140935bf0a2431d667be78890a7fefc8d7d6f8155c429a",
+  "prediction_sha256": "5e6ffb4baf1814019e24939f4ebb37f4c511911997965b52458d56783635ebaa",
+  "optimizer_steps": 0
+}

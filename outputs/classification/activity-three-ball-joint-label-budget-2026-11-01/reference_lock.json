@@ -1,0 +1,639 @@
+{
+  "status": "FIXED_PRIOR30_JOINT_REFERENCES",
+  "reuse_without_retraining": true,
+  "fits": [
+    {
+      "fit_spec": {
+        "fit_id": "nets-seed42-pct005",
+        "method": "nets",
+        "subset_key": "seed42-pct005",
+        "seed": 42,
+        "Training_count": 28,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 120,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct005/best.pt",
+      "best_sha256": "7bfaad62e36959166043d53a7a551bbf150429fce7191a73128242e94cfeab9f",
+      "selected_epoch": 2
+    },
+    {
+      "fit_spec": {
+        "fit_id": "ours-seed42-pct005",
+        "method": "ours",
+        "subset_key": "seed42-pct005",
+        "seed": 42,
+        "Training_count": 28,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 120,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct005/best.pt",
+      "best_sha256": "75eef6b4c62d136b2db76240999704a4cc5358f534346c5602252b46e9d2e9fd",
+      "selected_epoch": 1
+    },
+    {
+      "fit_spec": {
+        "fit_id": "nets-seed42-pct010",
+        "method": "nets",
+        "subset_key": "seed42-pct010",
+        "seed": 42,
+        "Training_count": 58,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 240,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct010/best.pt",
+      "best_sha256": "e23b6c872539b19a92b146abe4a8af4a8bb6e9a27535333a38c31fd93a849c91",
+      "selected_epoch": 4
+    },
+    {
+      "fit_spec": {
+        "fit_id": "ours-seed42-pct010",
+        "method": "ours",
+        "subset_key": "seed42-pct010",
+        "seed": 42,
+        "Training_count": 58,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 240,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct010/best.pt",
+      "best_sha256": "9d473300ccc06f42bd0d8765bf05948b7bf5af3907d301ab8d80427ef4e660de",
+      "selected_epoch": 1
+    },
+    {
+      "fit_spec": {
+        "fit_id": "nets-seed42-pct025",
+        "method": "nets",
+        "subset_key": "seed42-pct025",
+        "seed": 42,
+        "Training_count": 140,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 540,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct025/best.pt",
+      "best_sha256": "8e79b00e74afe17234b43a3c182488ebb380a3a47ee21aa47a21fd6fe9168388",
+      "selected_epoch": 9
+    },
+    {
+      "fit_spec": {
+        "fit_id": "ours-seed42-pct025",
+        "method": "ours",
+        "subset_key": "seed42-pct025",
+        "seed": 42,
+        "Training_count": 140,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 540,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct025/best.pt",
+      "best_sha256": "8de154460fc40576bc9e55372693422763af790b3263e6ee4c0f8b0f7dc120da",
+      "selected_epoch": 5
+    },
+    {
+      "fit_spec": {
+        "fit_id": "nets-seed42-pct050",
+        "method": "nets",
+        "subset_key": "seed42-pct050",
+        "seed": 42,
+        "Training_count": 281,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 1080,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct050/best.pt",
+      "best_sha256": "b682ad180f44856f6eadee5efc602544e9a62fa68ccef2c13264fd2b231d06aa",
+      "selected_epoch": 4
+    },
+    {
+      "fit_spec": {
+        "fit_id": "ours-seed42-pct050",
+        "method": "ours",
+        "subset_key": "seed42-pct050",
+        "seed": 42,
+        "Training_count": 281,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 1080,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct050/best.pt",
+      "best_sha256": "e66b549b32b8d459be83a0910d2d40c016ff85bb6861abe02f9556bac3b8d607",
+      "selected_epoch": 21
+    },
+    {
+      "fit_spec": {
+        "fit_id": "nets-seed42-pct100",
+        "method": "nets",
+        "subset_key": "seed42-pct100",
+        "seed": 42,
+        "Training_count": 565,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 2130,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct100/best.pt",
+      "best_sha256": "ff8fa9f1b926e17199e8c46592ee2d7c558d864a22e3172afd27c074ad6534be",
+      "selected_epoch": 13
+    },
+    {
+      "fit_spec": {
+        "fit_id": "ours-seed42-pct100",
+        "method": "ours",
+        "subset_key": "seed42-pct100",
+        "seed": 42,
+        "Training_count": 565,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 2130,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct100/best.pt",
+      "best_sha256": "713c53e0fb7bf78871a127489796ca691ea9fc2a4d464a0a7540fb0b8f8a3576",
+      "selected_epoch": 17
+    },
+    {
+      "fit_spec": {
+        "fit_id": "nets-seed7-pct005",
+        "method": "nets",
+        "subset_key": "seed7-pct005",
+        "seed": 7,
+        "Training_count": 28,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 120,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct005/best.pt",
+      "best_sha256": "0f357a0c6e393a0bd52e358a5c4df12449ebfd573f649964e9871a25cef035fc",
+      "selected_epoch": 2
+    },
+    {
+      "fit_spec": {
+        "fit_id": "ours-seed7-pct005",
+        "method": "ours",
+        "subset_key": "seed7-pct005",
+        "seed": 7,
+        "Training_count": 28,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 120,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct005/best.pt",
+      "best_sha256": "4879ea31ffe6184b3bdedeaf53b74fb2d147d6115c698d65be6e84886dc2a7b5",
+      "selected_epoch": 1
+    },
+    {
+      "fit_spec": {
+        "fit_id": "nets-seed7-pct010",
+        "method": "nets",
+        "subset_key": "seed7-pct010",
+        "seed": 7,
+        "Training_count": 58,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 240,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct010/best.pt",
+      "best_sha256": "438061ed52440845f9897fb1ddb1f5a053244d04aeb4162ca68e769b632d1619",
+      "selected_epoch": 3
+    },
+    {
+      "fit_spec": {
+        "fit_id": "ours-seed7-pct010",
+        "method": "ours",
+        "subset_key": "seed7-pct010",
+        "seed": 7,
+        "Training_count": 58,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 240,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct010/best.pt",
+      "best_sha256": "1ac4b4a75a500122a1fec6f65c64d0ec03e12ab1af8178fce3df262904edb45e",
+      "selected_epoch": 1
+    },
+    {
+      "fit_spec": {
+        "fit_id": "nets-seed7-pct025",
+        "method": "nets",
+        "subset_key": "seed7-pct025",
+        "seed": 7,
+        "Training_count": 140,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 540,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct025/best.pt",
+      "best_sha256": "b95215b7ed99bc0133ac572434aa15f66037e7fbaf7ad7c6007c8a0430a15a96",
+      "selected_epoch": 11
+    },
+    {
+      "fit_spec": {
+        "fit_id": "ours-seed7-pct025",
+        "method": "ours",
+        "subset_key": "seed7-pct025",
+        "seed": 7,
+        "Training_count": 140,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 540,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct025/best.pt",
+      "best_sha256": "d3bea18cd317ddb7566648ca9b19f1a462dedddcf7def56334004f24f3a30d26",
+      "selected_epoch": 3
+    },
+    {
+      "fit_spec": {
+        "fit_id": "nets-seed7-pct050",
+        "method": "nets",
+        "subset_key": "seed7-pct050",
+        "seed": 7,
+        "Training_count": 281,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 1080,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct050/best.pt",
+      "best_sha256": "26e0c48427d9df0d0181837fbdf07c11835dff9996e4c6d67a18a3222ffcf26d",
+      "selected_epoch": 4
+    },
+    {
+      "fit_spec": {
+        "fit_id": "ours-seed7-pct050",
+        "method": "ours",
+        "subset_key": "seed7-pct050",
+        "seed": 7,
+        "Training_count": 281,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 1080,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct050/best.pt",
+      "best_sha256": "29c417d87f8dff0799f9d26652d9b1f952ec90579d84724acf3ac2973c943948",
+      "selected_epoch": 10
+    },
+    {
+      "fit_spec": {
+        "fit_id": "nets-seed7-pct100",
+        "method": "nets",
+        "subset_key": "seed7-pct100",
+        "seed": 7,
+        "Training_count": 565,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 2130,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct100/best.pt",
+      "best_sha256": "2c9b9bc82bf72735da04b3388ac9daad3a693f99ebc7d135207bfb28685f563f",
+      "selected_epoch": 8
+    },
+    {
+      "fit_spec": {
+        "fit_id": "ours-seed7-pct100",
+        "method": "ours",
+        "subset_key": "seed7-pct100",
+        "seed": 7,
+        "Training_count": 565,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 2130,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct100/best.pt",
+      "best_sha256": "b462e9c0aad48887ec4632cc3ca35ad95ee3fcfbfc0357802bdd6d134fd4dd34",
+      "selected_epoch": 9
+    },
+    {
+      "fit_spec": {
+        "fit_id": "nets-seed123-pct005",
+        "method": "nets",
+        "subset_key": "seed123-pct005",
+        "seed": 123,
+        "Training_count": 28,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 120,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct005/best.pt",
+      "best_sha256": "e9b142a3a897499000f3ca8f939d255a06e0cc05152b591494cde4b0beb2cfe4",
+      "selected_epoch": 4
+    },
+    {
+      "fit_spec": {
+        "fit_id": "ours-seed123-pct005",
+        "method": "ours",
+        "subset_key": "seed123-pct005",
+        "seed": 123,
+        "Training_count": 28,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 120,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct005/best.pt",
+      "best_sha256": "917fcc5d1fffc951bcd38086c1f7686de52e13c7f6cad0f41021f16b715b40c3",
+      "selected_epoch": 4
+    },
+    {
+      "fit_spec": {
+        "fit_id": "nets-seed123-pct010",
+        "method": "nets",
+        "subset_key": "seed123-pct010",
+        "seed": 123,
+        "Training_count": 58,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 240,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct010/best.pt",
+      "best_sha256": "9cd22ba2210ca15eabb693b0c13e9d95082f2cdbf121b8762f8cea1a4e534fc2",
+      "selected_epoch": 2
+    },
+    {
+      "fit_spec": {
+        "fit_id": "ours-seed123-pct010",
+        "method": "ours",
+        "subset_key": "seed123-pct010",
+        "seed": 123,
+        "Training_count": 58,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 240,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct010/best.pt",
+      "best_sha256": "ce546d51cc5f1b0729e7a66cccb5e5741e4c470d096ae3717064aea625208839",
+      "selected_epoch": 2
+    },
+    {
+      "fit_spec": {
+        "fit_id": "nets-seed123-pct025",
+        "method": "nets",
+        "subset_key": "seed123-pct025",
+        "seed": 123,
+        "Training_count": 140,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 540,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct025/best.pt",
+      "best_sha256": "a78528dac24a14a016e53ccc5f9e53fc06ac869365fa3995cf4f6047270d1bcc",
+      "selected_epoch": 12
+    },
+    {
+      "fit_spec": {
+        "fit_id": "ours-seed123-pct025",
+        "method": "ours",
+        "subset_key": "seed123-pct025",
+        "seed": 123,
+        "Training_count": 140,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 540,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct025/best.pt",
+      "best_sha256": "b928333c6e0ae2594cbb13eee157311a412c057776ae76315283125c8fd5a8b6",
+      "selected_epoch": 12
+    },
+    {
+      "fit_spec": {
+        "fit_id": "nets-seed123-pct050",
+        "method": "nets",
+        "subset_key": "seed123-pct050",
+        "seed": 123,
+        "Training_count": 281,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 1080,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct050/best.pt",
+      "best_sha256": "8b32f7d7f0260100dd9788fb2738120b7ce86ac919630670e496abf8a5f0574a",
+      "selected_epoch": 2
+    },
+    {
+      "fit_spec": {
+        "fit_id": "ours-seed123-pct050",
+        "method": "ours",
+        "subset_key": "seed123-pct050",
+        "seed": 123,
+        "Training_count": 281,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 1080,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct050/best.pt",
+      "best_sha256": "df9d50623685e1dd429e90ab1c73b0da326a6132ad82acf3e64f466e7e4f53cc",
+      "selected_epoch": 21
+    },
+    {
+      "fit_spec": {
+        "fit_id": "nets-seed123-pct100",
+        "method": "nets",
+        "subset_key": "seed123-pct100",
+        "seed": 123,
+        "Training_count": 565,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 2130,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct100/best.pt",
+      "best_sha256": "fee24eddf0ae5ec4dfdae91f1cfd2f4ced232a11ccb392425c37509f1a595eec",
+      "selected_epoch": 13
+    },
+    {
+      "fit_spec": {
+        "fit_id": "ours-seed123-pct100",
+        "method": "ours",
+        "subset_key": "seed123-pct100",
+        "seed": 123,
+        "Training_count": 565,
+        "Validation_count": 184,
+        "max_epochs": 30,
+        "maximum_updates": 2130,
+        "activity_tuned_start": false
+      },
+      "best_checkpoint": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct100/best.pt",
+      "best_sha256": "c1a96d17828029f0b32e3869e2e2bfeef8c8c94e33c53675f67dbd1670c6a850",
+      "selected_epoch": 4
+    }
+  ],
+  "files": {
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct005/results.json": "7355ae8058c9a401428ab91d3ef6fa7ca6c375b38996528e5b448073723048ba",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct005/Testing.json": "b40353df1c6ab4d3c6bd77fb34df38a33be7066693264667aebb5be36b96c6e2",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct005/best.pt": "7bfaad62e36959166043d53a7a551bbf150429fce7191a73128242e94cfeab9f",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct005/Testing.pt": "a44e3cae0ba3b46dc2c3ec9113ca9c577e4ce97feadc7913fe18ac07c3b7449b",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct005/results.json": "0feaae92ad2c2efd048ca684c5d0b9aecdbf9f02878feef2602c955eec827944",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct005/Testing.json": "1bca1b6a342dbec1f53f6fd869cc560eed4fbfb5eeab75d93e5999522d4365a7",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct005/best.pt": "75eef6b4c62d136b2db76240999704a4cc5358f534346c5602252b46e9d2e9fd",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct005/Testing.pt": "0e86d215d29f9dbab0e5fe5ffa5d31c78faddd80618e3682f78c06e20a4a7596",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct010/results.json": "b8a60f4fc121900af1d70e09c671dfe10e4ff46d9c2051c61f46eefbf6a30d01",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct010/Testing.json": "84d5035ddb94c76afc49db99a67ea3d09873089b15daf51b08f879fda6369b35",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct010/best.pt": "e23b6c872539b19a92b146abe4a8af4a8bb6e9a27535333a38c31fd93a849c91",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct010/Testing.pt": "0663029da7703f2d3aba83443ae70f32f4fd67845c105e83dab9755b504f3ea1",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct010/results.json": "a0759d82ad6aff0843cf3f71e9b15e84592ffbe36360a8187884b4f5e7d182a3",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct010/Testing.json": "834a219e50c46b2f9cd1825a86ccf2ce17c3247adbfd98695d0a4e7958ead29d",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct010/best.pt": "9d473300ccc06f42bd0d8765bf05948b7bf5af3907d301ab8d80427ef4e660de",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct010/Testing.pt": "22a5b178568d3a8c9b0f2ec975a8746cc2be6cec1ec9c59fb21385f89600e2c2",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct025/results.json": "2cb21442b4eacd7f15a1932664a701ca82d8d647c47c116e025a5bca4402bd1a",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct025/Testing.json": "eff2e2dcdd08d8c674b5bdf13471d11ddbae439a1b5c3804e847b2d75d2c129d",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct025/best.pt": "8e79b00e74afe17234b43a3c182488ebb380a3a47ee21aa47a21fd6fe9168388",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct025/Testing.pt": "434766cf1385f8313fa0a3edfc7646dec13e991f4cdfe5d11188385c8d57e33a",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct025/results.json": "07f4e440a71ac63619f4282f4123bef3d58b6bb61c6fb95448cf6b6108574dd9",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct025/Testing.json": "ce6b38a271283912615b1af8ce022ac5063c11af103b2d9d97b9cf94c250217f",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct025/best.pt": "8de154460fc40576bc9e55372693422763af790b3263e6ee4c0f8b0f7dc120da",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct025/Testing.pt": "970730221da1391ec6a705d9762d0b7bccbcb5be426288c45db71497dc7995c2",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct050/results.json": "53ead3c47c9f00316c30f9d4730e0ef667c84a01949a960d7d40f83674495b71",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct050/Testing.json": "97b9034f5b0dd3f2b66446909dd84893c75c0c452ba998dc6a6a039ffc17bda1",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct050/best.pt": "b682ad180f44856f6eadee5efc602544e9a62fa68ccef2c13264fd2b231d06aa",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct050/Testing.pt": "d1e0651ba6ce9800e537205ec8e9e758b086f376932ef59b9397c93bc6d63c1a",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct050/results.json": "b88b7fcc9fe6d3f4f2f3cb0118539dacef07fd9f347cf00d6e19441ad6e1d598",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct050/Testing.json": "efc2fc4a6a9192efc0fa9ef7a81fb35b4ba349bcfc37b979324e69204a36ffd4",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct050/best.pt": "e66b549b32b8d459be83a0910d2d40c016ff85bb6861abe02f9556bac3b8d607",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct050/Testing.pt": "06b84e64a93c7cd72a6f23aca30ef93dee416cd026b009b272a8c702bd25c7e6",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct100/results.json": "3e16f12ab8f35de7dd2622bb100d7e7710174762580703be5b6bfbe84b61bc9d",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct100/Testing.json": "e45ad2feb94ec9c38223c876068f380bfb858dfa30873c5cab6341b5f5701282",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct100/best.pt": "ff8fa9f1b926e17199e8c46592ee2d7c558d864a22e3172afd27c074ad6534be",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct100/Testing.pt": "618f37b17a25454b57de86a6c4e564795efd7c86acf21b1062c19c0566afb5c6",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct100/results.json": "21b7ee915c141be6f31aecf18600e2b34ee608eec9ef2f270696dff2e06b9397",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct100/Testing.json": "aeaffaf04d8798d08bade8b52538df3a78e99c63c34fe6825728e3c4a56e43f7",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct100/best.pt": "713c53e0fb7bf78871a127489796ca691ea9fc2a4d464a0a7540fb0b8f8a3576",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct100/Testing.pt": "4ebf7b9753afecebd1d50103cdd0dabb38a6d4973f464b6f924e46532a5faf03",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct005/results.json": "77dc8a01a30cdaf81f0492578e63dfe87fa68521f1d6c4fbbec248c042a8c4dd",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct005/Testing.json": "b8018f42031577d0201b107f277fe6af9478dbc2883eea71ec3900b0a4596f3d",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct005/best.pt": "0f357a0c6e393a0bd52e358a5c4df12449ebfd573f649964e9871a25cef035fc",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct005/Testing.pt": "ebd8826ac450b51ecc2b173eb3ca157a3bed50dbb9f2cb3e488a0be8728b33c3",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct005/results.json": "bc6c77c70152ff289cdabcc0537f7dd65ca5f796824da21c2240ef3f07f8d51b",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct005/Testing.json": "7af451a1f8503ddc9e85667674eac988ef5f35155dc44d5041df3b16e753a942",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct005/best.pt": "4879ea31ffe6184b3bdedeaf53b74fb2d147d6115c698d65be6e84886dc2a7b5",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct005/Testing.pt": "e756afe8bf1fa7b8550cc5bccc9b65e0e4a44350a87eda9963581ac89391527b",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct010/results.json": "e9f313e586f87ee41e44857a79d9145d2bf2771773d3d821d1b82da303420b48",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct010/Testing.json": "8a24b006d28d948efe064beab384945c41434e80fc9eada282514ce30ca774c1",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct010/best.pt": "438061ed52440845f9897fb1ddb1f5a053244d04aeb4162ca68e769b632d1619",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct010/Testing.pt": "ae19729ce6a0c7290ef50a0b0a25420cebc2a19c530f62389a25144efbe1166f",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct010/results.json": "f7266d60ee5990d9df5c571e493b5531e7b2e3fb53b34cb0521178e89b10296e",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct010/Testing.json": "dff562142f540febe6af163bd6af09a86da46c749cc1525849212062584e885c",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct010/best.pt": "1ac4b4a75a500122a1fec6f65c64d0ec03e12ab1af8178fce3df262904edb45e",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct010/Testing.pt": "b7d888728d463adeb37ba00661bf5f8b703127d59ab062fc1b332382f68897ef",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct025/results.json": "6c53045d2dc5abdeed99f687d145204863a0cf11e6f4924e155466e764c23f70",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct025/Testing.json": "adf7cab3e1ba2d2b3a7fefbc2bef904f6430869fb8c8ce4d17ebabc686be9f66",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct025/best.pt": "b95215b7ed99bc0133ac572434aa15f66037e7fbaf7ad7c6007c8a0430a15a96",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct025/Testing.pt": "0a9c19a3efe90787e7db73c0b3b4cbf6987fdeef26cec71fdafec7283587cc7e",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct025/results.json": "61f89d0980b88ecd109fed1e45d5f6d5329891f6c58cef92ac7f12ba6dfa043d",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct025/Testing.json": "21be1776fb7b972f80538fc2e5882918c7ff1895458dc28faf22c06850fb88de",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct025/best.pt": "d3bea18cd317ddb7566648ca9b19f1a462dedddcf7def56334004f24f3a30d26",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct025/Testing.pt": "d76fb174cb712dff89fc36841b03b24e49e4a5dc7ffa83fbd8b213e5cb058e8c",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct050/results.json": "321f5705c385ec3ece45773b9a188a719606706d83ddef41590c95ac00e6b654",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct050/Testing.json": "5ff122176ba54610811f9e0ef3ce6811606491cb9d3d4b3d29cd5450458aea56",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct050/best.pt": "26e0c48427d9df0d0181837fbdf07c11835dff9996e4c6d67a18a3222ffcf26d",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct050/Testing.pt": "2e655190463689951fff02d69cc62c7956dd47f4d9466e6797a1b8c6b8df84a0",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct050/results.json": "182ec601ff3cd16cd24feba0fa32731e5e765643e9d3c36f6120733783c730d6",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct050/Testing.json": "54a89e5b9ed7961b2d20b3ed584ef63ace0ff85a76b6551f03a4b032687b084d",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct050/best.pt": "29c417d87f8dff0799f9d26652d9b1f952ec90579d84724acf3ac2973c943948",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct050/Testing.pt": "61430e337e2e5a4c3f95e8daeadd6244d8a7bd82b81c315e4e30b662538ed01b",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct100/results.json": "3230163f62ae8bb28f0e4a9aa2c2f1e9c92811fd6f986e41eacd1a5d694cadb8",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct100/Testing.json": "4a86376547d615d83b472a4a699d608fabff4ea1b6c60bbc3105c7511f12236a",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct100/best.pt": "2c9b9bc82bf72735da04b3388ac9daad3a693f99ebc7d135207bfb28685f563f",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct100/Testing.pt": "0cf07a5f82b0eda8c7e06eed7e4a2045b7c9c3e7bc69555c9be4f4998cb95cd4",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct100/results.json": "ad08a13bf9f184febbba926e42ad7e08922345dc8fed7f4a2bdcaf5997b970c8",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct100/Testing.json": "e5b2e695d54b7a20d35d881910c7ade0330be4ef70ee42669929c16ef2ded8da",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct100/best.pt": "b462e9c0aad48887ec4632cc3ca35ad95ee3fcfbfc0357802bdd6d134fd4dd34",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct100/Testing.pt": "a07adc70ccb2cf4bf56d54f03354edc4a2de4d3e78ebdbf1e78505578a8a363c",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct005/results.json": "f26f8d5913e708c1b24149645061caabf19b023da098f87fbec877ec3cfb6901",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct005/Testing.json": "6473785d0d1dd58fa4f17d66770208a7362d61eff6ac70a5a55cdf4be937ea4f",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct005/best.pt": "e9b142a3a897499000f3ca8f939d255a06e0cc05152b591494cde4b0beb2cfe4",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct005/Testing.pt": "1f8ed3759241428fe4f556e1d94b6320e369ba18e4c79bd6457023b5cb09d662",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct005/results.json": "18ccb3ff7e56f0e252ea6b5f224e744aacc762c8a3c95e9a76ec19dd54c5c072",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct005/Testing.json": "9a5c01ac0773db99aa4bf7701f3936bd3b5f7c3aae2b7a0278b7db7589bd9491",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct005/best.pt": "917fcc5d1fffc951bcd38086c1f7686de52e13c7f6cad0f41021f16b715b40c3",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct005/Testing.pt": "3c5d8273f96fd3cd3da2fb0b401f333ba21833bcc350f89274526c630eee86af",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct010/results.json": "3c8e54b247ec84515e1220418cb654118589a969892c0a2b7be1035e7b4f28c9",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct010/Testing.json": "8aa966db4afa03e519b6fffd8969070976bc7276320f23851a7f99271c228d0b",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct010/best.pt": "9cd22ba2210ca15eabb693b0c13e9d95082f2cdbf121b8762f8cea1a4e534fc2",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct010/Testing.pt": "4ac1328559fd9319d70c9a4432cdf3adc183ec3985b2380a798a5ac427a96c3c",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct010/results.json": "7b8dbd229f52a047e2be26118b87c7c0534ed32c0d603e4fa15cb94a322d38ba",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct010/Testing.json": "4bbd7c9a9a848252acf119ac80f61b5683a457ce29b3706e0d5c0cd565db8b32",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct010/best.pt": "ce546d51cc5f1b0729e7a66cccb5e5741e4c470d096ae3717064aea625208839",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct010/Testing.pt": "ddc5942c6d6a4e5db8f7a1e23895ee4c55a5b5dbd1e865a333fe301e07a3def5",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct025/results.json": "aaceb862dc786019f1f0a8b04d4d0942cb4e7c910458a92726dd95e62392197d",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct025/Testing.json": "6ed86dfaa2dc9fa5c75b8458d982a5d2381b13f4c28545a2af7679ffc7b8b6f7",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct025/best.pt": "a78528dac24a14a016e53ccc5f9e53fc06ac869365fa3995cf4f6047270d1bcc",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct025/Testing.pt": "3e39311a8a5e649392677bef3965895caa952cece4161d67f2326d36a73e6009",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct025/results.json": "f5390fc3502b5c109272bf4dc6e4969b2e93033f9b154ef94012d0402b4ab031",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct025/Testing.json": "e9716533d4616fcab03a0fd6e36fa09335b795bf7b0f38db364d17d01b6ed99a",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct025/best.pt": "b928333c6e0ae2594cbb13eee157311a412c057776ae76315283125c8fd5a8b6",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct025/Testing.pt": "40bfb947d6d1b9369605f71a8c43477069e40b435392a5b24700afe157a2d2fc",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct050/results.json": "ff9869e6967d65b134ba1ed859c5f2ec7c0df3b4ad335ca9bc81e3eb134f8147",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct050/Testing.json": "0f714b8ab58e3ba2aad591a83b678b4187553b1ea36a8a68853ab6f761399d97",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct050/best.pt": "8b32f7d7f0260100dd9788fb2738120b7ce86ac919630670e496abf8a5f0574a",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct050/Testing.pt": "47b47474c87ee19e6a25007a1f41d884e674de4221d5c0bcf7eb298ef7a84233",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct050/results.json": "e2d1df7f266aab54d75788331d35b42895dc1e88971eca331551011279ca41f8",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct050/Testing.json": "076121b39a00c70b804e060be8bc3c97dd9fd18aa399aefa401600a6ea2e8523",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct050/best.pt": "df9d50623685e1dd429e90ab1c73b0da326a6132ad82acf3e64f466e7e4f53cc",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct050/Testing.pt": "a69b738117773cd678bccaf70a9d0465c04b4afc5a6f1ba87763fe7fefc4311a",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct100/results.json": "e7fc46ab2a82e22618438210e9f1caafe79614c2c9427db19f67d7656c073427",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct100/Testing.json": "ca80e848f01b336d3bc8c609f925a494af2361422d6602ceb16915c8343bdf30",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct100/best.pt": "fee24eddf0ae5ec4dfdae91f1cfd2f4ced232a11ccb392425c37509f1a595eec",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct100/Testing.pt": "c27a6547e50ff284dcf6b70342dd06fb444e08ad451c940ccf1c37ef20a64b53",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct100/results.json": "c2e79869581785a36ab87049c347fbd4f5f8722628890b6591f4bb11eb79d7fb",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct100/Testing.json": "0607ee4d41a88755f972f7db4c84a3df34cc467a1c91509b8e815cf84b0d5b5c",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct100/best.pt": "c1a96d17828029f0b32e3869e2e2bfeef8c8c94e33c53675f67dbd1670c6a850",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct100/Testing.pt": "c8b9d320bf7c7988e41f16c60b55ca505ea9784dc8f50b7666277b7251d718f1",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/execution_protocol.json": "67c600f408a833f882514abc74e77591acec4d6ce231d2a6dc3e377f1034cb66",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/execution_lock.json": "61df2aeed24670f172796de86f30ddc1ee343fa6d21a75dddb56665ac0cef2d0",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/runtime_source_hashes.json": "b68bb2c3fda51009edfcda3b6f98a90fdca7d5d9a0281f4bd2fd8cbb4f0d42c6",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/testing_lock.json": "c0bddcfdfff79cd1e1c508ff0d7758af4dcda211bb7e5ae7cf4b167b418935c7",
+    "outputs/classification/activity-nets-language-label-budget-2026-11-01/completion_verification.json": "5c02dc42ff18e16a87f1a180f4d8b68e12a3906953e46e3bb344ff43d41ec1dd"
+  },
+  "policy_keys_matched": [
+    "fractions",
+    "seeds",
+    "subset_function",
+    "subset_rule",
+    "max_epochs",
+    "patience",
+    "meaningful_BACC_delta",
+    "batch_size",
+    "microbatch",
+    "optimizer",
+    "encoder_lr",
+    "projector_lr",
+    "head_lr",
+    "head_l2",
+    "clip_each_component",
+    "shuffle",
+    "normalization",
+    "class_weights",
+    "head_initialization",
+    "selection",
+    "encoder_path",
+    "encoder_sha256",
+    "alignment_path",
+    "alignment_sha256"
+  ]
+}

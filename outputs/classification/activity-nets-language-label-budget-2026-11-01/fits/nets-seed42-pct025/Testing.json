@@ -1,0 +1,104 @@
+{
+  "status": "complete",
+  "fit_spec": {
+    "fit_id": "nets-seed42-pct025",
+    "method": "nets",
+    "subset_key": "seed42-pct025",
+    "seed": 42,
+    "Training_count": 140,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "maximum_updates": 540,
+    "activity_tuned_start": false
+  },
+  "Testing": {
+    "samples": 178,
+    "accuracy": 0.8426966292134831,
+    "balanced_accuracy": 0.6690042075736325,
+    "macro_f1": 0.6628787878787878,
+    "recall": [
+      0.9032258064516129,
+      0.43478260869565216
+    ],
+    "precision": [
+      0.9150326797385621,
+      0.4
+    ],
+    "f1": [
+      0.9090909090909091,
+      0.4166666666666667
+    ],
+    "confusion_matrix": [
+      [
+        140,
+        15
+      ],
+      [
+        13,
+        10
+      ]
+    ],
+    "by_game": {
+      "188630": {
+        "samples": 90,
+        "accuracy": 0.8111111111111111,
+        "balanced_accuracy": 0.6466666666666667,
+        "macro_f1": 0.6506051609956611,
+        "recall": [
+          0.8933333333333333,
+          0.4
+        ],
+        "precision": [
+          0.881578947368421,
+          0.42857142857142855
+        ],
+        "f1": [
+          0.8874172185430463,
+          0.41379310344827586
+        ],
+        "confusion_matrix": [
+          [
+            67,
+            8
+          ],
+          [
+            9,
+            6
+          ]
+        ]
+      },
+      "191313": {
+        "samples": 88,
+        "accuracy": 0.875,
+        "balanced_accuracy": 0.70625,
+        "macro_f1": 0.6754944686557157,
+        "recall": [
+          0.9125,
+          0.5
+        ],
+        "precision": [
+          0.948051948051948,
+          0.36363636363636365
+        ],
+        "f1": [
+          0.9299363057324841,
+          0.42105263157894735
+        ],
+        "confusion_matrix": [
+          [
+            73,
+            7
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    }
+  },
+  "selected_epoch": 9,
+  "selected_checkpoint_sha256": "8e79b00e74afe17234b43a3c182488ebb380a3a47ee21aa47a21fd6fe9168388",
+  "optimizer_steps": 0,
+  "evaluation_sha256": "434766cf1385f8313fa0a3edfc7646dec13e991f4cdfe5d11188385c8d57e33a"
+}

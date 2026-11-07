@@ -1,0 +1,104 @@
+{
+  "status": "complete",
+  "fit_spec": {
+    "fit_id": "three-ball-seed42-pct005",
+    "method": "three_ball",
+    "subset_key": "seed42-pct005",
+    "seed": 42,
+    "Training_count": 28,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "maximum_updates": 120,
+    "activity_tuned_start": false
+  },
+  "Testing": {
+    "samples": 178,
+    "accuracy": 0.449438202247191,
+    "balanced_accuracy": 0.591304347826087,
+    "macro_f1": 0.4136076374882345,
+    "recall": [
+      0.4,
+      0.782608695652174
+    ],
+    "precision": [
+      0.9253731343283582,
+      0.16216216216216217
+    ],
+    "f1": [
+      0.5585585585585585,
+      0.26865671641791045
+    ],
+    "confusion_matrix": [
+      [
+        62,
+        93
+      ],
+      [
+        5,
+        18
+      ]
+    ],
+    "by_game": {
+      "188630": {
+        "samples": 90,
+        "accuracy": 0.43333333333333335,
+        "balanced_accuracy": 0.5800000000000001,
+        "macro_f1": 0.41714285714285715,
+        "recall": [
+          0.36,
+          0.8
+        ],
+        "precision": [
+          0.9,
+          0.2
+        ],
+        "f1": [
+          0.5142857142857142,
+          0.32
+        ],
+        "confusion_matrix": [
+          [
+            27,
+            48
+          ],
+          [
+            3,
+            12
+          ]
+        ]
+      },
+      "191313": {
+        "samples": 88,
+        "accuracy": 0.4659090909090909,
+        "balanced_accuracy": 0.59375,
+        "macro_f1": 0.40084021439953643,
+        "recall": [
+          0.4375,
+          0.75
+        ],
+        "precision": [
+          0.9459459459459459,
+          0.11764705882352941
+        ],
+        "f1": [
+          0.5982905982905983,
+          0.2033898305084746
+        ],
+        "confusion_matrix": [
+          [
+            35,
+            45
+          ],
+          [
+            2,
+            6
+          ]
+        ]
+      }
+    }
+  },
+  "selected_epoch": 1,
+  "selected_checkpoint_sha256": "7dc4f835cce7ae825c68739b4ca85668ef27ee8544e2f9487698f645fbc264ec",
+  "optimizer_steps": 0,
+  "evaluation_sha256": "92090c05d0a9d8015b52505ecc5a49c4368d8bc1b67cab448e8d32a5c3c81e47"
+}

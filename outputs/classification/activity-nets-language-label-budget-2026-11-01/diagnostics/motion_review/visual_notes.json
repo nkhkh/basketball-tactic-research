@@ -1,0 +1,25 @@
+{
+  "reviewer": "Assistant visual screening plus numerical coordinate replay; not a blinded basketball expert",
+  "scope": "All62 union-error cases inspected as three ordered snapshots with raw-frame trails; detailed written notes for all19 ours42 errors (includes all7 shared failures). No claim that all62 animations were watched continuously.",
+  "notes": {
+    "10076": "Ball begins near #13, becomes nearest #2 at 0.72 s, and follows #2 afterward. The two attackers subsequently pass very close (minimum center distance 1.25 ft). This is consistent with a local ball exchange, despite all six pick predictions; physical possession/contact is not verified.",
+    "10080": "#23 carries the nearby ball into a crowded interaction with #0 and defenders. Nearest attacker changes to #0 late, but the ball is still 7.46 ft from #0 at the end. Treat the recipient/transfer as uncertain; this is less clear than window10076, and nearest-player identity alone is insufficient.",
+    "9993": "The ball remains nearest attacker #30 for all51 frames and all17 model timestamps. #18 approaches the local ball/defender area as #30 moves along the wing. Convergence is visible, but no nearest-attacker exchange supports the unanimous handoff prediction.",
+    "10028": "The ball remains nearest #17 throughout; #19 and defenders cluster near the moving ball carrier. Screen-like local interaction, with no nearest-attacker exchange. All six models nevertheless call handoff. Contact cannot be established from the plot.",
+    "11139": "The ball follows nearest attacker #19 throughout. #0 and defenders converge behind/alongside that path. The local approach resembles patterns seen in handoffs, but no nearest-attacker exchange occurs; all six predict handoff.",
+    "11140": "The ball stays nearest attacker #0 throughout. #14 moves into the same local area while #0 turns and continues. The ball is not reassigned to #14 by nearest-distance geometry. All six predict handoff; the visible continuation is compatible with the provider pick label.",
+    "11180": "The ball stays nearest #37 throughout as #22 approaches and the ball path bends into a crowded defender area. All six call handoff despite no nearest-attacker exchange. This is another local-interaction distinction missed consistently.",
+    "9958": "Ball stays nearest #2 throughout while #19 converges nearby and defenders follow. Ours42/7/123 all predict handoff; NETS7/123 predict pick. The two-second trajectories contain continuity of the same nearby attacker.",
+    "9959": "An early ball movement between widely separated attackers looks pass-like: nearest identity changes #21 to #25 at0.16s, when their centers are20.04ft apart. Ball then remains nearest #25. This shows why any change of nearest attacker must not automatically be called a handoff.",
+    "9960": "The ball stays nearest #0 as #14 and defenders converge; #0 turns around that local interaction. All our seeds call handoff whereas all NETS seeds call pick. A local ball-continuity cue is present.",
+    "9973": "Ball stays nearest #12 through a curved route alongside #13 and nearby defenders. All NETS seeds call pick and all our seeds call handoff. This directly useful disagreement is not explained by missing coordinates.",
+    "10011": "Ball stays nearest #2 as #14 approaches the ball/defender cluster; #3 moves away on another route. All our seeds call handoff. There is no nearest-attacker exchange within the observed interval.",
+    "10095": "Ball changes nearest attacker from #18 to #12 at0.60s and follows #12 afterward. The visible routes are consistent with an exchange; ours42/123 miss it while ours7 recognizes the provider handoff label. Contact/possession remains unverified.",
+    "10040": "Ball stays nearest #17 while #44 and defenders converge; #44 later separates. All our seeds call handoff, while two NETS seeds call pick. No nearest-attacker exchange occurs.",
+    "10097": "Ball changes nearest attacker #19 to #17 at1.04s, near the provider event center; the two attackers come within2.75ft later in the interval. All our seeds call pick although the ball-player relationship changes.",
+    "10101": "Ball changes nearest attacker #27 to #12 at0.84s, then follows #12 through the defender cluster. All our seeds call pick. This is another exchange-like geometric cue missed by the representation/classifier.",
+    "11125": "Ball starts away from attackers, changes nearest identity #4 to #47 at0.08s with13.49ft between those attackers, and then follows #47. The initial change is pass-like, not evidence for a close handoff. Ours42 nevertheless calls handoff.",
+    "11179": "Ball remains nearest #19 as #8 approaches and defenders track the turn. Ours42 calls handoff; ours7/123 call pick. Same input evidence, different learned decisions.",
+    "11228": "Ball begins well away from the nearest attacker (8.6ft), then nearest identity changes #00 to #0 at1.04s as those attackers approach. Later ball follows #0. Exchange-like movement is visible, but the early airborne segment and inferred ball coordinates make exact mechanics uncertain."
+  }
+}

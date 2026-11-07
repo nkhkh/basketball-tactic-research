@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "optimizer_steps": 0,
+  "methods": {
+    "three_ball": {
+      "microbatch": 4,
+      "gradient_norms": {
+        "encoder": {
+          "lstm.weight_ih_l0": 191.87815856933594,
+          "lstm.weight_hh_l0": 21.600650787353516,
+          "lstm.bias_ih_l0": 8.394614219665527,
+          "lstm.bias_hh_l0": 8.394614219665527,
+          "role_projection.weight": 38.07699966430664,
+          "role_projection.bias": 13.58653736114502,
+          "transformer.layers.0.self_attn.in_proj_weight": 8.705879211425781,
+          "transformer.layers.0.self_attn.in_proj_bias": 9.761013984680176,
+          "transformer.layers.0.self_attn.out_proj.weight": 1.0556182861328125,
+          "transformer.layers.0.self_attn.out_proj.bias": 12.335628509521484,
+          "transformer.layers.0.linear1.weight": 7.382106304168701,
+          "transformer.layers.0.linear1.bias": 0.8316031098365784,
+          "transformer.layers.0.linear2.weight": 1.3634535074234009,
+          "transformer.layers.0.linear2.bias": 1.0486738681793213,
+          "transformer.layers.0.norm1.weight": 1.038230061531067,
+          "transformer.layers.0.norm1.bias": 1.490082859992981,
+          "transformer.layers.0.norm2.weight": 0.8092257380485535,
+          "transformer.layers.0.norm2.bias": 1.0093514919281006,
+          "transformer.layers.1.self_attn.in_proj_weight": 6.1272077560424805,
+          "transformer.layers.1.self_attn.in_proj_bias": 0.815751850605011,
+          "transformer.layers.1.self_attn.out_proj.weight": 1.9736981391906738,
+          "transformer.layers.1.self_attn.out_proj.bias": 0.8192758560180664,
+          "transformer.layers.1.linear1.weight": 3.5293660163879395,
+          "transformer.layers.1.linear1.bias": 0.37582331895828247,
+          "transformer.layers.1.linear2.weight": 1.7522741556167603,
+          "transformer.layers.1.linear2.bias": 0.7474039793014526,
+          "transformer.layers.1.norm1.weight": 0.681063711643219,
+          "transformer.layers.1.norm1.bias": 0.7911611795425415,
+          "transformer.layers.1.norm2.weight": 0.571635901927948,
+          "transformer.layers.1.norm2.bias": 0.6359047293663025
+        },
+        "head": {
+          "weight": 19.099201202392578,
+          "bias": 0.11031349748373032
+        },
+        "projector": {
+          "layers.0.weight": 11.022647857666016,
+          "layers.0.bias": 1.117813229560852,
+          "layers.2.weight": 28.116334915161133,
+          "layers.2.bias": 3.267784595489502
+        }
+      },
+      "three_output_gradient_norms": [
+        0.1829288750886917,
+        0.2089061737060547,
+        0.21182304620742798
+      ],
+      "unchanged_parameters": true,
+      "initial_batch_vs_single_max_delta": 0.0006198883056640625,
+      "sample_microbatch_forward_backward_seconds": 1.2477272500000254,
+      "microbatch_examples": 4,
+      "driver_allocation_sample_bytes": 9941155840
+    }
+  },
+  "common_microbatch": 4
+}

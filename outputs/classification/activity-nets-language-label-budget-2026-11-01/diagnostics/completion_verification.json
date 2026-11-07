@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "saved_fits": 30,
+  "prediction_metrics_replayed": 17292,
+  "paired_scene_counts_and_confusion_conservation_verified": true,
+  "ranking_tests_passed": 3,
+  "report_sources": {
+    "src/evaluation/activity_label_budget_investigation.py": "bc56732e04d9191ead405bd20cdfc3d4b8ff39c653edadd8633886aca5e2063c",
+    "src/evaluation/activity_label_budget_ranking_audit.py": "589dcfd8bcead5ff9284b3218b927ddeb9396090ca01ccdeba6105254fc99f65",
+    "src/evaluation/activity_label_budget_scene_review.py": "f53e8c3f5ce4c06028e8aaebadab448add0e66ec2847f977f25dac64260d7295",
+    "tests/test_activity_ranking_metrics.py": "5e32b7c8a3e7885211b857e4d53bb676a756bbfe7b6e88e07e31d353a842dd3f"
+  },
+  "all_classification_sources_checkpoints_and_predictions_preserved": true,
+  "processed_coordinates_used_only_for_scene_rendering": true,
+  "new_LLM_forwards": 0,
+  "optimizer_steps": 0,
+  "thresholds_or_labels_changed": false,
+  "human_label_adjudication": false,
+  "report_sha256": "8137b5881c022a64ed64600104ccf06c204f1e5a11253c0e98628f7f11c0033c"
+}

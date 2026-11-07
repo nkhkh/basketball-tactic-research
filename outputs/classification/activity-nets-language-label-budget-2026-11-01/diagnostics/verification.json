@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "saved_fits_read": 30,
+  "saved_Testing_predictions_rechecked": 5340,
+  "all_saved_Training_Validation_predictions_rechecked": true,
+  "full_data_starts_and_scalers_identical_across_seeds": {
+    "nets": {
+      "indices_identical": true,
+      "mean_identical": true,
+      "std_identical": true,
+      "class_weights_identical": true,
+      "encoder_state_identical": true,
+      "projector_state_identical": true,
+      "head_initialization_differs": true
+    },
+    "ours": {
+      "indices_identical": true,
+      "mean_identical": true,
+      "std_identical": true,
+      "class_weights_identical": true,
+      "encoder_state_identical": true,
+      "projector_state_identical": true,
+      "head_initialization_differs": true
+    }
+  },
+  "input_results_and_locked_training_sources_unchanged": true,
+  "LLM_forwards": 0,
+  "optimizer_steps": 0,
+  "Testing_partition_reused_as_posthoc_diagnostics_not_new_confirmation": true
+}

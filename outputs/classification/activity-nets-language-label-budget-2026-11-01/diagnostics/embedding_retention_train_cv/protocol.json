@@ -1,0 +1,89 @@
+{
+  "created_UTC": "2026-11-01T16:37:46.059609+00:00",
+  "status": "EXPLORATORY_FOLLOWUP_TRAINING_GAME_CV",
+  "motivation": "Prior fixed-strength probes showed regularization sensitivity and an overly shrunk explicit-target positive control. Prior scores and source preserved; this follow-up not blind to those Validation results.",
+  "scope": "Same31frozen stages; original alignment plus six selected100% models. Only565Training and184Validation coordinates; noTestingdata or newQwenforwards.",
+  "selection": "Leave-one-Training-game-out6folds. Feature/target scalers and RBF median bandwidth fitted on each fold Training only. Select alpha per target family and kernel using aggregate standardized squared error across held-game scenes. Refit on all565Training. Validation used only for reported recovery, not strength selection.",
+  "alphas_predeclared_before_followup": [
+    1e-06,
+    1e-05,
+    0.0001,
+    0.001,
+    0.01,
+    0.1
+  ],
+  "ties": "First/smallest alpha",
+  "kernels": [
+    "linear width-normalized",
+    "RBF Training median distance"
+  ],
+  "folds": [
+    {
+      "held_Training_game": "114086",
+      "held_count": 97,
+      "fit_count": 468
+    },
+    {
+      "held_Training_game": "114099",
+      "held_count": 87,
+      "fit_count": 478
+    },
+    {
+      "held_Training_game": "114169",
+      "held_count": 98,
+      "fit_count": 467
+    },
+    {
+      "held_Training_game": "114234",
+      "held_count": 91,
+      "fit_count": 474
+    },
+    {
+      "held_Training_game": "114243",
+      "held_count": 98,
+      "fit_count": 467
+    },
+    {
+      "held_Training_game": "178442",
+      "held_count": 94,
+      "fit_count": 471
+    }
+  ],
+  "groups": [
+    [
+      "nearest_two_ball_distances_ft",
+      12
+    ],
+    [
+      "other_three_ball_distances_ft",
+      18
+    ],
+    [
+      "nearest_two_defender_ball_distances_ft",
+      12
+    ],
+    [
+      "two_nearest_attackers_separation_ft",
+      6
+    ],
+    [
+      "ball_team_centroid_distances_ft",
+      12
+    ],
+    [
+      "within_window_nearest_two_distance_change_ft",
+      6
+    ]
+  ],
+  "binary_targets": [
+    "any_nearest_attacker_change_17points",
+    "Earlier_nearest_attacker_change",
+    "Middle_nearest_attacker_change",
+    "Later_nearest_attacker_change",
+    "first_last_nearest_attacker_different"
+  ],
+  "control": "Training targets permuted seed314159, same real-target-CV-selected alpha; not expert contact/possession labels",
+  "limits": "Posthoc exploratory ability of readouts, not information-theoretic loss or a causal ablation. CV draws only6Traininggames; reused184Validation remains development data. No activity labels supplied to new probes, but existing adapted checkpoints used565activitylabels.",
+  "new_original_model_optimizer_steps": 0,
+  "probe_fitting": "Analytical linear solves, no optimizer"
+}

@@ -1,0 +1,59 @@
+{
+  "status": "EXPLORATORY_TRAINING_VALIDATION_EMBEDDING_RETENTION",
+  "scope": "Original alignment and six100%-budget selected models, frozen copies; no Testing data opened",
+  "targets": "Coordinate-derived geometry only, not activity labels or verified possession/contact. Permutation-invariant sorted distances and nearest-identity continuity.",
+  "continuous_groups": [
+    [
+      "nearest_two_ball_distances_ft",
+      12
+    ],
+    [
+      "other_three_ball_distances_ft",
+      18
+    ],
+    [
+      "nearest_two_defender_ball_distances_ft",
+      12
+    ],
+    [
+      "two_nearest_attackers_separation_ft",
+      6
+    ],
+    [
+      "ball_team_centroid_distances_ft",
+      12
+    ],
+    [
+      "within_window_nearest_two_distance_change_ft",
+      6
+    ]
+  ],
+  "binary_targets": [
+    "any_nearest_attacker_change_17points",
+    "Earlier_nearest_attacker_change",
+    "Middle_nearest_attacker_change",
+    "Later_nearest_attacker_change",
+    "first_last_nearest_attacker_different"
+  ],
+  "Training_count": 565,
+  "Validation_count": 184,
+  "readouts": [
+    "closed-form linear kernel ridge",
+    "closed-form RBF kernel ridge"
+  ],
+  "alpha_grid_fixed_before_scores": [
+    0.01,
+    0.1,
+    1.0
+  ],
+  "reference_alpha": 0.1,
+  "regularization": "K+alpha*n*I, width-normalized linear kernel; RBF median Training squared-distance bandwidth",
+  "normalization": "Feature and target means/std Training only; no hyperparameter selection. All three fixed strengths reported; alpha.1 is declared reference.",
+  "control": "Training target permutation seed314159, same readout and all hyperparameters, Validation targets unchanged",
+  "interpretation": "Readout recovery, not a proof of information destruction or causal pooling effect. Different widths/invariance/nonlinearities affect decodability. Both supervised pipelines contain565activity-label training in selected weights; geometry readouts add no activity labels.",
+  "Qwen": "Reuse saved last-input hidden features only, no new Qwen forwards. OriginalBTraining cache exact-match validated before originalValidation reuse.",
+  "Testing_opened": false,
+  "original_model_optimizer_steps": 0,
+  "new_probe_optimizer_steps": 0,
+  "probe_fitting": "Analytical linear solves using Training geometry targets only"
+}

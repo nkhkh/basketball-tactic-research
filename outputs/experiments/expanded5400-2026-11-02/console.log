@@ -1,0 +1,1117 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:04<00:04,  4.18s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.15s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.45s/it]
+PREFLIGHT ball_defense_distance 0.88 seconds
+PREFLIGHT ball_defense_sequence 0.69 seconds
+PREFLIGHT ball_motion 0.51 seconds
+PREFLIGHT ball_offense_distance 0.45 seconds
+PREFLIGHT ball_offense_sequence 0.48 seconds
+PREFLIGHT ball_speed 0.46 seconds
+PREFLIGHT ball_x 0.48 seconds
+PREFLIGHT ball_y 0.47 seconds
+PREFLIGHT defense_motion_spread 0.51 seconds
+PREFLIGHT defense_spread 0.46 seconds
+PREFLIGHT defense_x 0.48 seconds
+PREFLIGHT defense_y 0.44 seconds
+PREFLIGHT offense_motion_spread 0.51 seconds
+PREFLIGHT offense_spread 0.46 seconds
+PREFLIGHT offense_x 0.44 seconds
+PREFLIGHT offense_y 0.45 seconds
+PREFLIGHT team_distance 0.46 seconds
+PREFLIGHT team_distance_sequence 0.48 seconds
+INITIAL VALIDATION B
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 25, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 5.278151747683684, "elapsed_this_process_seconds": 325.46727425001154}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 50, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 4.29120135858655, "elapsed_this_process_seconds": 395.59971958299866}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 75, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 3.6929634037117163, "elapsed_this_process_seconds": 463.96281587499834}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 100, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 3.1832818087314565, "elapsed_this_process_seconds": 532.3252829999983}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 125, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 2.773746076429884, "elapsed_this_process_seconds": 600.3097100000014}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 150, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 2.4393179043899806, "elapsed_this_process_seconds": 669.2565300830029}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 175, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 2.2133126112233317, "elapsed_this_process_seconds": 738.6327752080106}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 200, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 2.023228123506221, "elapsed_this_process_seconds": 807.3329559999984}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 225, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 1.8729943043145316, "elapsed_this_process_seconds": 875.3295272920077}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 250, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 1.7521659304015338, "elapsed_this_process_seconds": 943.3419124170032}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 275, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 1.6424909662895582, "elapsed_this_process_seconds": 1011.3397461249988}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 300, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 1.5467429080150195, "elapsed_this_process_seconds": 1079.2760803749989}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 325, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 1.4638621054322292, "elapsed_this_process_seconds": 1147.3073311250046}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 350, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 1.393849539273374, "elapsed_this_process_seconds": 1215.3138990000007}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 375, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 1.328109816238284, "elapsed_this_process_seconds": 1283.2901600830082}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 400, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 1.270731749146556, "elapsed_this_process_seconds": 1351.105661624999}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 425, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 1.2154305086511314, "elapsed_this_process_seconds": 1419.0502477080008}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 450, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 1.169158975230185, "elapsed_this_process_seconds": 1487.0383332920028}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 475, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 1.126669879091675, "elapsed_this_process_seconds": 1554.8473912500049}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 500, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 1.0872300709411502, "elapsed_this_process_seconds": 1622.5898521250056}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 525, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 1.0511121501223673, "elapsed_this_process_seconds": 1690.2731667920016}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 550, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 1.0170091670508863, "elapsed_this_process_seconds": 1758.137487458007}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 575, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.9861597706075164, "elapsed_this_process_seconds": 1825.9277643329988}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 600, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.957155910348261, "elapsed_this_process_seconds": 1893.7931286670064}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 625, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.9308462835080922, "elapsed_this_process_seconds": 1961.6056064170116}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 650, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.9048876381289357, "elapsed_this_process_seconds": 2029.3008375000063}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 675, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.8810278636537906, "elapsed_this_process_seconds": 2097.0820592500095}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 700, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.8579538795594791, "elapsed_this_process_seconds": 2164.9708282920037}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 725, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.8367524207697047, "elapsed_this_process_seconds": 2233.0006533749984}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 750, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.8162140439876044, "elapsed_this_process_seconds": 2300.784686708008}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 775, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.797577999746427, "elapsed_this_process_seconds": 2368.6031986669987}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 800, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.7793902665742402, "elapsed_this_process_seconds": 2436.3785601249983}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 825, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.7624213576627745, "elapsed_this_process_seconds": 2504.154390333002}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 850, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.7454633921893843, "elapsed_this_process_seconds": 2572.1815677500126}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 875, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.7300605610221891, "elapsed_this_process_seconds": 2639.969914458008}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 1, "updates": 900, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.7155715582234767, "elapsed_this_process_seconds": 2707.856680583005}
+EPOCH_COMPLETE B 1 updates 900
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 925, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.19550441340388108, "elapsed_this_process_seconds": 3027.8183475000114}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 950, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.19063617285418635, "elapsed_this_process_seconds": 3096.5761665000027}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 975, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.18846610089608778, "elapsed_this_process_seconds": 3164.98283358301}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1000, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.18435072737784747, "elapsed_this_process_seconds": 3233.5610326250026}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1025, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.1803822679410999, "elapsed_this_process_seconds": 3302.315869124999}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1050, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.18054309339909297, "elapsed_this_process_seconds": 3370.8901722080045}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1075, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.1811403538031681, "elapsed_this_process_seconds": 3439.3367143330106}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1100, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.1768021523403392, "elapsed_this_process_seconds": 3507.9291667500074}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1125, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.175132626322512, "elapsed_this_process_seconds": 3576.5500805420015}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1150, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.17341137312352659, "elapsed_this_process_seconds": 3645.0619244170084}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1175, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.1740004527580106, "elapsed_this_process_seconds": 3713.8170631670073}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1200, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.17271120234573673, "elapsed_this_process_seconds": 3782.690819167008}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1225, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.1709367135542039, "elapsed_this_process_seconds": 3851.8261219999986}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1250, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.17081004139257683, "elapsed_this_process_seconds": 3920.854218708002}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1275, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.17102191483767495, "elapsed_this_process_seconds": 3989.8257396670087}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1300, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.17066194319049827, "elapsed_this_process_seconds": 4058.836406458009}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1325, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.1692675445524647, "elapsed_this_process_seconds": 4127.719004416998}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1350, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.16907549854385218, "elapsed_this_process_seconds": 4196.4337887500005}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1375, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.16838032064060762, "elapsed_this_process_seconds": 4265.322922750012}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1400, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.16786046447286693, "elapsed_this_process_seconds": 4334.396977083001}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1425, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.1670877844676937, "elapsed_this_process_seconds": 4403.381812958003}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1450, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.16656944673896457, "elapsed_this_process_seconds": 4472.073051917003}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1475, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.1664087159299305, "elapsed_this_process_seconds": 4540.514028542006}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1500, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.16672589414280892, "elapsed_this_process_seconds": 4608.878170458003}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1525, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.16670390067764868, "elapsed_this_process_seconds": 4677.136935041999}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1550, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.16642235718207815, "elapsed_this_process_seconds": 4745.350306958004}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1575, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.16715920195978043, "elapsed_this_process_seconds": 4813.496523875001}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1600, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.16627240106274951, "elapsed_this_process_seconds": 4881.84727025}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1625, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.16595405257092896, "elapsed_this_process_seconds": 4950.196818167009}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1650, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.1654673062665388, "elapsed_this_process_seconds": 5018.2944675000035}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1675, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.16520817197128249, "elapsed_this_process_seconds": 5086.25783341701}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1700, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.1646967604891203, "elapsed_this_process_seconds": 5154.615329875}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1725, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.16434628709835575, "elapsed_this_process_seconds": 5222.993328625002}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1750, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.16394953047441246, "elapsed_this_process_seconds": 5291.372579792005}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1775, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.16341368198372602, "elapsed_this_process_seconds": 5359.555713958005}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 2, "updates": 1800, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.163040024176697, "elapsed_this_process_seconds": 5427.825843333005}
+EPOCH_COMPLETE B 2 updates 1800
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 1825, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.1325901068933308, "elapsed_this_process_seconds": 5752.720590208002}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 1850, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.14255411157384515, "elapsed_this_process_seconds": 5820.520732542005}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 1875, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.14036730053317215, "elapsed_this_process_seconds": 5888.458174333005}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 1900, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13829194005423537, "elapsed_this_process_seconds": 5956.466939917009}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 1925, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13963060610865552, "elapsed_this_process_seconds": 6024.392240000001}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 1950, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13740070225308754, "elapsed_this_process_seconds": 6092.3906350830075}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 1975, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13783132306167056, "elapsed_this_process_seconds": 6160.4419620420085}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2000, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13727463359595277, "elapsed_this_process_seconds": 6228.560693125008}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2025, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13805869179018945, "elapsed_this_process_seconds": 6296.5979611670045}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2050, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13781201057353368, "elapsed_this_process_seconds": 6364.557109292}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2075, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.1384531847666949, "elapsed_this_process_seconds": 6432.451053583005}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2100, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13797426887348088, "elapsed_this_process_seconds": 6500.333876083008}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2125, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13713366286375392, "elapsed_this_process_seconds": 6568.292374583005}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2150, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13663164390982793, "elapsed_this_process_seconds": 6636.231552666999}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2175, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13696265631727875, "elapsed_this_process_seconds": 6704.142838167012}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2200, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13641319368325638, "elapsed_this_process_seconds": 6772.061094667006}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2225, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13630812838481848, "elapsed_this_process_seconds": 6840.1414462920075}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2250, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.1355156917172415, "elapsed_this_process_seconds": 6908.116576542001}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2275, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13557993099608115, "elapsed_this_process_seconds": 6976.211131125005}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2300, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13555858752309966, "elapsed_this_process_seconds": 7044.212357458004}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2325, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13576611910362743, "elapsed_this_process_seconds": 7112.118163042003}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2350, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13601389071022188, "elapsed_this_process_seconds": 7179.997055291999}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2375, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13581364522573364, "elapsed_this_process_seconds": 7248.000154333}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2400, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.1355465539723971, "elapsed_this_process_seconds": 7315.972866875003}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2425, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13591579097801199, "elapsed_this_process_seconds": 7383.96379545801}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2450, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13600054499985745, "elapsed_this_process_seconds": 7451.920274750009}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2475, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13586408933837335, "elapsed_this_process_seconds": 7519.887161625011}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2500, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.1356236565646915, "elapsed_this_process_seconds": 7587.886019708007}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2525, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13551384915860007, "elapsed_this_process_seconds": 7655.80479012501}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2550, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13515746798604314, "elapsed_this_process_seconds": 7723.785462500004}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2575, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.1347004769671388, "elapsed_this_process_seconds": 7791.903501625013}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2600, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.1347491019918622, "elapsed_this_process_seconds": 7859.957827125007}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2625, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13449771043825706, "elapsed_this_process_seconds": 7927.904306125012}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2650, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13442097591683633, "elapsed_this_process_seconds": 7995.854103042002}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2675, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13410333108910846, "elapsed_this_process_seconds": 8063.836398792002}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 3, "updates": 2700, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13425151643144934, "elapsed_this_process_seconds": 8131.784056417004}
+EPOCH_COMPLETE B 3 updates 2700
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 2725, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.13590832172272105, "elapsed_this_process_seconds": 8446.713211082999}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 2750, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.12823383209140352, "elapsed_this_process_seconds": 8514.809645292}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 2775, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.12509660405934686, "elapsed_this_process_seconds": 8582.73681904201}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 2800, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.12424230805520589, "elapsed_this_process_seconds": 8650.602338583005}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 2825, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.1272209275495261, "elapsed_this_process_seconds": 8718.624917375011}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 2850, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.12624314093082728, "elapsed_this_process_seconds": 8786.471595250012}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 2875, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.12586741801373483, "elapsed_this_process_seconds": 8854.496502375012}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 2900, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.12493133703033285, "elapsed_this_process_seconds": 8922.395680917005}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 2925, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.1253721392730734, "elapsed_this_process_seconds": 8990.234887708008}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 2950, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.12474328948456484, "elapsed_this_process_seconds": 9058.277762917001}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 2975, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.1250406432344409, "elapsed_this_process_seconds": 9126.214633667012}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 3000, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.1250051648651586, "elapsed_this_process_seconds": 9194.07831750001}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 3025, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.12490352190057867, "elapsed_this_process_seconds": 9261.985328750001}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 3050, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.12443795431843249, "elapsed_this_process_seconds": 9330.093633125012}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 3075, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.12466394484534653, "elapsed_this_process_seconds": 9398.066288792004}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 3100, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.12482071114776773, "elapsed_this_process_seconds": 9466.058572417009}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 3125, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.12516796428796964, "elapsed_this_process_seconds": 9534.23074525001}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 3150, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.1249722488945419, "elapsed_this_process_seconds": 9602.20883891701}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 3175, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.12523765312916224, "elapsed_this_process_seconds": 9670.202120542002}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 3200, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.12488827235763893, "elapsed_this_process_seconds": 9738.146684667008}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 3225, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.12477252169482647, "elapsed_this_process_seconds": 9806.126442458}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 3250, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.12451554983219301, "elapsed_this_process_seconds": 9874.107160500003}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 3275, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.12441156008459654, "elapsed_this_process_seconds": 9942.12390195801}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 3300, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.12459358851221623, "elapsed_this_process_seconds": 10010.127322458007}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 3325, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.12497043417738751, "elapsed_this_process_seconds": 10078.202879667006}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 3350, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.12481006895714344, "elapsed_this_process_seconds": 10146.198061167}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 3375, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.1248451958191696, "elapsed_this_process_seconds": 10214.116033750004}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 3400, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.12476759125276225, "elapsed_this_process_seconds": 10282.114646208007}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 3425, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.12434160185878797, "elapsed_this_process_seconds": 10350.025145332998}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 3450, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.12444656540409454, "elapsed_this_process_seconds": 10418.011548082999}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 3475, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.1241259540765426, "elapsed_this_process_seconds": 10485.922975292007}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 3500, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.12408633568108295, "elapsed_this_process_seconds": 10553.833335625008}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 3525, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.124082576233983, "elapsed_this_process_seconds": 10621.843196958012}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 3550, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.12372020777805671, "elapsed_this_process_seconds": 10689.692293500004}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 3575, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.123606339625349, "elapsed_this_process_seconds": 10757.590703292008}
+TEMPORAL_TRAIN {"status": "training", "arm": "B", "epoch": 4, "updates": 3600, "target_updates_per_arm": 3600, "completed_arms": [], "mean_online_example_token_nll": 0.12335220950030445, "elapsed_this_process_seconds": 10825.417878708002}
+EPOCH_COMPLETE B 4 updates 3600
+FINAL_GENERATION B 40 /750
+FINAL_GENERATION B 80 /750
+FINAL_GENERATION B 120 /750
+FINAL_GENERATION B 160 /750
+FINAL_GENERATION B 200 /750
+FINAL_GENERATION B 240 /750
+FINAL_GENERATION B 280 /750
+FINAL_GENERATION B 320 /750
+FINAL_GENERATION B 360 /750
+FINAL_GENERATION B 400 /750
+FINAL_GENERATION B 440 /750
+FINAL_GENERATION B 480 /750
+FINAL_GENERATION B 520 /750
+FINAL_GENERATION B 560 /750
+FINAL_GENERATION B 600 /750
+FINAL_GENERATION B 640 /750
+FINAL_GENERATION B 680 /750
+FINAL_GENERATION B 720 /750
+ARM_COMPLETE B {"G1": {"count": 250, "primary_factual_accuracy": 0.488, "secondary_clause_factual_accuracy": 0.488, "primary_claim_f1": 0.488}, "G2": {"count": 250, "primary_factual_accuracy": 0.384, "secondary_clause_factual_accuracy": 0.384, "primary_claim_f1": 0.384}, "G3": {"count": 250, "primary_factual_accuracy": 0.016, "secondary_clause_factual_accuracy": 0.016, "primary_claim_f1": 0.3779999999999998}}
+EXPANDED_ALIGNMENT_AUDIT_PASS
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:02<00:02,  2.56s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.84s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.94s/it]
+THREE_BALL_JOINT_PREFLIGHT three_ball microbatch 4 seconds 1.0338868329999968
+THREE_BALL_JOINT_FIT_START three-ball-seed42-pct005 28
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct005 1 BACC 0.5894935752078609 best 1 patience 0
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct005 2 BACC 0.573318216175359 best 1 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct005 3 10
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct005 3 BACC 0.5835222978080121 best 1 patience 2
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct005 4 BACC 0.609599395313681 best 4 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct005 5 20
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct005 5 BACC 0.5993953136810279 best 4 patience 1
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct005 6 BACC 0.5938019652305366 best 4 patience 2
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct005 7 BACC 0.590098261526833 best 4 patience 3
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct005 8 30
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct005 8 BACC 0.5928949357520786 best 4 patience 4
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct005 9 BACC 0.5761904761904761 best 4 patience 5
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct005 10 40
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct005 10 BACC 0.5733938019652306 best 4 patience 6
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct005 11 BACC 0.5696900982615268 best 4 patience 7
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct005 12 BACC 0.590098261526833 best 4 patience 8
+THREE_BALL_JOINT_FIT_COMPLETE three-ball-seed42-pct005 ValidationBACC 0.609599395313681
+THREE_BALL_JOINT_FIT_START three-ball-seed42-pct010 58
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct010 1 BACC 0.5650037792894935 best 1 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct010 2 10
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct010 2 BACC 0.5789115646258504 best 2 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct010 3 20
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct010 3 BACC 0.5956160241874527 best 3 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct010 4 30
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct010 4 BACC 0.6086167800453515 best 4 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct010 5 40
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct010 5 BACC 0.6123204837490552 best 5 patience 0
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct010 6 BACC 0.5594104308390023 best 5 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct010 7 50
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct010 7 BACC 0.6011337868480725 best 5 patience 2
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct010 8 60
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct010 8 BACC 0.5984126984126984 best 5 patience 3
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct010 9 70
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct010 9 BACC 0.6095238095238096 best 5 patience 4
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct010 10 80
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct010 10 BACC 0.5900226757369614 best 5 patience 5
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct010 11 BACC 0.6207105064247922 best 11 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct010 12 90
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct010 12 BACC 0.5956160241874527 best 11 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct010 13 100
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct010 13 BACC 0.6383219954648526 best 13 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct010 14 110
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct010 14 BACC 0.6049130763416477 best 13 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct010 15 120
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct010 15 BACC 0.5937263794406651 best 13 patience 2
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct010 16 BACC 0.6039304610733182 best 13 patience 3
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct010 17 130
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct010 17 BACC 0.636432350718065 best 13 patience 4
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct010 18 140
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct010 18 BACC 0.5956160241874527 best 13 patience 5
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct010 19 150
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct010 19 BACC 0.6151171579743008 best 13 patience 6
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct010 20 160
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct010 20 BACC 0.6160241874527589 best 13 patience 7
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct010 21 BACC 0.6206349206349207 best 13 patience 8
+THREE_BALL_JOINT_FIT_COMPLETE three-ball-seed42-pct010 ValidationBACC 0.6383219954648526
+THREE_BALL_JOINT_FIT_START three-ball-seed42-pct025 140
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct025 1 10
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct025 1 BACC 0.6811791383219954 best 1 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct025 2 20
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct025 2 30
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct025 2 BACC 0.5343915343915344 best 1 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct025 3 40
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct025 3 50
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct025 3 BACC 0.5130007558578987 best 1 patience 2
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct025 4 60
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct025 4 70
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct025 4 BACC 0.6949357520786092 best 4 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct025 5 80
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct025 5 90
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct025 5 BACC 0.64572940287226 best 4 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct025 6 100
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct025 6 BACC 0.6597127739984883 best 4 patience 2
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct025 7 110
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct025 7 120
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct025 7 BACC 0.6486016628873772 best 4 patience 3
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct025 8 130
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct025 8 140
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct025 8 BACC 0.6652305366591081 best 4 patience 4
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct025 9 150
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct025 9 160
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct025 9 BACC 0.5845049130763417 best 4 patience 5
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct025 10 170
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct025 10 180
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct025 10 BACC 0.5789871504157218 best 4 patience 6
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct025 11 190
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct025 11 BACC 0.6327286470143613 best 4 patience 7
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct025 12 200
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct025 12 210
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct025 12 BACC 0.6105064247921391 best 4 patience 8
+THREE_BALL_JOINT_FIT_COMPLETE three-ball-seed42-pct025 ValidationBACC 0.6949357520786092
+THREE_BALL_JOINT_FIT_START three-ball-seed42-pct050 281
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 1 10
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 1 20
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 1 30
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct050 1 BACC 0.5167044595616024 best 1 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 2 40
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 2 50
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 2 60
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 2 70
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct050 2 BACC 0.6829931972789116 best 2 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 3 80
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 3 90
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 3 100
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct050 3 BACC 0.5297052154195011 best 2 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 4 110
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 4 120
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 4 130
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 4 140
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct050 4 BACC 0.7023431594860167 best 4 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 5 150
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 5 160
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 5 170
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 5 180
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct050 5 BACC 0.6169312169312169 best 4 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 6 190
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 6 200
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 6 210
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct050 6 BACC 0.663416477702192 best 4 patience 2
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 7 220
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 7 230
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 7 240
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 7 250
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct050 7 BACC 0.693121693121693 best 4 patience 3
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 8 260
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 8 270
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 8 280
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct050 8 BACC 0.5928193499622071 best 4 patience 4
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 9 290
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 9 300
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 9 310
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 9 320
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct050 9 BACC 0.6374905517762661 best 4 patience 5
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 10 330
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 10 340
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 10 350
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 10 360
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct050 10 BACC 0.6922902494331066 best 4 patience 6
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 11 370
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 11 380
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 11 390
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct050 11 BACC 0.6763416477702192 best 4 patience 7
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 12 400
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 12 410
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 12 420
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 12 430
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct050 12 BACC 0.7116402116402116 best 12 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 13 440
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 13 450
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 13 460
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct050 13 BACC 0.5863189720332578 best 12 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 14 470
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 14 480
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 14 490
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 14 500
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct050 14 BACC 0.6651549508692366 best 12 patience 2
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 15 510
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 15 520
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 15 530
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 15 540
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct050 15 BACC 0.6949357520786092 best 12 patience 3
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 16 550
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 16 560
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 16 570
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct050 16 BACC 0.6559334845049131 best 12 patience 4
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 17 580
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 17 590
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 17 600
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 17 610
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct050 17 BACC 0.5965230536659109 best 12 patience 5
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 18 620
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 18 630
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 18 640
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct050 18 BACC 0.6309145880574452 best 12 patience 6
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 19 650
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 19 660
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 19 670
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 19 680
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct050 19 BACC 0.7023431594860167 best 12 patience 7
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 20 690
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 20 700
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 20 710
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct050 20 720
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct050 20 BACC 0.636432350718065 best 12 patience 8
+THREE_BALL_JOINT_FIT_COMPLETE three-ball-seed42-pct050 ValidationBACC 0.7116402116402116
+THREE_BALL_JOINT_FIT_START three-ball-seed42-pct100 565
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 1 10
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 1 20
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 1 30
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 1 40
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 1 50
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 1 60
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 1 70
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct100 1 BACC 0.6906273620559334 best 1 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 2 80
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 2 90
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 2 100
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 2 110
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 2 120
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 2 130
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 2 140
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct100 2 BACC 0.6589569160997732 best 1 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 3 150
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 3 160
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 3 170
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 3 180
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 3 190
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 3 200
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 3 210
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct100 3 BACC 0.6011337868480725 best 1 patience 2
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 4 220
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 4 230
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 4 240
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 4 250
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 4 260
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 4 270
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 4 280
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct100 4 BACC 0.7375661375661375 best 4 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 5 290
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 5 300
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 5 310
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 5 320
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 5 330
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 5 340
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 5 350
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct100 5 BACC 0.7319727891156462 best 4 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 6 360
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 6 370
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 6 380
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 6 390
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 6 400
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 6 410
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 6 420
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct100 6 BACC 0.7515495086923658 best 6 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 7 430
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 7 440
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 7 450
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 7 460
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 7 470
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 7 480
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 7 490
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct100 7 BACC 0.8219954648526077 best 7 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 8 500
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 8 510
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 8 520
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 8 530
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 8 540
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 8 550
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 8 560
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct100 8 BACC 0.7784580498866214 best 7 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 9 570
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 9 580
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 9 590
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 9 600
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 9 610
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 9 620
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 9 630
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct100 9 BACC 0.7886621315192743 best 7 patience 2
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 10 640
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 10 650
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 10 660
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 10 670
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 10 680
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 10 690
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 10 700
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 10 710
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct100 10 BACC 0.7950869236583522 best 7 patience 3
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 11 720
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 11 730
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 11 740
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 11 750
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 11 760
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 11 770
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 11 780
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct100 11 BACC 0.7542705971277399 best 7 patience 4
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 12 790
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 12 800
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 12 810
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 12 820
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 12 830
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 12 840
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 12 850
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct100 12 BACC 0.7208616780045352 best 7 patience 5
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 13 860
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 13 870
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 13 880
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 13 890
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 13 900
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 13 910
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 13 920
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct100 13 BACC 0.7997732426303854 best 7 patience 6
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 14 930
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 14 940
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 14 950
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 14 960
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 14 970
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 14 980
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 14 990
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct100 14 BACC 0.6948601662887377 best 7 patience 7
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 15 1000
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 15 1010
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 15 1020
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 15 1030
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 15 1040
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 15 1050
+THREE_BALL_JOINT_UPDATE three-ball-seed42-pct100 15 1060
+THREE_BALL_JOINT_EPOCH three-ball-seed42-pct100 15 BACC 0.7124716553287982 best 7 patience 8
+THREE_BALL_JOINT_FIT_COMPLETE three-ball-seed42-pct100 ValidationBACC 0.8219954648526077
+THREE_BALL_JOINT_FIT_START three-ball-seed7-pct005 28
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct005 1 BACC 0.6773998488284203 best 1 patience 0
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct005 2 BACC 0.6374149659863946 best 1 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct005 3 10
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct005 3 BACC 0.5743008314436886 best 1 patience 2
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct005 4 BACC 0.5650037792894935 best 1 patience 3
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct005 5 20
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct005 5 BACC 0.5538926681783825 best 1 patience 4
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct005 6 BACC 0.5510959939531368 best 1 patience 5
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct005 7 BACC 0.5678004535147392 best 1 patience 6
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct005 8 30
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct005 8 BACC 0.5975056689342404 best 1 patience 7
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct005 9 BACC 0.590098261526833 best 1 patience 8
+THREE_BALL_JOINT_FIT_COMPLETE three-ball-seed7-pct005 ValidationBACC 0.6773998488284203
+THREE_BALL_JOINT_FIT_START three-ball-seed7-pct010 58
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct010 1 BACC 0.6300075585789872 best 1 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct010 2 10
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct010 2 BACC 0.6347694633408919 best 2 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct010 3 20
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct010 3 BACC 0.5817838246409675 best 2 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct010 4 30
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct010 4 BACC 0.6086167800453515 best 2 patience 2
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct010 5 40
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct010 5 BACC 0.5965986394557823 best 2 patience 3
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct010 6 BACC 0.5975056689342404 best 2 patience 4
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct010 7 50
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct010 7 BACC 0.5557067271352986 best 2 patience 5
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct010 8 60
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct010 8 BACC 0.6095238095238096 best 2 patience 6
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct010 9 70
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct010 9 BACC 0.6188208616780045 best 2 patience 7
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct010 10 80
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct010 10 BACC 0.6309145880574452 best 2 patience 8
+THREE_BALL_JOINT_FIT_COMPLETE three-ball-seed7-pct010 ValidationBACC 0.6347694633408919
+THREE_BALL_JOINT_FIT_START three-ball-seed7-pct025 140
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct025 1 10
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct025 1 BACC 0.6411942554799698 best 1 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct025 2 20
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct025 2 30
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct025 2 BACC 0.5706727135298564 best 1 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct025 3 40
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct025 3 50
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct025 3 BACC 0.6588057445200303 best 3 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct025 4 60
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct025 4 70
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct025 4 BACC 0.5510959939531368 best 3 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct025 5 80
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct025 5 90
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct025 5 BACC 0.6142857142857143 best 3 patience 2
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct025 6 100
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct025 6 BACC 0.5928949357520786 best 3 patience 3
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct025 7 110
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct025 7 120
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct025 7 BACC 0.6095238095238096 best 3 patience 4
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct025 8 130
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct025 8 140
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct025 8 BACC 0.5538926681783825 best 3 patience 5
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct025 9 150
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct025 9 160
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct025 9 BACC 0.5938019652305366 best 3 patience 6
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct025 10 170
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct025 10 180
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct025 10 BACC 0.5919123204837491 best 3 patience 7
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct025 11 190
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct025 11 BACC 0.6068027210884354 best 3 patience 8
+THREE_BALL_JOINT_FIT_COMPLETE three-ball-seed7-pct025 ValidationBACC 0.6588057445200303
+THREE_BALL_JOINT_FIT_START three-ball-seed7-pct050 281
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 1 10
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 1 20
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 1 30
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct050 1 BACC 0.5690098261526833 best 1 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 2 40
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 2 50
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 2 60
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 2 70
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct050 2 BACC 0.5594104308390023 best 1 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 3 80
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 3 90
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 3 100
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct050 3 BACC 0.6281179138321995 best 3 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 4 110
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 4 120
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 4 130
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 4 140
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct050 4 BACC 0.7368858654572941 best 4 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 5 150
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 5 160
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 5 170
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 5 180
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct050 5 BACC 0.6308390022675737 best 4 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 6 190
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 6 200
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 6 210
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct050 6 BACC 0.6615268329554044 best 4 patience 2
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 7 220
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 7 230
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 7 240
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 7 250
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct050 7 BACC 0.6996220710506424 best 4 patience 3
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 8 260
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 8 270
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 8 280
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct050 8 BACC 0.5863189720332578 best 4 patience 4
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 9 290
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 9 300
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 9 310
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 9 320
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct050 9 BACC 0.6596371882086167 best 4 patience 5
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 10 330
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 10 340
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 10 350
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 10 360
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct050 10 BACC 0.6541950113378685 best 4 patience 6
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 11 370
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 11 380
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 11 390
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct050 11 BACC 0.6865457294028723 best 4 patience 7
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 12 400
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 12 410
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 12 420
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct050 12 430
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct050 12 BACC 0.6438397581254724 best 4 patience 8
+THREE_BALL_JOINT_FIT_COMPLETE three-ball-seed7-pct050 ValidationBACC 0.7368858654572941
+THREE_BALL_JOINT_FIT_START three-ball-seed7-pct100 565
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 1 10
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 1 20
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 1 30
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 1 40
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 1 50
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 1 60
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 1 70
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct100 1 BACC 0.6876795162509448 best 1 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 2 80
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 2 90
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 2 100
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 2 110
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 2 120
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 2 130
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 2 140
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct100 2 BACC 0.7154195011337868 best 2 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 3 150
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 3 160
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 3 170
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 3 180
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 3 190
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 3 200
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 3 210
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct100 3 BACC 0.7117913832199547 best 2 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 4 220
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 4 230
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 4 240
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 4 250
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 4 260
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 4 270
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 4 280
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct100 4 BACC 0.6680272108843538 best 2 patience 2
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 5 290
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 5 300
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 5 310
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 5 320
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 5 330
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 5 340
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 5 350
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct100 5 BACC 0.7023431594860167 best 2 patience 3
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 6 360
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 6 370
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 6 380
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 6 390
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 6 400
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 6 410
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 6 420
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct100 6 BACC 0.700453514739229 best 2 patience 4
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 7 430
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 7 440
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 7 450
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 7 460
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 7 470
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 7 480
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 7 490
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct100 7 BACC 0.7059712773998488 best 2 patience 5
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 8 500
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 8 510
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 8 520
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 8 530
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 8 540
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 8 550
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 8 560
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct100 8 BACC 0.7736961451247166 best 8 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 9 570
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 9 580
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 9 590
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 9 600
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 9 610
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 9 620
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 9 630
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct100 9 BACC 0.753363567649282 best 8 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 10 640
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 10 650
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 10 660
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 10 670
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 10 680
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 10 690
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 10 700
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 10 710
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct100 10 BACC 0.7634920634920634 best 8 patience 2
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 11 720
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 11 730
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 11 740
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 11 750
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 11 760
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 11 770
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 11 780
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct100 11 BACC 0.6642479213907786 best 8 patience 3
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 12 790
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 12 800
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 12 810
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 12 820
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 12 830
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 12 840
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 12 850
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct100 12 BACC 0.6855631141345426 best 8 patience 4
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 13 860
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 13 870
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 13 880
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 13 890
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 13 900
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 13 910
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 13 920
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct100 13 BACC 0.7941798941798942 best 13 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 14 930
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 14 940
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 14 950
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 14 960
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 14 970
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 14 980
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 14 990
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct100 14 BACC 0.6763416477702192 best 13 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 15 1000
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 15 1010
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 15 1020
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 15 1030
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 15 1040
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 15 1050
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 15 1060
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct100 15 BACC 0.6698412698412698 best 13 patience 2
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 16 1070
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 16 1080
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 16 1090
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 16 1100
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 16 1110
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 16 1120
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 16 1130
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct100 16 BACC 0.7263794406651549 best 13 patience 3
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 17 1140
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 17 1150
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 17 1160
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 17 1170
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 17 1180
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 17 1190
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 17 1200
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct100 17 BACC 0.7607709750566893 best 13 patience 4
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 18 1210
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 18 1220
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 18 1230
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 18 1240
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 18 1250
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 18 1260
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 18 1270
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct100 18 BACC 0.6855631141345426 best 13 patience 5
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 19 1280
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 19 1290
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 19 1300
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 19 1310
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 19 1320
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 19 1330
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 19 1340
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct100 19 BACC 0.745880574452003 best 13 patience 6
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 20 1350
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 20 1360
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 20 1370
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 20 1380
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 20 1390
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 20 1400
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 20 1410
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 20 1420
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct100 20 BACC 0.7031746031746031 best 13 patience 7
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 21 1430
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 21 1440
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 21 1450
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 21 1460
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 21 1470
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 21 1480
+THREE_BALL_JOINT_UPDATE three-ball-seed7-pct100 21 1490
+THREE_BALL_JOINT_EPOCH three-ball-seed7-pct100 21 BACC 0.7226757369614513 best 13 patience 8
+THREE_BALL_JOINT_FIT_COMPLETE three-ball-seed7-pct100 ValidationBACC 0.7941798941798942
+THREE_BALL_JOINT_FIT_START three-ball-seed123-pct005 28
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct005 1 BACC 0.5678760393046107 best 1 patience 0
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct005 2 BACC 0.609599395313681 best 2 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct005 3 10
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct005 3 BACC 0.555026455026455 best 2 patience 1
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct005 4 BACC 0.5576719576719577 best 2 patience 2
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct005 5 20
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct005 5 BACC 0.5241874527588813 best 2 patience 3
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct005 6 BACC 0.5213907785336357 best 2 patience 4
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct005 7 BACC 0.5046863189720333 best 2 patience 5
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct005 8 30
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct005 8 BACC 0.5037792894935752 best 2 patience 6
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct005 9 BACC 0.508390022675737 best 2 patience 7
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct005 10 40
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct005 10 BACC 0.5260015117157975 best 2 patience 8
+THREE_BALL_JOINT_FIT_COMPLETE three-ball-seed123-pct005 ValidationBACC 0.609599395313681
+THREE_BALL_JOINT_FIT_START three-ball-seed123-pct010 58
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct010 1 BACC 0.6132275132275132 best 1 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct010 2 10
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct010 2 BACC 0.4873015873015873 best 1 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct010 3 20
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct010 3 BACC 0.572411186696901 best 1 patience 2
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct010 4 30
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct010 4 BACC 0.5984126984126984 best 1 patience 3
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct010 5 40
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct010 5 BACC 0.5900226757369614 best 1 patience 4
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct010 6 BACC 0.5975056689342404 best 1 patience 5
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct010 7 50
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct010 7 BACC 0.5965230536659109 best 1 patience 6
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct010 8 60
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct010 8 BACC 0.5965986394557823 best 1 patience 7
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct010 9 70
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct010 9 BACC 0.5696145124716554 best 1 patience 8
+THREE_BALL_JOINT_FIT_COMPLETE three-ball-seed123-pct010 ValidationBACC 0.6132275132275132
+THREE_BALL_JOINT_FIT_START three-ball-seed123-pct025 140
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 1 10
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct025 1 BACC 0.4438397581254724 best 1 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 2 20
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 2 30
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct025 2 BACC 0.618896447467876 best 2 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 3 40
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 3 50
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct025 3 BACC 0.64572940287226 best 3 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 4 60
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 4 70
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct025 4 BACC 0.5309145880574452 best 3 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 5 80
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 5 90
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct025 5 BACC 0.6012849584278155 best 3 patience 2
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 6 100
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct025 6 BACC 0.6531368102796674 best 6 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 7 110
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 7 120
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct025 7 BACC 0.5965230536659109 best 6 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 8 130
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 8 140
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct025 8 BACC 0.5891156462585034 best 6 patience 2
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 9 150
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 9 160
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct025 9 BACC 0.5937263794406651 best 6 patience 3
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 10 170
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 10 180
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct025 10 BACC 0.5938019652305366 best 6 patience 4
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 11 190
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct025 11 BACC 0.6475434618291761 best 6 patience 5
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 12 200
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 12 210
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct025 12 BACC 0.6605442176870748 best 12 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 13 220
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 13 230
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct025 13 BACC 0.6614512471655329 best 13 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 14 240
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 14 250
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct025 14 BACC 0.5909297052154194 best 13 patience 2
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 15 260
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 15 270
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct025 15 BACC 0.6484504913076341 best 13 patience 3
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 16 280
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct025 16 BACC 0.6716553287981859 best 16 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 17 290
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 17 300
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct025 17 BACC 0.6336356764928194 best 16 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 18 310
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 18 320
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct025 18 BACC 0.5881330309901739 best 16 patience 2
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 19 330
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 19 340
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct025 19 BACC 0.618896447467876 best 16 patience 3
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 20 350
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 20 360
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct025 20 BACC 0.6560090702947845 best 16 patience 4
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 21 370
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct025 21 BACC 0.636432350718065 best 16 patience 5
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 22 380
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 22 390
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct025 22 BACC 0.637339380196523 best 16 patience 6
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 23 400
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 23 410
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct025 23 BACC 0.5705215419501134 best 16 patience 7
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 24 420
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct025 24 430
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct025 24 BACC 0.6559334845049131 best 16 patience 8
+THREE_BALL_JOINT_FIT_COMPLETE three-ball-seed123-pct025 ValidationBACC 0.6716553287981859
+THREE_BALL_JOINT_FIT_START three-ball-seed123-pct050 281
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 1 10
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 1 20
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 1 30
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct050 1 BACC 0.6183673469387756 best 1 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 2 40
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 2 50
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 2 60
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 2 70
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct050 2 BACC 0.510506424792139 best 1 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 3 80
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 3 90
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 3 100
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct050 3 BACC 0.6549508692365835 best 3 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 4 110
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 4 120
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 4 130
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 4 140
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct050 4 BACC 0.5875283446712019 best 3 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 5 150
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 5 160
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 5 170
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 5 180
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct050 5 BACC 0.6504913076341647 best 3 patience 2
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 6 190
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 6 200
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 6 210
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct050 6 BACC 0.6810279667422525 best 6 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 7 220
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 7 230
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 7 240
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 7 250
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct050 7 BACC 0.6615268329554044 best 6 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 8 260
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 8 270
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 8 280
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct050 8 BACC 0.617838246409675 best 6 patience 2
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 9 290
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 9 300
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 9 310
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 9 320
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct050 9 BACC 0.736734693877551 best 9 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 10 330
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 10 340
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 10 350
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 10 360
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct050 10 BACC 0.6224489795918368 best 9 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 11 370
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 11 380
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 11 390
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct050 11 BACC 0.5974300831443689 best 9 patience 2
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 12 400
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 12 410
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 12 420
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 12 430
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct050 12 BACC 0.6929705215419502 best 9 patience 3
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 13 440
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 13 450
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 13 460
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct050 13 BACC 0.7069538926681784 best 9 patience 4
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 14 470
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 14 480
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 14 490
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 14 500
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct050 14 BACC 0.5974300831443689 best 9 patience 5
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 15 510
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 15 520
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 15 530
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 15 540
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct050 15 BACC 0.6569160997732426 best 9 patience 6
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 16 550
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 16 560
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 16 570
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct050 16 BACC 0.6689342403628118 best 9 patience 7
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 17 580
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 17 590
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 17 600
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct050 17 610
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct050 17 BACC 0.682766439909297 best 9 patience 8
+THREE_BALL_JOINT_FIT_COMPLETE three-ball-seed123-pct050 ValidationBACC 0.736734693877551
+THREE_BALL_JOINT_FIT_START three-ball-seed123-pct100 565
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 1 10
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 1 20
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 1 30
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 1 40
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 1 50
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 1 60
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 1 70
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct100 1 BACC 0.635071806500378 best 1 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 2 80
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 2 90
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 2 100
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 2 110
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 2 120
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 2 130
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 2 140
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct100 2 BACC 0.6884353741496598 best 2 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 3 150
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 3 160
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 3 170
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 3 180
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 3 190
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 3 200
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 3 210
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct100 3 BACC 0.7461073318216176 best 3 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 4 220
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 4 230
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 4 240
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 4 250
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 4 260
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 4 270
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 4 280
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct100 4 BACC 0.6948601662887377 best 3 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 5 290
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 5 300
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 5 310
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 5 320
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 5 330
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 5 340
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 5 350
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct100 5 BACC 0.7366591080876795 best 3 patience 2
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 6 360
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 6 370
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 6 380
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 6 390
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 6 400
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 6 410
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 6 420
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct100 6 BACC 0.7757369614512472 best 6 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 7 430
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 7 440
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 7 450
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 7 460
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 7 470
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 7 480
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 7 490
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct100 7 BACC 0.79145880574452 best 7 patience 0
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 8 500
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 8 510
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 8 520
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 8 530
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 8 540
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 8 550
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 8 560
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct100 8 BACC 0.6716553287981859 best 7 patience 1
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 9 570
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 9 580
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 9 590
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 9 600
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 9 610
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 9 620
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 9 630
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct100 9 BACC 0.7357520786092215 best 7 patience 2
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 10 640
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 10 650
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 10 660
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 10 670
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 10 680
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 10 690
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 10 700
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 10 710
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct100 10 BACC 0.7217687074829933 best 7 patience 3
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 11 720
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 11 730
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 11 740
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 11 750
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 11 760
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 11 770
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 11 780
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct100 11 BACC 0.6829176114890401 best 7 patience 4
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 12 790
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 12 800
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 12 810
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 12 820
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 12 830
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 12 840
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 12 850
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct100 12 BACC 0.7227513227513227 best 7 patience 5
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 13 860
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 13 870
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 13 880
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 13 890
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 13 900
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 13 910
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 13 920
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct100 13 BACC 0.7653817082388511 best 7 patience 6
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 14 930
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 14 940
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 14 950
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 14 960
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 14 970
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 14 980
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 14 990
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct100 14 BACC 0.73567649281935 best 7 patience 7
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 15 1000
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 15 1010
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 15 1020
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 15 1030
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 15 1040
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 15 1050
+THREE_BALL_JOINT_UPDATE three-ball-seed123-pct100 15 1060
+THREE_BALL_JOINT_EPOCH three-ball-seed123-pct100 15 BACC 0.7773998488284202 best 7 patience 8
+THREE_BALL_JOINT_FIT_COMPLETE three-ball-seed123-pct100 ValidationBACC 0.79145880574452
+THREE_BALL_JOINT_TESTING_COMPLETE three-ball-seed42-pct005 BACC 0.5812061711079943
+THREE_BALL_JOINT_TESTING_COMPLETE three-ball-seed42-pct010 BACC 0.6448807854137447
+THREE_BALL_JOINT_TESTING_COMPLETE three-ball-seed42-pct025 BACC 0.6005610098176718
+THREE_BALL_JOINT_TESTING_COMPLETE three-ball-seed42-pct050 BACC 0.8018232819074333
+THREE_BALL_JOINT_TESTING_COMPLETE three-ball-seed42-pct100 BACC 0.8211781206171107
+THREE_BALL_JOINT_TESTING_COMPLETE three-ball-seed7-pct005 BACC 0.5892005610098177
+THREE_BALL_JOINT_TESTING_COMPLETE three-ball-seed7-pct010 BACC 0.6124824684431978
+THREE_BALL_JOINT_TESTING_COMPLETE three-ball-seed7-pct025 BACC 0.6255259467040672
+THREE_BALL_JOINT_TESTING_COMPLETE three-ball-seed7-pct050 BACC 0.8081346423562412
+THREE_BALL_JOINT_TESTING_COMPLETE three-ball-seed7-pct100 BACC 0.8743338008415147
+THREE_BALL_JOINT_TESTING_COMPLETE three-ball-seed123-pct005 BACC 0.6093969144460027
+THREE_BALL_JOINT_TESTING_COMPLETE three-ball-seed123-pct010 BACC 0.6416549789621318
+THREE_BALL_JOINT_TESTING_COMPLETE three-ball-seed123-pct025 BACC 0.6730715287517531
+THREE_BALL_JOINT_TESTING_COMPLETE three-ball-seed123-pct050 BACC 0.841234221598878
+THREE_BALL_JOINT_TESTING_COMPLETE three-ball-seed123-pct100 BACC 0.7800841514726508
+THREE_BALL_JOINT_ALL_TRAIN_VALIDATION_TESTING_COMPLETE
+THREE_BALL_JOINT_AUDIT_PASS 8646 predictions

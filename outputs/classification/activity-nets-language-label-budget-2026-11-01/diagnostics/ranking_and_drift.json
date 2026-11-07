@@ -1,0 +1,914 @@
+{
+  "protocol": {
+    "scope": "Posthocextension: saved-logit ROC-AUC/AP and savedfeaturedrift; complementarydiagnostics, not replacement primarymetric",
+    "thresholds_changed": false,
+    "models_refitted": false,
+    "Testing_checkpoint_selection": false,
+    "score": "handofflogit minus picklogit; tie-awarepairROC_AUC and tie-groupedaverageprecision",
+    "reason": "Distinguishranking/discrimination from the fixedargmaxclass-recall operatingtradeoff; no new threshold chosen"
+  },
+  "summary": [
+    {
+      "partition": "Validation",
+      "Training_count": 28,
+      "method": "nets",
+      "ROC_AUC_mean": 0.6453010833963215,
+      "AP_mean": 0.4184458381479592,
+      "values": [
+        {
+          "fit_id": "nets-seed42-pct005",
+          "method": "nets",
+          "seed": 42,
+          "Training_count": 28,
+          "partition": "Validation",
+          "ROC_AUC": 0.7219954648526077,
+          "average_precision": 0.47794636281942915,
+          "positive_prevalence": 0.2663043439388275
+        },
+        {
+          "fit_id": "nets-seed7-pct005",
+          "method": "nets",
+          "seed": 7,
+          "Training_count": 28,
+          "partition": "Validation",
+          "ROC_AUC": 0.6482237339380197,
+          "average_precision": 0.4231300688873412,
+          "positive_prevalence": 0.2663043439388275
+        },
+        {
+          "fit_id": "nets-seed123-pct005",
+          "method": "nets",
+          "seed": 123,
+          "Training_count": 28,
+          "partition": "Validation",
+          "ROC_AUC": 0.5656840513983371,
+          "average_precision": 0.3542610827371073,
+          "positive_prevalence": 0.2663043439388275
+        }
+      ]
+    },
+    {
+      "partition": "Validation",
+      "Training_count": 28,
+      "method": "ours",
+      "ROC_AUC_mean": 0.7185689090450995,
+      "AP_mean": 0.4524607178459481,
+      "values": [
+        {
+          "fit_id": "ours-seed42-pct005",
+          "method": "ours",
+          "seed": 42,
+          "Training_count": 28,
+          "partition": "Validation",
+          "ROC_AUC": 0.7182161753590325,
+          "average_precision": 0.4659542030118645,
+          "positive_prevalence": 0.2663043439388275
+        },
+        {
+          "fit_id": "ours-seed7-pct005",
+          "method": "ours",
+          "seed": 7,
+          "Training_count": 28,
+          "partition": "Validation",
+          "ROC_AUC": 0.7416477702191988,
+          "average_precision": 0.49088342443990285,
+          "positive_prevalence": 0.2663043439388275
+        },
+        {
+          "fit_id": "ours-seed123-pct005",
+          "method": "ours",
+          "seed": 123,
+          "Training_count": 28,
+          "partition": "Validation",
+          "ROC_AUC": 0.6958427815570672,
+          "average_precision": 0.4005445260860769,
+          "positive_prevalence": 0.2663043439388275
+        }
+      ]
+    },
+    {
+      "partition": "Validation",
+      "Training_count": 58,
+      "method": "nets",
+      "ROC_AUC_mean": 0.637339380196523,
+      "AP_mean": 0.43214927527679237,
+      "values": [
+        {
+          "fit_id": "nets-seed42-pct010",
+          "method": "nets",
+          "seed": 42,
+          "Training_count": 58,
+          "partition": "Validation",
+          "ROC_AUC": 0.6751322751322751,
+          "average_precision": 0.5221782942060518,
+          "positive_prevalence": 0.2663043439388275
+        },
+        {
+          "fit_id": "nets-seed7-pct010",
+          "method": "nets",
+          "seed": 7,
+          "Training_count": 58,
+          "partition": "Validation",
+          "ROC_AUC": 0.708087679516251,
+          "average_precision": 0.4237567591561674,
+          "positive_prevalence": 0.2663043439388275
+        },
+        {
+          "fit_id": "nets-seed123-pct010",
+          "method": "nets",
+          "seed": 123,
+          "Training_count": 58,
+          "partition": "Validation",
+          "ROC_AUC": 0.5287981859410431,
+          "average_precision": 0.35051277246815793,
+          "positive_prevalence": 0.2663043439388275
+        }
+      ]
+    },
+    {
+      "partition": "Validation",
+      "Training_count": 58,
+      "method": "ours",
+      "ROC_AUC_mean": 0.6665658856135046,
+      "AP_mean": 0.42991191656731376,
+      "values": [
+        {
+          "fit_id": "ours-seed42-pct010",
+          "method": "ours",
+          "seed": 42,
+          "Training_count": 58,
+          "partition": "Validation",
+          "ROC_AUC": 0.7186696900982615,
+          "average_precision": 0.514395823887199,
+          "positive_prevalence": 0.2663043439388275
+        },
+        {
+          "fit_id": "ours-seed7-pct010",
+          "method": "ours",
+          "seed": 7,
+          "Training_count": 58,
+          "partition": "Validation",
+          "ROC_AUC": 0.6610733182161753,
+          "average_precision": 0.41040844092555007,
+          "positive_prevalence": 0.2663043439388275
+        },
+        {
+          "fit_id": "ours-seed123-pct010",
+          "method": "ours",
+          "seed": 123,
+          "Training_count": 58,
+          "partition": "Validation",
+          "ROC_AUC": 0.6199546485260771,
+          "average_precision": 0.3649314848891922,
+          "positive_prevalence": 0.2663043439388275
+        }
+      ]
+    },
+    {
+      "partition": "Validation",
+      "Training_count": 140,
+      "method": "nets",
+      "ROC_AUC_mean": 0.7350466112370875,
+      "AP_mean": 0.5051984613980274,
+      "values": [
+        {
+          "fit_id": "nets-seed42-pct025",
+          "method": "nets",
+          "seed": 42,
+          "Training_count": 140,
+          "partition": "Validation",
+          "ROC_AUC": 0.7247165532879819,
+          "average_precision": 0.48738606137345364,
+          "positive_prevalence": 0.2663043439388275
+        },
+        {
+          "fit_id": "nets-seed7-pct025",
+          "method": "nets",
+          "seed": 7,
+          "Training_count": 140,
+          "partition": "Validation",
+          "ROC_AUC": 0.7659863945578231,
+          "average_precision": 0.46462352284211655,
+          "positive_prevalence": 0.2663043439388275
+        },
+        {
+          "fit_id": "nets-seed123-pct025",
+          "method": "nets",
+          "seed": 123,
+          "Training_count": 140,
+          "partition": "Validation",
+          "ROC_AUC": 0.7144368858654573,
+          "average_precision": 0.5635857999785121,
+          "positive_prevalence": 0.2663043439388275
+        }
+      ]
+    },
+    {
+      "partition": "Validation",
+      "Training_count": 140,
+      "method": "ours",
+      "ROC_AUC_mean": 0.7037037037037037,
+      "AP_mean": 0.43872147747532597,
+      "values": [
+        {
+          "fit_id": "ours-seed42-pct025",
+          "method": "ours",
+          "seed": 42,
+          "Training_count": 140,
+          "partition": "Validation",
+          "ROC_AUC": 0.7417989417989418,
+          "average_precision": 0.44502616105704396,
+          "positive_prevalence": 0.2663043439388275
+        },
+        {
+          "fit_id": "ours-seed7-pct025",
+          "method": "ours",
+          "seed": 7,
+          "Training_count": 140,
+          "partition": "Validation",
+          "ROC_AUC": 0.654119425547997,
+          "average_precision": 0.4439078662371372,
+          "positive_prevalence": 0.2663043439388275
+        },
+        {
+          "fit_id": "ours-seed123-pct025",
+          "method": "ours",
+          "seed": 123,
+          "Training_count": 140,
+          "partition": "Validation",
+          "ROC_AUC": 0.7151927437641723,
+          "average_precision": 0.4272304051317968,
+          "positive_prevalence": 0.2663043439388275
+        }
+      ]
+    },
+    {
+      "partition": "Validation",
+      "Training_count": 281,
+      "method": "nets",
+      "ROC_AUC_mean": 0.8029226505416982,
+      "AP_mean": 0.5597255660857925,
+      "values": [
+        {
+          "fit_id": "nets-seed42-pct050",
+          "method": "nets",
+          "seed": 42,
+          "Training_count": 281,
+          "partition": "Validation",
+          "ROC_AUC": 0.8092214663643235,
+          "average_precision": 0.5651396035327936,
+          "positive_prevalence": 0.2663043439388275
+        },
+        {
+          "fit_id": "nets-seed7-pct050",
+          "method": "nets",
+          "seed": 7,
+          "Training_count": 281,
+          "partition": "Validation",
+          "ROC_AUC": 0.7839758125472411,
+          "average_precision": 0.513963685510463,
+          "positive_prevalence": 0.2663043439388275
+        },
+        {
+          "fit_id": "nets-seed123-pct050",
+          "method": "nets",
+          "seed": 123,
+          "Training_count": 281,
+          "partition": "Validation",
+          "ROC_AUC": 0.8155706727135299,
+          "average_precision": 0.6000734092141208,
+          "positive_prevalence": 0.2663043439388275
+        }
+      ]
+    },
+    {
+      "partition": "Validation",
+      "Training_count": 281,
+      "method": "ours",
+      "ROC_AUC_mean": 0.8233308138070043,
+      "AP_mean": 0.6275151136709259,
+      "values": [
+        {
+          "fit_id": "ours-seed42-pct050",
+          "method": "ours",
+          "seed": 42,
+          "Training_count": 281,
+          "partition": "Validation",
+          "ROC_AUC": 0.8441421012849585,
+          "average_precision": 0.7102416321713121,
+          "positive_prevalence": 0.2663043439388275
+        },
+        {
+          "fit_id": "ours-seed7-pct050",
+          "method": "ours",
+          "seed": 7,
+          "Training_count": 281,
+          "partition": "Validation",
+          "ROC_AUC": 0.7857898715041572,
+          "average_precision": 0.5259274817010664,
+          "positive_prevalence": 0.2663043439388275
+        },
+        {
+          "fit_id": "ours-seed123-pct050",
+          "method": "ours",
+          "seed": 123,
+          "Training_count": 281,
+          "partition": "Validation",
+          "ROC_AUC": 0.8400604686318972,
+          "average_precision": 0.6463762271403994,
+          "positive_prevalence": 0.2663043439388275
+        }
+      ]
+    },
+    {
+      "partition": "Validation",
+      "Training_count": 565,
+      "method": "nets",
+      "ROC_AUC_mean": 0.8560342655580752,
+      "AP_mean": 0.7166769520042193,
+      "values": [
+        {
+          "fit_id": "nets-seed42-pct100",
+          "method": "nets",
+          "seed": 42,
+          "Training_count": 565,
+          "partition": "Validation",
+          "ROC_AUC": 0.853665910808768,
+          "average_precision": 0.720672550278998,
+          "positive_prevalence": 0.2663043439388275
+        },
+        {
+          "fit_id": "nets-seed7-pct100",
+          "method": "nets",
+          "seed": 7,
+          "Training_count": 565,
+          "partition": "Validation",
+          "ROC_AUC": 0.8547241118669691,
+          "average_precision": 0.7129167600051642,
+          "positive_prevalence": 0.2663043439388275
+        },
+        {
+          "fit_id": "nets-seed123-pct100",
+          "method": "nets",
+          "seed": 123,
+          "Training_count": 565,
+          "partition": "Validation",
+          "ROC_AUC": 0.8597127739984883,
+          "average_precision": 0.7164415457284956,
+          "positive_prevalence": 0.2663043439388275
+        }
+      ]
+    },
+    {
+      "partition": "Validation",
+      "Training_count": 565,
+      "method": "ours",
+      "ROC_AUC_mean": 0.8444948349710254,
+      "AP_mean": 0.6867858375955038,
+      "values": [
+        {
+          "fit_id": "ours-seed42-pct100",
+          "method": "ours",
+          "seed": 42,
+          "Training_count": 565,
+          "partition": "Validation",
+          "ROC_AUC": 0.871806500377929,
+          "average_precision": 0.7434670762914407,
+          "positive_prevalence": 0.2663043439388275
+        },
+        {
+          "fit_id": "ours-seed7-pct100",
+          "method": "ours",
+          "seed": 7,
+          "Training_count": 565,
+          "partition": "Validation",
+          "ROC_AUC": 0.8390022675736961,
+          "average_precision": 0.7185675084118179,
+          "positive_prevalence": 0.2663043439388275
+        },
+        {
+          "fit_id": "ours-seed123-pct100",
+          "method": "ours",
+          "seed": 123,
+          "Training_count": 565,
+          "partition": "Validation",
+          "ROC_AUC": 0.8226757369614512,
+          "average_precision": 0.5983229280832529,
+          "positive_prevalence": 0.2663043439388275
+        }
+      ]
+    },
+    {
+      "partition": "Testing",
+      "Training_count": 28,
+      "method": "nets",
+      "ROC_AUC_mean": 0.6188873305282843,
+      "AP_mean": 0.23122274345717797,
+      "values": [
+        {
+          "fit_id": "nets-seed42-pct005",
+          "method": "nets",
+          "seed": 42,
+          "Training_count": 28,
+          "partition": "Testing",
+          "ROC_AUC": 0.6572230014025245,
+          "average_precision": 0.2797778099441609,
+          "positive_prevalence": 0.12921348214149475
+        },
+        {
+          "fit_id": "nets-seed7-pct005",
+          "method": "nets",
+          "seed": 7,
+          "Training_count": 28,
+          "partition": "Testing",
+          "ROC_AUC": 0.6370266479663395,
+          "average_precision": 0.23268106217257617,
+          "positive_prevalence": 0.12921348214149475
+        },
+        {
+          "fit_id": "nets-seed123-pct005",
+          "method": "nets",
+          "seed": 123,
+          "Training_count": 28,
+          "partition": "Testing",
+          "ROC_AUC": 0.5624123422159888,
+          "average_precision": 0.18120935825479684,
+          "positive_prevalence": 0.12921348214149475
+        }
+      ]
+    },
+    {
+      "partition": "Testing",
+      "Training_count": 28,
+      "method": "ours",
+      "ROC_AUC_mean": 0.6874240299205236,
+      "AP_mean": 0.24364289525177257,
+      "values": [
+        {
+          "fit_id": "ours-seed42-pct005",
+          "method": "ours",
+          "seed": 42,
+          "Training_count": 28,
+          "partition": "Testing",
+          "ROC_AUC": 0.735203366058906,
+          "average_precision": 0.3122060542249926,
+          "positive_prevalence": 0.12921348214149475
+        },
+        {
+          "fit_id": "ours-seed7-pct005",
+          "method": "ours",
+          "seed": 7,
+          "Training_count": 28,
+          "partition": "Testing",
+          "ROC_AUC": 0.6656381486676017,
+          "average_precision": 0.18538837546454806,
+          "positive_prevalence": 0.12921348214149475
+        },
+        {
+          "fit_id": "ours-seed123-pct005",
+          "method": "ours",
+          "seed": 123,
+          "Training_count": 28,
+          "partition": "Testing",
+          "ROC_AUC": 0.6614305750350631,
+          "average_precision": 0.23333425606577707,
+          "positive_prevalence": 0.12921348214149475
+        }
+      ]
+    },
+    {
+      "partition": "Testing",
+      "Training_count": 58,
+      "method": "nets",
+      "ROC_AUC_mean": 0.6385226741467975,
+      "AP_mean": 0.2722971647330128,
+      "values": [
+        {
+          "fit_id": "nets-seed42-pct010",
+          "method": "nets",
+          "seed": 42,
+          "Training_count": 58,
+          "partition": "Testing",
+          "ROC_AUC": 0.746984572230014,
+          "average_precision": 0.39431909487181926,
+          "positive_prevalence": 0.12921348214149475
+        },
+        {
+          "fit_id": "nets-seed7-pct010",
+          "method": "nets",
+          "seed": 7,
+          "Training_count": 58,
+          "partition": "Testing",
+          "ROC_AUC": 0.6258064516129033,
+          "average_precision": 0.2667574707584182,
+          "positive_prevalence": 0.12921348214149475
+        },
+        {
+          "fit_id": "nets-seed123-pct010",
+          "method": "nets",
+          "seed": 123,
+          "Training_count": 58,
+          "partition": "Testing",
+          "ROC_AUC": 0.5427769985974754,
+          "average_precision": 0.15581492856880094,
+          "positive_prevalence": 0.12921348214149475
+        }
+      ]
+    },
+    {
+      "partition": "Testing",
+      "Training_count": 58,
+      "method": "ours",
+      "ROC_AUC_mean": 0.6233754090696587,
+      "AP_mean": 0.22812317118484773,
+      "values": [
+        {
+          "fit_id": "ours-seed42-pct010",
+          "method": "ours",
+          "seed": 42,
+          "Training_count": 58,
+          "partition": "Testing",
+          "ROC_AUC": 0.6936886395511922,
+          "average_precision": 0.2729616234349239,
+          "positive_prevalence": 0.12921348214149475
+        },
+        {
+          "fit_id": "ours-seed7-pct010",
+          "method": "ours",
+          "seed": 7,
+          "Training_count": 58,
+          "partition": "Testing",
+          "ROC_AUC": 0.6434782608695652,
+          "average_precision": 0.24218141908292118,
+          "positive_prevalence": 0.12921348214149475
+        },
+        {
+          "fit_id": "ours-seed123-pct010",
+          "method": "ours",
+          "seed": 123,
+          "Training_count": 58,
+          "partition": "Testing",
+          "ROC_AUC": 0.5329593267882188,
+          "average_precision": 0.16922647103669813,
+          "positive_prevalence": 0.12921348214149475
+        }
+      ]
+    },
+    {
+      "partition": "Testing",
+      "Training_count": 140,
+      "method": "nets",
+      "ROC_AUC_mean": 0.7681159420289855,
+      "AP_mean": 0.4374133798386425,
+      "values": [
+        {
+          "fit_id": "nets-seed42-pct025",
+          "method": "nets",
+          "seed": 42,
+          "Training_count": 140,
+          "partition": "Testing",
+          "ROC_AUC": 0.7438990182328191,
+          "average_precision": 0.43089444088903184,
+          "positive_prevalence": 0.12921348214149475
+        },
+        {
+          "fit_id": "nets-seed7-pct025",
+          "method": "nets",
+          "seed": 7,
+          "Training_count": 140,
+          "partition": "Testing",
+          "ROC_AUC": 0.7786816269284712,
+          "average_precision": 0.3272743258678979,
+          "positive_prevalence": 0.12921348214149475
+        },
+        {
+          "fit_id": "nets-seed123-pct025",
+          "method": "nets",
+          "seed": 123,
+          "Training_count": 140,
+          "partition": "Testing",
+          "ROC_AUC": 0.7817671809256662,
+          "average_precision": 0.5540713727589978,
+          "positive_prevalence": 0.12921348214149475
+        }
+      ]
+    },
+    {
+      "partition": "Testing",
+      "Training_count": 140,
+      "method": "ours",
+      "ROC_AUC_mean": 0.718560074801309,
+      "AP_mean": 0.33364667313649143,
+      "values": [
+        {
+          "fit_id": "ours-seed42-pct025",
+          "method": "ours",
+          "seed": 42,
+          "Training_count": 140,
+          "partition": "Testing",
+          "ROC_AUC": 0.6990182328190744,
+          "average_precision": 0.29726342896258084,
+          "positive_prevalence": 0.12921348214149475
+        },
+        {
+          "fit_id": "ours-seed7-pct025",
+          "method": "ours",
+          "seed": 7,
+          "Training_count": 140,
+          "partition": "Testing",
+          "ROC_AUC": 0.691164095371669,
+          "average_precision": 0.2562989684692764,
+          "positive_prevalence": 0.12921348214149475
+        },
+        {
+          "fit_id": "ours-seed123-pct025",
+          "method": "ours",
+          "seed": 123,
+          "Training_count": 140,
+          "partition": "Testing",
+          "ROC_AUC": 0.7654978962131838,
+          "average_precision": 0.44737762197761705,
+          "positive_prevalence": 0.12921348214149475
+        }
+      ]
+    },
+    {
+      "partition": "Testing",
+      "Training_count": 281,
+      "method": "nets",
+      "ROC_AUC_mean": 0.8345956054230949,
+      "AP_mean": 0.4666424492108639,
+      "values": [
+        {
+          "fit_id": "nets-seed42-pct050",
+          "method": "nets",
+          "seed": 42,
+          "Training_count": 281,
+          "partition": "Testing",
+          "ROC_AUC": 0.8549789621318373,
+          "average_precision": 0.47847160848114084,
+          "positive_prevalence": 0.12921348214149475
+        },
+        {
+          "fit_id": "nets-seed7-pct050",
+          "method": "nets",
+          "seed": 7,
+          "Training_count": 281,
+          "partition": "Testing",
+          "ROC_AUC": 0.8140252454417952,
+          "average_precision": 0.3929387601526999,
+          "positive_prevalence": 0.12921348214149475
+        },
+        {
+          "fit_id": "nets-seed123-pct050",
+          "method": "nets",
+          "seed": 123,
+          "Training_count": 281,
+          "partition": "Testing",
+          "ROC_AUC": 0.8347826086956521,
+          "average_precision": 0.5285169789987509,
+          "positive_prevalence": 0.12921348214149475
+        }
+      ]
+    },
+    {
+      "partition": "Testing",
+      "Training_count": 281,
+      "method": "ours",
+      "ROC_AUC_mean": 0.864796633941094,
+      "AP_mean": 0.679317883555103,
+      "values": [
+        {
+          "fit_id": "ours-seed42-pct050",
+          "method": "ours",
+          "seed": 42,
+          "Training_count": 281,
+          "partition": "Testing",
+          "ROC_AUC": 0.864796633941094,
+          "average_precision": 0.7017104036899596,
+          "positive_prevalence": 0.12921348214149475
+        },
+        {
+          "fit_id": "ours-seed7-pct050",
+          "method": "ours",
+          "seed": 7,
+          "Training_count": 281,
+          "partition": "Testing",
+          "ROC_AUC": 0.8617110799438991,
+          "average_precision": 0.6731852134654742,
+          "positive_prevalence": 0.12921348214149475
+        },
+        {
+          "fit_id": "ours-seed123-pct050",
+          "method": "ours",
+          "seed": 123,
+          "Training_count": 281,
+          "partition": "Testing",
+          "ROC_AUC": 0.867882187938289,
+          "average_precision": 0.6630580335098751,
+          "positive_prevalence": 0.12921348214149475
+        }
+      ]
+    },
+    {
+      "partition": "Testing",
+      "Training_count": 565,
+      "method": "nets",
+      "ROC_AUC_mean": 0.8988312295465171,
+      "AP_mean": 0.6380223613449353,
+      "values": [
+        {
+          "fit_id": "nets-seed42-pct100",
+          "method": "nets",
+          "seed": 42,
+          "Training_count": 565,
+          "partition": "Testing",
+          "ROC_AUC": 0.8897615708274895,
+          "average_precision": 0.6311363441726229,
+          "positive_prevalence": 0.12921348214149475
+        },
+        {
+          "fit_id": "nets-seed7-pct100",
+          "method": "nets",
+          "seed": 7,
+          "Training_count": 565,
+          "partition": "Testing",
+          "ROC_AUC": 0.8945301542776999,
+          "average_precision": 0.6105699589098109,
+          "positive_prevalence": 0.12921348214149475
+        },
+        {
+          "fit_id": "nets-seed123-pct100",
+          "method": "nets",
+          "seed": 123,
+          "Training_count": 565,
+          "partition": "Testing",
+          "ROC_AUC": 0.9122019635343619,
+          "average_precision": 0.6723607809523721,
+          "positive_prevalence": 0.12921348214149475
+        }
+      ]
+    },
+    {
+      "partition": "Testing",
+      "Training_count": 565,
+      "method": "ours",
+      "ROC_AUC_mean": 0.881159420289855,
+      "AP_mean": 0.6727974937770033,
+      "values": [
+        {
+          "fit_id": "ours-seed42-pct100",
+          "method": "ours",
+          "seed": 42,
+          "Training_count": 565,
+          "partition": "Testing",
+          "ROC_AUC": 0.9307152875175315,
+          "average_precision": 0.7535930714111272,
+          "positive_prevalence": 0.12921348214149475
+        },
+        {
+          "fit_id": "ours-seed7-pct100",
+          "method": "ours",
+          "seed": 7,
+          "Training_count": 565,
+          "partition": "Testing",
+          "ROC_AUC": 0.9217391304347826,
+          "average_precision": 0.7188075672869513,
+          "positive_prevalence": 0.12921348214149475
+        },
+        {
+          "fit_id": "ours-seed123-pct100",
+          "method": "ours",
+          "seed": 123,
+          "Training_count": 565,
+          "partition": "Testing",
+          "ROC_AUC": 0.791023842917251,
+          "average_precision": 0.5459918426329313,
+          "positive_prevalence": 0.12921348214149475
+        }
+      ]
+    }
+  ],
+  "feature_drift": [
+    {
+      "seed": 42,
+      "Training_selected": {
+        "standardized_feature_shift_RMS": 1.4644441604614258,
+        "standardized_mean_shift_RMS": 0.8890743255615234,
+        "standardized_feature_RMS": 1.4866975545883179,
+        "raw_feature_shift_RMS": 1.165986180305481,
+        "absolute_logit_margin_mean": 9.806147575378418
+      },
+      "Testing": {
+        "standardized_feature_shift_RMS": 1.4269219636917114,
+        "standardized_mean_shift_RMS": 0.952587902545929,
+        "standardized_feature_RMS": 1.470127820968628,
+        "raw_feature_shift_RMS": 1.1329091787338257,
+        "absolute_logit_margin_mean": 8.337382316589355
+      },
+      "head_weight_norm": 1.4816814661026
+    },
+    {
+      "seed": 7,
+      "Training_selected": {
+        "standardized_feature_shift_RMS": 1.1077253818511963,
+        "standardized_mean_shift_RMS": 0.7192788124084473,
+        "standardized_feature_RMS": 1.1551573276519775,
+        "raw_feature_shift_RMS": 0.8445879817008972,
+        "absolute_logit_margin_mean": 6.2986016273498535
+      },
+      "Testing": {
+        "standardized_feature_shift_RMS": 1.1011301279067993,
+        "standardized_mean_shift_RMS": 0.7481985688209534,
+        "standardized_feature_RMS": 1.1289072036743164,
+        "raw_feature_shift_RMS": 0.8300524353981018,
+        "absolute_logit_margin_mean": 5.5560302734375
+      },
+      "head_weight_norm": 1.2149776220321655
+    },
+    {
+      "seed": 123,
+      "Training_selected": {
+        "standardized_feature_shift_RMS": 1.1037378311157227,
+        "standardized_mean_shift_RMS": 0.7619991898536682,
+        "standardized_feature_RMS": 1.0800610780715942,
+        "raw_feature_shift_RMS": 0.953213632106781,
+        "absolute_logit_margin_mean": 3.2445333003997803
+      },
+      "Testing": {
+        "standardized_feature_shift_RMS": 1.1100300550460815,
+        "standardized_mean_shift_RMS": 0.7860194444656372,
+        "standardized_feature_RMS": 1.061678171157837,
+        "raw_feature_shift_RMS": 0.9561981558799744,
+        "absolute_logit_margin_mean": 2.910407304763794
+      },
+      "head_weight_norm": 0.90215665102005
+    }
+  ],
+  "source_hashes": {
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct005/evaluation.pt": "a0553ad85374140454ee8cbddd7fe541dc18606c6c37869684383d2e2546c69c",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct005/Testing.pt": "a44e3cae0ba3b46dc2c3ec9113ca9c577e4ce97feadc7913fe18ac07c3b7449b",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct005/evaluation.pt": "e2158ec7abd10a62af3e86a14f39d07c8f3fd958c5562121cffcfab410373e37",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct005/Testing.pt": "0e86d215d29f9dbab0e5fe5ffa5d31c78faddd80618e3682f78c06e20a4a7596",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct010/evaluation.pt": "233f6702924a72a5d644bed03edb9fbb169a3b95e693af0facc1241c67458765",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct010/Testing.pt": "0663029da7703f2d3aba83443ae70f32f4fd67845c105e83dab9755b504f3ea1",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct010/evaluation.pt": "4ad7f075a578ba8ea5e1dc5af8aedae841c7b543d902f000686e6f5ed9024cbf",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct010/Testing.pt": "22a5b178568d3a8c9b0f2ec975a8746cc2be6cec1ec9c59fb21385f89600e2c2",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct025/evaluation.pt": "0b2185e5fb4821bd9ff1dfd9a2e203b48ecefe6f928b58281a572361bb331594",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct025/Testing.pt": "434766cf1385f8313fa0a3edfc7646dec13e991f4cdfe5d11188385c8d57e33a",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct025/evaluation.pt": "be5d7d0e45fb4853dec54b7dea866a2da5bbd3af7f762d3f110d51e06c3b3864",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct025/Testing.pt": "970730221da1391ec6a705d9762d0b7bccbcb5be426288c45db71497dc7995c2",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct050/evaluation.pt": "d33335cedf4a64136a6d2e1a4df7fc8626617fc6a5f67e419e49d69f02a95c1b",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct050/Testing.pt": "d1e0651ba6ce9800e537205ec8e9e758b086f376932ef59b9397c93bc6d63c1a",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct050/evaluation.pt": "ca924b708b017e146cb3b353596448b24438c46a59a6826c4c99fcf8f178e78a",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct050/Testing.pt": "06b84e64a93c7cd72a6f23aca30ef93dee416cd026b009b272a8c702bd25c7e6",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct100/evaluation.pt": "cbe36df3d6ed0017ba521c7580c04321e30da7af543f21044c416a9826fe4a42",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed42-pct100/Testing.pt": "618f37b17a25454b57de86a6c4e564795efd7c86acf21b1062c19c0566afb5c6",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct100/evaluation.pt": "2c2c4fa80a720d5653591871bc57f4e85e9f87f5539ee60c51b6f5fef71c7c79",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed42-pct100/Testing.pt": "4ebf7b9753afecebd1d50103cdd0dabb38a6d4973f464b6f924e46532a5faf03",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct005/evaluation.pt": "758b3295e1725cbb9efd8fe23bf19abc974fd20962e8a010323af5b8ae74c228",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct005/Testing.pt": "ebd8826ac450b51ecc2b173eb3ca157a3bed50dbb9f2cb3e488a0be8728b33c3",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct005/evaluation.pt": "02cacdf5e1dff20c336b8eae985676e218bece7e5608acb9dd793e76b504f36b",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct005/Testing.pt": "e756afe8bf1fa7b8550cc5bccc9b65e0e4a44350a87eda9963581ac89391527b",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct010/evaluation.pt": "68be00b243412d0662b3d4927c2cca473b14069a4d6bff06023345ca0e35e5d5",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct010/Testing.pt": "ae19729ce6a0c7290ef50a0b0a25420cebc2a19c530f62389a25144efbe1166f",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct010/evaluation.pt": "4d3d24c86c5dd4a5b011e1c6734ac780103f0fa5bf345f01e1c9716b775126a2",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct010/Testing.pt": "b7d888728d463adeb37ba00661bf5f8b703127d59ab062fc1b332382f68897ef",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct025/evaluation.pt": "b5d33f0aa6a80134381cc031b876a6d763e1c4683350985c4f118ca01b643822",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct025/Testing.pt": "0a9c19a3efe90787e7db73c0b3b4cbf6987fdeef26cec71fdafec7283587cc7e",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct025/evaluation.pt": "43f9a91fef54606251b15b0fff23badda208c75c9711e0d0e8cd079514583c43",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct025/Testing.pt": "d76fb174cb712dff89fc36841b03b24e49e4a5dc7ffa83fbd8b213e5cb058e8c",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct050/evaluation.pt": "c4c52142423425bab53d425b6d0f90250c122150089550bdafab769316e9ef67",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct050/Testing.pt": "2e655190463689951fff02d69cc62c7956dd47f4d9466e6797a1b8c6b8df84a0",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct050/evaluation.pt": "4393938207187599d9f3c69a0f2d5099de13c85b17774327085909a033fcedb0",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct050/Testing.pt": "61430e337e2e5a4c3f95e8daeadd6244d8a7bd82b81c315e4e30b662538ed01b",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct100/evaluation.pt": "4cfa3ec8510d1583aacda2b2425bbe1468bdd4ec0d335efcc238bcdc1035c058",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed7-pct100/Testing.pt": "0cf07a5f82b0eda8c7e06eed7e4a2045b7c9c3e7bc69555c9be4f4998cb95cd4",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct100/evaluation.pt": "a3535fb0b5d2b6ab6ec06648f94edc01d90d6719014a1d66e8af3ad92a27dd38",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed7-pct100/Testing.pt": "a07adc70ccb2cf4bf56d54f03354edc4a2de4d3e78ebdbf1e78505578a8a363c",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct005/evaluation.pt": "d561e4df80b70b0e46e9d17315a9c7607de2402e33615ed4e9a38cde879c9726",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct005/Testing.pt": "1f8ed3759241428fe4f556e1d94b6320e369ba18e4c79bd6457023b5cb09d662",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct005/evaluation.pt": "d63a9cf818211e537b19063be324b0f2d3fb7dfffbe3c5e28d627f8babfab15a",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct005/Testing.pt": "3c5d8273f96fd3cd3da2fb0b401f333ba21833bcc350f89274526c630eee86af",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct010/evaluation.pt": "53f9c21f6b62f2392b66643f6be2887b5261ee6955d0a5e87224ae8154e5aa7c",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct010/Testing.pt": "4ac1328559fd9319d70c9a4432cdf3adc183ec3985b2380a798a5ac427a96c3c",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct010/evaluation.pt": "e0bdbbfb79249308aba14c628a269c8c3ffe35928d18f2e9a6e66e1a9a6fe978",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct010/Testing.pt": "ddc5942c6d6a4e5db8f7a1e23895ee4c55a5b5dbd1e865a333fe301e07a3def5",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct025/evaluation.pt": "f85d57609019eef1afd6de5c4814e3a6f7d37a47b1b9e969bf07cf021803c277",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct025/Testing.pt": "3e39311a8a5e649392677bef3965895caa952cece4161d67f2326d36a73e6009",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct025/evaluation.pt": "669c5c1b7feb1a012f047d605178efd621c49ffb0971f4c9572fa422aeb06f7d",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct025/Testing.pt": "40bfb947d6d1b9369605f71a8c43477069e40b435392a5b24700afe157a2d2fc",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct050/evaluation.pt": "4bb761cd5a716d4315eb87e597d534359681537056c465b0a5e7002cf4d3aa1e",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct050/Testing.pt": "47b47474c87ee19e6a25007a1f41d884e674de4221d5c0bcf7eb298ef7a84233",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct050/evaluation.pt": "652df21f6c034216c36496c64850fcb6c7592be9d70e93e47ff55d165e6a2eea",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct050/Testing.pt": "a69b738117773cd678bccaf70a9d0465c04b4afc5a6f1ba87763fe7fefc4311a",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct100/evaluation.pt": "24fe25ccbc421a67ee4e81d579c5142f6bfda3575b65ecd99dea7a7f2a0460fd",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/nets-seed123-pct100/Testing.pt": "c27a6547e50ff284dcf6b70342dd06fb444e08ad451c940ccf1c37ef20a64b53",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct100/evaluation.pt": "5eede2e7170e00fab5290dcdac6c329757f7936fb2f133e3d6f01a9e886bdcbf",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/fits/ours-seed123-pct100/Testing.pt": "c8b9d320bf7c7988e41f16c60b55ca505ea9784dc8f50b7666277b7251d718f1",
+    "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/initial_features.pt": "ecc57a48168aa9f0a4077c6916fc4f4ee61050f5476adbddad36c5c50ebf2d60",
+    "outputs/checkpoints/classification/activity-v2-temporal-team-testing-2026-10-31/B__head_only.pt": "f9857d024afdb2b8de54adb8fa95afdf7c41179d00bcb416f8f4f4faaa51e629"
+  },
+  "new_model_forwards": 0,
+  "optimizer_steps": 0
+}

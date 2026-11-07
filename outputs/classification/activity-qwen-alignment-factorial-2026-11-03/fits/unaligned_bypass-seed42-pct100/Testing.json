@@ -1,0 +1,104 @@
+{
+  "status": "complete",
+  "fit_spec": {
+    "fit_id": "unaligned_bypass-seed42-pct100",
+    "method": "unaligned_bypass",
+    "subset_key": "seed42-pct100",
+    "seed": 42,
+    "Training_count": 565,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "maximum_updates": 2130,
+    "activity_tuned_start": false
+  },
+  "Testing": {
+    "samples": 178,
+    "accuracy": 0.8932584269662921,
+    "balanced_accuracy": 0.7720897615708275,
+    "macro_f1": 0.7671280038559526,
+    "recall": [
+      0.9354838709677419,
+      0.6086956521739131
+    ],
+    "precision": [
+      0.9415584415584416,
+      0.5833333333333334
+    ],
+    "f1": [
+      0.9385113268608414,
+      0.5957446808510638
+    ],
+    "confusion_matrix": [
+      [
+        145,
+        10
+      ],
+      [
+        9,
+        14
+      ]
+    ],
+    "by_game": {
+      "188630": {
+        "samples": 90,
+        "accuracy": 0.8444444444444444,
+        "balanced_accuracy": 0.72,
+        "macro_f1": 0.72,
+        "recall": [
+          0.9066666666666666,
+          0.5333333333333333
+        ],
+        "precision": [
+          0.9066666666666666,
+          0.5333333333333333
+        ],
+        "f1": [
+          0.9066666666666666,
+          0.5333333333333333
+        ],
+        "confusion_matrix": [
+          [
+            68,
+            7
+          ],
+          [
+            7,
+            8
+          ]
+        ]
+      },
+      "191313": {
+        "samples": 88,
+        "accuracy": 0.9431818181818182,
+        "balanced_accuracy": 0.85625,
+        "macro_f1": 0.8372179060303366,
+        "recall": [
+          0.9625,
+          0.75
+        ],
+        "precision": [
+          0.9746835443037974,
+          0.6666666666666666
+        ],
+        "f1": [
+          0.9685534591194969,
+          0.7058823529411765
+        ],
+        "confusion_matrix": [
+          [
+            77,
+            3
+          ],
+          [
+            2,
+            6
+          ]
+        ]
+      }
+    }
+  },
+  "selected_epoch": 11,
+  "selected_checkpoint_sha256": "773117dbce00fb58f07565cc3f5ffa35d3a87f5bf3e301feff4638ec5454b17d",
+  "optimizer_steps": 0,
+  "evaluation_sha256": "84c699febcf826bb2f9fbcc31571b9ffeae48eaea2768b084e5c515d195bd313"
+}

@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "frozen_model_checks": [
+    {
+      "model": "original_alignment",
+      "parameters_unchanged": true,
+      "gradients_absent": true
+    },
+    {
+      "model": "ours_seed42",
+      "parameters_unchanged": true,
+      "gradients_absent": true
+    },
+    {
+      "model": "ours_seed7",
+      "parameters_unchanged": true,
+      "gradients_absent": true
+    },
+    {
+      "model": "ours_seed123",
+      "parameters_unchanged": true,
+      "gradients_absent": true
+    },
+    {
+      "model": "nets_seed42",
+      "parameters_unchanged": true,
+      "gradients_absent": true
+    },
+    {
+      "model": "nets_seed7",
+      "parameters_unchanged": true,
+      "gradients_absent": true
+    },
+    {
+      "model": "nets_seed123",
+      "parameters_unchanged": true,
+      "gradients_absent": true
+    }
+  ],
+  "saved_probe_metric_replay": true,
+  "all_source_hashes_unchanged": true,
+  "initialQwenBTrainingcache_bit_identical": true,
+  "Training_game_fold_disjointness": true,
+  "Testing_opened": false,
+  "Qwen_forwards": 0,
+  "model_optimizer_steps": 0
+}

@@ -1,0 +1,100 @@
+{
+  "fit_spec": {
+    "scope": "alignment_only",
+    "method": "previous_single",
+    "seed": 42,
+    "pct": 10,
+    "subset_key": "seed42-pct010",
+    "fit_id": "alignment_only-previous_single-seed42-pct010"
+  },
+  "Testing": {
+    "samples": 178,
+    "accuracy": 0.6910112359550562,
+    "balanced_accuracy": 0.655960729312763,
+    "macro_f1": 0.56794209806258,
+    "recall": [
+      0.7032258064516129,
+      0.6086956521739131
+    ],
+    "precision": [
+      0.923728813559322,
+      0.23333333333333334
+    ],
+    "f1": [
+      0.7985347985347986,
+      0.3373493975903614
+    ],
+    "confusion_matrix": [
+      [
+        109,
+        46
+      ],
+      [
+        9,
+        14
+      ]
+    ],
+    "weighted_cross_entropy": 0.6934025883674622,
+    "by_game": {
+      "188630": {
+        "samples": 90,
+        "accuracy": 0.6111111111111112,
+        "balanced_accuracy": 0.5800000000000001,
+        "macro_f1": 0.521203830369357,
+        "recall": [
+          0.6266666666666667,
+          0.5333333333333333
+        ],
+        "precision": [
+          0.8703703703703703,
+          0.2222222222222222
+        ],
+        "f1": [
+          0.7286821705426356,
+          0.3137254901960784
+        ],
+        "confusion_matrix": [
+          [
+            47,
+            28
+          ],
+          [
+            7,
+            8
+          ]
+        ]
+      },
+      "191313": {
+        "samples": 88,
+        "accuracy": 0.7727272727272727,
+        "balanced_accuracy": 0.7625,
+        "macro_f1": 0.6180555555555556,
+        "recall": [
+          0.775,
+          0.75
+        ],
+        "precision": [
+          0.96875,
+          0.25
+        ],
+        "f1": [
+          0.8611111111111112,
+          0.375
+        ],
+        "confusion_matrix": [
+          [
+            62,
+            18
+          ],
+          [
+            2,
+            6
+          ]
+        ]
+      }
+    }
+  },
+  "selected_checkpoint_sha256": "887c3822a552650f8ef983aee501ad161a11d77085745a4e5fa816e8353dce0a",
+  "prediction_sha256": "e82153fd3e2a80a6404cb1038e653ba6bc1d55c79bef66bd9991b60a62633b27",
+  "optimizer_steps": 0
+}

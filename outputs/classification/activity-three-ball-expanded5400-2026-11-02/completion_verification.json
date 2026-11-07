@@ -1,0 +1,134 @@
+{
+  "status": "PASS",
+  "fits": [
+    {
+      "fit_id": "three-ball-seed42-pct005",
+      "Training_count": 28,
+      "selected_epoch": 4,
+      "updates": 48,
+      "Validation_BACC": 0.609599395313681,
+      "Testing_BACC": 0.5812061711079943
+    },
+    {
+      "fit_id": "three-ball-seed42-pct010",
+      "Training_count": 58,
+      "selected_epoch": 13,
+      "updates": 168,
+      "Validation_BACC": 0.6383219954648526,
+      "Testing_BACC": 0.6448807854137447
+    },
+    {
+      "fit_id": "three-ball-seed42-pct025",
+      "Training_count": 140,
+      "selected_epoch": 4,
+      "updates": 216,
+      "Validation_BACC": 0.6949357520786092,
+      "Testing_BACC": 0.6005610098176718
+    },
+    {
+      "fit_id": "three-ball-seed42-pct050",
+      "Training_count": 281,
+      "selected_epoch": 12,
+      "updates": 720,
+      "Validation_BACC": 0.7116402116402116,
+      "Testing_BACC": 0.8018232819074333
+    },
+    {
+      "fit_id": "three-ball-seed42-pct100",
+      "Training_count": 565,
+      "selected_epoch": 7,
+      "updates": 1065,
+      "Validation_BACC": 0.8219954648526077,
+      "Testing_BACC": 0.8211781206171107
+    },
+    {
+      "fit_id": "three-ball-seed7-pct005",
+      "Training_count": 28,
+      "selected_epoch": 1,
+      "updates": 36,
+      "Validation_BACC": 0.6773998488284203,
+      "Testing_BACC": 0.5892005610098177
+    },
+    {
+      "fit_id": "three-ball-seed7-pct010",
+      "Training_count": 58,
+      "selected_epoch": 2,
+      "updates": 80,
+      "Validation_BACC": 0.6347694633408919,
+      "Testing_BACC": 0.6124824684431978
+    },
+    {
+      "fit_id": "three-ball-seed7-pct025",
+      "Training_count": 140,
+      "selected_epoch": 3,
+      "updates": 198,
+      "Validation_BACC": 0.6588057445200303,
+      "Testing_BACC": 0.6255259467040672
+    },
+    {
+      "fit_id": "three-ball-seed7-pct050",
+      "Training_count": 281,
+      "selected_epoch": 4,
+      "updates": 432,
+      "Validation_BACC": 0.7368858654572941,
+      "Testing_BACC": 0.8081346423562412
+    },
+    {
+      "fit_id": "three-ball-seed7-pct100",
+      "Training_count": 565,
+      "selected_epoch": 13,
+      "updates": 1491,
+      "Validation_BACC": 0.7941798941798942,
+      "Testing_BACC": 0.8743338008415147
+    },
+    {
+      "fit_id": "three-ball-seed123-pct005",
+      "Training_count": 28,
+      "selected_epoch": 2,
+      "updates": 40,
+      "Validation_BACC": 0.609599395313681,
+      "Testing_BACC": 0.6093969144460027
+    },
+    {
+      "fit_id": "three-ball-seed123-pct010",
+      "Training_count": 58,
+      "selected_epoch": 1,
+      "updates": 72,
+      "Validation_BACC": 0.6132275132275132,
+      "Testing_BACC": 0.6416549789621318
+    },
+    {
+      "fit_id": "three-ball-seed123-pct025",
+      "Training_count": 140,
+      "selected_epoch": 16,
+      "updates": 432,
+      "Validation_BACC": 0.6716553287981859,
+      "Testing_BACC": 0.6730715287517531
+    },
+    {
+      "fit_id": "three-ball-seed123-pct050",
+      "Training_count": 281,
+      "selected_epoch": 9,
+      "updates": 612,
+      "Validation_BACC": 0.736734693877551,
+      "Testing_BACC": 0.841234221598878
+    },
+    {
+      "fit_id": "three-ball-seed123-pct100",
+      "Training_count": 565,
+      "selected_epoch": 7,
+      "updates": 1065,
+      "Validation_BACC": 0.79145880574452,
+      "Testing_BACC": 0.7800841514726508
+    }
+  ],
+  "verified_fits": 15,
+  "saved_predictions_replayed": 8646,
+  "initial_encoders_and_B_alignment_only_projectors_verified": true,
+  "selected_subset_scaling_and_class_weights_verified": true,
+  "selection_patience_optimizer_shuffle_replayed": true,
+  "Testing_selected_checkpoints_locked_and_unchanged": true,
+  "source_data_and_original_checkpoint_hashes_preserved": true,
+  "audit_gpu_forwards": 0,
+  "audit_optimizer_steps": 0
+}

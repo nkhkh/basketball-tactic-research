@@ -1,0 +1,374 @@
+{
+  "status": "PASS",
+  "fits": [
+    {
+      "fit_id": "unaligned_qwen-seed42-pct005",
+      "Training_count": 28,
+      "selected_epoch": 3,
+      "updates": 44,
+      "Validation_BACC": 0.6550264550264551,
+      "Testing_BACC": 0.5812061711079943
+    },
+    {
+      "fit_id": "aligned_bypass-seed42-pct005",
+      "Training_count": 28,
+      "selected_epoch": 7,
+      "updates": 60,
+      "Validation_BACC": 0.6420256991685562,
+      "Testing_BACC": 0.5973352033660589
+    },
+    {
+      "fit_id": "unaligned_bypass-seed42-pct005",
+      "Training_count": 28,
+      "selected_epoch": 2,
+      "updates": 40,
+      "Validation_BACC": 0.6309901738473167,
+      "Testing_BACC": 0.5698457223001403
+    },
+    {
+      "fit_id": "unaligned_qwen-seed42-pct010",
+      "Training_count": 58,
+      "selected_epoch": 3,
+      "updates": 88,
+      "Validation_BACC": 0.6717309145880574,
+      "Testing_BACC": 0.594109396914446
+    },
+    {
+      "fit_id": "aligned_bypass-seed42-pct010",
+      "Training_count": 58,
+      "selected_epoch": 8,
+      "updates": 128,
+      "Validation_BACC": 0.6392290249433107,
+      "Testing_BACC": 0.6110799438990182
+    },
+    {
+      "fit_id": "unaligned_bypass-seed42-pct010",
+      "Training_count": 58,
+      "selected_epoch": 1,
+      "updates": 72,
+      "Validation_BACC": 0.6411942554799698,
+      "Testing_BACC": 0.6021037868162693
+    },
+    {
+      "fit_id": "unaligned_qwen-seed42-pct025",
+      "Training_count": 140,
+      "selected_epoch": 4,
+      "updates": 216,
+      "Validation_BACC": 0.6939531368102797,
+      "Testing_BACC": 0.7100981767180925
+    },
+    {
+      "fit_id": "aligned_bypass-seed42-pct025",
+      "Training_count": 140,
+      "selected_epoch": 4,
+      "updates": 216,
+      "Validation_BACC": 0.7312169312169312,
+      "Testing_BACC": 0.7454417952314165
+    },
+    {
+      "fit_id": "unaligned_bypass-seed42-pct025",
+      "Training_count": 140,
+      "selected_epoch": 4,
+      "updates": 216,
+      "Validation_BACC": 0.7210128495842781,
+      "Testing_BACC": 0.7800841514726508
+    },
+    {
+      "fit_id": "unaligned_qwen-seed42-pct050",
+      "Training_count": 281,
+      "selected_epoch": 10,
+      "updates": 648,
+      "Validation_BACC": 0.7385487528344672,
+      "Testing_BACC": 0.7286115007012622
+    },
+    {
+      "fit_id": "aligned_bypass-seed42-pct050",
+      "Training_count": 281,
+      "selected_epoch": 5,
+      "updates": 468,
+      "Validation_BACC": 0.7783824640967498,
+      "Testing_BACC": 0.697194950911641
+    },
+    {
+      "fit_id": "unaligned_bypass-seed42-pct050",
+      "Training_count": 281,
+      "selected_epoch": 9,
+      "updates": 612,
+      "Validation_BACC": 0.736734693877551,
+      "Testing_BACC": 0.7833099579242637
+    },
+    {
+      "fit_id": "unaligned_qwen-seed42-pct100",
+      "Training_count": 565,
+      "selected_epoch": 18,
+      "updates": 1846,
+      "Validation_BACC": 0.7747543461829176,
+      "Testing_BACC": 0.8308555399719495
+    },
+    {
+      "fit_id": "aligned_bypass-seed42-pct100",
+      "Training_count": 565,
+      "selected_epoch": 8,
+      "updates": 1136,
+      "Validation_BACC": 0.8008314436885866,
+      "Testing_BACC": 0.7276297335203366
+    },
+    {
+      "fit_id": "unaligned_bypass-seed42-pct100",
+      "Training_count": 565,
+      "selected_epoch": 11,
+      "updates": 1349,
+      "Validation_BACC": 0.8312169312169313,
+      "Testing_BACC": 0.7720897615708275
+    },
+    {
+      "fit_id": "unaligned_qwen-seed7-pct005",
+      "Training_count": 28,
+      "selected_epoch": 2,
+      "updates": 40,
+      "Validation_BACC": 0.6532879818594104,
+      "Testing_BACC": 0.6286115007012623
+    },
+    {
+      "fit_id": "aligned_bypass-seed7-pct005",
+      "Training_count": 28,
+      "selected_epoch": 4,
+      "updates": 40,
+      "Validation_BACC": 0.6114134542705971,
+      "Testing_BACC": 0.5474053295932679
+    },
+    {
+      "fit_id": "unaligned_bypass-seed7-pct005",
+      "Training_count": 28,
+      "selected_epoch": 2,
+      "updates": 40,
+      "Validation_BACC": 0.6253968253968254,
+      "Testing_BACC": 0.49102384291725104
+    },
+    {
+      "fit_id": "unaligned_qwen-seed7-pct010",
+      "Training_count": 58,
+      "selected_epoch": 2,
+      "updates": 80,
+      "Validation_BACC": 0.7404383975812547,
+      "Testing_BACC": 0.6399719495091164
+    },
+    {
+      "fit_id": "aligned_bypass-seed7-pct010",
+      "Training_count": 58,
+      "selected_epoch": 1,
+      "updates": 72,
+      "Validation_BACC": 0.6662131519274377,
+      "Testing_BACC": 0.5433380084151472
+    },
+    {
+      "fit_id": "unaligned_bypass-seed7-pct010",
+      "Training_count": 58,
+      "selected_epoch": 1,
+      "updates": 72,
+      "Validation_BACC": 0.6680272108843538,
+      "Testing_BACC": 0.5127629733520336
+    },
+    {
+      "fit_id": "unaligned_qwen-seed7-pct025",
+      "Training_count": 140,
+      "selected_epoch": 3,
+      "updates": 198,
+      "Validation_BACC": 0.6755857898715042,
+      "Testing_BACC": 0.638288920056101
+    },
+    {
+      "fit_id": "aligned_bypass-seed7-pct025",
+      "Training_count": 140,
+      "selected_epoch": 3,
+      "updates": 198,
+      "Validation_BACC": 0.7145880574452003,
+      "Testing_BACC": 0.755820476858345
+    },
+    {
+      "fit_id": "unaligned_bypass-seed7-pct025",
+      "Training_count": 140,
+      "selected_epoch": 3,
+      "updates": 198,
+      "Validation_BACC": 0.6940287226001511,
+      "Testing_BACC": 0.6995792426367462
+    },
+    {
+      "fit_id": "unaligned_qwen-seed7-pct050",
+      "Training_count": 281,
+      "selected_epoch": 7,
+      "updates": 540,
+      "Validation_BACC": 0.7487528344671202,
+      "Testing_BACC": 0.7953716690042075
+    },
+    {
+      "fit_id": "aligned_bypass-seed7-pct050",
+      "Training_count": 281,
+      "selected_epoch": 10,
+      "updates": 648,
+      "Validation_BACC": 0.7489040060468632,
+      "Testing_BACC": 0.7816269284712483
+    },
+    {
+      "fit_id": "unaligned_bypass-seed7-pct050",
+      "Training_count": 281,
+      "selected_epoch": 10,
+      "updates": 648,
+      "Validation_BACC": 0.7582010582010581,
+      "Testing_BACC": 0.7590462833099579
+    },
+    {
+      "fit_id": "unaligned_qwen-seed7-pct100",
+      "Training_count": 565,
+      "selected_epoch": 17,
+      "updates": 1775,
+      "Validation_BACC": 0.7691609977324263,
+      "Testing_BACC": 0.8364656381486677
+    },
+    {
+      "fit_id": "aligned_bypass-seed7-pct100",
+      "Training_count": 565,
+      "selected_epoch": 5,
+      "updates": 923,
+      "Validation_BACC": 0.7524565381708239,
+      "Testing_BACC": 0.7245441795231417
+    },
+    {
+      "fit_id": "unaligned_bypass-seed7-pct100",
+      "Training_count": 565,
+      "selected_epoch": 7,
+      "updates": 1065,
+      "Validation_BACC": 0.7672713529856388,
+      "Testing_BACC": 0.6995792426367462
+    },
+    {
+      "fit_id": "unaligned_qwen-seed123-pct005",
+      "Training_count": 28,
+      "selected_epoch": 5,
+      "updates": 52,
+      "Validation_BACC": 0.5547996976568406,
+      "Testing_BACC": 0.5981767180925666
+    },
+    {
+      "fit_id": "aligned_bypass-seed123-pct005",
+      "Training_count": 28,
+      "selected_epoch": 1,
+      "updates": 36,
+      "Validation_BACC": 0.6478458049886622,
+      "Testing_BACC": 0.6068723702664797
+    },
+    {
+      "fit_id": "unaligned_bypass-seed123-pct005",
+      "Training_count": 28,
+      "selected_epoch": 12,
+      "updates": 80,
+      "Validation_BACC": 0.6475434618291761,
+      "Testing_BACC": 0.6730715287517531
+    },
+    {
+      "fit_id": "unaligned_qwen-seed123-pct010",
+      "Training_count": 58,
+      "selected_epoch": 6,
+      "updates": 112,
+      "Validation_BACC": 0.5835978835978837,
+      "Testing_BACC": 0.5497896213183731
+    },
+    {
+      "fit_id": "aligned_bypass-seed123-pct010",
+      "Training_count": 58,
+      "selected_epoch": 1,
+      "updates": 72,
+      "Validation_BACC": 0.6506424792139078,
+      "Testing_BACC": 0.7042075736325386
+    },
+    {
+      "fit_id": "unaligned_bypass-seed123-pct010",
+      "Training_count": 58,
+      "selected_epoch": 4,
+      "updates": 96,
+      "Validation_BACC": 0.6031746031746031,
+      "Testing_BACC": 0.5698457223001403
+    },
+    {
+      "fit_id": "unaligned_qwen-seed123-pct025",
+      "Training_count": 140,
+      "selected_epoch": 5,
+      "updates": 234,
+      "Validation_BACC": 0.6578231292517007,
+      "Testing_BACC": 0.6995792426367462
+    },
+    {
+      "fit_id": "aligned_bypass-seed123-pct025",
+      "Training_count": 140,
+      "selected_epoch": 2,
+      "updates": 180,
+      "Validation_BACC": 0.6578987150415723,
+      "Testing_BACC": 0.6673211781206171
+    },
+    {
+      "fit_id": "unaligned_bypass-seed123-pct025",
+      "Training_count": 140,
+      "selected_epoch": 16,
+      "updates": 432,
+      "Validation_BACC": 0.6764172335600906,
+      "Testing_BACC": 0.7583450210378682
+    },
+    {
+      "fit_id": "unaligned_qwen-seed123-pct050",
+      "Training_count": 281,
+      "selected_epoch": 1,
+      "updates": 324,
+      "Validation_BACC": 0.7211640211640211,
+      "Testing_BACC": 0.6743338008415147
+    },
+    {
+      "fit_id": "aligned_bypass-seed123-pct050",
+      "Training_count": 281,
+      "selected_epoch": 21,
+      "updates": 1044,
+      "Validation_BACC": 0.7727891156462585,
+      "Testing_BACC": 0.7382889200561009
+    },
+    {
+      "fit_id": "unaligned_bypass-seed123-pct050",
+      "Training_count": 281,
+      "selected_epoch": 13,
+      "updates": 648,
+      "Validation_BACC": 0.7858654572940287,
+      "Testing_BACC": 0.7962131837307153
+    },
+    {
+      "fit_id": "unaligned_qwen-seed123-pct100",
+      "Training_count": 565,
+      "selected_epoch": 9,
+      "updates": 1207,
+      "Validation_BACC": 0.7711262282690854,
+      "Testing_BACC": 0.8194950911640954
+    },
+    {
+      "fit_id": "aligned_bypass-seed123-pct100",
+      "Training_count": 565,
+      "selected_epoch": 7,
+      "updates": 1065,
+      "Validation_BACC": 0.7747543461829176,
+      "Testing_BACC": 0.7994389901823282
+    },
+    {
+      "fit_id": "unaligned_bypass-seed123-pct100",
+      "Training_count": 565,
+      "selected_epoch": 14,
+      "updates": 1562,
+      "Validation_BACC": 0.798790627362056,
+      "Testing_BACC": 0.7906030855539972
+    }
+  ],
+  "verified_fits": 45,
+  "saved_predictions_replayed": 25938,
+  "initial_encoders_and_condition_specific_projectors_verified": true,
+  "selected_subset_scaling_and_class_weights_verified": true,
+  "selection_patience_optimizer_shuffle_replayed": true,
+  "Testing_selected_checkpoints_locked_and_unchanged": true,
+  "source_data_and_original_checkpoint_hashes_preserved": true,
+  "audit_gpu_forwards": 0,
+  "audit_optimizer_steps": 0
+}

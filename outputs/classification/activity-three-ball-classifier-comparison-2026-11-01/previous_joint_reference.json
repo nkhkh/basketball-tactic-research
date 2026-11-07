@@ -1,0 +1,44 @@
+[
+  {
+    "method": "nets",
+    "scope": "previous_joint_adaptation",
+    "Validation_BACC_mean": 0.8019148400100781,
+    "Testing_BACC_mean": 0.7650771388499299,
+    "Testing_BACC_SD": 0.006524377755743642,
+    "seeds": [
+      {
+        "seed": 42,
+        "Testing_BACC": 0.7639551192145863
+      },
+      {
+        "seed": 7,
+        "Testing_BACC": 0.7591865357643759
+      },
+      {
+        "seed": 123,
+        "Testing_BACC": 0.7720897615708275
+      }
+    ]
+  },
+  {
+    "method": "ours",
+    "scope": "previous_joint_adaptation",
+    "Validation_BACC_mean": 0.7905265810027715,
+    "Testing_BACC_mean": 0.7851799906498365,
+    "Testing_BACC_SD": 0.07003224183425706,
+    "seeds": [
+      {
+        "seed": 42,
+        "Testing_BACC": 0.8276297335203366
+      },
+      {
+        "seed": 7,
+        "Testing_BACC": 0.823562412342216
+      },
+      {
+        "seed": 123,
+        "Testing_BACC": 0.7043478260869566
+      }
+    ]
+  }
+]

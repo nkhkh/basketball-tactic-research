@@ -1,0 +1,141 @@
+{
+  "status": "PASS",
+  "model_parameter_versions_unchanged": true,
+  "all_gradients_absent": true,
+  "all_last_input_features_replayed_within_declared_tolerance": [
+    {
+      "model": "original_alignment",
+      "partition": "Training",
+      "vector_positions": [
+        63,
+        69,
+        75,
+        82,
+        88,
+        94,
+        101,
+        107,
+        113
+      ],
+      "max_absolute_last_input_replay_delta": 0.002185821533203125
+    },
+    {
+      "model": "original_alignment",
+      "partition": "Validation",
+      "vector_positions": [
+        63,
+        69,
+        75,
+        82,
+        88,
+        94,
+        101,
+        107,
+        113
+      ],
+      "max_absolute_last_input_replay_delta": 0.002185821533203125
+    },
+    {
+      "model": "ours_seed42",
+      "partition": "Training",
+      "vector_positions": [
+        63,
+        69,
+        75,
+        82,
+        88,
+        94,
+        101,
+        107,
+        113
+      ],
+      "max_absolute_last_input_replay_delta": 0.0013256072998046875
+    },
+    {
+      "model": "ours_seed42",
+      "partition": "Validation",
+      "vector_positions": [
+        63,
+        69,
+        75,
+        82,
+        88,
+        94,
+        101,
+        107,
+        113
+      ],
+      "max_absolute_last_input_replay_delta": 0.0013256072998046875
+    },
+    {
+      "model": "ours_seed7",
+      "partition": "Training",
+      "vector_positions": [
+        63,
+        69,
+        75,
+        82,
+        88,
+        94,
+        101,
+        107,
+        113
+      ],
+      "max_absolute_last_input_replay_delta": 0.001312255859375
+    },
+    {
+      "model": "ours_seed7",
+      "partition": "Validation",
+      "vector_positions": [
+        63,
+        69,
+        75,
+        82,
+        88,
+        94,
+        101,
+        107,
+        113
+      ],
+      "max_absolute_last_input_replay_delta": 0.001312255859375
+    },
+    {
+      "model": "ours_seed123",
+      "partition": "Training",
+      "vector_positions": [
+        63,
+        69,
+        75,
+        82,
+        88,
+        94,
+        101,
+        107,
+        113
+      ],
+      "max_absolute_last_input_replay_delta": 0.0010242462158203125
+    },
+    {
+      "model": "ours_seed123",
+      "partition": "Validation",
+      "vector_positions": [
+        63,
+        69,
+        75,
+        82,
+        88,
+        94,
+        101,
+        107,
+        113
+      ],
+      "max_absolute_last_input_replay_delta": 0.0010242462158203125
+    }
+  ],
+  "source_hashes_unchanged": true,
+  "saved_probe_metric_replay": true,
+  "Testing_opened": false,
+  "Qwen_forward_batches": 752,
+  "generated_answers": 0,
+  "original_model_optimizer_steps": 0
+}

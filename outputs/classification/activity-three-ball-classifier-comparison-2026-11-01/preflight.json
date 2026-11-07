@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "method": "nets_style",
+      "width": 864,
+      "weighted_microbatch_gradient_matches_full_batch": true,
+      "upstream_optimizer_parameters": 0
+    },
+    {
+      "method": "previous_single",
+      "width": 2048,
+      "weighted_microbatch_gradient_matches_full_batch": true,
+      "upstream_optimizer_parameters": 0
+    },
+    {
+      "method": "three_ball",
+      "width": 6144,
+      "weighted_microbatch_gradient_matches_full_batch": true,
+      "upstream_optimizer_parameters": 0
+    }
+  ],
+  "optimizer_steps": 0
+}

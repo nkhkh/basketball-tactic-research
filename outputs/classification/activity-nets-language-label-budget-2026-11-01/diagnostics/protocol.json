@@ -1,0 +1,13 @@
+{
+  "status": "EXPLORATORY_POSTHOC_SAVED_RESULTS_INVESTIGATION",
+  "created_at_UTC": "2026-11-01T15:30:54.078910+00:00",
+  "questions": [
+    "Class-recall/precision trade-offs across all budgets",
+    "Full-data seed123 instability versus seeds42/7",
+    "Game-specific degradation and paired scene errors",
+    "Consistently incorrect cases for manual label/context review"
+  ],
+  "scope": "All30fixedselectedfits, allthreepartitions; no model/inference reruns, epoch selection, threshold changes or label edits",
+  "review_rule": "Full-data selected checkpoint predictions only; stable error groups from allsixpredictions (two methods x threeseeds); choose firstsortedcases, not handpicked visual outcomes",
+  "limits": "Threepairedseeds andtwoTestinggames, repeatedsameTesting scenes; diagnostic associations not causal attribution. Hard cases not proven label errors."
+}

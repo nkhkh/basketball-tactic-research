@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "model": "original_alignment",
+      "model_unchanged": true,
+      "Training_Validation_only": true,
+      "geometry_target_permutation_invariance": true,
+      "saved_NETS_pool_replay": true
+    },
+    {
+      "model": "ours_seed42",
+      "model_unchanged": true,
+      "Training_Validation_only": true,
+      "geometry_target_permutation_invariance": true,
+      "saved_NETS_pool_replay": null
+    },
+    {
+      "model": "ours_seed7",
+      "model_unchanged": true,
+      "Training_Validation_only": true,
+      "geometry_target_permutation_invariance": true,
+      "saved_NETS_pool_replay": null
+    },
+    {
+      "model": "ours_seed123",
+      "model_unchanged": true,
+      "Training_Validation_only": true,
+      "geometry_target_permutation_invariance": true,
+      "saved_NETS_pool_replay": null
+    },
+    {
+      "model": "nets_seed42",
+      "model_unchanged": true,
+      "Training_Validation_only": true,
+      "geometry_target_permutation_invariance": true,
+      "saved_NETS_pool_replay": true
+    },
+    {
+      "model": "nets_seed7",
+      "model_unchanged": true,
+      "Training_Validation_only": true,
+      "geometry_target_permutation_invariance": true,
+      "saved_NETS_pool_replay": true
+    },
+    {
+      "model": "nets_seed123",
+      "model_unchanged": true,
+      "Training_Validation_only": true,
+      "geometry_target_permutation_invariance": true,
+      "saved_NETS_pool_replay": true
+    }
+  ],
+  "source_hashes_unchanged": true,
+  "all_serialized_probe_predictions_replayed": true,
+  "originalBTraining_Qwen_cache_bit_identical": true,
+  "Testing_opened": false,
+  "Qwen_forwards": 0,
+  "original_model_optimizer_steps": 0
+}

@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "fit_id": "three-ball-seed42-pct005",
+  "verified_recovery_updates": 20,
+  "epoch": 5,
+  "encoder_projector_head_changed_L2": {
+    "encoder": 0.02201972013881184,
+    "projector": 0.05278940089731998,
+    "head": 0.5239115221445376
+  },
+  "all_parameters_finite": true,
+  "Adam_counters_match_updates": true,
+  "initial_indices_classcounts": [
+    22,
+    6
+  ],
+  "source_and30_reference_hashes_preserved": true,
+  "Qwen_frozen_preflight": true,
+  "microbatch": 4,
+  "Testing_not_started": true,
+  "first_completed_fit": {
+    "fit_id": "three-ball-seed42-pct005",
+    "updates": 36,
+    "selected_epoch": 1,
+    "stopped_epoch": 9,
+    "Validation_BACC": 0.6822373393801966,
+    "saved_Training_Validation_predictions_independently_replayed": true
+  }
+}

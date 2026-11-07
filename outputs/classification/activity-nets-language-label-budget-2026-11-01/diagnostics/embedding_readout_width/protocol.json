@@ -1,0 +1,24 @@
+{
+  "status": "POSTHOC_DIMENSION_CONTROL",
+  "motivation": "ThreeBall/ninevector readouts change width. Followup after seeing earlier scores; no blind confirmation claim.",
+  "readouts": [
+    "mean_three_ball_hidden_2048",
+    "random_project_three_ball_hidden_2048",
+    "random_project_nine_hidden_2048",
+    "random_project_nine_MLP_inputs_2048"
+  ],
+  "projection": "One fixed seededGaussian matrix per source width, seed20261101+width, entriesN(0,1/sqrt2048), reused across models/partitions. No projection fitting.",
+  "probe": "Same six Training-game-CV ridge readouts, same alpha grid; Validation reporting only",
+  "alphas": [
+    1e-06,
+    1e-05,
+    0.0001,
+    0.001,
+    0.01,
+    0.1
+  ],
+  "Testing_opened": false,
+  "Qwen_forwards": 0,
+  "original_model_optimizer_steps": 0,
+  "interpretation": "Random projection tests capacity/width alternative, not a proof of equal statistical complexity or causal information retention."
+}
