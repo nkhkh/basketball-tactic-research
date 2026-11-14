@@ -1,0 +1,128 @@
+{
+  "source": "outputs/classification/activity-qwen-alignment-factorial-2026-11-03/saved_results.json",
+  "sha256": "cf466694bfa41f6d3a87ec1e511d2a40d3a0281f4070ecb995acf3c981ef6a33",
+  "inference_or_training_run": false,
+  "full_budget": {
+    "Validation": {
+      "nets": {
+        "balanced_accuracy": 80.19148400100781,
+        "macro_f1": 79.26803482799772
+      },
+      "aligned_qwen": {
+        "balanced_accuracy": 80.15873015873015,
+        "macro_f1": 79.95024460604951
+      },
+      "unaligned_qwen": {
+        "balanced_accuracy": 77.16805240614765,
+        "macro_f1": 74.49298567691802
+      },
+      "aligned_bypass": {
+        "balanced_accuracy": 77.60141093474428,
+        "macro_f1": 74.54183322977771
+      },
+      "unaligned_bypass": {
+        "balanced_accuracy": 79.9092970521542,
+        "macro_f1": 80.6138874741016
+      }
+    },
+    "Testing": {
+      "nets": {
+        "balanced_accuracy": 76.507713884993,
+        "macro_f1": 73.11285683235819
+      },
+      "aligned_qwen": {
+        "balanced_accuracy": 87.99438990182328,
+        "macro_f1": 80.28386848276548
+      },
+      "unaligned_qwen": {
+        "balanced_accuracy": 82.89387564282376,
+        "macro_f1": 76.01535955447495
+      },
+      "aligned_bypass": {
+        "balanced_accuracy": 75.05376344086021,
+        "macro_f1": 68.82415892528215
+      },
+      "unaligned_bypass": {
+        "balanced_accuracy": 75.40906965871903,
+        "macro_f1": 73.82863918261383
+      }
+    }
+  },
+  "per_game": {
+    "179612": {
+      "partition": "Validation",
+      "n": 85,
+      "handoffs": 27,
+      "methods": {
+        "nets": 87.9948914431673,
+        "aligned_qwen": 82.64154959557258,
+        "unaligned_qwen": 81.46019582801192,
+        "aligned_bypass": 79.82120051085569,
+        "unaligned_bypass": 84.57854406130268
+      }
+    },
+    "184439": {
+      "partition": "Validation",
+      "n": 99,
+      "handoffs": 22,
+      "methods": {
+        "nets": 71.53679653679654,
+        "aligned_qwen": 78.24675324675324,
+        "unaligned_qwen": 72.94372294372295,
+        "aligned_bypass": 74.67532467532467,
+        "unaligned_bypass": 74.24242424242425
+      }
+    },
+    "188630": {
+      "partition": "Testing",
+      "n": 90,
+      "handoffs": 15,
+      "methods": {
+        "nets": 72.00000000000001,
+        "aligned_qwen": 84.44444444444444,
+        "unaligned_qwen": 80.0,
+        "aligned_bypass": 71.77777777777777,
+        "unaligned_bypass": 71.33333333333333
+      }
+    },
+    "191313": {
+      "partition": "Testing",
+      "n": 88,
+      "handoffs": 8,
+      "methods": {
+        "nets": 84.58333333333333,
+        "aligned_qwen": 93.54166666666667,
+        "unaligned_qwen": 86.875,
+        "aligned_bypass": 80.20833333333334,
+        "unaligned_bypass": 82.08333333333333
+      }
+    }
+  },
+  "total_activity_labels": [
+    {
+      "Training": 28,
+      "Validation_selection": 184,
+      "total": 212
+    },
+    {
+      "Training": 58,
+      "Validation_selection": 184,
+      "total": 242
+    },
+    {
+      "Training": 140,
+      "Validation_selection": 184,
+      "total": 324
+    },
+    {
+      "Training": 281,
+      "Validation_selection": 184,
+      "total": 465
+    },
+    {
+      "Training": 565,
+      "Validation_selection": 184,
+      "total": 749
+    }
+  ]
+}

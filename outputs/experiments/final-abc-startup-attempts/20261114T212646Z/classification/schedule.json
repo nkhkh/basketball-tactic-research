@@ -1,0 +1,134 @@
+[
+  {
+    "fit_id": "ordered_noqwen-seed42-pct025",
+    "method": "ordered_noqwen",
+    "subset_key": "seed42-pct025",
+    "seed": 42,
+    "fraction": 0.25,
+    "Training_count": 140,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "activity_tuned_start": false
+  },
+  {
+    "fit_id": "ordered_noqwen-seed42-pct100",
+    "method": "ordered_noqwen",
+    "subset_key": "seed42-pct100",
+    "seed": 42,
+    "fraction": 1.0,
+    "Training_count": 565,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "activity_tuned_start": false
+  },
+  {
+    "fit_id": "ordered_noqwen-seed7-pct025",
+    "method": "ordered_noqwen",
+    "subset_key": "seed7-pct025",
+    "seed": 7,
+    "fraction": 0.25,
+    "Training_count": 140,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "activity_tuned_start": false
+  },
+  {
+    "fit_id": "ordered_noqwen-seed7-pct100",
+    "method": "ordered_noqwen",
+    "subset_key": "seed7-pct100",
+    "seed": 7,
+    "fraction": 1.0,
+    "Training_count": 565,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "activity_tuned_start": false
+  },
+  {
+    "fit_id": "ordered_noqwen-seed123-pct025",
+    "method": "ordered_noqwen",
+    "subset_key": "seed123-pct025",
+    "seed": 123,
+    "fraction": 0.25,
+    "Training_count": 140,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "activity_tuned_start": false
+  },
+  {
+    "fit_id": "ordered_noqwen-seed123-pct100",
+    "method": "ordered_noqwen",
+    "subset_key": "seed123-pct100",
+    "seed": 123,
+    "fraction": 1.0,
+    "Training_count": 565,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "activity_tuned_start": false
+  },
+  {
+    "fit_id": "shuffled_qwen-seed42-pct025",
+    "method": "shuffled_qwen",
+    "subset_key": "seed42-pct025",
+    "seed": 42,
+    "fraction": 0.25,
+    "Training_count": 140,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "activity_tuned_start": false
+  },
+  {
+    "fit_id": "shuffled_qwen-seed42-pct100",
+    "method": "shuffled_qwen",
+    "subset_key": "seed42-pct100",
+    "seed": 42,
+    "fraction": 1.0,
+    "Training_count": 565,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "activity_tuned_start": false
+  },
+  {
+    "fit_id": "shuffled_qwen-seed7-pct025",
+    "method": "shuffled_qwen",
+    "subset_key": "seed7-pct025",
+    "seed": 7,
+    "fraction": 0.25,
+    "Training_count": 140,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "activity_tuned_start": false
+  },
+  {
+    "fit_id": "shuffled_qwen-seed7-pct100",
+    "method": "shuffled_qwen",
+    "subset_key": "seed7-pct100",
+    "seed": 7,
+    "fraction": 1.0,
+    "Training_count": 565,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "activity_tuned_start": false
+  },
+  {
+    "fit_id": "shuffled_qwen-seed123-pct025",
+    "method": "shuffled_qwen",
+    "subset_key": "seed123-pct025",
+    "seed": 123,
+    "fraction": 0.25,
+    "Training_count": 140,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "activity_tuned_start": false
+  },
+  {
+    "fit_id": "shuffled_qwen-seed123-pct100",
+    "method": "shuffled_qwen",
+    "subset_key": "seed123-pct100",
+    "seed": 123,
+    "fraction": 1.0,
+    "Training_count": 565,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "activity_tuned_start": false
+  }
+]

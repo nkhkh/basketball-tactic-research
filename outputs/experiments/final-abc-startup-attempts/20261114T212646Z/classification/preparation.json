@@ -1,0 +1,23 @@
+{
+  "status": "AUTHORIZED_DATA_REUSED_FOR15_JOINT_FITS",
+  "planned_fits": 15,
+  "paired_subsets": 15,
+  "budget_counts": {
+    "5": 28,
+    "10": 58,
+    "25": 140,
+    "50": 281,
+    "100": 565
+  },
+  "data_cache": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/data.pt",
+  "data_cache_sha256": "1d44e63e2fa8adecb845e7bbb1d547dfd8072800bf00b011e4db67ce03055899",
+  "encoder_forwards": 0,
+  "llm_forwards": 0,
+  "optimizer_steps": 0,
+  "Testing_tracking_loaded": false,
+  "scaler_fitted": false,
+  "independent_activity_label_free_starts_required": true,
+  "automatic_training": false,
+  "reference_study": "activity-nets-language-label-budget-2026-11-01",
+  "original_data_and_subsets_reused": true
+}

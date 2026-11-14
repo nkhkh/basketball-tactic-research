@@ -1,0 +1,20 @@
+{
+  "run_name": "activity-v2-layer-readouts-2026-10-28",
+  "reference_run": "alignment-v2-cumulative-qwen1.7b-nonthinking-2026-10-28",
+  "checkpoint_stage": 5,
+  "layers": [14, 21, 28],
+  "token_position": "last input token; identical fixed non-thinking scene prefix",
+  "intermediate_normalization": "Apply the frozen Qwen final RMSNorm to post-block14/21 states; layer28 is already normalized, never normalize twice",
+  "feature_width": 2048,
+  "subset_seeds": [42, 7, 123],
+  "label_scenes_per_subset": 140,
+  "selection": "Leave-one-Training-game-out on the selected140labels only. Choose highest pooled out-of-fold balanced accuracy per subset. Ties prefer28,21,14. Lock choices before candidate Validation scoring.",
+  "head": "Same CPU float32 linear head, seed42, own selected-Training scaling/class weights, Adam0.001,L2.01,clip1,batch8,micro2,eight fixed epochs; full fits144updates. CV folds use same eight epochs with fewer examples.",
+  "final_layer_reference": "Reuse the three original completed stage5 Qwen_last heads and cached features; verify recomputed final features and identical predictions",
+  "freeze": "encoder, alignment MLP and Qwen; only small activity heads learn",
+  "partitions": ["Training", "Validation"],
+  "testing_allowed": false,
+  "thinking_enabled": false,
+  "alignment_optimizer_steps": 0,
+  "limits": "Posthoc development comparison, reused Validation; three label subsets, one alignment seed. No best-Validation layer selection or automatic promotion. Normalization convention is explicit. No temporal or team-input change."
+}

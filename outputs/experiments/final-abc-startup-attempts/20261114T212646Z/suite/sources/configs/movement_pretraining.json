@@ -1,0 +1,39 @@
+{
+  "default_horizon": 10,
+  "specification": {
+    "input_steps": 10,
+    "horizons": [
+      10,
+      20,
+      40
+    ],
+    "raw_fps": 25,
+    "frame_step": 3,
+    "dt_seconds": 0.12,
+    "input_stride_raw_frames": 30,
+    "nominal_input_seconds": 1.2,
+    "input_first_to_last_seconds": 1.08,
+    "target_units": "feet/second",
+    "coordinate_units": "feet",
+    "attack": "negative x",
+    "slot_order": "five sorted attackers, five sorted defenders, ball",
+    "selection": "raw-complete stable-lineup halfcourt runs, same possession/period for history AND future; provider possession duration >=3s",
+    "role_source": "provider possession metadata",
+    "quality": "detected/extrapolated accepted, no interpolation",
+    "downsampling_phase": "anchored separately at each valid run start",
+    "scaling": "no fitted scaling",
+    "tactic_labels": "not read for sampling or included as features"
+  },
+  "assignments": {
+    "114086": "Training",
+    "114099": "Training",
+    "114169": "Training",
+    "114234": "Training",
+    "114243": "Training",
+    "178442": "Training",
+    "179612": "Validation",
+    "184439": "Validation",
+    "188630": "Testing",
+    "191313": "Testing"
+  }
+}

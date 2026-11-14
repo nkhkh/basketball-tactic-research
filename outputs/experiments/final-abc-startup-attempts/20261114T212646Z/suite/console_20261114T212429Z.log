@@ -1,0 +1,37 @@
+FINAL_ABC_JOINT_PREFLIGHT ordered_noqwen microbatch 4 seconds 0.11119933397276327
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/src/training/activity_final_abc.py", line 347, in <module>
+    main()
+  File "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/src/training/activity_final_abc.py", line 343, in main
+    print(run(Path(__file__).resolve().parents[2], args.method, args.train, args.resume, args.preflight_only))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/src/training/activity_final_abc.py", line 69, in run
+    return _run(root, method, resume, preflight_only)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/src/training/activity_final_abc.py", line 216, in _run
+    'runtime_source_hashes_sha256':file_hash(out/'runtime_source_hashes.json'),'preflight_sha256':file_hash(method_out/'preflight.json'),
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/src/data/movement_pairs.py", line 25, in file_hash
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.15_1/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1050, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.15_1/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/classification/activity-final-abc-2026-11-14/runtime_source_hashes.json'
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/src/training/final_abc.py", line 157, in <module>
+    main()
+  File "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/src/training/final_abc.py", line 142, in main
+    run(root, args.resume, args.max_hours)
+  File "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/src/training/final_abc.py", line 112, in run
+    subprocess.run([sys.executable, '-m', *command], cwd=root, check=True)
+  File "/opt/homebrew/Cellar/python@3.11/3.11.15_1/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/.venv/bin/python', '-m', 'src.training.activity_final_abc', '--method', 'ordered_noqwen', '--train']' returned non-zero exit status 1.

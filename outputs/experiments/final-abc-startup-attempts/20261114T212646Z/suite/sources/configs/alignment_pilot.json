@@ -1,0 +1,17 @@
+{
+  "run_name": "alignment-pilot-2026-10-24",
+  "seed": 42,
+  "device": "mps",
+  "epochs": 3,
+  "training_windows_per_game": 2,
+  "validation_windows_per_game": 4,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "gradient_clip": 1.0,
+  "endpoint_tolerance_feet": 0.5,
+  "axis_dominance_ratio": 1.5,
+  "generation_max_new_tokens": 64,
+  "selection": "Evenly spaced indices within each existing whole-game partition; no tactic annotations",
+  "checkpoint_rule": "Save final fixed third epoch; no Validation selection or early stopping",
+  "scope": "Quick projector-only optimization pilot; draft text rules are not a finalized corpus policy"
+}

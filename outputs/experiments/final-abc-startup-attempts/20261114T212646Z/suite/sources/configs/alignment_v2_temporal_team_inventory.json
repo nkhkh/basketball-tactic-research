@@ -1,0 +1,14 @@
+{
+  "name": "alignment-v2-temporal-team-inventory-2026-10-29",
+  "preparation_config": "configs/alignment_v2_temporal_team_preparation.json",
+  "prior_preparation": "alignment-v2-temporal-team-preparation-2026-10-29",
+  "partitions": ["Training", "Validation"],
+  "full_inventory": "Every eligible family question on every audited source history, excluding the108reserved Training reader histories",
+  "budget_subset": {"Training": 3000, "Validation": 750, "equal_module_counts": true, "retain_initial_draft_questions": true, "unique_history_per_question": true},
+  "question_generation": "Same fixed draft wording/thresholds/window assignment as preparation; no activity labels, LLM-generated gold or prompt search",
+  "comparison_limits": "3000/750 matches final V1/V2 QA counts only. Old/new context, target lengths, token counts and curriculum differ. It is not equal compute or a causal representation-only comparison.",
+  "training_schedule_locked": false,
+  "optimizer_steps_authorized": false,
+  "llm_inference_authorized": false,
+  "testing_allowed": false
+}

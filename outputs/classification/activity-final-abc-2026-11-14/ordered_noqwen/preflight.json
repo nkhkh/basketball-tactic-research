@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "optimizer_steps": 0,
+  "methods": {
+    "ordered_noqwen": {
+      "trainable_parameters": {
+        "encoder": 173504,
+        "head": 36866,
+        "projector": 1100288
+      },
+      "Qwen_used_in_forward": false,
+      "Qwen_parameters": 0,
+      "nine_input_gradient_norms": [
+        4.203194618225098,
+        4.077108860015869,
+        1.458985686302185,
+        4.066661357879639,
+        3.994396448135376,
+        1.3780086040496826,
+        4.116698741912842,
+        3.7501142024993896,
+        1.2682830095291138
+      ],
+      "repeat_microbatch_FB_seconds": [
+        0.007781583990436047,
+        0.006369582959450781,
+        0.005727209034375846
+      ],
+      "Validation_batch8_seconds": 0.002250417019240558,
+      "microbatch": 4,
+      "gradient_norms": {
+        "encoder": {
+          "lstm.weight_ih_l0": 1438.1722412109375,
+          "lstm.weight_hh_l0": 169.88246154785156,
+          "lstm.bias_ih_l0": 58.72224807739258,
+          "lstm.bias_hh_l0": 58.72224807739258,
+          "role_projection.weight": 214.60499572753906,
+          "role_projection.bias": 72.3905029296875,
+          "transformer.layers.0.self_attn.in_proj_weight": 34.192474365234375,
+          "transformer.layers.0.self_attn.in_proj_bias": 39.61967468261719,
+          "transformer.layers.0.self_attn.out_proj.weight": 3.6511871814727783,
+          "transformer.layers.0.self_attn.out_proj.bias": 65.9796142578125,
+          "transformer.layers.0.linear1.weight": 25.866466522216797,
+          "transformer.layers.0.linear1.bias": 3.120274543762207,
+          "transformer.layers.0.linear2.weight": 3.2886695861816406,
+          "transformer.layers.0.linear2.bias": 4.7623395919799805,
+          "transformer.layers.0.norm1.weight": 6.388497352600098,
+          "transformer.layers.0.norm1.bias": 7.9449028968811035,
+          "transformer.layers.0.norm2.weight": 3.936518907546997,
+          "transformer.layers.0.norm2.bias": 4.454559803009033,
+          "transformer.layers.1.self_attn.in_proj_weight": 23.151168823242188,
+          "transformer.layers.1.self_attn.in_proj_bias": 3.5507354736328125,
+          "transformer.layers.1.self_attn.out_proj.weight": 5.818274974822998,
+          "transformer.layers.1.self_attn.out_proj.bias": 3.791032314300537,
+          "transformer.layers.1.linear1.weight": 9.157106399536133,
+          "transformer.layers.1.linear1.bias": 0.9644601941108704,
+          "transformer.layers.1.linear2.weight": 3.448991298675537,
+          "transformer.layers.1.linear2.bias": 3.5214152336120605,
+          "transformer.layers.1.norm1.weight": 3.5568361282348633,
+          "transformer.layers.1.norm1.bias": 3.789585828781128,
+          "transformer.layers.1.norm2.weight": 3.0414161682128906,
+          "transformer.layers.1.norm2.bias": 3.154627561569214
+        },
+        "head": {
+          "weight": 57.96128845214844,
+          "bias": 0.6539662480354309
+        },
+        "projector": {
+          "layers.0.weight": 51.1474723815918,
+          "layers.0.bias": 5.494738578796387,
+          "layers.2.weight": 135.7028350830078,
+          "layers.2.bias": 15.900801658630371
+        }
+      },
+      "readout_group_gradient_norms": [
+        4.203194618225098,
+        4.077108860015869,
+        1.458985686302185,
+        4.066661357879639,
+        3.994396448135376,
+        1.3780086040496826,
+        4.116698741912842,
+        3.7501142024993896,
+        1.2682830095291138
+      ],
+      "unchanged_parameters": true,
+      "within_team_permutation_max_feature_delta": 8.344650268554688e-07,
+      "initial_batch_vs_single_max_delta": 1.5497207641601562e-06,
+      "sample_microbatch_forward_backward_seconds": 0.11181258299620822,
+      "microbatch_examples": 4,
+      "driver_allocation_sample_bytes": 71188480
+    }
+  },
+  "common_microbatch": 4
+}

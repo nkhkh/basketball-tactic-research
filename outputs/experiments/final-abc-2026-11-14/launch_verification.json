@@ -1,0 +1,33 @@
+{
+  "status": "PASS_ACTUAL_TRAINING_VERIFIED",
+  "verified_utc": "2026-11-14T21:30:03.457809+00:00",
+  "pid": 94490,
+  "suite_lock_held": true,
+  "source_data_reference_hashes": "PASS",
+  "method": "ordered_noqwen",
+  "MPS_preflight": "PASS",
+  "preflight_used_Qwen": false,
+  "checkpoint": "outputs/checkpoints/classification/activity-final-abc-2026-11-14/fits/ordered_noqwen-seed123-pct100/last.pt",
+  "fit_id": "ordered_noqwen-seed123-pct100",
+  "epoch": 10,
+  "updates": 670,
+  "changed_floating_tensors_vs_initial": {
+    "encoder": 30,
+    "projector": 4,
+    "head": 2
+  },
+  "model_and_Adam_state_finite": true,
+  "Adam_step_and_boundary_consistency": "PASS",
+  "completed_A_fits": 6,
+  "new_Testing_started": false,
+  "startup_failure_archived": "outputs/experiments/final-abc-startup-attempts/20261114T212646Z",
+  "last_verified_utc": "2026-11-14T21:31:41.623229+00:00",
+  "B_MPS_Qwen_preflight": "PASS_18_new_and_5_old_families",
+  "B_execution_lock": "LOCKED_BEFORE_OPTIMIZER",
+  "B_alignment_live": {
+    "status": "initial_correctly_paired_validation_before_training"
+  },
+  "B_checkpoint_recovery_interval_updates": 25,
+  "A_checkpoints_preserved": true,
+  "all_12_selections_before_new_Testing": true
+}
