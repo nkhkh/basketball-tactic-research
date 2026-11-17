@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "arm": "B",
+  "condition": "shuffled_answer_pairing",
+  "updates": 2000,
+  "checkpoint": "outputs/checkpoints/alignment/alignment-final-shuffled-pairing-2026-11-14/B/epoch4.pt",
+  "checkpoint_sha256": "e770c363a083c4b84df6f37b0ebe9b3e2edf15b12bd99e07060bc724cf47ce16",
+  "metrics": {
+    "G1": {
+      "count": 250,
+      "primary_factual_accuracy": 0.268,
+      "secondary_clause_factual_accuracy": 0.268,
+      "primary_claim_f1": 0.268
+    },
+    "G2": {
+      "count": 250,
+      "primary_factual_accuracy": 0.332,
+      "secondary_clause_factual_accuracy": 0.332,
+      "primary_claim_f1": 0.332
+    },
+    "G3": {
+      "count": 250,
+      "primary_factual_accuracy": 0.024,
+      "secondary_clause_factual_accuracy": 0.024,
+      "primary_claim_f1": 0.3686666666666667
+    }
+  },
+  "donor_map_sha256": "8462084fb0c86df2f85966c6ebccd5ef276907942a641dbf6a11471b87f6ecb3",
+  "fixed_final_epoch_not_best_validation": true,
+  "correct_pairing_reference_checkpoint": "outputs/checkpoints/alignment/alignment-v2-temporal-team-mixed-2026-10-30/B/epoch4.pt",
+  "classification_run": false,
+  "testing_opened": false
+}

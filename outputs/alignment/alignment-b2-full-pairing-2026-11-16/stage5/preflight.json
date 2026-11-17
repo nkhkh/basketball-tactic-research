@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "no_optimizer_steps": true,
+  "checks": [
+    {
+      "family": "ball_movement",
+      "donor_answer_tokens": 3,
+      "gradient_norms": [
+        3.58835768699646,
+        0.3195602297782898,
+        7.68953800201416,
+        0.81229168176651
+      ]
+    },
+    {
+      "family": "player_ball",
+      "donor_answer_tokens": 3,
+      "gradient_norms": [
+        17.108613967895508,
+        1.5928336381912231,
+        35.663185119628906,
+        4.103837490081787
+      ]
+    },
+    {
+      "family": "separation",
+      "donor_answer_tokens": 3,
+      "gradient_norms": [
+        1.3673012256622314,
+        0.1280450075864792,
+        2.7859749794006348,
+        0.32431596517562866
+      ]
+    },
+    {
+      "family": "x_direction",
+      "donor_answer_tokens": 3,
+      "gradient_norms": [
+        9.276591300964355,
+        0.8227472901344299,
+        17.422077178955078,
+        2.0397002696990967
+      ]
+    },
+    {
+      "family": "y_direction",
+      "donor_answer_tokens": 3,
+      "gradient_norms": [
+        8.329519271850586,
+        0.7345813512802124,
+        14.910201072692871,
+        1.8454662561416626
+      ]
+    }
+  ],
+  "batched_generation_matches_single": true,
+  "generation_batch": 8,
+  "fresh_initialization": false,
+  "source_sha256": "32983bca0a89de906b926a3eb7f1821994cc1dd2818c3d2581aa37abd9159776",
+  "training_targets": "incompatible donor answers"
+}

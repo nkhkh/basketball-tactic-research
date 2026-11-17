@@ -1,0 +1,89 @@
+{
+  "status": "AUTHORIZED_B2_ACTIVITY_12_FITS",
+  "activity_run_name": "activity-b2-full-pairing-2026-11-16",
+  "alignment_run_name": "alignment-b2-full-pairing-2026-11-16",
+  "plan": "configs/alignment_b2_full_pairing_2026_11_15_plan.json",
+  "plan_sha256": "9b7e0b699148335ccec3c22fcb2201a139e980d97bdbc353f54ef41355d40c14",
+  "protocol_doc_sha256": "a229a2a85c5823b96b8287cb49c6e3f4ac7ccc814d240d2411670afb150400ba",
+  "name_override": "Authorized execution date 2026-11-16; design-dated plan file unchanged (runbook)",
+  "config": {
+    "batch_size": 8,
+    "microbatch": 4,
+    "preflight_fallback_microbatch": 1,
+    "encoder_lr": 1e-05,
+    "projector_lr": 1e-05,
+    "head_lr": 0.001,
+    "head_l2": 0.01,
+    "clip_each_component": 1.0,
+    "max_epochs": 30,
+    "patience": 8,
+    "meaningful_BACC_delta": 0.001,
+    "recovery_every_updates": 10,
+    "frozen_feature_batch": 4,
+    "joint_feature_batch": 8,
+    "frozen_evaluation_chunk": 64
+  },
+  "interface": {
+    "run_name": "activity-v1-2026-10-25",
+    "alignment_run": "alignment-v1-relationships-2026-10-25",
+    "classes": [
+      "picks",
+      "handoffs"
+    ],
+    "input_offsets": [
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30,
+      33,
+      36,
+      39
+    ],
+    "selection": "Earliest clean event per possession irrespective of class; exclude combined/opposite-target-center windows; same rule as the earlier embedding probe",
+    "instruction": "Represent the group activity in this basketball scene.",
+    "system": "Each continuous movement vector belongs to its named window and group. Earlier, Middle and Later are overlapping observed windows. Each has an offensive team vector, a defensive team vector and a separate Ball vector. Process the observed movements together to represent the basketball scene.",
+    "thinking_enabled": false,
+    "direct_ball_token": false,
+    "qwen_feature": "Final layer hidden state at the last input token after the official non-thinking assistant prefix; no generated answer or reasoning",
+    "random_connector_seed": 42,
+    "shuffled_label_seed": 42,
+    "feature_batch_size": 8,
+    "torch_threads": 8,
+    "classifier": {
+      "optimizer": "LBFGS",
+      "max_iterations": 500,
+      "learning_rate": 1.0,
+      "l2": 0.01,
+      "tolerance_grad": 1e-06,
+      "tolerance_change": 1e-09,
+      "line_search": "strong_wolfe"
+    },
+    "selection_rule": "Fixed configuration, Training-only standardization/class weights/optimization; final converged classifier, no Validation tuning or early stopping",
+    "primary_metric": "balanced_accuracy",
+    "test_policy": "Separate explicit --evaluate-test after classifier artifacts are saved; no refitting or selection on Testing"
+  },
+  "data_cache": "outputs/checkpoints/classification/activity-nets-language-label-budget-2026-11-01/data.pt",
+  "start": {
+    "encoder": "outputs/checkpoints/encoders/movement-epoch-277-v1/encoder.pt",
+    "encoder_sha256": "134329d275eec9ff872a0a9b648f64c410d543087f3348e7da3aebcf522b784a",
+    "projector": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage6/epoch4.pt",
+    "projector_sha256": "acb79c6b7ed26e84e5ed77bccb0dd08f7babeb463c96817877caee48a53f827b"
+  },
+  "frozen_feature_route": "CPU encoder/projector eval -> MPS frozen Qwen, batch4 (reference head-only route)",
+  "joint_feature_route": "MPS encoder/projector/Qwen, batch8, eval for initial scaling (reference joint route)",
+  "selection": "Maximum Validation balanced accuracy; exact ties lower weighted Validation CE; patience8 on >.001",
+  "Testing": {
+    "after": "all twelve Validation selections locked",
+    "primary": "178 original scenes, all twelve fits",
+    "secondary": "83 locked C events, three 565-label joint fits only",
+    "source": "outputs/classification/activity-final-abc-2026-11-14/robustness/panel.json",
+    "secondary_id_sha256": "6c06d1e52dd313dc033cfea08845b00ec875e4540a2e8d750b08ea50b06e300c",
+    "disclosure": "Development-informed panels from two Testing games; not fresh confirmation"
+  },
+  "no_new_conditions": true,
+  "no_threshold_tuning": true,
+  "no_test_time_augmentation": true
+}

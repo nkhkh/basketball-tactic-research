@@ -1,0 +1,65 @@
+{
+  "status": "complete",
+  "stages": 6,
+  "optimizer_updates": 7700,
+  "stage_checkpoints": {
+    "1": {
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage1/epoch6.pt",
+      "sha256": "2df3625131df2fb81ea955c97e9d0fd493da57bf893dc2ab0497e0ae1e8bf69d",
+      "updates": 900
+    },
+    "2": {
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage2/epoch4.pt",
+      "sha256": "df1e1c25118337996866a5079b3738fb93148123df338497fd817ae55ffa62bd",
+      "updates": 1200
+    },
+    "3": {
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage3/epoch4.pt",
+      "sha256": "a22fa4a73bd75edb7a5121c72e32b4e3d9cbc50bf04f225c7cc728c92401742d",
+      "updates": 1200
+    },
+    "4": {
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage4/epoch4.pt",
+      "sha256": "32983bca0a89de906b926a3eb7f1821994cc1dd2818c3d2581aa37abd9159776",
+      "updates": 1200
+    },
+    "5": {
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage5/epoch4.pt",
+      "sha256": "634ddf5d79350065efe30139ebbdb9bd8dc18e7cddd6e9463f5fe6a75e90b823",
+      "updates": 1200
+    },
+    "6": {
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage6/epoch4.pt",
+      "sha256": "acb79c6b7ed26e84e5ed77bccb0dd08f7babeb463c96817877caee48a53f827b",
+      "updates": 2000
+    }
+  },
+  "final_checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage6/epoch4.pt",
+  "final_checkpoint_sha256": "acb79c6b7ed26e84e5ed77bccb0dd08f7babeb463c96817877caee48a53f827b",
+  "final_group_generation_metrics": {
+    "G1": {
+      "count": 250,
+      "primary_factual_accuracy": 0.248,
+      "secondary_clause_factual_accuracy": 0.248,
+      "primary_claim_f1": 0.248
+    },
+    "G2": {
+      "count": 250,
+      "primary_factual_accuracy": 0.308,
+      "secondary_clause_factual_accuracy": 0.308,
+      "primary_claim_f1": 0.308
+    },
+    "G3": {
+      "count": 250,
+      "primary_factual_accuracy": 0.024,
+      "secondary_clause_factual_accuracy": 0.024,
+      "primary_claim_f1": 0.34585454545454536
+    }
+  },
+  "fixed_final_epochs": true,
+  "validation_correctly_paired": true,
+  "testing_opened": false,
+  "classification_run": false,
+  "duration_this_process_seconds": 22621.329026540974,
+  "duration_note": "Covers this process only; a resumed run does not record total wall time"
+}

@@ -1,0 +1,1529 @@
+{
+  "status": "complete",
+  "method": "nets",
+  "seed": 123,
+  "fraction": 1.0,
+  "name": "phase2",
+  "condition": {
+    "name": "phase2",
+    "kind": "phase",
+    "shift": 2
+  },
+  "checkpoint_sha256": "fee24eddf0ae5ec4dfdae91f1cfd2f4ced232a11ccb392425c37509f1a595eec",
+  "tensor": "outputs/checkpoints/classification/activity-final-abc-2026-11-14/robustness/nets-seed123-pct100/phase2.pt",
+  "tensor_sha256": "ab548c8d04d478a16a388b115dd361e9a70eadb71c9fb27c494e3a4d84cb7fd3",
+  "metrics": {
+    "samples": 178,
+    "accuracy": 0.8764044943820225,
+    "balanced_accuracy": 0.7438990182328191,
+    "macro_f1": 0.7351190476190477,
+    "recall": [
+      0.9225806451612903,
+      0.5652173913043478
+    ],
+    "precision": [
+      0.934640522875817,
+      0.52
+    ],
+    "f1": [
+      0.9285714285714286,
+      0.5416666666666666
+    ],
+    "confusion_matrix": [
+      [
+        143,
+        12
+      ],
+      [
+        10,
+        13
+      ]
+    ],
+    "by_game": {
+      "188630": {
+        "samples": 90,
+        "accuracy": 0.8444444444444444,
+        "balanced_accuracy": 0.6933333333333334,
+        "macro_f1": 0.7039473684210527,
+        "recall": [
+          0.92,
+          0.4666666666666667
+        ],
+        "precision": [
+          0.8961038961038961,
+          0.5384615384615384
+        ],
+        "f1": [
+          0.9078947368421053,
+          0.5
+        ],
+        "confusion_matrix": [
+          [
+            69,
+            6
+          ],
+          [
+            8,
+            7
+          ]
+        ]
+      },
+      "191313": {
+        "samples": 88,
+        "accuracy": 0.9090909090909091,
+        "balanced_accuracy": 0.8375,
+        "macro_f1": 0.7743589743589743,
+        "recall": [
+          0.925,
+          0.75
+        ],
+        "precision": [
+          0.9736842105263158,
+          0.5
+        ],
+        "f1": [
+          0.9487179487179487,
+          0.6
+        ],
+        "confusion_matrix": [
+          [
+            74,
+            6
+          ],
+          [
+            2,
+            6
+          ]
+        ]
+      }
+    }
+  },
+  "diagnostics": [
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 5,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 6,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 3,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 3,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 0.0,
+      "mean_displacement_feet": 0.0,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "phase",
+      "no_clipping_or_rejection": true
+    }
+  ],
+  "original_replay": null,
+  "optimizer_steps": 0
+}

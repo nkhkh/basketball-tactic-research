@@ -1,0 +1,32 @@
+{
+  "run_name": "alignment-single-object-x-2026-10-24",
+  "seed": 42,
+  "device": "mps",
+  "epochs": 6,
+  "training_per_player_answer": 20,
+  "validation_per_player_answer": 5,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "gradient_clip": 1.0,
+  "generation_max_new_tokens": 8,
+  "unchanged_tolerance_feet": 0.5,
+  "direction_margin_feet": 1.0,
+  "checkpoint_rule": "Final fixed sixth epoch; no Validation-based stopping or checkpoint selection",
+  "readout": {
+    "linear": {
+      "max_iterations": 500,
+      "l2": 0.01,
+      "tolerance_grad": 1e-06,
+      "tolerance_change": 1e-09
+    },
+    "mlp": {
+      "hidden_dim": 32,
+      "epochs": 500,
+      "learning_rate": 0.005,
+      "weight_decay": 0.01
+    }
+  },
+  "scope": "One queried player context vector, net x direction only; no ball questions, Testing or tactic labels",
+  "batch_size": 4,
+  "evaluation_batch_size": 8
+}

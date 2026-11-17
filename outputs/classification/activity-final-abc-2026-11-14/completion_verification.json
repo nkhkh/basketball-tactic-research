@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "pairing": {
+    "status": "PASS",
+    "checkpoints": 4,
+    "generation_scores_replayed": 750,
+    "donor_bijection_verified": true,
+    "Validation_correctly_paired": true,
+    "encoder_or_Qwen_forwards": 0,
+    "optimizer_steps": 0
+  },
+  "training": {
+    "status": "PASS",
+    "fits": 12,
+    "saved_predictions_replayed": 6438,
+    "original_starts_subset_scaling_class_weights_selection_and_shuffle_verified": true,
+    "encoder_or_Qwen_forwards": 0,
+    "optimizer_steps": 0
+  },
+  "inference_predictions_replayed": 30081,
+  "phase_records": {
+    "primary": 12,
+    "robustness": 165
+  },
+  "encoder_or_Qwen_forwards": 0,
+  "noise_summary": "Each draw scored independently, then metrics averaged; no probability averaging or TTA",
+  "inference_optimizer_steps": 0,
+  "new_independent_games": 0,
+  "primary_unique_scenes": 178,
+  "secondary_unique_scenes": 83,
+  "secondary_new_possessions": 0,
+  "limitation": "No significance claim. Variants are paired observations, not independent samples.",
+  "recovery_amendment": {
+    "path": "outputs/experiments/final-abc-2026-11-14/recovery/permutation_check_amendment.json",
+    "sha256": "f60bae7b787d19800acac9c7d1cdaa4bb7a6b5d633cda1153daab423e97df185",
+    "completed_A_and_alignment_preserved": true
+  }
+}

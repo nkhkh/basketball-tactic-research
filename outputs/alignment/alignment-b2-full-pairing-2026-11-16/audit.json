@@ -1,0 +1,136 @@
+{
+  "stages": {
+    "1": {
+      "updates": 900,
+      "final_generation_matched": {
+        "x_direction": {
+          "correct": 29,
+          "count": 150,
+          "accuracy": 0.19333333333333333
+        }
+      }
+    },
+    "2": {
+      "updates": 1200,
+      "final_generation_matched": {
+        "x_direction": {
+          "correct": 29,
+          "count": 150,
+          "accuracy": 0.19333333333333333
+        },
+        "y_direction": {
+          "correct": 27,
+          "count": 150,
+          "accuracy": 0.18
+        }
+      }
+    },
+    "3": {
+      "updates": 1200,
+      "final_generation_matched": {
+        "separation": {
+          "correct": 44,
+          "count": 150,
+          "accuracy": 0.29333333333333333
+        },
+        "x_direction": {
+          "correct": 34,
+          "count": 150,
+          "accuracy": 0.22666666666666666
+        },
+        "y_direction": {
+          "correct": 32,
+          "count": 150,
+          "accuracy": 0.21333333333333335
+        }
+      }
+    },
+    "4": {
+      "updates": 1200,
+      "final_generation_matched": {
+        "ball_movement": {
+          "correct": 36,
+          "count": 150,
+          "accuracy": 0.24
+        },
+        "separation": {
+          "correct": 47,
+          "count": 150,
+          "accuracy": 0.31333333333333335
+        },
+        "x_direction": {
+          "correct": 22,
+          "count": 150,
+          "accuracy": 0.14666666666666667
+        },
+        "y_direction": {
+          "correct": 25,
+          "count": 150,
+          "accuracy": 0.16666666666666666
+        }
+      }
+    },
+    "5": {
+      "updates": 1200,
+      "final_generation_matched": {
+        "ball_movement": {
+          "correct": 33,
+          "count": 150,
+          "accuracy": 0.22
+        },
+        "player_ball": {
+          "correct": 29,
+          "count": 150,
+          "accuracy": 0.19333333333333333
+        },
+        "separation": {
+          "correct": 42,
+          "count": 150,
+          "accuracy": 0.28
+        },
+        "x_direction": {
+          "correct": 25,
+          "count": 150,
+          "accuracy": 0.16666666666666666
+        },
+        "y_direction": {
+          "correct": 26,
+          "count": 150,
+          "accuracy": 0.17333333333333334
+        }
+      }
+    },
+    "6": {
+      "updates": 2000,
+      "final_group_metrics": {
+        "G1": {
+          "count": 250,
+          "primary_factual_accuracy": 0.248,
+          "secondary_clause_factual_accuracy": 0.248,
+          "primary_claim_f1": 0.248
+        },
+        "G2": {
+          "count": 250,
+          "primary_factual_accuracy": 0.308,
+          "secondary_clause_factual_accuracy": 0.308,
+          "primary_claim_f1": 0.308
+        },
+        "G3": {
+          "count": 250,
+          "primary_factual_accuracy": 0.024,
+          "secondary_clause_factual_accuracy": 0.024,
+          "primary_claim_f1": 0.34585454545454536
+        }
+      },
+      "generations_replayed": 750
+    }
+  },
+  "source_lock_verified": true,
+  "reference_lock_verified": true,
+  "total_updates": 7700,
+  "status": "PASS",
+  "problems": [],
+  "llm_or_encoder_forwards": 0,
+  "optimizer_steps": 0,
+  "donor_maps_rebuilt": true
+}

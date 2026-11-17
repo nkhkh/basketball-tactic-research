@@ -1,0 +1,55 @@
+{
+  "status": "AUDIT_ONLY_SOURCE_OVERLAY_LOCKED",
+  "created_utc": "2026-11-17T07:14:55.581672+00:00",
+  "reason": "Fixed role_one_hot is a buffer, not a trainable parameter",
+  "authority": "User authorized safe recovery without scientific scope changes; B2 runbook recovery procedure",
+  "scientific_scope_unchanged": true,
+  "no_training_or_inference": true,
+  "CPU_saved_head_replay_allowed": true,
+  "changes": {
+    "src/evaluation/b2_full_pairing_report.py": {
+      "old_sha256": "cd4c0f8a74dab69a565dc56a5641ae944951e722dadb769bbde85f9343402823",
+      "new_sha256": "a6ead8aff046d5e416cf11546d0e658a7c4753b5baa3fb7c93f512382b60716c",
+      "archived_original": "outputs/experiments/b2-full-pairing-2026-11-16/recovery/before_buffer_audit_amendment/src/evaluation/b2_full_pairing_report.py"
+    },
+    "src/training/alignment_b2_full_pairing.py": {
+      "old_sha256": "1d55e219358f32d32bcff9c73107d0145b152d91d469210a87069548c18523ff",
+      "new_sha256": "71fd1f5672c2836d504d43d55c23f26f86f7b34e8e684aa8d1f6170d9790ca4d",
+      "archived_original": "outputs/experiments/b2-full-pairing-2026-11-16/recovery/before_buffer_audit_amendment/src/training/alignment_b2_full_pairing.py"
+    },
+    "src/training/b2_study.py": {
+      "old_sha256": "cf610fd5e683f32245ddaba7b9e57c59e26a98cc07ee671db6199fbdd2b7c7ae",
+      "new_sha256": "0436b6f5be3659a176780c3489ee021dbb41e2ef7c0ca9ce7238f999886cc04c",
+      "archived_original": "outputs/experiments/b2-full-pairing-2026-11-16/recovery/before_buffer_audit_amendment/src/training/b2_study.py"
+    },
+    "tests/test_b2_activity.py": {
+      "old_sha256": "5a466ff21114deaec6328bbe78a3eeff1a7e16a817cfcc5901b589eedcefad2a",
+      "new_sha256": "95c8f65058fc44970e9db14c96d87e03d99856d8935d128dfbaba4b6a127e242",
+      "archived_original": "outputs/experiments/b2-full-pairing-2026-11-16/recovery/before_buffer_audit_amendment/tests/test_b2_activity.py"
+    }
+  },
+  "additions": {
+    "src/evaluation/b2_audit_recovery.py": "50cbaa533d1c22b36a5c704073f038823d81ea43afbe38157655cf83f3906c9a"
+  },
+  "original_locks": {
+    "outputs/experiments/b2-full-pairing-2026-11-16/source_lock.json": "275630e84b2c5cc733f1e89034c76ba639bb7f04ea828832883b62140d4726cb",
+    "outputs/experiments/b2-full-pairing-2026-11-16/orchestrator_source_hashes.json": "b7cfd6c93a7ac7b5f6b69665724566649d271f7dd3700662bafe74d5e3566111",
+    "outputs/experiments/b2-full-pairing-2026-11-16/execution_lock.json": "bc33074b1f4f18b5a1c46c40de5c5f9ad1af2ee02ed8723f5c1c54ea730941c4",
+    "outputs/classification/activity-b2-full-pairing-2026-11-16/runtime_hashes.json": "697f37fc47f5fb60550383b63aea431d8cf63bba29842c1a4149f28f6ab11089",
+    "outputs/classification/activity-b2-full-pairing-2026-11-16/execution_lock.json": "56e2c784d4da034a6154d5767c0ede2edbaf6dcdf4a971e48fa47a475382a2a3"
+  },
+  "preserved_inventory": "outputs/experiments/b2-full-pairing-2026-11-16/recovery/before_buffer_audit_amendment/preserved_scientific_artifacts.json",
+  "preserved_inventory_sha256": "5f5df85e0ac212a658011a82846261b801f1da120fbd149f29b6b7f3c44b0de9",
+  "preserved_scientific_artifacts": 224,
+  "CPU_tests": {
+    "passed": 67,
+    "log": "outputs/experiments/b2-full-pairing-2026-11-16/recovery/buffer_recovery_cpu_tests_final.log",
+    "sha256": "956f67a5a27858901c813f7d4762aa5817ae05d6a9f4aac65ff546a738ac6d48"
+  },
+  "disclosure": "outputs/experiments/b2-full-pairing-2026-11-16/recovery/BUFFER_AUDIT_RECOVERY_2026_11_17.md",
+  "unchanged_gates": {
+    "projected_vector_atol_rtol": 0.0001,
+    "post_Qwen_atol_rtol": 0.002,
+    "original_scene_prediction_replay": "exact"
+  }
+}

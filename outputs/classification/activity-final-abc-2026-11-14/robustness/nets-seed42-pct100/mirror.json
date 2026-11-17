@@ -1,0 +1,1528 @@
+{
+  "status": "complete",
+  "method": "nets",
+  "seed": 42,
+  "fraction": 1.0,
+  "name": "mirror",
+  "condition": {
+    "name": "mirror",
+    "kind": "mirror"
+  },
+  "checkpoint_sha256": "ff8fa9f1b926e17199e8c46592ee2d7c558d864a22e3172afd27c074ad6534be",
+  "tensor": "outputs/checkpoints/classification/activity-final-abc-2026-11-14/robustness/nets-seed42-pct100/mirror.pt",
+  "tensor_sha256": "70885a931fe98533970266bac166e2f54d7391ccc4e8992865092fc1ba7e2bc3",
+  "metrics": {
+    "samples": 178,
+    "accuracy": 0.8707865168539326,
+    "balanced_accuracy": 0.8332398316970547,
+    "macro_f1": 0.7663642070421732,
+    "recall": [
+      0.8838709677419355,
+      0.782608695652174
+    ],
+    "precision": [
+      0.9647887323943662,
+      0.5
+    ],
+    "f1": [
+      0.9225589225589226,
+      0.6101694915254238
+    ],
+    "confusion_matrix": [
+      [
+        137,
+        18
+      ],
+      [
+        5,
+        18
+      ]
+    ],
+    "by_game": {
+      "188630": {
+        "samples": 90,
+        "accuracy": 0.8333333333333334,
+        "balanced_accuracy": 0.7666666666666666,
+        "macro_f1": 0.7339901477832512,
+        "recall": [
+          0.8666666666666667,
+          0.6666666666666666
+        ],
+        "precision": [
+          0.9285714285714286,
+          0.5
+        ],
+        "f1": [
+          0.896551724137931,
+          0.5714285714285714
+        ],
+        "confusion_matrix": [
+          [
+            65,
+            10
+          ],
+          [
+            5,
+            10
+          ]
+        ]
+      },
+      "191313": {
+        "samples": 88,
+        "accuracy": 0.9090909090909091,
+        "balanced_accuracy": 0.95,
+        "macro_f1": 0.8070175438596491,
+        "recall": [
+          0.9,
+          1.0
+        ],
+        "precision": [
+          1.0,
+          0.5
+        ],
+        "f1": [
+          0.9473684210526315,
+          0.6666666666666666
+        ],
+        "confusion_matrix": [
+          [
+            72,
+            8
+          ],
+          [
+            0,
+            8
+          ]
+        ]
+      }
+    }
+  },
+  "diagnostics": [
+    {
+      "maximum_displacement_feet": 44.31697082519531,
+      "mean_displacement_feet": 24.32260513305664,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 44.08628463745117,
+      "mean_displacement_feet": 22.429758071899414,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.726707458496094,
+      "mean_displacement_feet": 23.215938568115234,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 47.13644027709961,
+      "mean_displacement_feet": 26.070165634155273,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.598548889160156,
+      "mean_displacement_feet": 24.145877838134766,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.80323028564453,
+      "mean_displacement_feet": 24.912166595458984,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.101295471191406,
+      "mean_displacement_feet": 22.21074104309082,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 43.214813232421875,
+      "mean_displacement_feet": 21.718992233276367,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.74684143066406,
+      "mean_displacement_feet": 18.8133602142334,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 47.29022979736328,
+      "mean_displacement_feet": 23.28744125366211,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 44.20931625366211,
+      "mean_displacement_feet": 23.137964248657227,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.141937255859375,
+      "mean_displacement_feet": 20.665760040283203,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 47.674705505371094,
+      "mean_displacement_feet": 22.34227752685547,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.16244125366211,
+      "mean_displacement_feet": 22.92474937438965,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.00865173339844,
+      "mean_displacement_feet": 25.073331832885742,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.80323028564453,
+      "mean_displacement_feet": 20.979429244995117,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.357242584228516,
+      "mean_displacement_feet": 18.732419967651367,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.39312744140625,
+      "mean_displacement_feet": 22.902772903442383,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.23933792114258,
+      "mean_displacement_feet": 23.266971588134766,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.61355972290039,
+      "mean_displacement_feet": 25.444168090820312,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.721580505371094,
+      "mean_displacement_feet": 23.056705474853516,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.8856201171875,
+      "mean_displacement_feet": 20.966033935546875,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.95738983154297,
+      "mean_displacement_feet": 24.261550903320312,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 42.661170959472656,
+      "mean_displacement_feet": 24.817148208618164,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.854496002197266,
+      "mean_displacement_feet": 21.613399505615234,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.900630950927734,
+      "mean_displacement_feet": 18.18037986755371,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 4,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 44.727073669433594,
+      "mean_displacement_feet": 22.69992446899414,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 50.263492584228516,
+      "mean_displacement_feet": 28.1909236907959,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 7,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.31623077392578,
+      "mean_displacement_feet": 21.524307250976562,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 44.77833938598633,
+      "mean_displacement_feet": 22.819515228271484,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 47.29022979736328,
+      "mean_displacement_feet": 25.77118682861328,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 44.727073669433594,
+      "mean_displacement_feet": 24.34518051147461,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.67544174194336,
+      "mean_displacement_feet": 24.842857360839844,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.82923126220703,
+      "mean_displacement_feet": 25.696273803710938,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 44.34260177612305,
+      "mean_displacement_feet": 22.553939819335938,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.72633743286133,
+      "mean_displacement_feet": 29.86747169494629,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.65969467163086,
+      "mean_displacement_feet": 25.357118606567383,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 42.47149658203125,
+      "mean_displacement_feet": 17.343454360961914,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 47.30048370361328,
+      "mean_displacement_feet": 24.84427833557129,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 47.187705993652344,
+      "mean_displacement_feet": 21.871063232421875,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 44.98339080810547,
+      "mean_displacement_feet": 25.174699783325195,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.9778938293457,
+      "mean_displacement_feet": 25.153095245361328,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 40.779815673828125,
+      "mean_displacement_feet": 20.571605682373047,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.52677917480469,
+      "mean_displacement_feet": 17.535079956054688,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 44.77833938598633,
+      "mean_displacement_feet": 22.67465591430664,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.111549377441406,
+      "mean_displacement_feet": 23.86290740966797,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.49565124511719,
+      "mean_displacement_feet": 23.652631759643555,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 44.470760345458984,
+      "mean_displacement_feet": 21.597253799438477,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.64944076538086,
+      "mean_displacement_feet": 22.74197769165039,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.880496978759766,
+      "mean_displacement_feet": 23.854129791259766,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.26533889770508,
+      "mean_displacement_feet": 26.02473258972168,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 43.29683303833008,
+      "mean_displacement_feet": 20.12706184387207,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.25984191894531,
+      "mean_displacement_feet": 18.040037155151367,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.03465270996094,
+      "mean_displacement_feet": 17.558237075805664,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.05991744995117,
+      "mean_displacement_feet": 19.78766632080078,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.54728698730469,
+      "mean_displacement_feet": 20.31279182434082,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.49602127075195,
+      "mean_displacement_feet": 21.457420349121094,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.16244125366211,
+      "mean_displacement_feet": 20.86429214477539,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 40.984867095947266,
+      "mean_displacement_feet": 18.926376342773438,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.213706970214844,
+      "mean_displacement_feet": 21.165626525878906,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.8087272644043,
+      "mean_displacement_feet": 22.330398559570312,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 47.00828552246094,
+      "mean_displacement_feet": 30.849119186401367,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 44.947505950927734,
+      "mean_displacement_feet": 20.896883010864258,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 44.07603454589844,
+      "mean_displacement_feet": 25.41925811767578,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 47.44401931762695,
+      "mean_displacement_feet": 19.341054916381836,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 47.49528503417969,
+      "mean_displacement_feet": 22.832448959350586,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.9570198059082,
+      "mean_displacement_feet": 21.926349639892578,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.38800048828125,
+      "mean_displacement_feet": 22.439620971679688,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 47.00828552246094,
+      "mean_displacement_feet": 24.23025894165039,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.644683837890625,
+      "mean_displacement_feet": 22.418197631835938,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.52677917480469,
+      "mean_displacement_feet": 26.532794952392578,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.49565124511719,
+      "mean_displacement_feet": 22.85801887512207,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 44.65018081665039,
+      "mean_displacement_feet": 25.276277542114258,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.649810791015625,
+      "mean_displacement_feet": 16.5555362701416,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.48540115356445,
+      "mean_displacement_feet": 20.15976905822754,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 43.8556022644043,
+      "mean_displacement_feet": 23.394983291625977,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.12179946899414,
+      "mean_displacement_feet": 26.35308265686035,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.75196838378906,
+      "mean_displacement_feet": 20.169340133666992,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.22395706176758,
+      "mean_displacement_feet": 21.713531494140625,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.05991744995117,
+      "mean_displacement_feet": 24.27340316772461,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 40.36970901489258,
+      "mean_displacement_feet": 19.786287307739258,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.931758880615234,
+      "mean_displacement_feet": 20.25111961364746,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.9830207824707,
+      "mean_displacement_feet": 22.423425674438477,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.71095657348633,
+      "mean_displacement_feet": 20.579402923583984,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.562294006347656,
+      "mean_displacement_feet": 21.943431854248047,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.44438934326172,
+      "mean_displacement_feet": 22.688732147216797,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 44.80397033691406,
+      "mean_displacement_feet": 21.876445770263672,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.53666305541992,
+      "mean_displacement_feet": 15.527159690856934,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.162811279296875,
+      "mean_displacement_feet": 26.11827850341797,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.29059982299805,
+      "mean_displacement_feet": 24.327983856201172,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 47.26459884643555,
+      "mean_displacement_feet": 25.04880714416504,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.880496978759766,
+      "mean_displacement_feet": 26.946718215942383,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.93138885498047,
+      "mean_displacement_feet": 22.47964859008789,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 47.36712646484375,
+      "mean_displacement_feet": 26.188739776611328,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.854496002197266,
+      "mean_displacement_feet": 18.04697036743164,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 39.43672180175781,
+      "mean_displacement_feet": 20.71140480041504,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.75196838378906,
+      "mean_displacement_feet": 23.96075439453125,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.04966354370117,
+      "mean_displacement_feet": 19.7326717376709,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 47.47477722167969,
+      "mean_displacement_feet": 15.860350608825684,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.84461212158203,
+      "mean_displacement_feet": 24.951162338256836,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.880126953125,
+      "mean_displacement_feet": 21.646337509155273,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.557167053222656,
+      "mean_displacement_feet": 24.28926658630371,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.52128601074219,
+      "mean_displacement_feet": 27.7973575592041,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.367496490478516,
+      "mean_displacement_feet": 23.129287719726562,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.429378509521484,
+      "mean_displacement_feet": 25.333250045776367,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.05991744995117,
+      "mean_displacement_feet": 26.753488540649414,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.572547912597656,
+      "mean_displacement_feet": 21.386911392211914,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.18807601928711,
+      "mean_displacement_feet": 22.43882179260254,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 47.29535675048828,
+      "mean_displacement_feet": 27.179285049438477,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.67507553100586,
+      "mean_displacement_feet": 22.78237533569336,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 48.21296691894531,
+      "mean_displacement_feet": 19.155977249145508,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 48.13094711303711,
+      "mean_displacement_feet": 22.67116928100586,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.649810791015625,
+      "mean_displacement_feet": 20.93221664428711,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.47514724731445,
+      "mean_displacement_feet": 24.252500534057617,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.623809814453125,
+      "mean_displacement_feet": 23.004966735839844,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 49.571441650390625,
+      "mean_displacement_feet": 25.962039947509766,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 3,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 44.752708435058594,
+      "mean_displacement_feet": 16.793806076049805,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.136810302734375,
+      "mean_displacement_feet": 20.501907348632812,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.95738983154297,
+      "mean_displacement_feet": 21.480440139770508,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.598548889160156,
+      "mean_displacement_feet": 17.41009521484375,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 47.9310188293457,
+      "mean_displacement_feet": 21.142229080200195,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 48.49491500854492,
+      "mean_displacement_feet": 16.339908599853516,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.13718032836914,
+      "mean_displacement_feet": 19.3671932220459,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.9724006652832,
+      "mean_displacement_feet": 21.621292114257812,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.706199645996094,
+      "mean_displacement_feet": 21.839813232421875,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.38800048828125,
+      "mean_displacement_feet": 26.22412872314453,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 47.64907455444336,
+      "mean_displacement_feet": 21.24067497253418,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.93651580810547,
+      "mean_displacement_feet": 22.228103637695312,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 48.54104995727539,
+      "mean_displacement_feet": 23.882160186767578,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 47.74134826660156,
+      "mean_displacement_feet": 17.874387741088867,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.880496978759766,
+      "mean_displacement_feet": 22.9212589263916,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.660064697265625,
+      "mean_displacement_feet": 26.055309295654297,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.03428649902344,
+      "mean_displacement_feet": 20.58295249938965,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 47.58243179321289,
+      "mean_displacement_feet": 18.371095657348633,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.700706481933594,
+      "mean_displacement_feet": 29.79008674621582,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.95226287841797,
+      "mean_displacement_feet": 24.195531845092773,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.23933792114258,
+      "mean_displacement_feet": 16.193071365356445,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 49.545806884765625,
+      "mean_displacement_feet": 13.87633991241455,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 1,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 47.187705993652344,
+      "mean_displacement_feet": 22.631332397460938,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 48.033546447753906,
+      "mean_displacement_feet": 16.46261215209961,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 43.983760833740234,
+      "mean_displacement_feet": 18.90986442565918,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.9881477355957,
+      "mean_displacement_feet": 19.413583755493164,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.52677917480469,
+      "mean_displacement_feet": 21.950321197509766,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.59817886352539,
+      "mean_displacement_feet": 29.20883560180664,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.680198669433594,
+      "mean_displacement_feet": 22.292835235595703,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.39312744140625,
+      "mean_displacement_feet": 27.514720916748047,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.111549377441406,
+      "mean_displacement_feet": 27.052274703979492,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 44.70144271850586,
+      "mean_displacement_feet": 23.628589630126953,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 47.23896789550781,
+      "mean_displacement_feet": 24.84974479675293,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.00865173339844,
+      "mean_displacement_feet": 21.02718162536621,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.418758392333984,
+      "mean_displacement_feet": 18.583709716796875,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 48.05917739868164,
+      "mean_displacement_feet": 23.275665283203125,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.36273956298828,
+      "mean_displacement_feet": 21.0134334564209,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 47.43889617919922,
+      "mean_displacement_feet": 19.163177490234375,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.54728698730469,
+      "mean_displacement_feet": 20.430828094482422,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 48.535926818847656,
+      "mean_displacement_feet": 20.3361759185791,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 47.879756927490234,
+      "mean_displacement_feet": 14.74792766571045,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.02915954589844,
+      "mean_displacement_feet": 22.53184700012207,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.17269515991211,
+      "mean_displacement_feet": 27.386869430541992,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 47.110809326171875,
+      "mean_displacement_feet": 16.771604537963867,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 44.70144271850586,
+      "mean_displacement_feet": 21.197490692138672,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 43.9530029296875,
+      "mean_displacement_feet": 19.771703720092773,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.213706970214844,
+      "mean_displacement_feet": 27.859683990478516,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 50.314754486083984,
+      "mean_displacement_feet": 26.13849449157715,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 4,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.02915954589844,
+      "mean_displacement_feet": 17.546039581298828,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.55204391479492,
+      "mean_displacement_feet": 24.247148513793945,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.7775993347168,
+      "mean_displacement_feet": 21.778770446777344,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.22908401489258,
+      "mean_displacement_feet": 21.955041885375977,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.05991744995117,
+      "mean_displacement_feet": 20.455141067504883,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.00865173339844,
+      "mean_displacement_feet": 25.650850296020508,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.29059982299805,
+      "mean_displacement_feet": 27.534372329711914,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.367862701416016,
+      "mean_displacement_feet": 19.756940841674805,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 43.624916076660156,
+      "mean_displacement_feet": 19.474027633666992,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 47.392757415771484,
+      "mean_displacement_feet": 18.375394821166992,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.393497467041016,
+      "mean_displacement_feet": 23.102628707885742,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.45977020263672,
+      "mean_displacement_feet": 24.95705795288086,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 45.8036003112793,
+      "mean_displacement_feet": 22.567489624023438,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    },
+    {
+      "maximum_displacement_feet": 46.700706481933594,
+      "mean_displacement_feet": 20.665185928344727,
+      "player_nonnegative_x_samples": 0,
+      "all_object_outside_court_samples": 0,
+      "perturbation_kind": "mirror",
+      "no_clipping_or_rejection": true
+    }
+  ],
+  "original_replay": null,
+  "optimizer_steps": 0
+}

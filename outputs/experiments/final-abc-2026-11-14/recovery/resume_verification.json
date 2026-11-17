@@ -1,0 +1,51 @@
+{
+  "status": "PASS_ACTUAL_B_CLASSIFIER_TRAINING_VERIFIED",
+  "verified_utc": "2026-11-14T23:43:28.645404+00:00",
+  "suite_pid": 39511,
+  "fit_id": "shuffled_qwen-seed42-pct025",
+  "updates": 10,
+  "epoch": 1,
+  "checkpoint": "outputs/checkpoints/classification/activity-final-abc-2026-11-14/fits/shuffled_qwen-seed42-pct025/last.pt",
+  "original_encoder_and_shuffled_alignment_starts": "PASS",
+  "changed_floating_tensors": {
+    "encoder": 30,
+    "projector": 4,
+    "head": 2
+  },
+  "model_and_Adam_finite": true,
+  "Adam_boundary_counters": "PASS",
+  "Qwen_frozen_preflight": "PASS",
+  "nine_input_gradients": [
+    1.3118788003921509,
+    0.6049907207489014,
+    1.3982340097427368,
+    0.8335209488868713,
+    0.4383012652397156,
+    1.268347978591919,
+    0.37551847100257874,
+    0.2084653675556183,
+    0.754431426525116
+  ],
+  "permutation_check": {
+    "projected_atol_rtol": 0.0001,
+    "feature_atol_rtol": 0.002,
+    "maximum_projected_delta": 8.344650268554688e-07,
+    "maximum_feature_delta": 0.000675201416015625
+  },
+  "all_completed_A_and_B_alignment_artifacts_unchanged": true,
+  "source_data_reference_locks": "PASS",
+  "preflight_repeat_microbatch_FB_seconds": [
+    0.9050180830527097,
+    0.9076742919860408,
+    0.9076166659942828
+  ],
+  "preflight_Validation_batch8_seconds": 0.7413772500003688,
+  "remaining_sequence": [
+    "six_B_classifiers",
+    "primary_Testing",
+    "C",
+    "CPU_audit"
+  ],
+  "log": "outputs/experiments/final-abc-2026-11-14/resume_console_20261114T234202Z.log",
+  "no_new_Testing_before_all_12_selections": true
+}

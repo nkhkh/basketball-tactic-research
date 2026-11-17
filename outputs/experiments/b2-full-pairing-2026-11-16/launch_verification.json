@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "verified_utc": "2026-11-16T21:37:45.598062+00:00",
+  "stage": 1,
+  "epoch": 1,
+  "saved_updates": 25,
+  "target_total_QA_updates": 7700,
+  "Adam_steps": [
+    25
+  ],
+  "all_projector_parameters_changed_l2": {
+    "layers.0.weight": 0.12964174151420593,
+    "layers.0.bias": 0.014070393517613411,
+    "layers.2.weight": 0.626761794090271,
+    "layers.2.bias": 0.029895242303609848
+  },
+  "model_optimizer_finite": true,
+  "CPU_MPS_Python_sampler_RNG_saved": true,
+  "donor_reference_source_integrity": true,
+  "held_locks": [
+    "outputs/experiments/b2-full-pairing-2026-11-16/orchestrator.lock",
+    "outputs/alignment/alignment-b2-full-pairing-2026-11-16/process.lock"
+  ],
+  "actual_QA_process": [
+    "82682 82666 /opt/homebrew/Cellar/python@3.11/3.11.15_1/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -u -m src.training.alignment_b2_full_pairing --train"
+  ],
+  "checkpoint_copy": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/launch_verified_checkpoint.pt",
+  "checkpoint_copy_sha256": "c9241785afec2c7b816c03cc04d1d032b7095c42a1185803f6100f9a775731a8",
+  "source_lock_sha256": "275630e84b2c5cc733f1e89034c76ba639bb7f04ea828832883b62140d4726cb",
+  "execution_lock_sha256": "bc33074b1f4f18b5a1c46c40de5c5f9ad1af2ee02ed8723f5c1c54ea730941c4",
+  "no_Testing_inference_yet": true
+}

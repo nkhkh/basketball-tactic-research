@@ -1,0 +1,278 @@
+[
+  {
+    "fit_id": "b2_frozen-three_ball-seed42-pct025",
+    "mode": "frozen",
+    "readout": "three_ball",
+    "seed": 42,
+    "pct": 25,
+    "subset_key": "seed42-pct025",
+    "Training_count": 140,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "reference_study": "activity-three-ball-classifier-comparison-2026-11-01",
+    "reference_fit_id": "alignment_only-three_ball-seed42-pct025",
+    "trainable": [
+      "head"
+    ],
+    "frozen": [
+      "encoder",
+      "projector",
+      "Qwen"
+    ],
+    "start": "original encoder277 + B2 fixed-final stage6 projector",
+    "activity_tuned_start": false
+  },
+  {
+    "fit_id": "b2_frozen-three_ball-seed42-pct100",
+    "mode": "frozen",
+    "readout": "three_ball",
+    "seed": 42,
+    "pct": 100,
+    "subset_key": "seed42-pct100",
+    "Training_count": 565,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "reference_study": "activity-three-ball-classifier-comparison-2026-11-01",
+    "reference_fit_id": "alignment_only-three_ball-seed42-pct100",
+    "trainable": [
+      "head"
+    ],
+    "frozen": [
+      "encoder",
+      "projector",
+      "Qwen"
+    ],
+    "start": "original encoder277 + B2 fixed-final stage6 projector",
+    "activity_tuned_start": false
+  },
+  {
+    "fit_id": "b2_frozen-three_ball-seed7-pct025",
+    "mode": "frozen",
+    "readout": "three_ball",
+    "seed": 7,
+    "pct": 25,
+    "subset_key": "seed7-pct025",
+    "Training_count": 140,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "reference_study": "activity-three-ball-classifier-comparison-2026-11-01",
+    "reference_fit_id": "alignment_only-three_ball-seed7-pct025",
+    "trainable": [
+      "head"
+    ],
+    "frozen": [
+      "encoder",
+      "projector",
+      "Qwen"
+    ],
+    "start": "original encoder277 + B2 fixed-final stage6 projector",
+    "activity_tuned_start": false
+  },
+  {
+    "fit_id": "b2_frozen-three_ball-seed7-pct100",
+    "mode": "frozen",
+    "readout": "three_ball",
+    "seed": 7,
+    "pct": 100,
+    "subset_key": "seed7-pct100",
+    "Training_count": 565,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "reference_study": "activity-three-ball-classifier-comparison-2026-11-01",
+    "reference_fit_id": "alignment_only-three_ball-seed7-pct100",
+    "trainable": [
+      "head"
+    ],
+    "frozen": [
+      "encoder",
+      "projector",
+      "Qwen"
+    ],
+    "start": "original encoder277 + B2 fixed-final stage6 projector",
+    "activity_tuned_start": false
+  },
+  {
+    "fit_id": "b2_frozen-three_ball-seed123-pct025",
+    "mode": "frozen",
+    "readout": "three_ball",
+    "seed": 123,
+    "pct": 25,
+    "subset_key": "seed123-pct025",
+    "Training_count": 140,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "reference_study": "activity-three-ball-classifier-comparison-2026-11-01",
+    "reference_fit_id": "alignment_only-three_ball-seed123-pct025",
+    "trainable": [
+      "head"
+    ],
+    "frozen": [
+      "encoder",
+      "projector",
+      "Qwen"
+    ],
+    "start": "original encoder277 + B2 fixed-final stage6 projector",
+    "activity_tuned_start": false
+  },
+  {
+    "fit_id": "b2_frozen-three_ball-seed123-pct100",
+    "mode": "frozen",
+    "readout": "three_ball",
+    "seed": 123,
+    "pct": 100,
+    "subset_key": "seed123-pct100",
+    "Training_count": 565,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "reference_study": "activity-three-ball-classifier-comparison-2026-11-01",
+    "reference_fit_id": "alignment_only-three_ball-seed123-pct100",
+    "trainable": [
+      "head"
+    ],
+    "frozen": [
+      "encoder",
+      "projector",
+      "Qwen"
+    ],
+    "start": "original encoder277 + B2 fixed-final stage6 projector",
+    "activity_tuned_start": false
+  },
+  {
+    "fit_id": "b2_joint-three_ball-seed42-pct025",
+    "mode": "joint",
+    "readout": "three_ball",
+    "seed": 42,
+    "pct": 25,
+    "subset_key": "seed42-pct025",
+    "Training_count": 140,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "reference_study": "activity-three-ball-joint-label-budget-2026-11-01",
+    "reference_fit_id": "three-ball-seed42-pct025",
+    "trainable": [
+      "encoder",
+      "projector",
+      "head"
+    ],
+    "frozen": [
+      "Qwen"
+    ],
+    "start": "original encoder277 + B2 fixed-final stage6 projector",
+    "activity_tuned_start": false
+  },
+  {
+    "fit_id": "b2_joint-three_ball-seed42-pct100",
+    "mode": "joint",
+    "readout": "three_ball",
+    "seed": 42,
+    "pct": 100,
+    "subset_key": "seed42-pct100",
+    "Training_count": 565,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "reference_study": "activity-three-ball-joint-label-budget-2026-11-01",
+    "reference_fit_id": "three-ball-seed42-pct100",
+    "trainable": [
+      "encoder",
+      "projector",
+      "head"
+    ],
+    "frozen": [
+      "Qwen"
+    ],
+    "start": "original encoder277 + B2 fixed-final stage6 projector",
+    "activity_tuned_start": false
+  },
+  {
+    "fit_id": "b2_joint-three_ball-seed7-pct025",
+    "mode": "joint",
+    "readout": "three_ball",
+    "seed": 7,
+    "pct": 25,
+    "subset_key": "seed7-pct025",
+    "Training_count": 140,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "reference_study": "activity-three-ball-joint-label-budget-2026-11-01",
+    "reference_fit_id": "three-ball-seed7-pct025",
+    "trainable": [
+      "encoder",
+      "projector",
+      "head"
+    ],
+    "frozen": [
+      "Qwen"
+    ],
+    "start": "original encoder277 + B2 fixed-final stage6 projector",
+    "activity_tuned_start": false
+  },
+  {
+    "fit_id": "b2_joint-three_ball-seed7-pct100",
+    "mode": "joint",
+    "readout": "three_ball",
+    "seed": 7,
+    "pct": 100,
+    "subset_key": "seed7-pct100",
+    "Training_count": 565,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "reference_study": "activity-three-ball-joint-label-budget-2026-11-01",
+    "reference_fit_id": "three-ball-seed7-pct100",
+    "trainable": [
+      "encoder",
+      "projector",
+      "head"
+    ],
+    "frozen": [
+      "Qwen"
+    ],
+    "start": "original encoder277 + B2 fixed-final stage6 projector",
+    "activity_tuned_start": false
+  },
+  {
+    "fit_id": "b2_joint-three_ball-seed123-pct025",
+    "mode": "joint",
+    "readout": "three_ball",
+    "seed": 123,
+    "pct": 25,
+    "subset_key": "seed123-pct025",
+    "Training_count": 140,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "reference_study": "activity-three-ball-joint-label-budget-2026-11-01",
+    "reference_fit_id": "three-ball-seed123-pct025",
+    "trainable": [
+      "encoder",
+      "projector",
+      "head"
+    ],
+    "frozen": [
+      "Qwen"
+    ],
+    "start": "original encoder277 + B2 fixed-final stage6 projector",
+    "activity_tuned_start": false
+  },
+  {
+    "fit_id": "b2_joint-three_ball-seed123-pct100",
+    "mode": "joint",
+    "readout": "three_ball",
+    "seed": 123,
+    "pct": 100,
+    "subset_key": "seed123-pct100",
+    "Training_count": 565,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "reference_study": "activity-three-ball-joint-label-budget-2026-11-01",
+    "reference_fit_id": "three-ball-seed123-pct100",
+    "trainable": [
+      "encoder",
+      "projector",
+      "head"
+    ],
+    "frozen": [
+      "Qwen"
+    ],
+    "start": "original encoder277 + B2 fixed-final stage6 projector",
+    "activity_tuned_start": false
+  }
+]

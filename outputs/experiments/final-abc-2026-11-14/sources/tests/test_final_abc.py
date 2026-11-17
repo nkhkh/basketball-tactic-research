@@ -15,7 +15,7 @@ from src.data.final_abc_evaluation import (conditions, transform, secondary_even
 from src.evaluation.final_abc import verify_original_replay, lock_selections
 from src.evaluation.final_abc_report import flip_statistics, flat_metric, aggregate, replay
 from src.models.activity_final_abc import features, head_for
-from src.training.activity_final_abc import run as run_classifier, validate_recovery, head_penalty, execution_artifact_hashes
+from src.training.activity_final_abc import run as run_classifier, validate_recovery, head_penalty, execution_artifact_hashes, verify_permutation_parity
 from src.training.final_abc import main, estimate, run as run_suite
 from src.training.final_abc_common import config, digest, write_once, read, schedule, locations, process_lock
 
@@ -171,6 +171,24 @@ class TestControlFeatures(unittest.TestCase):
 
 
 class TestRecoveryAndSafety(unittest.TestCase):
+    def test_qwen_rounding_keeps_strict_upstream_permutation_check(self):
+        projected = torch.zeros(2, 9, 2048)
+        hidden = torch.zeros(2, 6144)
+        record = verify_permutation_parity(hidden, hidden + 4e-4, projected, projected + 1e-6, True)
+        self.assertEqual(record['projected_atol_rtol'], 1e-4)
+        self.assertEqual(record['feature_atol_rtol'], 2e-3)
+        with self.assertRaises(AssertionError):
+            verify_permutation_parity(hidden, hidden, projected, projected + 1e-3, True)
+        with self.assertRaises(AssertionError):
+            verify_permutation_parity(hidden, hidden + .1, projected, projected, True)
+
+    def test_noqwen_permutation_tolerance_is_unchanged(self):
+        projected = torch.zeros(2, 9, 2048)
+        with self.assertRaises(AssertionError):
+            verify_permutation_parity(projected.flatten(1), projected.flatten(1) + 4e-4, projected, projected, False)
+        record = verify_permutation_parity(projected.flatten(1), projected.flatten(1), projected, projected, False)
+        self.assertEqual(record['feature_atol_rtol'], 1e-4)
+
     def test_execution_artifacts_use_method_specific_provenance(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory)

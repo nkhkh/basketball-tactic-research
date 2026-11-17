@@ -1,0 +1,26 @@
+{
+  "pid": 94490,
+  "command": [
+    "/usr/bin/caffeinate",
+    "-i",
+    "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/.venv/bin/python",
+    "-u",
+    "-m",
+    "src.training.final_abc",
+    "--run"
+  ],
+  "started_utc": "2026-11-14T21:28:26.048829+00:00",
+  "started_local": "2026-11-14T23:28:26.048854+02:00",
+  "log": "outputs/experiments/final-abc-2026-11-14/console_20261114T212826Z.log",
+  "detached": true,
+  "no_new_time_cap": true,
+  "network_model_downloads_disabled": true,
+  "authorization": "User explicitly requested overnight run on 2026-11-14",
+  "status": "running_verified_actual_training",
+  "startup_correction": "Archived first pre-optimizer attempt under outputs/experiments/final-abc-startup-attempts/20261114T212646Z; method-specific provenance path fixed; 49 CPU checks passed; same scientific protocol",
+  "launch_verification": "outputs/experiments/final-abc-2026-11-14/launch_verification.json",
+  "current_stage": "B_shuffled_alignment",
+  "A_completed_fits": 6,
+  "B_real_preflight": "passed",
+  "last_verified_utc": "2026-11-14T21:31:41.623229+00:00"
+}

@@ -1,0 +1,253 @@
+{
+  "status": "complete",
+  "stage": 6,
+  "name": "group_temporal",
+  "kind": "group",
+  "spec": {
+    "stage": 6,
+    "name": "group_temporal",
+    "kind": "group",
+    "train_qa": 3000,
+    "validation_group_qa": 750,
+    "validation_individual_qa": 750,
+    "epochs": 4,
+    "effective_batch": 6,
+    "learning_rate": 5e-05,
+    "updates": 2000,
+    "updates_per_epoch": 500,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "generation_max_tokens": 256,
+    "generation_batch": 4
+  },
+  "baseline": {
+    "new": {
+      "G1": {
+        "questions": 250,
+        "mean_example_token_nll": 13.950101055145264
+      },
+      "G2": {
+        "questions": 250,
+        "mean_example_token_nll": 5.41344372934103
+      },
+      "G3": {
+        "questions": 250,
+        "mean_example_token_nll": 3.5040743918418884
+      }
+    },
+    "old": {
+      "x_direction": {
+        "questions": 150,
+        "mean_example_token_nll": 0.8745836881299813
+      },
+      "y_direction": {
+        "questions": 150,
+        "mean_example_token_nll": 0.944541828930378
+      },
+      "separation": {
+        "questions": 150,
+        "mean_example_token_nll": 0.5081713252856086
+      },
+      "ball_movement": {
+        "questions": 150,
+        "mean_example_token_nll": 0.7820654498289029
+      },
+      "player_ball": {
+        "questions": 150,
+        "mean_example_token_nll": 0.5759853579973181
+      }
+    }
+  },
+  "epoch_validation": [
+    {
+      "new": {
+        "G1": {
+          "questions": 250,
+          "mean_example_token_nll": 0.48819740730524064
+        },
+        "G2": {
+          "questions": 250,
+          "mean_example_token_nll": 0.3658896396011114
+        },
+        "G3": {
+          "questions": 250,
+          "mean_example_token_nll": 0.3801410576701164
+        }
+      },
+      "old": {
+        "x_direction": {
+          "questions": 150,
+          "mean_example_token_nll": 2.4379566562132093
+        },
+        "y_direction": {
+          "questions": 150,
+          "mean_example_token_nll": 2.2370371139546235
+        },
+        "separation": {
+          "questions": 150,
+          "mean_example_token_nll": 2.4887364562756074
+        },
+        "ball_movement": {
+          "questions": 150,
+          "mean_example_token_nll": 0.9614379610245426
+        },
+        "player_ball": {
+          "questions": 150,
+          "mean_example_token_nll": 2.956999078374356
+        }
+      }
+    },
+    {
+      "new": {
+        "G1": {
+          "questions": 250,
+          "mean_example_token_nll": 0.2232076362967491
+        },
+        "G2": {
+          "questions": 250,
+          "mean_example_token_nll": 0.2075975107997656
+        },
+        "G3": {
+          "questions": 250,
+          "mean_example_token_nll": 0.2575573928654194
+        }
+      },
+      "old": {
+        "x_direction": {
+          "questions": 150,
+          "mean_example_token_nll": 2.1527344611504424
+        },
+        "y_direction": {
+          "questions": 150,
+          "mean_example_token_nll": 1.307549051246606
+        },
+        "separation": {
+          "questions": 150,
+          "mean_example_token_nll": 3.514861552339668
+        },
+        "ball_movement": {
+          "questions": 150,
+          "mean_example_token_nll": 1.2266321397883198
+        },
+        "player_ball": {
+          "questions": 150,
+          "mean_example_token_nll": 2.2336312083729233
+        }
+      }
+    },
+    {
+      "new": {
+        "G1": {
+          "questions": 250,
+          "mean_example_token_nll": 0.1465029038861394
+        },
+        "G2": {
+          "questions": 250,
+          "mean_example_token_nll": 0.14726577343791722
+        },
+        "G3": {
+          "questions": 250,
+          "mean_example_token_nll": 0.2240472651720047
+        }
+      },
+      "old": {
+        "x_direction": {
+          "questions": 150,
+          "mean_example_token_nll": 2.622879116272282
+        },
+        "y_direction": {
+          "questions": 150,
+          "mean_example_token_nll": 1.3002892042285141
+        },
+        "separation": {
+          "questions": 150,
+          "mean_example_token_nll": 3.6896240951431296
+        },
+        "ball_movement": {
+          "questions": 150,
+          "mean_example_token_nll": 1.3805713059877356
+        },
+        "player_ball": {
+          "questions": 150,
+          "mean_example_token_nll": 2.2056378061727933
+        }
+      }
+    },
+    {
+      "new": {
+        "G1": {
+          "questions": 250,
+          "mean_example_token_nll": 0.1449756809771061
+        },
+        "G2": {
+          "questions": 250,
+          "mean_example_token_nll": 0.13953663781285286
+        },
+        "G3": {
+          "questions": 250,
+          "mean_example_token_nll": 0.20468431152403355
+        }
+      },
+      "old": {
+        "x_direction": {
+          "questions": 150,
+          "mean_example_token_nll": 2.5589135644506316
+        },
+        "y_direction": {
+          "questions": 150,
+          "mean_example_token_nll": 1.3532586089281056
+        },
+        "separation": {
+          "questions": 150,
+          "mean_example_token_nll": 2.958733285134658
+        },
+        "ball_movement": {
+          "questions": 150,
+          "mean_example_token_nll": 1.3845210647614052
+        },
+        "player_ball": {
+          "questions": 150,
+          "mean_example_token_nll": 2.4743386666637766
+        }
+      }
+    }
+  ],
+  "metrics": {
+    "G1": {
+      "count": 250,
+      "primary_factual_accuracy": 0.248,
+      "secondary_clause_factual_accuracy": 0.248,
+      "primary_claim_f1": 0.248
+    },
+    "G2": {
+      "count": 250,
+      "primary_factual_accuracy": 0.308,
+      "secondary_clause_factual_accuracy": 0.308,
+      "primary_claim_f1": 0.308
+    },
+    "G3": {
+      "count": 250,
+      "primary_factual_accuracy": 0.024,
+      "secondary_clause_factual_accuracy": 0.024,
+      "primary_claim_f1": 0.34585454545454536
+    }
+  },
+  "updates": 2000,
+  "cumulative_updates": 7700,
+  "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage6/epoch4.pt",
+  "checkpoint_sha256": "acb79c6b7ed26e84e5ed77bccb0dd08f7babeb463c96817877caee48a53f827b",
+  "source_checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage5/epoch4.pt",
+  "source_sha256": "634ddf5d79350065efe30139ebbdb9bd8dc18e7cddd6e9463f5fe6a75e90b823",
+  "parameter_change_l2": {
+    "layers.0.weight": 0.8318999409675598,
+    "layers.0.bias": 0.084897480905056,
+    "layers.2.weight": 3.245842456817627,
+    "layers.2.bias": 0.1396436244249344
+  },
+  "training_answers": "incompatible donors (fixed map)",
+  "validation_correctly_paired": true,
+  "checkpoint_rule": "fixed final epoch",
+  "testing_opened": false,
+  "final_predictions_sha256": "55420e9d22dff8b36886c717be0cb2555024fc4510bd36b73b9f78a4b6340f41",
+  "training_targets_sha256": "1299e162735147a0975b82931e39512d56245babbc593ec0155dba995d6240ea"
+}

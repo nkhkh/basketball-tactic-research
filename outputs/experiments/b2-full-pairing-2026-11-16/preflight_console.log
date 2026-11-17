@@ -1,0 +1,44 @@
+B2_PHASE ["/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/.venv/bin/python", "-u", "-m", "src.training.alignment_b2_full_pairing", "--preflight"]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:03<00:03,  3.87s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  1.75s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:04<00:00,  2.07s/it]
+B2 PREFLIGHT COMPLETE; no optimizer constructed
+{
+  "suite": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16",
+  "out": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/alignment/alignment-b2-full-pairing-2026-11-16",
+  "saved": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16",
+  "activity_out": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/classification/activity-b2-full-pairing-2026-11-16",
+  "activity_saved": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/checkpoints/classification/activity-b2-full-pairing-2026-11-16",
+  "protocol": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/alignment/alignment-b2-full-pairing-2026-11-16/protocol.json",
+  "donor_individual": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/alignment/alignment-b2-full-pairing-2026-11-16/donor_map_individual.json",
+  "donor_group": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/alignment/alignment-b2-full-pairing-2026-11-16/donor_map_group.json",
+  "donor_summary": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/alignment/alignment-b2-full-pairing-2026-11-16/donor_summary.json",
+  "reference_lock": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/alignment/alignment-b2-full-pairing-2026-11-16/reference_lock.json",
+  "parity": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/alignment/alignment-b2-full-pairing-2026-11-16/parity.json",
+  "preparation": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/alignment/alignment-b2-full-pairing-2026-11-16/preparation.json",
+  "source_lock": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/source_lock.json",
+  "source_snapshots": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/sources",
+  "execution_lock": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/execution_lock.json",
+  "deadline": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/deadline.json",
+  "preflight": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/alignment/alignment-b2-full-pairing-2026-11-16/preflight.json",
+  "live": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/alignment/alignment-b2-full-pairing-2026-11-16/live.json",
+  "pause": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/alignment/alignment-b2-full-pairing-2026-11-16/pause.json",
+  "started": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/alignment/alignment-b2-full-pairing-2026-11-16/started.json",
+  "complete": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/alignment/alignment-b2-full-pairing-2026-11-16/complete.json",
+  "audit": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/alignment/alignment-b2-full-pairing-2026-11-16/audit.json",
+  "process_lock": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/alignment/alignment-b2-full-pairing-2026-11-16/process.lock",
+  "stage1_out": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/alignment/alignment-b2-full-pairing-2026-11-16/stage1",
+  "stage1_saved": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage1",
+  "stage2_out": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/alignment/alignment-b2-full-pairing-2026-11-16/stage2",
+  "stage2_saved": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage2",
+  "stage3_out": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/alignment/alignment-b2-full-pairing-2026-11-16/stage3",
+  "stage3_saved": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage3",
+  "stage4_out": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/alignment/alignment-b2-full-pairing-2026-11-16/stage4",
+  "stage4_saved": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage4",
+  "stage5_out": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/alignment/alignment-b2-full-pairing-2026-11-16/stage5",
+  "stage5_saved": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage5",
+  "stage6_out": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/alignment/alignment-b2-full-pairing-2026-11-16/stage6",
+  "stage6_saved": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage6",
+  "final_checkpoint": "/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage6/epoch4.pt"
+}
+{
+  "status": "preflight_only_no_training"
+}

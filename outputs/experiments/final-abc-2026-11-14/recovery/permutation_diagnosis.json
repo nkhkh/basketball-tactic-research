@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "Training_only_scenes": 16,
+  "new_Testing_access": false,
+  "optimizer_steps": 0,
+  "cpu_float64_structural_max_deltas": {
+    "context": 1.7763568394002505e-15,
+    "scaled_groups": 1.7763568394002505e-15,
+    "projected": 1.7763568394002505e-15
+  },
+  "batches": [
+    {
+      "Training_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "upstream_max_deltas": {
+        "context": 1.1920928955078125e-06,
+        "scaled_groups": 8.344650268554688e-07,
+        "projected": 8.344650268554688e-07
+      },
+      "Qwen_hidden_max_absolute_delta": 0.000675201416015625,
+      "Qwen_hidden_RMS_delta": 2.3329230316448957e-05,
+      "elements_outside_original_1e4_tolerance": 3,
+      "repeated_identical_input_max_delta": 0.0
+    },
+    {
+      "Training_indices": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "upstream_max_deltas": {
+        "context": 9.5367431640625e-07,
+        "scaled_groups": 9.5367431640625e-07,
+        "projected": 9.5367431640625e-07
+      },
+      "Qwen_hidden_max_absolute_delta": 0.0004892349243164062,
+      "Qwen_hidden_RMS_delta": 2.565991053415928e-05,
+      "elements_outside_original_1e4_tolerance": 5,
+      "repeated_identical_input_max_delta": 0.0
+    },
+    {
+      "Training_indices": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "upstream_max_deltas": {
+        "context": 1.1920928955078125e-06,
+        "scaled_groups": 1.1920928955078125e-06,
+        "projected": 7.152557373046875e-07
+      },
+      "Qwen_hidden_max_absolute_delta": 0.001338958740234375,
+      "Qwen_hidden_RMS_delta": 3.513394403853454e-05,
+      "elements_outside_original_1e4_tolerance": 19,
+      "repeated_identical_input_max_delta": 0.0
+    },
+    {
+      "Training_indices": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "upstream_max_deltas": {
+        "context": 1.0132789611816406e-06,
+        "scaled_groups": 1.0132789611816406e-06,
+        "projected": 9.5367431640625e-07
+      },
+      "Qwen_hidden_max_absolute_delta": 0.00035207346081733704,
+      "Qwen_hidden_RMS_delta": 2.1033803932368755e-05,
+      "elements_outside_original_1e4_tolerance": 2,
+      "repeated_identical_input_max_delta": 0.0
+    }
+  ],
+  "frozen_weights_and_original_source_locks": "PASS",
+  "interpretation": "Permutation is structurally invariant; float32 encoder/pooling rounding is amplified by frozen Qwen. The strict 1e-4 check belongs before Qwen, with the existing 2e-3 feature-parity tolerance after Qwen."
+}

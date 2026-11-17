@@ -1,0 +1,25 @@
+{
+  "pid": 68418,
+  "command": [
+    "caffeinate",
+    "-i",
+    ".venv/bin/python",
+    "-u",
+    "-m",
+    "src.training.b2_study",
+    "--run",
+    "--resume"
+  ],
+  "started_utc": "2026-11-17T07:16:06.250423+00:00",
+  "started_local": "2026-11-17T09:16:06.250450+02:00",
+  "log": "outputs/experiments/b2-full-pairing-2026-11-16/audit_recovery_console_20261117T071606Z.log",
+  "detached": true,
+  "status": "complete_audit_PASS",
+  "previous_process_pid": 82666,
+  "previous_log": "outputs/experiments/b2-full-pairing-2026-11-16/console_20261116T213529Z.log",
+  "preserved_training_and_testing": true,
+  "research_optimizer_updates_in_recovery": 0,
+  "encoder_Qwen_forwards_in_recovery": 0,
+  "recovery": "outputs/experiments/b2-full-pairing-2026-11-16/recovery/audit_buffer_amendment.json",
+  "status_updated_utc": "2026-11-17T07:16:24.457621+00:00"
+}

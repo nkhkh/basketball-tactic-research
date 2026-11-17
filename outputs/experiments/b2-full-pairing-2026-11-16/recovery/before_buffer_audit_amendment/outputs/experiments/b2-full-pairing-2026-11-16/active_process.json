@@ -1,0 +1,31 @@
+{
+  "pid": 82666,
+  "command": [
+    "caffeinate",
+    "-i",
+    ".venv/bin/python",
+    "-u",
+    "-m",
+    "src.training.b2_study",
+    "--run"
+  ],
+  "started_utc": "2026-11-16T21:35:29.024837+00:00",
+  "started_local": "2026-11-16T23:35:29.024853+02:00",
+  "log": "outputs/experiments/b2-full-pairing-2026-11-16/console_20261116T213529Z.log",
+  "detached": true,
+  "stdin": "DEVNULL",
+  "status": "stopped_exception_requires_diagnosis",
+  "offline": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1"
+  },
+  "no_new_time_cap": true,
+  "last_verified_utc": "2026-11-16T21:37:45.598062+00:00",
+  "verified_stage": 1,
+  "verified_saved_updates": 25,
+  "launch_verification": "outputs/experiments/b2-full-pairing-2026-11-16/launch_verification.json",
+  "actual_QA_process": [
+    "82682 82666 /opt/homebrew/Cellar/python@3.11/3.11.15_1/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -u -m src.training.alignment_b2_full_pairing --train"
+  ],
+  "status_updated_utc": "2026-11-17T06:55:10.137908+00:00"
+}

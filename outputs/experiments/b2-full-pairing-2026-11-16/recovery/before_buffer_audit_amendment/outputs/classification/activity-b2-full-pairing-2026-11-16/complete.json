@@ -1,0 +1,10 @@
+{
+  "status": "training_and_testing_complete_audit_pending",
+  "training_fits": 12,
+  "primary_Testing_fits": 12,
+  "secondary_Testing_fits": 3,
+  "Testing_used_for_selection": false,
+  "testing_lock_sha256": "85a64d70fb98b7b563fb3ed99825a3e82808b13ea43b20dba48136cc605cb56d",
+  "final_marker": false,
+  "audit": "python -m src.evaluation.b2_full_pairing_report --audit"
+}

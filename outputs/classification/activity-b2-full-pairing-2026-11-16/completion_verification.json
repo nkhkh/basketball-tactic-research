@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "final_marker": true,
+  "fits_audited": 12,
+  "primary_Testing_records": 12,
+  "secondary_Testing_records": 3,
+  "reference_records": 15,
+  "checks": [
+    "source lock, donor/reference preparation and activity runtime hashes unchanged",
+    "execution lock, Training-only preflight and twelve-fit selection lock verified",
+    "B2 QA stage audit PASS; donor maps independently re-verified",
+    "all twelve fits: starts, init, scalers, class weights, Adam steps, recovery, selection/patience/stopping, saved logits and Testing predictions re-derived",
+    "correct-pair reference predictions re-scored; joint references equal the final-ABC replay exactly"
+  ],
+  "primary_estimand": {
+    "definition": "correct-pair minus B2 mean macro-F1, joint mode, 565 labels, original178",
+    "mean_difference": -0.04943621248293528,
+    "seed_differences": [
+      -0.06361861257094903,
+      0.018782162344980424,
+      -0.10347218722283724
+    ],
+    "sd_difference": 0.062348912189828215
+  },
+  "activity_complete_sha256": "2cfcccae98e1eb05531192f9c6c810fb364a2d79c32ef02b4b0ebc405fd36cfa",
+  "testing_lock_sha256": "85a64d70fb98b7b563fb3ed99825a3e82808b13ea43b20dba48136cc605cb56d",
+  "artifacts": {
+    "outputs/classification/activity-b2-full-pairing-2026-11-16/reports/b2_metrics_by_seed.csv": "1599fae73315e8e6d2cbfcf8c3cb3769a7964c9c26248260607c2e18897810b3",
+    "outputs/classification/activity-b2-full-pairing-2026-11-16/reports/b2_metrics_by_game.csv": "27425580299301cac32c47cd6f0d7330d3b839d183855eec5ccb924fa2b8ecbb",
+    "outputs/classification/activity-b2-full-pairing-2026-11-16/reports/b2_paired_differences.csv": "2b74fdada106b3c61817059fab6f5f606d660ee07def25f92d6bc921feaedd28",
+    "outputs/classification/activity-b2-full-pairing-2026-11-16/reports/b2_summary.json": "9bf8c8ed79b24030f723076a65b2ca09b28e3cccf99c15e3b22352fcd1a48612",
+    "B2_FULL_PAIRING_RESULTS.md": "ebb6503db306445e898650fd00360563ab23b8342d7cac92b4717b85d4c2635b"
+  },
+  "metric_implementation": "independent confusion-matrix code in src/evaluation/b2_full_pairing_report.py"
+}

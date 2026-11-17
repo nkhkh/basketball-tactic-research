@@ -1,0 +1,904 @@
+{
+  "check_started_utc": "2026-11-17T06:33:34.304374+00:00",
+  "check_type": "ONE_STATUS_RECOVERY_CHECK",
+  "no_model_inference": true,
+  "recovery_started": false,
+  "scientific_sources_modified": false,
+  "schedules_changed": false,
+  "problems": [],
+  "inspection_note": "Initial metadata inspection expected a runtime hash in frozen-head checkpoint; corrected inspection to use its execution lock, which links the runtime hashes. No study error or source change.",
+  "instructions": {
+    "AGENTS.md": "9146d7ab33eebd6dff42235470154e861b69e1638c56186f1bd25670dadaed29",
+    "FINAL_B2_FULL_PAIRING_PLAN_2026_11_15.md": "a229a2a85c5823b96b8287cb49c6e3f4ac7ccc814d240d2411670afb150400ba",
+    "B2_FULL_PAIRING_RUNBOOK_2026_11_16.md": "239bae13d559195f8ccc86990bbd4999306376dfd8465bb5593ff785df49e026"
+  },
+  "recovery_amendments": {},
+  "agent_schedule": {
+    "authorized_date_local": "2026-11-16",
+    "suite": "outputs/experiments/b2-full-pairing-2026-11-16",
+    "health": {
+      "scheduledTaskId": "scheduled-task:command:mcp:e7cbf293-deb0-4f4d-b0a2-7a0825da0d45:schedule-task:b2-health-90m-20261116",
+      "title": "B2 90-minute status and safe recovery",
+      "nextRunAt": "2026-11-16T22:57:10.756Z",
+      "everyMs": 5400000
+    },
+    "final": {
+      "scheduledTaskId": "scheduled-task:command:mcp:e7cbf293-deb0-4f4d-b0a2-7a0825da0d45:schedule-task:b2-final-results-20261116",
+      "title": "B2 final audited results recording",
+      "nextRunAt": "2026-11-17T15:27:10.000Z"
+    },
+    "stop_after_final_review": true,
+    "final_review_can_be_triggered_early_by_health_check": true,
+    "estimated_finish_not_a_guarantee": true,
+    "monitoring_does_not_authorize_scope_changes": true
+  },
+  "processes_before": [
+    "82666     1 82666 Mon Nov 16 23:35:29 2026        08:58:05   0:02.01 Ss   /opt/homebrew/Cellar/python@3.11/3.11.15_1/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -u -m src.training.b2_study --run",
+    "82667 82666 82666 Mon Nov 16 23:35:29 2026        08:58:05   0:00.01 S    caffeinate -i .venv/bin/python -u -m src.training.b2_study --run",
+    "98200 82666 82666 Tue Nov 17 05:52:59 2026        02:40:35   6:09.40 S    /opt/homebrew/Cellar/python@3.11/3.11.15_1/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -u -m src.training.activity_b2_full_pairing --train"
+  ],
+  "active_process_record": {
+    "pid": 82666,
+    "command": [
+      "caffeinate",
+      "-i",
+      ".venv/bin/python",
+      "-u",
+      "-m",
+      "src.training.b2_study",
+      "--run"
+    ],
+    "started_utc": "2026-11-16T21:35:29.024837+00:00",
+    "started_local": "2026-11-16T23:35:29.024853+02:00",
+    "log": "outputs/experiments/b2-full-pairing-2026-11-16/console_20261116T213529Z.log",
+    "detached": true,
+    "stdin": "DEVNULL",
+    "status": "running_verified_saved_updates",
+    "offline": {
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1"
+    },
+    "no_new_time_cap": true,
+    "last_verified_utc": "2026-11-16T21:37:45.598062+00:00",
+    "verified_stage": 1,
+    "verified_saved_updates": 25,
+    "launch_verification": "outputs/experiments/b2-full-pairing-2026-11-16/launch_verification.json",
+    "actual_QA_process": [
+      "82682 82666 /opt/homebrew/Cellar/python@3.11/3.11.15_1/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -u -m src.training.alignment_b2_full_pairing --train"
+    ]
+  },
+  "locks": {
+    "orchestrator": {
+      "held": true,
+      "path": "outputs/experiments/b2-full-pairing-2026-11-16/orchestrator.lock"
+    },
+    "qa": {
+      "held": false,
+      "path": "outputs/alignment/alignment-b2-full-pairing-2026-11-16/process.lock"
+    },
+    "activity": {
+      "held": true,
+      "path": "outputs/classification/activity-b2-full-pairing-2026-11-16/process.lock"
+    }
+  },
+  "open_descriptors": {
+    "returncode": 0,
+    "stdout": "COMMAND   PID        USER   FD   TYPE DEVICE SIZE/OFF      NODE NAME\nPython  82666 nadimkhamis  cwd    DIR   1,18     3296 103070423 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT\nPython  82666 nadimkhamis    0u   CHR    3,2      0t0       336 /dev/null\nPython  82666 nadimkhamis    1w   REG   1,18    38808 107952723 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/console_20261116T213529Z.log\nPython  82666 nadimkhamis    2w   REG   1,18    38808 107952723 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/console_20261116T213529Z.log\nPython  82666 nadimkhamis    3w   REG   1,18        0 107951566 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/orchestrator.lock\nPython  98200 nadimkhamis  cwd    DIR   1,18     3296 103070423 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT\nPython  98200 nadimkhamis    0u   CHR    3,2      0t0       336 /dev/null\nPython  98200 nadimkhamis    1w   REG   1,18    38808 107952723 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/console_20261116T213529Z.log\nPython  98200 nadimkhamis    2w   REG   1,18    38808 107952723 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/console_20261116T213529Z.log\nPython  98200 nadimkhamis    3w   REG   1,18        0 108140383 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/classification/activity-b2-full-pairing-2026-11-16/process.lock\n",
+    "stderr": ""
+  },
+  "deadline": null,
+  "suite_complete_exists": false,
+  "live_before": {
+    "status": "training",
+    "fit_id": "b2_joint-three_ball-seed123-pct100",
+    "mode": "joint",
+    "epoch": 12,
+    "updates": 850,
+    "completed_fits": 11,
+    "planned_fits": 12,
+    "elapsed_seconds": 9604.542975249991
+  },
+  "log_before": {
+    "exists": true,
+    "size": 38808,
+    "mtime_utc": "2026-11-17T06:33:27.584952+00:00"
+  },
+  "integrity": {
+    "status": "PASS",
+    "file_counts": {
+      "orchestrator_sources": 212,
+      "source_data": 194,
+      "references": 249,
+      "activity_runtime": 95
+    },
+    "unique_files_hashed": 494,
+    "donor_maps_and_preparation_artifacts_verified": true,
+    "execution_lock_links_verified": true,
+    "ABC_references_verified": true
+  },
+  "qa_completion": {
+    "stages": 6,
+    "optimizer_updates": 7700,
+    "audit_status": "PASS",
+    "audit_sha256": "96d766e469a1dfa7ea88f317cae2bba3f74567a09a50025c7cccb3490e0dc082",
+    "group_generations": 750
+  },
+  "checkpoint_snapshots": [
+    {
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage1/last.pt",
+      "exists": true,
+      "size": 13223839,
+      "mtime_utc": "2026-11-16T21:59:06.275706+00:00",
+      "sha256": "bf5a4046576dc29e50bc560461d9cc462fcf77114b5ff9215d4bdf7c8a4831c2",
+      "stage": 1,
+      "epoch": 7,
+      "position": 0,
+      "saved_updates": 900,
+      "adam_step_counters": [
+        900,
+        900,
+        900,
+        900
+      ],
+      "model_and_adam_finite": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": true,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false,
+        "note": "Group QA uses a deterministic scheduler; activity does not use Python random."
+      },
+      "state_boundary_valid": true,
+      "hashes_match_current_locks": true
+    },
+    {
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage2/last.pt",
+      "exists": true,
+      "size": 13223839,
+      "mtime_utc": "2026-11-16T22:30:36.886593+00:00",
+      "sha256": "0bbfa9dd40fd1bc6de0f0deb02e39e831fc1b24d7b48d190d39b29abc6ccc718",
+      "stage": 2,
+      "epoch": 5,
+      "position": 0,
+      "saved_updates": 1200,
+      "adam_step_counters": [
+        1200,
+        1200,
+        1200,
+        1200
+      ],
+      "model_and_adam_finite": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": true,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false,
+        "note": "Group QA uses a deterministic scheduler; activity does not use Python random."
+      },
+      "state_boundary_valid": true,
+      "hashes_match_current_locks": true
+    },
+    {
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage3/last.pt",
+      "exists": true,
+      "size": 13223839,
+      "mtime_utc": "2026-11-16T23:20:30.950799+00:00",
+      "sha256": "e03205acdad60ee9b6a8814d2ef94eb6f3d7cadd802623c0b786418d78236f96",
+      "stage": 3,
+      "epoch": 5,
+      "position": 0,
+      "saved_updates": 1200,
+      "adam_step_counters": [
+        1200,
+        1200,
+        1200,
+        1200
+      ],
+      "model_and_adam_finite": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": true,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false,
+        "note": "Group QA uses a deterministic scheduler; activity does not use Python random."
+      },
+      "state_boundary_valid": true,
+      "hashes_match_current_locks": true
+    },
+    {
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage4/last.pt",
+      "exists": true,
+      "size": 13223839,
+      "mtime_utc": "2026-11-17T00:28:20.969362+00:00",
+      "sha256": "de63454556fa1801ec04406b7f376e41a28a49285977e7d2ecbe0073a7427a69",
+      "stage": 4,
+      "epoch": 5,
+      "position": 0,
+      "saved_updates": 1200,
+      "adam_step_counters": [
+        1200,
+        1200,
+        1200,
+        1200
+      ],
+      "model_and_adam_finite": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": true,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false,
+        "note": "Group QA uses a deterministic scheduler; activity does not use Python random."
+      },
+      "state_boundary_valid": true,
+      "hashes_match_current_locks": true
+    },
+    {
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage5/last.pt",
+      "exists": true,
+      "size": 13223839,
+      "mtime_utc": "2026-11-17T01:55:34.027498+00:00",
+      "sha256": "7d8bf1d6ff855c032881cc3b436232b771106cf90b93d8f661ea127b60f38078",
+      "stage": 5,
+      "epoch": 5,
+      "position": 0,
+      "saved_updates": 1200,
+      "adam_step_counters": [
+        1200,
+        1200,
+        1200,
+        1200
+      ],
+      "model_and_adam_finite": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": true,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false,
+        "note": "Group QA uses a deterministic scheduler; activity does not use Python random."
+      },
+      "state_boundary_valid": true,
+      "hashes_match_current_locks": true
+    },
+    {
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage6/last.pt",
+      "exists": true,
+      "size": 13218597,
+      "mtime_utc": "2026-11-17T03:47:39.867844+00:00",
+      "sha256": "d198f4139da25be7bdbf195a9c6dc7eee20c02b2ab97e3f28ea56a974d41101d",
+      "stage": 6,
+      "epoch": 5,
+      "position": 0,
+      "saved_updates": 2000,
+      "adam_step_counters": [
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "model_and_adam_finite": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": false,
+        "python_rng_loadable": true,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false,
+        "note": "Group QA uses a deterministic scheduler; activity does not use Python random."
+      },
+      "state_boundary_valid": true,
+      "hashes_match_current_locks": true
+    }
+  ],
+  "completed_qa_stages": [
+    {
+      "stage": 1,
+      "updates": 900,
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage1/epoch6.pt",
+      "checkpoint_sha256": "2df3625131df2fb81ea955c97e9d0fd493da57bf893dc2ab0497e0ae1e8bf69d",
+      "results_sha256": "8a8b65c00adc49147d9e815b1c7c0a7369f8e41f8651702e8b19080c5b72cd91"
+    },
+    {
+      "stage": 2,
+      "updates": 1200,
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage2/epoch4.pt",
+      "checkpoint_sha256": "df1e1c25118337996866a5079b3738fb93148123df338497fd817ae55ffa62bd",
+      "results_sha256": "fc7960dc85d3d58ef4d3a33e349d222ba9e74b01778063472606ee4ed7903cee"
+    },
+    {
+      "stage": 3,
+      "updates": 1200,
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage3/epoch4.pt",
+      "checkpoint_sha256": "a22fa4a73bd75edb7a5121c72e32b4e3d9cbc50bf04f225c7cc728c92401742d",
+      "results_sha256": "64285463525525e425748cd97b08f6dd36c49a1a3648393e6775736cb097358a"
+    },
+    {
+      "stage": 4,
+      "updates": 1200,
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage4/epoch4.pt",
+      "checkpoint_sha256": "32983bca0a89de906b926a3eb7f1821994cc1dd2818c3d2581aa37abd9159776",
+      "results_sha256": "600869ab62d9488071d601c01cc66f04114ee5c3d344f84ebb938b1362bbad2d"
+    },
+    {
+      "stage": 5,
+      "updates": 1200,
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage5/epoch4.pt",
+      "checkpoint_sha256": "634ddf5d79350065efe30139ebbdb9bd8dc18e7cddd6e9463f5fe6a75e90b823",
+      "results_sha256": "cf759183e0276482d8f500275d08bbfb80eb2e3424fc245b4c9411b9d72a5ab3"
+    },
+    {
+      "stage": 6,
+      "updates": 2000,
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage6/epoch4.pt",
+      "checkpoint_sha256": "acb79c6b7ed26e84e5ed77bccb0dd08f7babeb463c96817877caee48a53f827b",
+      "results_sha256": "b3314d250fdde04ba976ac2bbe3010303c2684441fe89decef5b24f29c580df6"
+    }
+  ],
+  "activity_checkpoints": [
+    {
+      "checkpoint": "outputs/checkpoints/classification/activity-b2-full-pairing-2026-11-16/fits/b2_frozen-three_ball-seed42-pct025/last.pt",
+      "exists": true,
+      "size": 225014,
+      "mtime_utc": "2026-11-17T03:55:17.139489+00:00",
+      "sha256": "09942b24cd915a262abd4e8a1aeaa43e9ccb030f646cc4138f45f4c2403f6ca2",
+      "fit_id": "b2_frozen-three_ball-seed42-pct025",
+      "epoch": 21,
+      "position": 0,
+      "updates": 360,
+      "best_epoch": 12,
+      "patience_used": 8,
+      "adam_counters": [
+        360
+      ],
+      "adam_counter_count": 2,
+      "model_and_adam_finite": true,
+      "state_boundary_selection_and_patience_valid": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": false,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false,
+        "note": "Group QA uses a deterministic scheduler; activity does not use Python random."
+      },
+      "hashes_match_current_locks": true
+    },
+    {
+      "checkpoint": "outputs/checkpoints/classification/activity-b2-full-pairing-2026-11-16/fits/b2_frozen-three_ball-seed42-pct100/last.pt",
+      "exists": true,
+      "size": 229558,
+      "mtime_utc": "2026-11-17T03:55:17.874933+00:00",
+      "sha256": "7d92e4d58732b8db082e25912d98b9f04df9afda47928a5f7a60fbe1b3730c82",
+      "fit_id": "b2_frozen-three_ball-seed42-pct100",
+      "epoch": 23,
+      "position": 0,
+      "updates": 1562,
+      "best_epoch": 18,
+      "patience_used": 8,
+      "adam_counters": [
+        1562
+      ],
+      "adam_counter_count": 2,
+      "model_and_adam_finite": true,
+      "state_boundary_selection_and_patience_valid": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": false,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false,
+        "note": "Group QA uses a deterministic scheduler; activity does not use Python random."
+      },
+      "hashes_match_current_locks": true
+    },
+    {
+      "checkpoint": "outputs/checkpoints/classification/activity-b2-full-pairing-2026-11-16/fits/b2_frozen-three_ball-seed7-pct025/last.pt",
+      "exists": true,
+      "size": 219510,
+      "mtime_utc": "2026-11-17T03:55:18.056900+00:00",
+      "sha256": "d0b38a66e37c5adaa6cd9ae48f0d819d8335905cbd14eb157a305dc5c6d05ede",
+      "fit_id": "b2_frozen-three_ball-seed7-pct025",
+      "epoch": 11,
+      "position": 0,
+      "updates": 180,
+      "best_epoch": 2,
+      "patience_used": 8,
+      "adam_counters": [
+        180
+      ],
+      "adam_counter_count": 2,
+      "model_and_adam_finite": true,
+      "state_boundary_selection_and_patience_valid": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": false,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false,
+        "note": "Group QA uses a deterministic scheduler; activity does not use Python random."
+      },
+      "hashes_match_current_locks": true
+    },
+    {
+      "checkpoint": "outputs/checkpoints/classification/activity-b2-full-pairing-2026-11-16/fits/b2_frozen-three_ball-seed7-pct100/last.pt",
+      "exists": true,
+      "size": 225654,
+      "mtime_utc": "2026-11-17T03:55:18.516503+00:00",
+      "sha256": "da3de757ee2acb6f8744eb3fed78ab3721b38afd137c226fb4e1ebaa600d957f",
+      "fit_id": "b2_frozen-three_ball-seed7-pct100",
+      "epoch": 16,
+      "position": 0,
+      "updates": 1065,
+      "best_epoch": 7,
+      "patience_used": 8,
+      "adam_counters": [
+        1065
+      ],
+      "adam_counter_count": 2,
+      "model_and_adam_finite": true,
+      "state_boundary_selection_and_patience_valid": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": false,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false,
+        "note": "Group QA uses a deterministic scheduler; activity does not use Python random."
+      },
+      "hashes_match_current_locks": true
+    },
+    {
+      "checkpoint": "outputs/checkpoints/classification/activity-b2-full-pairing-2026-11-16/fits/b2_frozen-three_ball-seed123-pct025/last.pt",
+      "exists": true,
+      "size": 222262,
+      "mtime_utc": "2026-11-17T03:55:18.675181+00:00",
+      "sha256": "3392b772e6ddf41aed7ce1b18a546124de5a0a73265e035f86af1d84cc4048bc",
+      "fit_id": "b2_frozen-three_ball-seed123-pct025",
+      "epoch": 16,
+      "position": 0,
+      "updates": 270,
+      "best_epoch": 12,
+      "patience_used": 8,
+      "adam_counters": [
+        270
+      ],
+      "adam_counter_count": 2,
+      "model_and_adam_finite": true,
+      "state_boundary_selection_and_patience_valid": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": false,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false,
+        "note": "Group QA uses a deterministic scheduler; activity does not use Python random."
+      },
+      "hashes_match_current_locks": true
+    },
+    {
+      "checkpoint": "outputs/checkpoints/classification/activity-b2-full-pairing-2026-11-16/fits/b2_frozen-three_ball-seed123-pct100/last.pt",
+      "exists": true,
+      "size": 228470,
+      "mtime_utc": "2026-11-17T03:55:19.288459+00:00",
+      "sha256": "6c4ba134ad1522cb7c5483f738c8a1c3a5829ae27ee7ae996ea856eeb97bc63a",
+      "fit_id": "b2_frozen-three_ball-seed123-pct100",
+      "epoch": 21,
+      "position": 0,
+      "updates": 1420,
+      "best_epoch": 12,
+      "patience_used": 8,
+      "adam_counters": [
+        1420
+      ],
+      "adam_counter_count": 2,
+      "model_and_adam_finite": true,
+      "state_boundary_selection_and_patience_valid": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": false,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false,
+        "note": "Group QA uses a deterministic scheduler; activity does not use Python random."
+      },
+      "hashes_match_current_locks": true
+    },
+    {
+      "checkpoint": "outputs/checkpoints/classification/activity-b2-full-pairing-2026-11-16/fits/b2_joint-three_ball-seed42-pct025/last.pt",
+      "exists": true,
+      "size": 15547471,
+      "mtime_utc": "2026-11-17T04:05:11.130675+00:00",
+      "sha256": "f224bf29b20f201db3bb6bc4c5a399820f0f0d5cc3f0f4774a3cbeaaec2cfab0",
+      "fit_id": "b2_joint-three_ball-seed42-pct025",
+      "epoch": 13,
+      "position": 0,
+      "updates": 216,
+      "best_epoch": 4,
+      "patience_used": 8,
+      "adam_counters": [
+        216
+      ],
+      "adam_counter_count": 36,
+      "model_and_adam_finite": true,
+      "state_boundary_selection_and_patience_valid": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": false,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false,
+        "note": "Group QA uses a deterministic scheduler; activity does not use Python random."
+      },
+      "hashes_match_current_locks": true
+    },
+    {
+      "checkpoint": "outputs/checkpoints/classification/activity-b2-full-pairing-2026-11-16/fits/b2_joint-three_ball-seed42-pct100/last.pt",
+      "exists": true,
+      "size": 15558031,
+      "mtime_utc": "2026-11-17T05:01:55.888340+00:00",
+      "sha256": "6ea117a89ee69231baa999dd1388826935d837bcddc085777d293f073245d678",
+      "fit_id": "b2_joint-three_ball-seed42-pct100",
+      "epoch": 24,
+      "position": 0,
+      "updates": 1633,
+      "best_epoch": 15,
+      "patience_used": 8,
+      "adam_counters": [
+        1633
+      ],
+      "adam_counter_count": 36,
+      "model_and_adam_finite": true,
+      "state_boundary_selection_and_patience_valid": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": false,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false,
+        "note": "Group QA uses a deterministic scheduler; activity does not use Python random."
+      },
+      "hashes_match_current_locks": true
+    },
+    {
+      "checkpoint": "outputs/checkpoints/classification/activity-b2-full-pairing-2026-11-16/fits/b2_joint-three_ball-seed7-pct025/last.pt",
+      "exists": true,
+      "size": 15549391,
+      "mtime_utc": "2026-11-17T05:15:25.470628+00:00",
+      "sha256": "99c785ce85ee9ff2c1026844c84c7a301dc1cbdf5da0d24b36d51dd7d7ad1f4f",
+      "fit_id": "b2_joint-three_ball-seed7-pct025",
+      "epoch": 16,
+      "position": 0,
+      "updates": 270,
+      "best_epoch": 7,
+      "patience_used": 8,
+      "adam_counters": [
+        270
+      ],
+      "adam_counter_count": 36,
+      "model_and_adam_finite": true,
+      "state_boundary_selection_and_patience_valid": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": false,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false,
+        "note": "Group QA uses a deterministic scheduler; activity does not use Python random."
+      },
+      "hashes_match_current_locks": true
+    },
+    {
+      "checkpoint": "outputs/checkpoints/classification/activity-b2-full-pairing-2026-11-16/fits/b2_joint-three_ball-seed7-pct100/last.pt",
+      "exists": true,
+      "size": 15552783,
+      "mtime_utc": "2026-11-17T05:52:36.300984+00:00",
+      "sha256": "0ef8973fb84c77f67a2e13af28d6526ef717a216303487f56f17c31e37fdec15",
+      "fit_id": "b2_joint-three_ball-seed7-pct100",
+      "epoch": 16,
+      "position": 0,
+      "updates": 1065,
+      "best_epoch": 7,
+      "patience_used": 8,
+      "adam_counters": [
+        1065
+      ],
+      "adam_counter_count": 36,
+      "model_and_adam_finite": true,
+      "state_boundary_selection_and_patience_valid": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": false,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false,
+        "note": "Group QA uses a deterministic scheduler; activity does not use Python random."
+      },
+      "hashes_match_current_locks": true
+    },
+    {
+      "checkpoint": "outputs/checkpoints/classification/activity-b2-full-pairing-2026-11-16/fits/b2_joint-three_ball-seed123-pct025/last.pt",
+      "exists": true,
+      "size": 15547471,
+      "mtime_utc": "2026-11-17T06:03:37.193218+00:00",
+      "sha256": "499f604de024488f7776833a4a38253969eef7b93c501900c4c76fa1765c0c92",
+      "fit_id": "b2_joint-three_ball-seed123-pct025",
+      "epoch": 13,
+      "position": 0,
+      "updates": 216,
+      "best_epoch": 4,
+      "patience_used": 8,
+      "adam_counters": [
+        216
+      ],
+      "adam_counter_count": 36,
+      "model_and_adam_finite": true,
+      "state_boundary_selection_and_patience_valid": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": false,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false,
+        "note": "Group QA uses a deterministic scheduler; activity does not use Python random."
+      },
+      "hashes_match_current_locks": true
+    },
+    {
+      "checkpoint": "outputs/checkpoints/classification/activity-b2-full-pairing-2026-11-16/fits/b2_joint-three_ball-seed123-pct100/last.pt",
+      "exists": true,
+      "size": 15550863,
+      "mtime_utc": "2026-11-17T06:33:27.609202+00:00",
+      "sha256": "70070efef45c8be0ac8469bc3ed29875b14581192618656dc19b231fb8e9d78b",
+      "fit_id": "b2_joint-three_ball-seed123-pct100",
+      "epoch": 13,
+      "position": 0,
+      "updates": 852,
+      "best_epoch": 11,
+      "patience_used": 1,
+      "adam_counters": [
+        852
+      ],
+      "adam_counter_count": 36,
+      "model_and_adam_finite": true,
+      "state_boundary_selection_and_patience_valid": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": false,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false,
+        "note": "Group QA uses a deterministic scheduler; activity does not use Python random."
+      },
+      "hashes_match_current_locks": true
+    }
+  ],
+  "completed_activity_fits": [
+    {
+      "fit_id": "b2_frozen-three_ball-seed42-pct025",
+      "mode": "frozen",
+      "updates": 360,
+      "selected_epoch": 12,
+      "stopped_epoch": 20,
+      "results_sha256": "517efd9a1f2606bfa3962e411effd73971724e4d5ddd6f7902fbe7e832ab6229",
+      "best_checkpoint_sha256": "fb21ea8e0247a362a809464629b04ff8f61a8c994b1c4d3e43e07176daf8a52c",
+      "evaluation_sha256": "f5ebc096a74b55ba7180b05752a2a257892330f6de791918c1d343ba120cf439"
+    },
+    {
+      "fit_id": "b2_frozen-three_ball-seed42-pct100",
+      "mode": "frozen",
+      "updates": 1562,
+      "selected_epoch": 18,
+      "stopped_epoch": 22,
+      "results_sha256": "12d20d6dbdfd5def0ba3dd808da5545de673ff4e8b9b42f47e82ac1035d5ceb7",
+      "best_checkpoint_sha256": "52b0a4cef1f411daeff3bcca203e8361cb371d58d3fe636dd0ae0f333f96e655",
+      "evaluation_sha256": "ff2daee8f76cdffc7b5e99f119632130c54ef3f230d8fa6de2556b5b55e99a4e"
+    },
+    {
+      "fit_id": "b2_frozen-three_ball-seed7-pct025",
+      "mode": "frozen",
+      "updates": 180,
+      "selected_epoch": 2,
+      "stopped_epoch": 10,
+      "results_sha256": "d715699d874a926925c6c003458c5706445b318f3cd1d5679db7216b9ccf7191",
+      "best_checkpoint_sha256": "d9cb99650beebdb8cc3530fa40af2c28206407e885c4e048f7752c939dd27b6d",
+      "evaluation_sha256": "59488ddaaa5ab18c0bed512fda9bc11bc9c8cde9142b05d31d1261ad07276b30"
+    },
+    {
+      "fit_id": "b2_frozen-three_ball-seed7-pct100",
+      "mode": "frozen",
+      "updates": 1065,
+      "selected_epoch": 7,
+      "stopped_epoch": 15,
+      "results_sha256": "d33d7be8d5a761d0abb2e7f0ae01f9a6807275c2ba4df36f8fa03c7e5c89dcf3",
+      "best_checkpoint_sha256": "73a4e55d0477bb863c3e214a413c1c0bc8e9bfc4216aec1bbbfd283fd468c614",
+      "evaluation_sha256": "64b4494c41e39b9c84a34922de40d25a9b171a5babc9a16c065177bbd8cb37f0"
+    },
+    {
+      "fit_id": "b2_frozen-three_ball-seed123-pct025",
+      "mode": "frozen",
+      "updates": 270,
+      "selected_epoch": 12,
+      "stopped_epoch": 15,
+      "results_sha256": "6408225c2dbb6ab676af44b57990ac5c495623da40341eda3ea94050fc99f40f",
+      "best_checkpoint_sha256": "0cb0490b8af8844793680250a4536b1f30ed41cb054a508d9aaf832a7bbcd180",
+      "evaluation_sha256": "c2b1159cd6299cc188616863cb9ac8f4137305f1dca56bd74cb917c96151e744"
+    },
+    {
+      "fit_id": "b2_frozen-three_ball-seed123-pct100",
+      "mode": "frozen",
+      "updates": 1420,
+      "selected_epoch": 12,
+      "stopped_epoch": 20,
+      "results_sha256": "fc8332ab6b51807acc51c4dd367f6015f788431d8b7aad14813f0eef2763879d",
+      "best_checkpoint_sha256": "719a83884cc0a997dc8066e2ce12bde192250cb2f39cc71a05e1b32a0f087b7b",
+      "evaluation_sha256": "3fd65c776abdfe5263e053d559c2523844f0bc51772c23679dfdf87ff10cfe1b"
+    },
+    {
+      "fit_id": "b2_joint-three_ball-seed42-pct025",
+      "mode": "joint",
+      "updates": 216,
+      "selected_epoch": 4,
+      "stopped_epoch": 12,
+      "results_sha256": "80d8950f50fcac33542176f6dacb78445d8c931129b05d94132280203f29a7be",
+      "best_checkpoint_sha256": "ff15000a4155b07ec002575ad19e925eeb160ff50fa88fe94d887bc9d1766140",
+      "evaluation_sha256": "4ef5d7dc65c975843e57c161bd76a6ef86be0050f213772192cb084f90bbffd9"
+    },
+    {
+      "fit_id": "b2_joint-three_ball-seed42-pct100",
+      "mode": "joint",
+      "updates": 1633,
+      "selected_epoch": 15,
+      "stopped_epoch": 23,
+      "results_sha256": "1dd376564945349dc86bb33efda9db88077749792b4802fb098898d218d8dec3",
+      "best_checkpoint_sha256": "844e37b9e43f646b7a590bfbf2eceae736b177ea0fdb3d3fcf97dd813db1b6ef",
+      "evaluation_sha256": "c74f0ae9ddb51e8fb46af3af324c0e93ee6a969c8618b535b2f3e73ae5b993d1"
+    },
+    {
+      "fit_id": "b2_joint-three_ball-seed7-pct025",
+      "mode": "joint",
+      "updates": 270,
+      "selected_epoch": 7,
+      "stopped_epoch": 15,
+      "results_sha256": "50ccdb1c983f8c08af584ed5e42f445a22c72f4a99bda3d3f2d2763fe46472fd",
+      "best_checkpoint_sha256": "643d52d6d060a8b0f92258d8609b5e808664798a78625cd01e3dd3fa891fc20d",
+      "evaluation_sha256": "f742d62c6c00a8e4ebe691b301703e0f1a4ab1ce3f6181098be95051d7a38639"
+    },
+    {
+      "fit_id": "b2_joint-three_ball-seed7-pct100",
+      "mode": "joint",
+      "updates": 1065,
+      "selected_epoch": 7,
+      "stopped_epoch": 15,
+      "results_sha256": "c41da8ee86be2751b9471348082f6e876aa9cc6c610e8ac871c336348a08bc5d",
+      "best_checkpoint_sha256": "7a0851c587fd3c6c360c6decd2da89f98726fee2dc2a644a7ff950567f598793",
+      "evaluation_sha256": "2f1ddcd3dd8557da736064854105271713f2fe6d5d41567cc11890b4affc3d68"
+    },
+    {
+      "fit_id": "b2_joint-three_ball-seed123-pct025",
+      "mode": "joint",
+      "updates": 216,
+      "selected_epoch": 4,
+      "stopped_epoch": 12,
+      "results_sha256": "e63317076fd97e3bae19386327fa1bcb4b8f1770d5b680c5163fa1cc3587790d",
+      "best_checkpoint_sha256": "81f6cb7f77252a1ef61e7f722a9f90e245e3365c52c2c2d2a035f611b95e45fd",
+      "evaluation_sha256": "7feffa603b9d028fe57c81c363f2c73643656d91362086a50c9c2ef20748e41b"
+    }
+  ],
+  "previous_completed_qa_preserved": [
+    {
+      "stage": 1,
+      "results_byte_identical": true,
+      "checkpoint_byte_identical": true
+    },
+    {
+      "stage": 2,
+      "results_byte_identical": true,
+      "checkpoint_byte_identical": true
+    },
+    {
+      "stage": 3,
+      "results_byte_identical": true,
+      "checkpoint_byte_identical": true
+    },
+    {
+      "stage": 4,
+      "results_byte_identical": true,
+      "checkpoint_byte_identical": true
+    },
+    {
+      "stage": 5,
+      "results_byte_identical": true,
+      "checkpoint_byte_identical": true
+    },
+    {
+      "stage": 6,
+      "results_byte_identical": true,
+      "checkpoint_byte_identical": true
+    }
+  ],
+  "previous_completed_activity_preserved": [
+    {
+      "fit_id": "b2_frozen-three_ball-seed42-pct025",
+      "results_sha256": true
+    },
+    {
+      "fit_id": "b2_frozen-three_ball-seed42-pct100",
+      "results_sha256": true
+    },
+    {
+      "fit_id": "b2_frozen-three_ball-seed7-pct025",
+      "results_sha256": true
+    },
+    {
+      "fit_id": "b2_frozen-three_ball-seed7-pct100",
+      "results_sha256": true
+    },
+    {
+      "fit_id": "b2_frozen-three_ball-seed123-pct025",
+      "results_sha256": true
+    },
+    {
+      "fit_id": "b2_frozen-three_ball-seed123-pct100",
+      "results_sha256": true
+    },
+    {
+      "fit_id": "b2_joint-three_ball-seed42-pct025",
+      "results_sha256": true
+    }
+  ],
+  "activity_testing_state": {
+    "all_twelve_selection_lock_exists": false,
+    "Testing_inputs_exists": false,
+    "Testing_results_count": 0,
+    "reference_replay_exists": false
+  },
+  "live_after": {
+    "status": "training",
+    "fit_id": "b2_joint-three_ball-seed123-pct100",
+    "mode": "joint",
+    "epoch": 12,
+    "updates": 850,
+    "completed_fits": 11,
+    "planned_fits": 12,
+    "elapsed_seconds": 9604.542975249991
+  },
+  "log_after": {
+    "exists": true,
+    "size": 38808,
+    "mtime_utc": "2026-11-17T06:33:27.584952+00:00"
+  },
+  "log_tail_after": [
+    "B2_ACTIVITY_FIT_COMPLETE b2_joint-three_ball-seed123-pct025 ValidationBACC 0.6707482993197279",
+    "B2_ACTIVITY_FIT_START b2_joint-three_ball-seed123-pct100 565",
+    "B2_ACTIVITY_EPOCH b2_joint-three_ball-seed123-pct100 1 BACC 0.6851095993953137 best 1 patience 0",
+    "B2_ACTIVITY_EPOCH b2_joint-three_ball-seed123-pct100 2 BACC 0.7469387755102042 best 2 patience 0",
+    "B2_ACTIVITY_EPOCH b2_joint-three_ball-seed123-pct100 3 BACC 0.7180650037792895 best 2 patience 1",
+    "B2_ACTIVITY_EPOCH b2_joint-three_ball-seed123-pct100 4 BACC 0.7097505668934241 best 2 patience 2",
+    "B2_ACTIVITY_EPOCH b2_joint-three_ball-seed123-pct100 5 BACC 0.7487528344671202 best 5 patience 0",
+    "B2_ACTIVITY_EPOCH b2_joint-three_ball-seed123-pct100 6 BACC 0.7301587301587301 best 5 patience 1",
+    "B2_ACTIVITY_EPOCH b2_joint-three_ball-seed123-pct100 7 BACC 0.6614512471655329 best 5 patience 2",
+    "B2_ACTIVITY_EPOCH b2_joint-three_ball-seed123-pct100 8 BACC 0.744973544973545 best 5 patience 3",
+    "B2_ACTIVITY_EPOCH b2_joint-three_ball-seed123-pct100 9 BACC 0.7226757369614513 best 5 patience 4",
+    "B2_ACTIVITY_EPOCH b2_joint-three_ball-seed123-pct100 10 BACC 0.7524565381708239 best 10 patience 0",
+    "B2_ACTIVITY_EPOCH b2_joint-three_ball-seed123-pct100 11 BACC 0.7625850340136054 best 11 patience 0",
+    "B2_ACTIVITY_EPOCH b2_joint-three_ball-seed123-pct100 12 BACC 0.7096749811035525 best 11 patience 1"
+  ],
+  "processes_after": [
+    "82666     1 82666 Mon Nov 16 23:35:29 2026        08:58:08   0:02.01 Ss   /opt/homebrew/Cellar/python@3.11/3.11.15_1/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -u -m src.training.b2_study --run",
+    "82667 82666 82666 Mon Nov 16 23:35:29 2026        08:58:08   0:00.01 S    caffeinate -i .venv/bin/python -u -m src.training.b2_study --run",
+    "98200 82666 82666 Tue Nov 17 05:52:59 2026        02:40:38   6:09.54 U    /opt/homebrew/Cellar/python@3.11/3.11.15_1/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -u -m src.training.activity_b2_full_pairing --train"
+  ],
+  "log_grew_during_check": false,
+  "decision": "HEALTHY_LEAVE_RUNNING_NO_RECOVERY",
+  "remaining": [
+    "Complete final joint seed123 565-label fit",
+    "Lock all twelve Validation selections",
+    "Original178 Testing for all twelve and secondary83 for full-budget joint fits only",
+    "Independent CPU audit and final F1 report/finalization"
+  ],
+  "check_finished_utc": "2026-11-17T06:33:37.242835+00:00",
+  "monitoring_note": "CPU checkpoint and file inspection only; no model/encoder/Qwen inference, MPS access, training, source edits, schedule changes, or completed-stage reruns."
+}

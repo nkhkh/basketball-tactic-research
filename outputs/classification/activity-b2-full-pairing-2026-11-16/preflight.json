@@ -1,0 +1,118 @@
+{
+  "status": "passed",
+  "optimizer_steps": 0,
+  "Training_only": true,
+  "Testing_opened": false,
+  "frozen_route_reference_parity_max_delta": 0.0,
+  "joint_route_reference_parity_max_delta": 0.0,
+  "frozen_preflight": {
+    "batch_vs_single_max_delta": 0.0006802082061767578,
+    "permutation": {
+      "projected_atol_rtol": 0.0001,
+      "feature_atol_rtol": 0.002,
+      "maximum_projected_delta": 8.344650268554688e-07,
+      "maximum_feature_delta": 0.0003960728645324707
+    },
+    "nine_projected_vector_norms": [
+      33.89716720581055,
+      51.53786087036133,
+      41.4550666809082,
+      33.35560607910156,
+      51.60514450073242,
+      40.307411193847656,
+      33.956451416015625,
+      52.51607131958008,
+      39.608985900878906
+    ],
+    "three_readout_head_gradient_norms": [
+      10.93218994140625,
+      9.77529239654541,
+      11.048176765441895
+    ],
+    "weighted_microbatch_gradient_matches_full_batch": true,
+    "upstream_trainable_parameters": 0,
+    "optimizer_steps": 0
+  },
+  "joint_preflight": {
+    "microbatch": 4,
+    "batch_vs_single_max_delta": 0.0003523826599121094,
+    "permutation": {
+      "projected_atol_rtol": 0.0001,
+      "feature_atol_rtol": 0.002,
+      "maximum_projected_delta": 8.344650268554688e-07,
+      "maximum_feature_delta": 0.0006437301635742188
+    },
+    "three_readout_gradient_norms": [
+      0.23308183252811432,
+      0.2014051377773285,
+      0.34645897150039673
+    ],
+    "nine_input_gradient_norms": [
+      1.992217779159546,
+      2.7026917934417725,
+      3.058007001876831,
+      1.1373529434204102,
+      1.5548951625823975,
+      2.526726245880127,
+      0.6715749502182007,
+      1.1693676710128784,
+      1.8011305332183838
+    ],
+    "gradient_norms": {
+      "encoder": {
+        "lstm.weight_ih_l0": 272.5708312988281,
+        "lstm.weight_hh_l0": 33.48561096191406,
+        "lstm.bias_ih_l0": 10.668046951293945,
+        "lstm.bias_hh_l0": 10.668046951293945,
+        "role_projection.weight": 75.57799530029297,
+        "role_projection.bias": 25.29718589782715,
+        "transformer.layers.0.self_attn.in_proj_weight": 17.56491470336914,
+        "transformer.layers.0.self_attn.in_proj_bias": 20.756486892700195,
+        "transformer.layers.0.self_attn.out_proj.weight": 2.2125086784362793,
+        "transformer.layers.0.self_attn.out_proj.bias": 23.791351318359375,
+        "transformer.layers.0.linear1.weight": 20.632854461669922,
+        "transformer.layers.0.linear1.bias": 1.9637941122055054,
+        "transformer.layers.0.linear2.weight": 4.757900238037109,
+        "transformer.layers.0.linear2.bias": 2.548980951309204,
+        "transformer.layers.0.norm1.weight": 3.3079843521118164,
+        "transformer.layers.0.norm1.bias": 2.8709020614624023,
+        "transformer.layers.0.norm2.weight": 1.8971065282821655,
+        "transformer.layers.0.norm2.bias": 2.471755266189575,
+        "transformer.layers.1.self_attn.in_proj_weight": 16.191255569458008,
+        "transformer.layers.1.self_attn.in_proj_bias": 2.087186813354492,
+        "transformer.layers.1.self_attn.out_proj.weight": 4.967832088470459,
+        "transformer.layers.1.self_attn.out_proj.bias": 2.1171960830688477,
+        "transformer.layers.1.linear1.weight": 10.567129135131836,
+        "transformer.layers.1.linear1.bias": 1.079038143157959,
+        "transformer.layers.1.linear2.weight": 5.812148094177246,
+        "transformer.layers.1.linear2.bias": 1.9826664924621582,
+        "transformer.layers.1.norm1.weight": 1.6891130208969116,
+        "transformer.layers.1.norm1.bias": 2.0890181064605713,
+        "transformer.layers.1.norm2.weight": 1.3885304927825928,
+        "transformer.layers.1.norm2.bias": 1.8125298023223877
+      },
+      "head": {
+        "weight": 41.49824523925781,
+        "bias": 0.838916540145874
+      },
+      "projector": {
+        "layers.0.weight": 27.70712661743164,
+        "layers.0.bias": 2.838176965713501,
+        "layers.2.weight": 72.43527221679688,
+        "layers.2.bias": 7.966186046600342
+      }
+    },
+    "parameters_unchanged": true,
+    "optimizer_steps": 0,
+    "sample_microbatch_forward_backward_seconds": 1.0134372909669764,
+    "trainable_parameters": {
+      "encoder": 173504,
+      "head": 12290,
+      "projector": 1100288
+    },
+    "driver_allocation_sample_bytes": 9944612864
+  },
+  "common_microbatch": 4,
+  "runtime_hashes_sha256": "697f37fc47f5fb60550383b63aea431d8cf63bba29842c1a4149f28f6ab11089",
+  "features_sha256": "3d84cb774b2426cf200955957b4af357dbcc68290b349fbb5dc86412233f878b"
+}

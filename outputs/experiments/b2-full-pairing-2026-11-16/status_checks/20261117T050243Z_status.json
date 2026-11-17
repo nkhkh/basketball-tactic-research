@@ -1,0 +1,785 @@
+{
+  "check_started_utc": "2026-11-17T05:02:40.423994+00:00",
+  "check_type": "ONE_STATUS_RECOVERY_CHECK",
+  "no_model_inference": true,
+  "recovery_started": false,
+  "scientific_sources_modified": false,
+  "schedules_changed": false,
+  "instructions": {
+    "AGENTS.md": "9146d7ab33eebd6dff42235470154e861b69e1638c56186f1bd25670dadaed29",
+    "FINAL_B2_FULL_PAIRING_PLAN_2026_11_15.md": "a229a2a85c5823b96b8287cb49c6e3f4ac7ccc814d240d2411670afb150400ba",
+    "B2_FULL_PAIRING_RUNBOOK_2026_11_16.md": "239bae13d559195f8ccc86990bbd4999306376dfd8465bb5593ff785df49e026"
+  },
+  "agent_schedule": {
+    "authorized_date_local": "2026-11-16",
+    "suite": "outputs/experiments/b2-full-pairing-2026-11-16",
+    "health": {
+      "scheduledTaskId": "scheduled-task:command:mcp:e7cbf293-deb0-4f4d-b0a2-7a0825da0d45:schedule-task:b2-health-90m-20261116",
+      "title": "B2 90-minute status and safe recovery",
+      "nextRunAt": "2026-11-16T22:57:10.756Z",
+      "everyMs": 5400000
+    },
+    "final": {
+      "scheduledTaskId": "scheduled-task:command:mcp:e7cbf293-deb0-4f4d-b0a2-7a0825da0d45:schedule-task:b2-final-results-20261116",
+      "title": "B2 final audited results recording",
+      "nextRunAt": "2026-11-17T15:27:10.000Z"
+    },
+    "stop_after_final_review": true,
+    "final_review_can_be_triggered_early_by_health_check": true,
+    "estimated_finish_not_a_guarantee": true,
+    "monitoring_does_not_authorize_scope_changes": true
+  },
+  "recovery_amendments": {},
+  "problems": [],
+  "processes_before": [
+    "82666     1 82666 Mon Nov 16 23:35:29 2026        07:27:11   0:02.01 Ss   /opt/homebrew/Cellar/python@3.11/3.11.15_1/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -u -m src.training.b2_study --run",
+    "82667 82666 82666 Mon Nov 16 23:35:29 2026        07:27:11   0:00.01 S    caffeinate -i .venv/bin/python -u -m src.training.b2_study --run",
+    "98200 82666 82666 Tue Nov 17 05:52:59 2026        01:09:41   2:45.67 S    /opt/homebrew/Cellar/python@3.11/3.11.15_1/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -u -m src.training.activity_b2_full_pairing --train"
+  ],
+  "active_process_record": {
+    "pid": 82666,
+    "command": [
+      "caffeinate",
+      "-i",
+      ".venv/bin/python",
+      "-u",
+      "-m",
+      "src.training.b2_study",
+      "--run"
+    ],
+    "started_utc": "2026-11-16T21:35:29.024837+00:00",
+    "started_local": "2026-11-16T23:35:29.024853+02:00",
+    "log": "outputs/experiments/b2-full-pairing-2026-11-16/console_20261116T213529Z.log",
+    "detached": true,
+    "stdin": "DEVNULL",
+    "status": "running_verified_saved_updates",
+    "offline": {
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1"
+    },
+    "no_new_time_cap": true,
+    "last_verified_utc": "2026-11-16T21:37:45.598062+00:00",
+    "verified_stage": 1,
+    "verified_saved_updates": 25,
+    "launch_verification": "outputs/experiments/b2-full-pairing-2026-11-16/launch_verification.json",
+    "actual_QA_process": [
+      "82682 82666 /opt/homebrew/Cellar/python@3.11/3.11.15_1/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -u -m src.training.alignment_b2_full_pairing --train"
+    ]
+  },
+  "open_descriptors": {
+    "returncode": 0,
+    "stdout": "COMMAND     PID        USER   FD   TYPE DEVICE SIZE/OFF      NODE NAME\nPython    82666 nadimkhamis  cwd    DIR   1,18     3296 103070423 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT\nPython    82666 nadimkhamis    0u   CHR    3,2      0t0       336 /dev/null\nPython    82666 nadimkhamis    1w   REG   1,18    33008 107952723 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/console_20261116T213529Z.log\nPython    82666 nadimkhamis    2w   REG   1,18    33008 107952723 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/console_20261116T213529Z.log\nPython    82666 nadimkhamis    3w   REG   1,18        0 107951566 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/orchestrator.lock\ncaffeinat 82667 nadimkhamis  cwd    DIR   1,18     3296 103070423 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT\ncaffeinat 82667 nadimkhamis    0u   CHR    3,2      0t0       336 /dev/null\ncaffeinat 82667 nadimkhamis    1w   REG   1,18    33008 107952723 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/console_20261116T213529Z.log\ncaffeinat 82667 nadimkhamis    2w   REG   1,18    33008 107952723 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/console_20261116T213529Z.log\nPython    98200 nadimkhamis  cwd    DIR   1,18     3296 103070423 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT\nPython    98200 nadimkhamis    0u   CHR    3,2      0t0       336 /dev/null\nPython    98200 nadimkhamis    1w   REG   1,18    33008 107952723 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/console_20261116T213529Z.log\nPython    98200 nadimkhamis    2w   REG   1,18    33008 107952723 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/console_20261116T213529Z.log\nPython    98200 nadimkhamis    3w   REG   1,18        0 108140383 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/classification/activity-b2-full-pairing-2026-11-16/process.lock\n",
+    "stderr": ""
+  },
+  "locks": {
+    "orchestrator": {
+      "exists": true,
+      "held": true
+    },
+    "qa": {
+      "exists": true,
+      "held": false
+    },
+    "activity": {
+      "exists": true,
+      "held": true
+    }
+  },
+  "deadline": null,
+  "suite_complete_exists": false,
+  "log_before": {
+    "exists": true,
+    "size": 33008,
+    "mtime_utc": "2026-11-17T05:01:55.864296+00:00"
+  },
+  "live_before": {
+    "status": "training",
+    "fit_id": "b2_joint-three_ball-seed42-pct100",
+    "mode": "joint",
+    "epoch": 23,
+    "updates": 1630,
+    "completed_fits": 7,
+    "planned_fits": 12,
+    "elapsed_seconds": 4111.012042290997
+  },
+  "integrity": {
+    "file_counts": {
+      "orchestrator_sources": 212,
+      "source_data": 194,
+      "references": 249,
+      "activity_runtime": 95
+    },
+    "unique_files_hashed": 478,
+    "abc_present_in_reference_lock": true,
+    "status": "PASS"
+  },
+  "qa_completion": {
+    "optimizer_updates": 7700,
+    "stages": 6,
+    "audit_status": "PASS",
+    "audit_sha256": "96d766e469a1dfa7ea88f317cae2bba3f74567a09a50025c7cccb3490e0dc082",
+    "group_generations": 750,
+    "complete_metadata": {
+      "exists": true,
+      "size": 2509,
+      "mtime_utc": "2026-11-17T03:52:44.588765+00:00"
+    }
+  },
+  "checkpoint_snapshots": [
+    {
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage1/last.pt",
+      "sha256": "bf5a4046576dc29e50bc560461d9cc462fcf77114b5ff9215d4bdf7c8a4831c2",
+      "exists": true,
+      "size": 13223839,
+      "mtime_utc": "2026-11-16T21:59:06.275706+00:00",
+      "stage": 1,
+      "epoch": 7,
+      "position": 0,
+      "saved_updates": 900,
+      "adam_step_counters": [
+        900,
+        900,
+        900,
+        900
+      ],
+      "model_and_adam_finite": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": true,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false
+      },
+      "state_boundary_valid": true,
+      "hashes_match_current_locks": true,
+      "all_adam_counters_match_updates": true,
+      "saved_evaluated_epochs": null,
+      "source_checkpoint_hash_matches": true
+    },
+    {
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage2/last.pt",
+      "sha256": "0bbfa9dd40fd1bc6de0f0deb02e39e831fc1b24d7b48d190d39b29abc6ccc718",
+      "exists": true,
+      "size": 13223839,
+      "mtime_utc": "2026-11-16T22:30:36.886593+00:00",
+      "stage": 2,
+      "epoch": 5,
+      "position": 0,
+      "saved_updates": 1200,
+      "adam_step_counters": [
+        1200,
+        1200,
+        1200,
+        1200
+      ],
+      "model_and_adam_finite": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": true,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false
+      },
+      "state_boundary_valid": true,
+      "hashes_match_current_locks": true,
+      "all_adam_counters_match_updates": true,
+      "saved_evaluated_epochs": null,
+      "source_checkpoint_hash_matches": true
+    },
+    {
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage3/last.pt",
+      "sha256": "e03205acdad60ee9b6a8814d2ef94eb6f3d7cadd802623c0b786418d78236f96",
+      "exists": true,
+      "size": 13223839,
+      "mtime_utc": "2026-11-16T23:20:30.950799+00:00",
+      "stage": 3,
+      "epoch": 5,
+      "position": 0,
+      "saved_updates": 1200,
+      "adam_step_counters": [
+        1200,
+        1200,
+        1200,
+        1200
+      ],
+      "model_and_adam_finite": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": true,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false
+      },
+      "state_boundary_valid": true,
+      "hashes_match_current_locks": true,
+      "all_adam_counters_match_updates": true,
+      "saved_evaluated_epochs": null,
+      "source_checkpoint_hash_matches": true
+    },
+    {
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage4/last.pt",
+      "sha256": "de63454556fa1801ec04406b7f376e41a28a49285977e7d2ecbe0073a7427a69",
+      "exists": true,
+      "size": 13223839,
+      "mtime_utc": "2026-11-17T00:28:20.969362+00:00",
+      "stage": 4,
+      "epoch": 5,
+      "position": 0,
+      "saved_updates": 1200,
+      "adam_step_counters": [
+        1200,
+        1200,
+        1200,
+        1200
+      ],
+      "model_and_adam_finite": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": true,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false
+      },
+      "state_boundary_valid": true,
+      "hashes_match_current_locks": true,
+      "all_adam_counters_match_updates": true,
+      "saved_evaluated_epochs": null,
+      "source_checkpoint_hash_matches": true
+    },
+    {
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage5/last.pt",
+      "sha256": "7d8bf1d6ff855c032881cc3b436232b771106cf90b93d8f661ea127b60f38078",
+      "exists": true,
+      "size": 13223839,
+      "mtime_utc": "2026-11-17T01:55:34.027498+00:00",
+      "stage": 5,
+      "epoch": 5,
+      "position": 0,
+      "saved_updates": 1200,
+      "adam_step_counters": [
+        1200,
+        1200,
+        1200,
+        1200
+      ],
+      "model_and_adam_finite": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": true,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false
+      },
+      "state_boundary_valid": true,
+      "hashes_match_current_locks": true,
+      "all_adam_counters_match_updates": true,
+      "saved_evaluated_epochs": null,
+      "source_checkpoint_hash_matches": true
+    },
+    {
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage6/last.pt",
+      "sha256": "d198f4139da25be7bdbf195a9c6dc7eee20c02b2ab97e3f28ea56a974d41101d",
+      "exists": true,
+      "size": 13218597,
+      "mtime_utc": "2026-11-17T03:47:39.867844+00:00",
+      "stage": 6,
+      "epoch": 5,
+      "position": 0,
+      "saved_updates": 2000,
+      "adam_step_counters": [
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "model_and_adam_finite": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": false,
+        "python_rng_loadable": true,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false
+      },
+      "state_boundary_valid": true,
+      "hashes_match_current_locks": true,
+      "all_adam_counters_match_updates": true,
+      "saved_evaluated_epochs": null,
+      "source_checkpoint_hash_matches": true
+    }
+  ],
+  "completed_qa_stages": [
+    {
+      "stage": 1,
+      "updates": 900,
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage1/epoch6.pt",
+      "checkpoint_sha256": "2df3625131df2fb81ea955c97e9d0fd493da57bf893dc2ab0497e0ae1e8bf69d",
+      "results_sha256": "8a8b65c00adc49147d9e815b1c7c0a7369f8e41f8651702e8b19080c5b72cd91",
+      "checkpoint_hash_verified": true
+    },
+    {
+      "stage": 2,
+      "updates": 1200,
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage2/epoch4.pt",
+      "checkpoint_sha256": "df1e1c25118337996866a5079b3738fb93148123df338497fd817ae55ffa62bd",
+      "results_sha256": "fc7960dc85d3d58ef4d3a33e349d222ba9e74b01778063472606ee4ed7903cee",
+      "checkpoint_hash_verified": true
+    },
+    {
+      "stage": 3,
+      "updates": 1200,
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage3/epoch4.pt",
+      "checkpoint_sha256": "a22fa4a73bd75edb7a5121c72e32b4e3d9cbc50bf04f225c7cc728c92401742d",
+      "results_sha256": "64285463525525e425748cd97b08f6dd36c49a1a3648393e6775736cb097358a",
+      "checkpoint_hash_verified": true
+    },
+    {
+      "stage": 4,
+      "updates": 1200,
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage4/epoch4.pt",
+      "checkpoint_sha256": "32983bca0a89de906b926a3eb7f1821994cc1dd2818c3d2581aa37abd9159776",
+      "results_sha256": "600869ab62d9488071d601c01cc66f04114ee5c3d344f84ebb938b1362bbad2d",
+      "checkpoint_hash_verified": true
+    },
+    {
+      "stage": 5,
+      "updates": 1200,
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage5/epoch4.pt",
+      "checkpoint_sha256": "634ddf5d79350065efe30139ebbdb9bd8dc18e7cddd6e9463f5fe6a75e90b823",
+      "results_sha256": "cf759183e0276482d8f500275d08bbfb80eb2e3424fc245b4c9411b9d72a5ab3",
+      "checkpoint_hash_verified": true
+    },
+    {
+      "stage": 6,
+      "updates": 2000,
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage6/epoch4.pt",
+      "checkpoint_sha256": "acb79c6b7ed26e84e5ed77bccb0dd08f7babeb463c96817877caee48a53f827b",
+      "results_sha256": "b3314d250fdde04ba976ac2bbe3010303c2684441fe89decef5b24f29c580df6",
+      "checkpoint_hash_verified": true
+    }
+  ],
+  "previous_completed_qa_preserved": [
+    {
+      "stage": 1,
+      "results_byte_identical": true,
+      "checkpoint_byte_identical": true
+    },
+    {
+      "stage": 2,
+      "results_byte_identical": true,
+      "checkpoint_byte_identical": true
+    },
+    {
+      "stage": 3,
+      "results_byte_identical": true,
+      "checkpoint_byte_identical": true
+    },
+    {
+      "stage": 4,
+      "results_byte_identical": true,
+      "checkpoint_byte_identical": true
+    },
+    {
+      "stage": 5,
+      "results_byte_identical": true,
+      "checkpoint_byte_identical": true
+    }
+  ],
+  "activity_checkpoints": [
+    {
+      "checkpoint": "outputs/checkpoints/classification/activity-b2-full-pairing-2026-11-16/fits/b2_frozen-three_ball-seed42-pct025/last.pt",
+      "sha256": "09942b24cd915a262abd4e8a1aeaa43e9ccb030f646cc4138f45f4c2403f6ca2",
+      "exists": true,
+      "size": 225014,
+      "mtime_utc": "2026-11-17T03:55:17.139489+00:00",
+      "fit_id": "b2_frozen-three_ball-seed42-pct025",
+      "epoch": 21,
+      "position": 0,
+      "updates": 360,
+      "best_epoch": 12,
+      "patience_used": 8,
+      "adam_counter_count": 2,
+      "adam_counters": [
+        360
+      ],
+      "model_and_adam_finite": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": false,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false
+      },
+      "indices_match": true,
+      "fit_spec_matches": true,
+      "hashes_match": true,
+      "recovery_state_valid": true,
+      "hash_chain_note": "Frozen states bind execution_lock; that lock binds runtime_hashes. Joint states additionally bind runtime_hashes directly."
+    },
+    {
+      "checkpoint": "outputs/checkpoints/classification/activity-b2-full-pairing-2026-11-16/fits/b2_frozen-three_ball-seed42-pct100/last.pt",
+      "sha256": "7d92e4d58732b8db082e25912d98b9f04df9afda47928a5f7a60fbe1b3730c82",
+      "exists": true,
+      "size": 229558,
+      "mtime_utc": "2026-11-17T03:55:17.874933+00:00",
+      "fit_id": "b2_frozen-three_ball-seed42-pct100",
+      "epoch": 23,
+      "position": 0,
+      "updates": 1562,
+      "best_epoch": 18,
+      "patience_used": 8,
+      "adam_counter_count": 2,
+      "adam_counters": [
+        1562
+      ],
+      "model_and_adam_finite": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": false,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false
+      },
+      "indices_match": true,
+      "fit_spec_matches": true,
+      "hashes_match": true,
+      "recovery_state_valid": true,
+      "hash_chain_note": "Frozen states bind execution_lock; that lock binds runtime_hashes. Joint states additionally bind runtime_hashes directly."
+    },
+    {
+      "checkpoint": "outputs/checkpoints/classification/activity-b2-full-pairing-2026-11-16/fits/b2_frozen-three_ball-seed7-pct025/last.pt",
+      "sha256": "d0b38a66e37c5adaa6cd9ae48f0d819d8335905cbd14eb157a305dc5c6d05ede",
+      "exists": true,
+      "size": 219510,
+      "mtime_utc": "2026-11-17T03:55:18.056900+00:00",
+      "fit_id": "b2_frozen-three_ball-seed7-pct025",
+      "epoch": 11,
+      "position": 0,
+      "updates": 180,
+      "best_epoch": 2,
+      "patience_used": 8,
+      "adam_counter_count": 2,
+      "adam_counters": [
+        180
+      ],
+      "model_and_adam_finite": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": false,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false
+      },
+      "indices_match": true,
+      "fit_spec_matches": true,
+      "hashes_match": true,
+      "recovery_state_valid": true,
+      "hash_chain_note": "Frozen states bind execution_lock; that lock binds runtime_hashes. Joint states additionally bind runtime_hashes directly."
+    },
+    {
+      "checkpoint": "outputs/checkpoints/classification/activity-b2-full-pairing-2026-11-16/fits/b2_frozen-three_ball-seed7-pct100/last.pt",
+      "sha256": "da3de757ee2acb6f8744eb3fed78ab3721b38afd137c226fb4e1ebaa600d957f",
+      "exists": true,
+      "size": 225654,
+      "mtime_utc": "2026-11-17T03:55:18.516503+00:00",
+      "fit_id": "b2_frozen-three_ball-seed7-pct100",
+      "epoch": 16,
+      "position": 0,
+      "updates": 1065,
+      "best_epoch": 7,
+      "patience_used": 8,
+      "adam_counter_count": 2,
+      "adam_counters": [
+        1065
+      ],
+      "model_and_adam_finite": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": false,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false
+      },
+      "indices_match": true,
+      "fit_spec_matches": true,
+      "hashes_match": true,
+      "recovery_state_valid": true,
+      "hash_chain_note": "Frozen states bind execution_lock; that lock binds runtime_hashes. Joint states additionally bind runtime_hashes directly."
+    },
+    {
+      "checkpoint": "outputs/checkpoints/classification/activity-b2-full-pairing-2026-11-16/fits/b2_frozen-three_ball-seed123-pct025/last.pt",
+      "sha256": "3392b772e6ddf41aed7ce1b18a546124de5a0a73265e035f86af1d84cc4048bc",
+      "exists": true,
+      "size": 222262,
+      "mtime_utc": "2026-11-17T03:55:18.675181+00:00",
+      "fit_id": "b2_frozen-three_ball-seed123-pct025",
+      "epoch": 16,
+      "position": 0,
+      "updates": 270,
+      "best_epoch": 12,
+      "patience_used": 8,
+      "adam_counter_count": 2,
+      "adam_counters": [
+        270
+      ],
+      "model_and_adam_finite": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": false,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false
+      },
+      "indices_match": true,
+      "fit_spec_matches": true,
+      "hashes_match": true,
+      "recovery_state_valid": true,
+      "hash_chain_note": "Frozen states bind execution_lock; that lock binds runtime_hashes. Joint states additionally bind runtime_hashes directly."
+    },
+    {
+      "checkpoint": "outputs/checkpoints/classification/activity-b2-full-pairing-2026-11-16/fits/b2_frozen-three_ball-seed123-pct100/last.pt",
+      "sha256": "6c4ba134ad1522cb7c5483f738c8a1c3a5829ae27ee7ae996ea856eeb97bc63a",
+      "exists": true,
+      "size": 228470,
+      "mtime_utc": "2026-11-17T03:55:19.288459+00:00",
+      "fit_id": "b2_frozen-three_ball-seed123-pct100",
+      "epoch": 21,
+      "position": 0,
+      "updates": 1420,
+      "best_epoch": 12,
+      "patience_used": 8,
+      "adam_counter_count": 2,
+      "adam_counters": [
+        1420
+      ],
+      "model_and_adam_finite": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": false,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false
+      },
+      "indices_match": true,
+      "fit_spec_matches": true,
+      "hashes_match": true,
+      "recovery_state_valid": true,
+      "hash_chain_note": "Frozen states bind execution_lock; that lock binds runtime_hashes. Joint states additionally bind runtime_hashes directly."
+    },
+    {
+      "checkpoint": "outputs/checkpoints/classification/activity-b2-full-pairing-2026-11-16/fits/b2_joint-three_ball-seed42-pct025/last.pt",
+      "sha256": "f224bf29b20f201db3bb6bc4c5a399820f0f0d5cc3f0f4774a3cbeaaec2cfab0",
+      "exists": true,
+      "size": 15547471,
+      "mtime_utc": "2026-11-17T04:05:11.130675+00:00",
+      "fit_id": "b2_joint-three_ball-seed42-pct025",
+      "epoch": 13,
+      "position": 0,
+      "updates": 216,
+      "best_epoch": 4,
+      "patience_used": 8,
+      "adam_counter_count": 36,
+      "adam_counters": [
+        216
+      ],
+      "model_and_adam_finite": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": false,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false
+      },
+      "indices_match": true,
+      "fit_spec_matches": true,
+      "hashes_match": true,
+      "recovery_state_valid": true,
+      "hash_chain_note": "Frozen states bind execution_lock; that lock binds runtime_hashes. Joint states additionally bind runtime_hashes directly."
+    },
+    {
+      "checkpoint": "outputs/checkpoints/classification/activity-b2-full-pairing-2026-11-16/fits/b2_joint-three_ball-seed42-pct100/last.pt",
+      "sha256": "6ea117a89ee69231baa999dd1388826935d837bcddc085777d293f073245d678",
+      "exists": true,
+      "size": 15558031,
+      "mtime_utc": "2026-11-17T05:01:55.888340+00:00",
+      "fit_id": "b2_joint-three_ball-seed42-pct100",
+      "epoch": 24,
+      "position": 0,
+      "updates": 1633,
+      "best_epoch": 15,
+      "patience_used": 8,
+      "adam_counter_count": 36,
+      "adam_counters": [
+        1633
+      ],
+      "model_and_adam_finite": true,
+      "rng": {
+        "cpu_rng_loadable": true,
+        "shuffle_rng_loadable": true,
+        "python_rng_loadable": false,
+        "mps_rng_saved": true,
+        "mps_device_accessed": false
+      },
+      "indices_match": true,
+      "fit_spec_matches": true,
+      "hashes_match": true,
+      "recovery_state_valid": true,
+      "hash_chain_note": "Frozen states bind execution_lock; that lock binds runtime_hashes. Joint states additionally bind runtime_hashes directly."
+    }
+  ],
+  "completed_activity_fits": [
+    {
+      "fit_id": "b2_frozen-three_ball-seed42-pct025",
+      "mode": "frozen",
+      "seed": 42,
+      "Training_count": 140,
+      "selected_epoch": 12,
+      "stopped_epoch": 20,
+      "updates": 360,
+      "results_sha256": "517efd9a1f2606bfa3962e411effd73971724e4d5ddd6f7902fbe7e832ab6229",
+      "best_checkpoint_hash_verified": true,
+      "evaluation_hash_verified": true
+    },
+    {
+      "fit_id": "b2_frozen-three_ball-seed42-pct100",
+      "mode": "frozen",
+      "seed": 42,
+      "Training_count": 565,
+      "selected_epoch": 18,
+      "stopped_epoch": 22,
+      "updates": 1562,
+      "results_sha256": "12d20d6dbdfd5def0ba3dd808da5545de673ff4e8b9b42f47e82ac1035d5ceb7",
+      "best_checkpoint_hash_verified": true,
+      "evaluation_hash_verified": true
+    },
+    {
+      "fit_id": "b2_frozen-three_ball-seed7-pct025",
+      "mode": "frozen",
+      "seed": 7,
+      "Training_count": 140,
+      "selected_epoch": 2,
+      "stopped_epoch": 10,
+      "updates": 180,
+      "results_sha256": "d715699d874a926925c6c003458c5706445b318f3cd1d5679db7216b9ccf7191",
+      "best_checkpoint_hash_verified": true,
+      "evaluation_hash_verified": true
+    },
+    {
+      "fit_id": "b2_frozen-three_ball-seed7-pct100",
+      "mode": "frozen",
+      "seed": 7,
+      "Training_count": 565,
+      "selected_epoch": 7,
+      "stopped_epoch": 15,
+      "updates": 1065,
+      "results_sha256": "d33d7be8d5a761d0abb2e7f0ae01f9a6807275c2ba4df36f8fa03c7e5c89dcf3",
+      "best_checkpoint_hash_verified": true,
+      "evaluation_hash_verified": true
+    },
+    {
+      "fit_id": "b2_frozen-three_ball-seed123-pct025",
+      "mode": "frozen",
+      "seed": 123,
+      "Training_count": 140,
+      "selected_epoch": 12,
+      "stopped_epoch": 15,
+      "updates": 270,
+      "results_sha256": "6408225c2dbb6ab676af44b57990ac5c495623da40341eda3ea94050fc99f40f",
+      "best_checkpoint_hash_verified": true,
+      "evaluation_hash_verified": true
+    },
+    {
+      "fit_id": "b2_frozen-three_ball-seed123-pct100",
+      "mode": "frozen",
+      "seed": 123,
+      "Training_count": 565,
+      "selected_epoch": 12,
+      "stopped_epoch": 20,
+      "updates": 1420,
+      "results_sha256": "fc8332ab6b51807acc51c4dd367f6015f788431d8b7aad14813f0eef2763879d",
+      "best_checkpoint_hash_verified": true,
+      "evaluation_hash_verified": true
+    },
+    {
+      "fit_id": "b2_joint-three_ball-seed42-pct025",
+      "mode": "joint",
+      "seed": 42,
+      "Training_count": 140,
+      "selected_epoch": 4,
+      "stopped_epoch": 12,
+      "updates": 216,
+      "results_sha256": "80d8950f50fcac33542176f6dacb78445d8c931129b05d94132280203f29a7be",
+      "best_checkpoint_hash_verified": true,
+      "evaluation_hash_verified": true
+    }
+  ],
+  "activity_testing_state": {
+    "testing_lock.json": {
+      "exists": false
+    },
+    "Testing_inputs.json": {
+      "exists": false
+    },
+    "reference_replay.json": {
+      "exists": false
+    },
+    "complete.json": {
+      "exists": false
+    },
+    "completion_verification.json": {
+      "exists": false
+    }
+  },
+  "processes_after": [
+    "82666     1 82666 Mon Nov 16 23:35:29 2026        07:27:14   0:02.01 Ss   /opt/homebrew/Cellar/python@3.11/3.11.15_1/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -u -m src.training.b2_study --run",
+    "82667 82666 82666 Mon Nov 16 23:35:29 2026        07:27:14   0:00.01 S    caffeinate -i .venv/bin/python -u -m src.training.b2_study --run",
+    "98200 82666 82666 Tue Nov 17 05:52:59 2026        01:09:44   2:45.74 U    /opt/homebrew/Cellar/python@3.11/3.11.15_1/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -u -m src.training.activity_b2_full_pairing --train"
+  ],
+  "live_after": {
+    "status": "training",
+    "fit_id": "b2_joint-three_ball-seed42-pct100",
+    "mode": "joint",
+    "epoch": 23,
+    "updates": 1630,
+    "completed_fits": 7,
+    "planned_fits": 12,
+    "elapsed_seconds": 4111.012042290997
+  },
+  "log_after": {
+    "exists": true,
+    "size": 33008,
+    "mtime_utc": "2026-11-17T05:01:55.864296+00:00"
+  },
+  "log_tail_after": [
+    "B2_ACTIVITY_EPOCH b2_joint-three_ball-seed42-pct100 9 BACC 0.7245653817082389 best 8 patience 1",
+    "B2_ACTIVITY_EPOCH b2_joint-three_ball-seed42-pct100 10 BACC 0.7523809523809524 best 10 patience 0",
+    "B2_ACTIVITY_EPOCH b2_joint-three_ball-seed42-pct100 11 BACC 0.6271352985638701 best 10 patience 1",
+    "B2_ACTIVITY_EPOCH b2_joint-three_ball-seed42-pct100 12 BACC 0.7542705971277399 best 12 patience 0",
+    "B2_ACTIVITY_EPOCH b2_joint-three_ball-seed42-pct100 13 BACC 0.7291761148904006 best 12 patience 1",
+    "B2_ACTIVITY_EPOCH b2_joint-three_ball-seed42-pct100 14 BACC 0.7041572184429328 best 12 patience 2",
+    "B2_ACTIVITY_EPOCH b2_joint-three_ball-seed42-pct100 15 BACC 0.7672713529856388 best 15 patience 0",
+    "B2_ACTIVITY_EPOCH b2_joint-three_ball-seed42-pct100 16 BACC 0.7254724111866969 best 15 patience 1",
+    "B2_ACTIVITY_EPOCH b2_joint-three_ball-seed42-pct100 17 BACC 0.7625850340136054 best 15 patience 2",
+    "B2_ACTIVITY_EPOCH b2_joint-three_ball-seed42-pct100 18 BACC 0.7319727891156462 best 15 patience 3",
+    "B2_ACTIVITY_EPOCH b2_joint-three_ball-seed42-pct100 19 BACC 0.7625850340136054 best 15 patience 4",
+    "B2_ACTIVITY_EPOCH b2_joint-three_ball-seed42-pct100 20 BACC 0.6558578987150415 best 15 patience 5",
+    "B2_ACTIVITY_EPOCH b2_joint-three_ball-seed42-pct100 21 BACC 0.7050642479213908 best 15 patience 6",
+    "B2_ACTIVITY_EPOCH b2_joint-three_ball-seed42-pct100 22 BACC 0.7161753590325018 best 15 patience 7",
+    "B2_ACTIVITY_EPOCH b2_joint-three_ball-seed42-pct100 23 BACC 0.7217687074829933 best 15 patience 8"
+  ],
+  "log_grew_during_check": false,
+  "decision": "healthy_running_leave_untouched",
+  "remaining": "Incomplete joint fits; all-12 selection lock; original178 Testing; secondary83 full-joint Testing; final independent CPU audit and F1 report",
+  "check_finished_utc": "2026-11-17T05:02:43.267395+00:00",
+  "monitoring_note": "No inference, model training, optimizer steps, MPS device access, process signals, schedule changes or source changes performed. One earlier read-only inspection attempt encountered the frozen-checkpoint schema difference and was corrected in this checker only; suite unaffected.",
+  "durable_phase_interpretation": {
+    "phase": "second_joint_fit_post_training_evaluation_or_finalization",
+    "fit_id": "b2_joint-three_ball-seed42-pct100",
+    "completed_training_epochs": 23,
+    "saved_optimizer_updates": 1633,
+    "all_36_adam_counters": 1633,
+    "selected_epoch": 15,
+    "patience_used": 8,
+    "completion_result_written": false,
+    "note": "Saved checkpoint is newer than the fit live counters. Epoch24/position0 is the next-epoch boundary after epoch23; patience8 ends training. Runner then evaluates its selected checkpoint before writing results. Do not interrupt or treat stale live counters as stopped work."
+  }
+}

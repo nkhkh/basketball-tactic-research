@@ -1,0 +1,26 @@
+<section id="expanded261-results" data-viz-composition>
+  <div class="viz-controls">
+    <label class="form-label" for="expanded261-metric">Metric
+      <select class="form-select" id="expanded261-metric">
+        <option value="0">Macro-F1</option>
+        <option value="1">Handoff F1</option>
+        <option value="2">Ordinary accuracy</option>
+        <option value="3">Balanced accuracy</option>
+      </select>
+    </label>
+  </div>
+  <div data-viz-container></div>
+  <script type="application/json" data-viz-chart>{"id":"expanded261-macro_f1","title":"Macro-F1 on all 261 events","description":"220 picks, 41 handoffs; joint mode, 565 Training labels. Mean of three classifier seeds; same two games. Post-hoc evaluation extension.","height":300,"spec":{"type":"horizontalBar","y":"Method","x":"Score","xDomain":[0,100],"xLabel":"Macro-F1 (%)","showValues":true,"showLegend":false,"valueFormat":{"style":"decimal","minimumFractionDigits":2,"maximumFractionDigits":2}},"columns":["Method","Score"],"rows":[["Correct-pair Qwen",78.69111430618791],["NETS-style",72.41330723527125],["A: ordered no-Qwen",73.24558598574104],["B: group-shuffled QA",77.42741607060343],["Unaligned Qwen",74.8167169091489],["B2: all-stage mismatched QA",82.51756449227301]]}</script>
+  <script type="application/json" data-viz-chart>{"id":"expanded261-handoffs_f1","title":"Handoff F1 on all 261 events","description":"220 picks, 41 handoffs; joint mode, 565 Training labels. Mean of three classifier seeds; same two games. Post-hoc evaluation extension.","height":300,"spec":{"type":"horizontalBar","y":"Method","x":"Score","xDomain":[0,100],"xLabel":"Handoff F1 (%)","showValues":true,"showLegend":false,"valueFormat":{"style":"decimal","minimumFractionDigits":2,"maximumFractionDigits":2}},"columns":["Method","Score"],"rows":[["Correct-pair Qwen",65.75808636468761],["NETS-style",54.93401447424435],["A: ordered no-Qwen",57.190107182090784],["B: group-shuffled QA",63.44355628430234],["Unaligned Qwen",59.95872475193791],["B2: all-stage mismatched QA",70.39151993603947]]}</script>
+  <script type="application/json" data-viz-chart>{"id":"expanded261-accuracy","title":"Ordinary accuracy on all 261 events","description":"220 picks, 41 handoffs; joint mode, 565 Training labels. Mean of three classifier seeds; same two games. Post-hoc evaluation extension.","height":300,"spec":{"type":"horizontalBar","y":"Method","x":"Score","xDomain":[0,100],"xLabel":"Ordinary accuracy (%)","showValues":true,"showLegend":false,"valueFormat":{"style":"decimal","minimumFractionDigits":2,"maximumFractionDigits":2}},"columns":["Method","Score"],"rows":[["Correct-pair Qwen",86.59003831417624],["NETS-style",83.52490421455938],["A: ordered no-Qwen",82.88633461047255],["B: group-shuffled QA",86.20689655172413],["Unaligned Qwen",83.65261813537676],["B2: all-stage mismatched QA",90.9323116219668]]}</script>
+  <script type="application/json" data-viz-chart>{"id":"expanded261-balanced_accuracy","title":"Balanced accuracy on all 261 events","description":"220 picks, 41 handoffs; joint mode, 565 Training labels. Mean of three classifier seeds; same two games. Post-hoc evaluation extension.","height":300,"spec":{"type":"horizontalBar","y":"Method","x":"Score","xDomain":[0,100],"xLabel":"Balanced accuracy (%)","showValues":true,"showLegend":false,"valueFormat":{"style":"decimal","minimumFractionDigits":2,"maximumFractionDigits":2}},"columns":["Method","Score"],"rows":[["Correct-pair Qwen",84.10753880266076],["NETS-style",75.34368070953438],["A: ordered no-Qwen",78.6031042128603],["B: group-shuffled QA",81.5650406504065],["Unaligned Qwen",80.38063562453807],["B2: all-stage mismatched QA",81.7220990391722]]}</script>
+</section>
+<script type="module">
+  import { mountChart } from "https://persistent.oaistatic.com/plugins/visualize/charts/1.2.3/element.js";
+  const root = document.getElementById("expanded261-results");
+  const configs = Array.from(root.querySelectorAll("[data-viz-chart]"), element => JSON.parse(element.textContent));
+  const chart = mountChart(root.querySelector("[data-viz-container]"), configs[0]);
+  root.querySelector("#expanded261-metric").addEventListener("change", event => {
+    chart.config = configs[Number(event.target.value)];
+  });
+</script>

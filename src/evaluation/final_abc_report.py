@@ -294,6 +294,11 @@ def report(root, execute=False):
                'inference_optimizer_steps': 0, 'new_independent_games': 0,
                'primary_unique_scenes': 178, 'secondary_unique_scenes': 83, 'secondary_new_possessions': 0,
                'limitation': 'No significance claim. Variants are paired observations, not independent samples.'}
+    amendment = suite / 'recovery/permutation_check_amendment.json'
+    if amendment.exists():
+        verify_hashes(root, read(amendment)['preserved_artifacts'])
+        receipt['recovery_amendment'] = {'path': str(amendment.relative_to(root)),
+                                         'sha256': file_hash(amendment), 'completed_A_and_alignment_preserved': True}
     verify_preparation(root)
     verify_selections(root)
     check_deadline(root)

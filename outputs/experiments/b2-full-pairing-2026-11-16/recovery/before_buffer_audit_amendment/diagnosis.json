@@ -1,0 +1,14 @@
+{
+  "status": "CONFIRMED_CPU_ONLY",
+  "time_utc": "2026-11-17T07:07:04.165640+00:00",
+  "cause": "Audit counted floating role_one_hot buffer as a trainable parameter; buffer must stay unchanged",
+  "six_joint_fits": "All30 encoder parameters changed; role_one_hot is the sole unchanged encoder tensor and is a registered buffer",
+  "training_complete": true,
+  "testing_complete": true,
+  "QA_updates": 7700,
+  "fits": 12,
+  "no_rerun_required": true,
+  "original_data_source_reference_runtime_hashes_verified": true,
+  "preserved_artifacts": 224,
+  "no_model_inference_or_optimizer": true
+}

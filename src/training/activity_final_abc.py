@@ -11,7 +11,7 @@ from src.data.movement_pairs import file_hash
 from src.models.activity_finetuning import load_trainable_encoder, improved
 from src.models.temporal_team_language import TemporalTeamProjector
 from src.models.language_v2 import load_frozen_v2_language
-from src.models.activity_final_abc import features as model_features, head_for
+from src.models.activity_final_abc import features as model_features, head_for, projected_features
 from src.evaluation.embedding_probe import score
 from src.training.activity_temporal_team_finetuning import cpu_state, atomic_save
 from src.training.activity_no_alignment import training_scaling
@@ -29,6 +29,15 @@ def execution_artifact_hashes(method_out, initial_cache):
         ('runtime_source_hashes_sha256', method_out / 'runtime_source_hashes.json'),
         ('preflight_sha256', method_out / 'preflight.json'),
         ('initial_features_sha256', initial_cache))}
+
+
+def verify_permutation_parity(reference, permuted, projected_reference, projected_permuted, uses_qwen):
+    torch.testing.assert_close(projected_permuted, projected_reference, atol=1e-4, rtol=1e-4)
+    feature_tolerance = 2e-3 if uses_qwen else 1e-4
+    torch.testing.assert_close(permuted, reference, atol=feature_tolerance, rtol=feature_tolerance)
+    return {'projected_atol_rtol': 1e-4, 'feature_atol_rtol': feature_tolerance,
+            'maximum_projected_delta': float((projected_permuted - projected_reference).abs().max()),
+            'maximum_feature_delta': float((permuted - reference).abs().max())}
 
 
 def validate_recovery(state, count, cfg):
@@ -159,7 +168,9 @@ def _run(root, requested_method, resume, preflight_only):
                 permutation = [1, 2, 3, 4, 0, 6, 7, 8, 9, 5, 10]
                 permutation_reference = feature(method,encoder,projector,inputs['Training'][:4].to(device)).cpu()
                 permuted = feature(method,encoder,projector,inputs['Training'][:4,:,permutation].to(device)).cpu()
-            torch.testing.assert_close(permuted,permutation_reference,atol=1e-4,rtol=1e-4)
+                projected_reference = projected_features(encoder,projector,inputs['Training'][:4].to(device)).cpu()
+                projected_permuted = projected_features(encoder,projector,inputs['Training'][:4,:,permutation].to(device)).cpu()
+            permutation_check = verify_permutation_parity(permutation_reference,permuted,projected_reference,projected_permuted,method=='shuffled_qwen')
             initial[method]=full
             ids=torch.tensor(subsets['seed42-pct025']['indices']);mean,std=training_scaling(full[ids])
             micro=cfg['microbatch'];torch.manual_seed(42)
@@ -205,6 +216,7 @@ def _run(root, requested_method, resume, preflight_only):
             del fv,loss
             preflight['methods'][method]={'trainable_parameters':{component:sum(parameter.numel() for parameter in module.parameters()) for component,module in modules.items()},'Qwen_used_in_forward':method=='shuffled_qwen','Qwen_parameters':sum(parameter.numel() for parameter in llm.parameters()) if method=='shuffled_qwen' else 0,'nine_input_gradient_norms':vector_gradients,'repeat_microbatch_FB_seconds':repeat_times,'Validation_batch8_seconds':validation_batch_seconds,'microbatch':micro,'gradient_norms':norms,'readout_group_gradient_norms':output_gradients,'unchanged_parameters':True,
                 'within_team_permutation_max_feature_delta':float((permuted-permutation_reference).abs().max()),
+                'within_team_permutation_check':permutation_check,
                 'initial_batch_vs_single_max_delta':float((single-full[:1]).abs().max()),
                 'sample_microbatch_forward_backward_seconds':elapsed,'microbatch_examples':len(chosen),
                 'driver_allocation_sample_bytes':torch.mps.driver_allocated_memory()}

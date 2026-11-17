@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "finished_utc": "2026-11-17T09:28:40.024306+00:00",
+  "independent_metric_implementation": "src.evaluation.embedding_probe.score",
+  "models": 48,
+  "panel_metric_checks": 144,
+  "head_logit_replays": 96,
+  "per_game_checks": 288,
+  "exact_predictions": true,
+  "cpu_frozen_atol_rtol": 1e-06,
+  "joint_cpu_vs_mps_atol_rtol": 0.0001,
+  "maximum_logit_deltas": {
+    "cpu_frozen": 0.0,
+    "joint": 0.00031280517578125
+  },
+  "original178_metrics_reproduced_for_all_models": true,
+  "original_B2_scientific_artifacts_unchanged": 224,
+  "expanded_completion_sha256": "08d3cdf504cb9166ce49b785db83819ad67e0ac999fd37635237e83f24612dfc",
+  "optimizer_steps": 0,
+  "encoder_Qwen_forwards": 0,
+  "per_game_metric_comparisons_against_csv": 288,
+  "all_summary_means_sample_SDs_and_paired_differences_verified": true
+}

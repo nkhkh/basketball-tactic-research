@@ -1,0 +1,361 @@
+{
+  "individual": {
+    "total": {
+      "rows": 3000,
+      "incompatible_answers": 3000,
+      "same_game_pairs": 492,
+      "answer_inventory_preserved": true
+    },
+    "by_family": {
+      "ball_movement": {
+        "rows": 600,
+        "incompatible_answers": 600,
+        "same_game_pairs": 95,
+        "answer_inventory_preserved": true
+      },
+      "player_ball": {
+        "rows": 600,
+        "incompatible_answers": 600,
+        "same_game_pairs": 98,
+        "answer_inventory_preserved": true
+      },
+      "separation": {
+        "rows": 600,
+        "incompatible_answers": 600,
+        "same_game_pairs": 114,
+        "answer_inventory_preserved": true
+      },
+      "x_direction": {
+        "rows": 600,
+        "incompatible_answers": 600,
+        "same_game_pairs": 93,
+        "answer_inventory_preserved": true
+      },
+      "y_direction": {
+        "rows": 600,
+        "incompatible_answers": 600,
+        "same_game_pairs": 92,
+        "answer_inventory_preserved": true
+      }
+    },
+    "strata": 57,
+    "inventory_preserved_every_stratum": true,
+    "complete_answer_incompatibility_rate": 1.0,
+    "residual_fact_agreement_rate": 0.0,
+    "residual_note": "Individual answers state one requested fact; all differ",
+    "same_history_pairs": 0,
+    "fixed_points": 0,
+    "bijective": true,
+    "original_swap_index_used": false
+  },
+  "group": {
+    "total": {
+      "rows": 3000,
+      "complete_answer_incompatible": 3000,
+      "scorer_all_facts_correct": 0,
+      "exact_answer_match": 0,
+      "pattern_match": 0,
+      "same_question": 1796,
+      "same_game": 474,
+      "residual_facts_matched": 1524,
+      "requested_facts": 6503,
+      "residual_fact_agreement_rate": 0.23435337536521605,
+      "scorer_mean_claim_f1": 0.10983333333333303
+    },
+    "by_module": {
+      "G1": {
+        "rows": 1000,
+        "complete_answer_incompatible": 1000,
+        "scorer_all_facts_correct": 0,
+        "exact_answer_match": 0,
+        "pattern_match": 0,
+        "same_question": 346,
+        "same_game": 152,
+        "residual_facts_matched": 0,
+        "requested_facts": 1000,
+        "residual_fact_agreement_rate": 0.0,
+        "scorer_mean_claim_f1": 0.0
+      },
+      "G2": {
+        "rows": 1000,
+        "complete_answer_incompatible": 1000,
+        "scorer_all_facts_correct": 0,
+        "exact_answer_match": 0,
+        "pattern_match": 0,
+        "same_question": 450,
+        "same_game": 159,
+        "residual_facts_matched": 0,
+        "requested_facts": 1000,
+        "residual_fact_agreement_rate": 0.0,
+        "scorer_mean_claim_f1": 0.0
+      },
+      "G3": {
+        "rows": 1000,
+        "complete_answer_incompatible": 1000,
+        "scorer_all_facts_correct": 0,
+        "exact_answer_match": 0,
+        "pattern_match": 0,
+        "same_question": 1000,
+        "same_game": 163,
+        "residual_facts_matched": 1524,
+        "requested_facts": 4503,
+        "residual_fact_agreement_rate": 0.3384410393071286,
+        "scorer_mean_claim_f1": 0.32949999999999907
+      }
+    },
+    "by_stratum": {
+      "G1/ball_x": {
+        "rows": 166,
+        "complete_answer_incompatible": 166,
+        "scorer_all_facts_correct": 0,
+        "exact_answer_match": 0,
+        "pattern_match": 0,
+        "same_question": 57,
+        "same_game": 28,
+        "residual_facts_matched": 0,
+        "requested_facts": 166,
+        "residual_fact_agreement_rate": 0.0,
+        "scorer_mean_claim_f1": 0.0
+      },
+      "G1/ball_y": {
+        "rows": 166,
+        "complete_answer_incompatible": 166,
+        "scorer_all_facts_correct": 0,
+        "exact_answer_match": 0,
+        "pattern_match": 0,
+        "same_question": 63,
+        "same_game": 25,
+        "residual_facts_matched": 0,
+        "requested_facts": 166,
+        "residual_fact_agreement_rate": 0.0,
+        "scorer_mean_claim_f1": 0.0
+      },
+      "G1/defense_x": {
+        "rows": 167,
+        "complete_answer_incompatible": 167,
+        "scorer_all_facts_correct": 0,
+        "exact_answer_match": 0,
+        "pattern_match": 0,
+        "same_question": 65,
+        "same_game": 25,
+        "residual_facts_matched": 0,
+        "requested_facts": 167,
+        "residual_fact_agreement_rate": 0.0,
+        "scorer_mean_claim_f1": 0.0
+      },
+      "G1/defense_y": {
+        "rows": 167,
+        "complete_answer_incompatible": 167,
+        "scorer_all_facts_correct": 0,
+        "exact_answer_match": 0,
+        "pattern_match": 0,
+        "same_question": 53,
+        "same_game": 23,
+        "residual_facts_matched": 0,
+        "requested_facts": 167,
+        "residual_fact_agreement_rate": 0.0,
+        "scorer_mean_claim_f1": 0.0
+      },
+      "G1/offense_x": {
+        "rows": 167,
+        "complete_answer_incompatible": 167,
+        "scorer_all_facts_correct": 0,
+        "exact_answer_match": 0,
+        "pattern_match": 0,
+        "same_question": 54,
+        "same_game": 25,
+        "residual_facts_matched": 0,
+        "requested_facts": 167,
+        "residual_fact_agreement_rate": 0.0,
+        "scorer_mean_claim_f1": 0.0
+      },
+      "G1/offense_y": {
+        "rows": 167,
+        "complete_answer_incompatible": 167,
+        "scorer_all_facts_correct": 0,
+        "exact_answer_match": 0,
+        "pattern_match": 0,
+        "same_question": 54,
+        "same_game": 26,
+        "residual_facts_matched": 0,
+        "requested_facts": 167,
+        "residual_fact_agreement_rate": 0.0,
+        "scorer_mean_claim_f1": 0.0
+      },
+      "G2/ball_defense_distance": {
+        "rows": 167,
+        "complete_answer_incompatible": 167,
+        "scorer_all_facts_correct": 0,
+        "exact_answer_match": 0,
+        "pattern_match": 0,
+        "same_question": 55,
+        "same_game": 21,
+        "residual_facts_matched": 0,
+        "requested_facts": 167,
+        "residual_fact_agreement_rate": 0.0,
+        "scorer_mean_claim_f1": 0.0
+      },
+      "G2/ball_offense_distance": {
+        "rows": 167,
+        "complete_answer_incompatible": 167,
+        "scorer_all_facts_correct": 0,
+        "exact_answer_match": 0,
+        "pattern_match": 0,
+        "same_question": 55,
+        "same_game": 29,
+        "residual_facts_matched": 0,
+        "requested_facts": 167,
+        "residual_fact_agreement_rate": 0.0,
+        "scorer_mean_claim_f1": 0.0
+      },
+      "G2/ball_speed": {
+        "rows": 166,
+        "complete_answer_incompatible": 166,
+        "scorer_all_facts_correct": 0,
+        "exact_answer_match": 0,
+        "pattern_match": 0,
+        "same_question": 166,
+        "same_game": 28,
+        "residual_facts_matched": 0,
+        "requested_facts": 166,
+        "residual_fact_agreement_rate": 0.0,
+        "scorer_mean_claim_f1": 0.0
+      },
+      "G2/defense_spread": {
+        "rows": 167,
+        "complete_answer_incompatible": 167,
+        "scorer_all_facts_correct": 0,
+        "exact_answer_match": 0,
+        "pattern_match": 0,
+        "same_question": 62,
+        "same_game": 20,
+        "residual_facts_matched": 0,
+        "requested_facts": 167,
+        "residual_fact_agreement_rate": 0.0,
+        "scorer_mean_claim_f1": 0.0
+      },
+      "G2/offense_spread": {
+        "rows": 167,
+        "complete_answer_incompatible": 167,
+        "scorer_all_facts_correct": 0,
+        "exact_answer_match": 0,
+        "pattern_match": 0,
+        "same_question": 60,
+        "same_game": 30,
+        "residual_facts_matched": 0,
+        "requested_facts": 167,
+        "residual_fact_agreement_rate": 0.0,
+        "scorer_mean_claim_f1": 0.0
+      },
+      "G2/team_distance": {
+        "rows": 166,
+        "complete_answer_incompatible": 166,
+        "scorer_all_facts_correct": 0,
+        "exact_answer_match": 0,
+        "pattern_match": 0,
+        "same_question": 52,
+        "same_game": 31,
+        "residual_facts_matched": 0,
+        "requested_facts": 166,
+        "residual_fact_agreement_rate": 0.0,
+        "scorer_mean_claim_f1": 0.0
+      },
+      "G3/ball_defense_sequence": {
+        "rows": 166,
+        "complete_answer_incompatible": 166,
+        "scorer_all_facts_correct": 0,
+        "exact_answer_match": 0,
+        "pattern_match": 0,
+        "same_question": 166,
+        "same_game": 23,
+        "residual_facts_matched": 157,
+        "requested_facts": 498,
+        "residual_fact_agreement_rate": 0.3152610441767068,
+        "scorer_mean_claim_f1": 0.31526104417670686
+      },
+      "G3/ball_motion": {
+        "rows": 167,
+        "complete_answer_incompatible": 167,
+        "scorer_all_facts_correct": 0,
+        "exact_answer_match": 0,
+        "pattern_match": 0,
+        "same_question": 167,
+        "same_game": 24,
+        "residual_facts_matched": 347,
+        "requested_facts": 1002,
+        "residual_fact_agreement_rate": 0.3463073852295409,
+        "scorer_mean_claim_f1": 0.34630738522954096
+      },
+      "G3/ball_offense_sequence": {
+        "rows": 167,
+        "complete_answer_incompatible": 167,
+        "scorer_all_facts_correct": 0,
+        "exact_answer_match": 0,
+        "pattern_match": 0,
+        "same_question": 167,
+        "same_game": 29,
+        "residual_facts_matched": 145,
+        "requested_facts": 501,
+        "residual_fact_agreement_rate": 0.2894211576846307,
+        "scorer_mean_claim_f1": 0.2894211576846308
+      },
+      "G3/defense_motion_spread": {
+        "rows": 167,
+        "complete_answer_incompatible": 167,
+        "scorer_all_facts_correct": 0,
+        "exact_answer_match": 0,
+        "pattern_match": 0,
+        "same_question": 167,
+        "same_game": 26,
+        "residual_facts_matched": 360,
+        "requested_facts": 1002,
+        "residual_fact_agreement_rate": 0.3592814371257485,
+        "scorer_mean_claim_f1": 0.35928143712574856
+      },
+      "G3/offense_motion_spread": {
+        "rows": 167,
+        "complete_answer_incompatible": 167,
+        "scorer_all_facts_correct": 0,
+        "exact_answer_match": 0,
+        "pattern_match": 0,
+        "same_question": 167,
+        "same_game": 28,
+        "residual_facts_matched": 364,
+        "requested_facts": 1002,
+        "residual_fact_agreement_rate": 0.36327345309381237,
+        "scorer_mean_claim_f1": 0.36327345309381226
+      },
+      "G3/team_distance_sequence": {
+        "rows": 166,
+        "complete_answer_incompatible": 166,
+        "scorer_all_facts_correct": 0,
+        "exact_answer_match": 0,
+        "pattern_match": 0,
+        "same_question": 166,
+        "same_game": 33,
+        "residual_facts_matched": 151,
+        "requested_facts": 498,
+        "residual_fact_agreement_rate": 0.3032128514056225,
+        "scorer_mean_claim_f1": 0.30321285140562265
+      }
+    },
+    "strata": 18,
+    "inventory_preserved_every_stratum": true,
+    "complete_answer_incompatibility_rate": 1.0,
+    "residual_fact_agreement_rate": 0.23435337536521605,
+    "residual_note": "Multi-fact G3 answers can retain some correct facts; never claim every fact is wrong",
+    "same_history_pairs": 0,
+    "fixed_points": 0,
+    "bijective": true
+  },
+  "seed": 4242,
+  "targets": {
+    "individual_targets_replayed": 3750,
+    "group_correct_answers_scored_correct": {
+      "Training": 3000,
+      "Validation": 750
+    }
+  },
+  "donor_map_individual_digest": "4232749bc88427c34dbe18c2254da957bc227f62b2a2821cc4b6b12406eb4e89",
+  "donor_map_group_digest": "3d6526033756e6955381d28c6a6451d7e0aac46aed347859eb9da61ee281aeb4"
+}

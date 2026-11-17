@@ -1,0 +1,33 @@
+{
+  "status": "PREPARED_CPU_ONLY",
+  "run_name": "alignment-b2-full-pairing-2026-11-16",
+  "activity_run_name": "activity-b2-full-pairing-2026-11-16",
+  "plan_sha256": "9b7e0b699148335ccec3c22fcb2201a139e980d97bdbc353f54ef41355d40c14",
+  "protocol_doc_sha256": "a229a2a85c5823b96b8287cb49c6e3f4ac7ccc814d240d2411670afb150400ba",
+  "name_override": {
+    "plan_proposed_run_name": "alignment-b2-full-pairing-2026-11-15",
+    "actual_run_name": "alignment-b2-full-pairing-2026-11-16",
+    "actual_activity_run_name": "activity-b2-full-pairing-2026-11-16",
+    "plan_file_unchanged": true,
+    "reason": "Authorized execution date 2026-11-16; the design-only plan file keeps its historical proposed name/status and is never mutated. The runbook documents this override."
+  },
+  "reference_files": 249,
+  "reference_checks": [
+    "individual five-stage fixed-final chain fresh->1->2->3->4->5 verified",
+    "group arm-B warm start = individual stage5; recorded source hashes unchanged",
+    "six frozen + six joint correct-pair fits match selection/testing locks and use arm-B epoch4",
+    "ABC complete/audit PASS; correct joint three-ball 83-scene robustness artifacts locked"
+  ],
+  "llm_or_encoder_forwards": 0,
+  "optimizer_steps": 0,
+  "testing_opened": false,
+  "gpu_used": false,
+  "artifact_sha256": {
+    "protocol": "4cb750a8e237805055ec37bfb695af358c50c628bf3739a3dc6015ed65e3ac39",
+    "donor_individual": "67ac93528f9f40caa58e0ff4249fe9377fc7d58cc4a9ec5d35820bdb685223fd",
+    "donor_group": "5779fba0aa7a7dfb9235f65db178338ca607bc72693f7c6e5d2b1f915470bcf6",
+    "donor_summary": "fc431e44b7109bc55ad313a1103b63cd43ae50bae1e9cb0a09a7716ec049937c",
+    "reference_lock": "3e6da3dcf3cb1655634bd54d46b87585ee8b896d4b8aa60706c9fee8d11f5840",
+    "parity": "5f9e393164463f78e5ac043d07d70e147bdd4c4d2ab1eeb0d7d23a1872b2f9c9"
+  }
+}

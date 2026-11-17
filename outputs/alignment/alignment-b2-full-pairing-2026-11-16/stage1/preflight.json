@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "no_optimizer_steps": true,
+  "checks": [
+    {
+      "family": "x_direction",
+      "donor_answer_tokens": 3,
+      "gradient_norms": [
+        18.31357765197754,
+        1.6242437362670898,
+        41.54538345336914,
+        4.397816181182861
+      ]
+    }
+  ],
+  "batched_generation_matches_single": true,
+  "generation_batch": 8,
+  "fresh_initialization": true,
+  "source_sha256": "9a15c51dfff123492e543ffe78bfe5b40a80ef150d21b8b0691bdf11c5df4384",
+  "training_targets": "incompatible donor answers"
+}

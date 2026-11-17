@@ -1,0 +1,470 @@
+{
+  "check_started_utc": "2026-11-17T02:00:14.252604+00:00",
+  "check_type": "ONE_STATUS_RECOVERY_CHECK",
+  "no_model_inference": true,
+  "recovery_started": false,
+  "scientific_sources_modified": false,
+  "schedules_changed": false,
+  "instructions": {
+    "AGENTS_md_sha256": "9146d7ab33eebd6dff42235470154e861b69e1638c56186f1bd25670dadaed29",
+    "plan_sha256": "a229a2a85c5823b96b8287cb49c6e3f4ac7ccc814d240d2411670afb150400ba",
+    "runbook_sha256": "239bae13d559195f8ccc86990bbd4999306376dfd8465bb5593ff785df49e026",
+    "agent_schedule": {
+      "authorized_date_local": "2026-11-16",
+      "suite": "outputs/experiments/b2-full-pairing-2026-11-16",
+      "health": {
+        "scheduledTaskId": "scheduled-task:command:mcp:e7cbf293-deb0-4f4d-b0a2-7a0825da0d45:schedule-task:b2-health-90m-20261116",
+        "title": "B2 90-minute status and safe recovery",
+        "nextRunAt": "2026-11-16T22:57:10.756Z",
+        "everyMs": 5400000
+      },
+      "final": {
+        "scheduledTaskId": "scheduled-task:command:mcp:e7cbf293-deb0-4f4d-b0a2-7a0825da0d45:schedule-task:b2-final-results-20261116",
+        "title": "B2 final audited results recording",
+        "nextRunAt": "2026-11-17T15:27:10.000Z"
+      },
+      "stop_after_final_review": true,
+      "final_review_can_be_triggered_early_by_health_check": true,
+      "estimated_finish_not_a_guarantee": true,
+      "monitoring_does_not_authorize_scope_changes": true
+    }
+  },
+  "recovery_amendments_found": [],
+  "processes": [
+    "82666     1 82666 Ss     0.0   0:01.97 Mon Nov 16 23:35:29 2026     /opt/homebrew/Cellar/python@3.11/3.11.15_1/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -u -m src.training.b2_study --run",
+    "82667 82666 82666 S      0.0   0:00.01 Mon Nov 16 23:35:29 2026     caffeinate -i .venv/bin/python -u -m src.training.b2_study --run",
+    "82682 82666 82666 U     10.2  25:11.23 Mon Nov 16 23:35:31 2026     /opt/homebrew/Cellar/python@3.11/3.11.15_1/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -u -m src.training.alignment_b2_full_pairing --train"
+  ],
+  "locks": {
+    "orchestrator": {
+      "exists": true,
+      "held": true
+    },
+    "qa": {
+      "exists": true,
+      "held": true
+    },
+    "activity": {
+      "exists": false,
+      "held": false
+    }
+  },
+  "active_process_record": {
+    "pid": 82666,
+    "command": [
+      "caffeinate",
+      "-i",
+      ".venv/bin/python",
+      "-u",
+      "-m",
+      "src.training.b2_study",
+      "--run"
+    ],
+    "started_utc": "2026-11-16T21:35:29.024837+00:00",
+    "started_local": "2026-11-16T23:35:29.024853+02:00",
+    "log": "outputs/experiments/b2-full-pairing-2026-11-16/console_20261116T213529Z.log",
+    "detached": true,
+    "stdin": "DEVNULL",
+    "status": "running_verified_saved_updates",
+    "offline": {
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1"
+    },
+    "no_new_time_cap": true,
+    "last_verified_utc": "2026-11-16T21:37:45.598062+00:00",
+    "verified_stage": 1,
+    "verified_saved_updates": 25,
+    "launch_verification": "outputs/experiments/b2-full-pairing-2026-11-16/launch_verification.json",
+    "actual_QA_process": [
+      "82682 82666 /opt/homebrew/Cellar/python@3.11/3.11.15_1/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -u -m src.training.alignment_b2_full_pairing --train"
+    ]
+  },
+  "open_descriptors": {
+    "returncode": 0,
+    "stdout": "COMMAND     PID        USER   FD   TYPE DEVICE SIZE/OFF      NODE NAME\nPython    82666 nadimkhamis  cwd    DIR   1,18     3296 103070423 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT\nPython    82666 nadimkhamis    0u   CHR    3,2      0t0       336 /dev/null\nPython    82666 nadimkhamis    1w   REG   1,18    15964 107952723 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/console_20261116T213529Z.log\nPython    82666 nadimkhamis    2w   REG   1,18    15964 107952723 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/console_20261116T213529Z.log\nPython    82666 nadimkhamis    3w   REG   1,18        0 107951566 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/orchestrator.lock\ncaffeinat 82667 nadimkhamis  cwd    DIR   1,18     3296 103070423 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT\ncaffeinat 82667 nadimkhamis    0u   CHR    3,2      0t0       336 /dev/null\ncaffeinat 82667 nadimkhamis    1w   REG   1,18    15964 107952723 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/console_20261116T213529Z.log\ncaffeinat 82667 nadimkhamis    2w   REG   1,18    15964 107952723 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/console_20261116T213529Z.log\nPython    82682 nadimkhamis  cwd    DIR   1,18     3296 103070423 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT\nPython    82682 nadimkhamis    0u   CHR    3,2      0t0       336 /dev/null\nPython    82682 nadimkhamis    1w   REG   1,18    15964 107952723 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/console_20261116T213529Z.log\nPython    82682 nadimkhamis    2w   REG   1,18    15964 107952723 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/console_20261116T213529Z.log\nPython    82682 nadimkhamis    3w   REG   1,18        0 107951309 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/alignment/alignment-b2-full-pairing-2026-11-16/process.lock\n",
+    "stderr": ""
+  },
+  "deadline": null,
+  "integrity": {
+    "status": "PASS",
+    "problems": [],
+    "orchestrator_source_files": 212,
+    "locked_source_data_files": 194,
+    "unchanged_reference_files": 249,
+    "preparation_donor_protocol_hashes": "PASS",
+    "execution_locks": "PASS",
+    "abc_present_in_reference_lock": true
+  },
+  "checkpoint_snapshots": [
+    {
+      "stage": 1,
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage1/last.pt",
+      "sha256": "bf5a4046576dc29e50bc560461d9cc462fcf77114b5ff9215d4bdf7c8a4831c2",
+      "mtime_utc": "2026-11-16T21:59:06.275706+00:00",
+      "epoch": 7,
+      "position": 0,
+      "order_length": null,
+      "saved_updates": 900,
+      "adam_step_counters": [
+        900,
+        900,
+        900,
+        900
+      ],
+      "model_and_adam_finite": true,
+      "rng_present_and_cpu_python_shuffle_loadable": true,
+      "mps_rng_present_no_device_restore_attempted": true,
+      "hashes_match_current_locks": true,
+      "state_boundary_valid": true,
+      "saved_evaluated_epochs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source_sha256": "9a15c51dfff123492e543ffe78bfe5b40a80ef150d21b8b0691bdf11c5df4384",
+      "checkpoint_selection": "fixed final epoch; no QA patience or Validation selection"
+    },
+    {
+      "stage": 2,
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage2/last.pt",
+      "sha256": "0bbfa9dd40fd1bc6de0f0deb02e39e831fc1b24d7b48d190d39b29abc6ccc718",
+      "mtime_utc": "2026-11-16T22:30:36.886593+00:00",
+      "epoch": 5,
+      "position": 0,
+      "order_length": null,
+      "saved_updates": 1200,
+      "adam_step_counters": [
+        1200,
+        1200,
+        1200,
+        1200
+      ],
+      "model_and_adam_finite": true,
+      "rng_present_and_cpu_python_shuffle_loadable": true,
+      "mps_rng_present_no_device_restore_attempted": true,
+      "hashes_match_current_locks": true,
+      "state_boundary_valid": true,
+      "saved_evaluated_epochs": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "source_sha256": "2df3625131df2fb81ea955c97e9d0fd493da57bf893dc2ab0497e0ae1e8bf69d",
+      "checkpoint_selection": "fixed final epoch; no QA patience or Validation selection"
+    },
+    {
+      "stage": 3,
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage3/last.pt",
+      "sha256": "e03205acdad60ee9b6a8814d2ef94eb6f3d7cadd802623c0b786418d78236f96",
+      "mtime_utc": "2026-11-16T23:20:30.950799+00:00",
+      "epoch": 5,
+      "position": 0,
+      "order_length": null,
+      "saved_updates": 1200,
+      "adam_step_counters": [
+        1200,
+        1200,
+        1200,
+        1200
+      ],
+      "model_and_adam_finite": true,
+      "rng_present_and_cpu_python_shuffle_loadable": true,
+      "mps_rng_present_no_device_restore_attempted": true,
+      "hashes_match_current_locks": true,
+      "state_boundary_valid": true,
+      "saved_evaluated_epochs": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "source_sha256": "df1e1c25118337996866a5079b3738fb93148123df338497fd817ae55ffa62bd",
+      "checkpoint_selection": "fixed final epoch; no QA patience or Validation selection"
+    },
+    {
+      "stage": 4,
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage4/last.pt",
+      "sha256": "de63454556fa1801ec04406b7f376e41a28a49285977e7d2ecbe0073a7427a69",
+      "mtime_utc": "2026-11-17T00:28:20.969362+00:00",
+      "epoch": 5,
+      "position": 0,
+      "order_length": null,
+      "saved_updates": 1200,
+      "adam_step_counters": [
+        1200,
+        1200,
+        1200,
+        1200
+      ],
+      "model_and_adam_finite": true,
+      "rng_present_and_cpu_python_shuffle_loadable": true,
+      "mps_rng_present_no_device_restore_attempted": true,
+      "hashes_match_current_locks": true,
+      "state_boundary_valid": true,
+      "saved_evaluated_epochs": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "source_sha256": "a22fa4a73bd75edb7a5121c72e32b4e3d9cbc50bf04f225c7cc728c92401742d",
+      "checkpoint_selection": "fixed final epoch; no QA patience or Validation selection"
+    },
+    {
+      "stage": 5,
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage5/last.pt",
+      "sha256": "7d8bf1d6ff855c032881cc3b436232b771106cf90b93d8f661ea127b60f38078",
+      "mtime_utc": "2026-11-17T01:55:34.027498+00:00",
+      "epoch": 5,
+      "position": 0,
+      "order_length": null,
+      "saved_updates": 1200,
+      "adam_step_counters": [
+        1200,
+        1200,
+        1200,
+        1200
+      ],
+      "model_and_adam_finite": true,
+      "rng_present_and_cpu_python_shuffle_loadable": true,
+      "mps_rng_present_no_device_restore_attempted": true,
+      "hashes_match_current_locks": true,
+      "state_boundary_valid": true,
+      "saved_evaluated_epochs": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "source_sha256": "32983bca0a89de906b926a3eb7f1821994cc1dd2818c3d2581aa37abd9159776",
+      "checkpoint_selection": "fixed final epoch; no QA patience or Validation selection"
+    }
+  ],
+  "completed_qa_stages": [
+    {
+      "stage": 1,
+      "updates": 900,
+      "results_sha256": "8a8b65c00adc49147d9e815b1c7c0a7369f8e41f8651702e8b19080c5b72cd91",
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage1/epoch6.pt",
+      "checkpoint_sha256": "2df3625131df2fb81ea955c97e9d0fd493da57bf893dc2ab0497e0ae1e8bf69d",
+      "evaluated_epochs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "stage": 2,
+      "updates": 1200,
+      "results_sha256": "fc7960dc85d3d58ef4d3a33e349d222ba9e74b01778063472606ee4ed7903cee",
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage2/epoch4.pt",
+      "checkpoint_sha256": "df1e1c25118337996866a5079b3738fb93148123df338497fd817ae55ffa62bd",
+      "evaluated_epochs": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "stage": 3,
+      "updates": 1200,
+      "results_sha256": "64285463525525e425748cd97b08f6dd36c49a1a3648393e6775736cb097358a",
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage3/epoch4.pt",
+      "checkpoint_sha256": "a22fa4a73bd75edb7a5121c72e32b4e3d9cbc50bf04f225c7cc728c92401742d",
+      "evaluated_epochs": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "stage": 4,
+      "updates": 1200,
+      "results_sha256": "600869ab62d9488071d601c01cc66f04114ee5c3d344f84ebb938b1362bbad2d",
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage4/epoch4.pt",
+      "checkpoint_sha256": "32983bca0a89de906b926a3eb7f1821994cc1dd2818c3d2581aa37abd9159776",
+      "evaluated_epochs": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "stage": 5,
+      "updates": 1200,
+      "results_sha256": "cf759183e0276482d8f500275d08bbfb80eb2e3424fc245b4c9411b9d72a5ab3",
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage5/epoch4.pt",
+      "checkpoint_sha256": "634ddf5d79350065efe30139ebbdb9bd8dc18e7cddd6e9463f5fe6a75e90b823",
+      "evaluated_epochs": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "prior_completed_work_byte_preserved": {
+    "status": "PASS",
+    "stages": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "group_transition": {
+    "status": "PASS",
+    "stage6_initial_exact_stage5_tensors": true,
+    "optimizer_steps": 0,
+    "initial_metadata": {
+      "exists": true,
+      "size_bytes": 4403549,
+      "mtime_utc": "2026-11-17T01:55:38.244921+00:00",
+      "age_seconds": 280.531
+    },
+    "preflight": {
+      "passed": true,
+      "optimizer_steps": 0,
+      "source_sha256": "634ddf5d79350065efe30139ebbdb9bd8dc18e7cddd6e9463f5fe6a75e90b823",
+      "start": "B2 own stage-5 fixed-final projector (tensor equality verified)",
+      "eighteen_family_gradients_checked": true,
+      "batched_short_generation_matches_single": true,
+      "generation_batch": 4
+    }
+  },
+  "log_metadata": {
+    "exists": true,
+    "size_bytes": 15964,
+    "mtime_utc": "2026-11-17T01:55:52.155533+00:00",
+    "age_seconds": 266.621
+  },
+  "log_tail": [
+    "B2 stage5 epoch3/4 updates=900/1200 total=5400/7700",
+    "B2 stage5 epoch4/4 updates=900/1200 total=5400/7700",
+    "B2 stage5 epoch4/4 updates=925/1200 total=5425/7700",
+    "B2 stage5 epoch4/4 updates=950/1200 total=5450/7700",
+    "B2 stage5 epoch4/4 updates=975/1200 total=5475/7700",
+    "B2 stage5 epoch4/4 updates=1000/1200 total=5500/7700",
+    "B2 stage5 epoch4/4 updates=1025/1200 total=5525/7700",
+    "B2 stage5 epoch4/4 updates=1050/1200 total=5550/7700",
+    "B2 stage5 epoch4/4 updates=1075/1200 total=5575/7700",
+    "B2 stage5 epoch4/4 updates=1100/1200 total=5600/7700",
+    "B2 stage5 epoch4/4 updates=1125/1200 total=5625/7700",
+    "B2 stage5 epoch4/4 updates=1150/1200 total=5650/7700",
+    "B2 stage5 epoch4/4 updates=1175/1200 total=5675/7700",
+    "B2 stage5 epoch4/4 updates=1200/1200 total=5700/7700",
+    "B2 stage5 epoch4/4 updates=1200/1200 total=5700/7700",
+    "B2 stage5 epoch5/4 updates=1200/1200 total=5700/7700",
+    "B2_STAGE_COMPLETE 5 {\"ball_movement\": {\"correct\": 33, \"count\": 150, \"accuracy\": 0.22}, \"player_ball\": {\"correct\": 29, \"count\": 150, \"accuracy\": 0.19333333333333333}, \"separation\": {\"correct\": 42, \"count\": 150, \"accuracy\": 0.28}, \"x_direction\": {\"correct\": 25, \"count\": 150, \"accuracy\": 0.16666666666666666}, \"y_direction\": {\"correct\": 26, \"count\": 150, \"accuracy\": 0.17333333333333334}}",
+    "B2 initial group Validation"
+  ],
+  "suite_live": {
+    "status": "running",
+    "phase": "src.training.alignment_b2_full_pairing",
+    "arguments": [
+      "--train"
+    ],
+    "started_utc": "2026-11-16T21:35:31.016220+00:00",
+    "parent_pid": 82666
+  },
+  "qa_live": {
+    "status": "training",
+    "stage": 5,
+    "name": "player_ball",
+    "epoch": 5,
+    "updates_in_stage": 1200,
+    "target_stage_updates": 1200,
+    "total_updates": 5700,
+    "target_total_updates": 7700,
+    "elapsed_this_process_seconds": 15591.024936250004,
+    "online_training_donor_token_nll": 0.2914260419219172
+  },
+  "qa_live_metadata": {
+    "exists": true,
+    "size_bytes": 308,
+    "mtime_utc": "2026-11-17T01:55:34.247180+00:00",
+    "age_seconds": 284.53
+  },
+  "complete_exists": false,
+  "activity_state": {
+    "directory_exists": false,
+    "completed_fits": 0,
+    "selection_lock_exists": false,
+    "testing_started": false
+  },
+  "durable_progress": {
+    "total_saved_updates": 5700,
+    "target_total_updates": 7700,
+    "completed_qa_stages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "current_stage": 6,
+    "current_stage_epoch": null,
+    "current_stage_updates": 0,
+    "group_baseline": {
+      "exists": true,
+      "size_bytes": 828,
+      "mtime_utc": "2026-11-17T02:00:01.045053+00:00",
+      "age_seconds": 17.732
+    },
+    "group_final_generation_count": 0,
+    "qa_audit_exists": false,
+    "directory_exists": false,
+    "completed_fits": 0,
+    "selection_lock_exists": false,
+    "testing_started": false,
+    "current_phase": "Group QA training/evaluation in progress"
+  },
+  "progress_since_previous_check": {
+    "previous_check": "outputs/experiments/b2-full-pairing-2026-11-16/status_checks/20261117T002945Z_status.json",
+    "previous_total_saved_updates": 4500,
+    "current_total_saved_updates": 5700
+  },
+  "suite_state_markers": {
+    "started.json": {
+      "exists": true,
+      "size_bytes": 180,
+      "mtime_utc": "2026-11-16T21:35:31.003330+00:00",
+      "age_seconds": 15887.774
+    },
+    "execution_lock.json": {
+      "exists": true,
+      "size_bytes": 637,
+      "mtime_utc": "2026-11-16T21:34:27.061930+00:00",
+      "age_seconds": 15951.715
+    },
+    "incomplete.json": {
+      "exists": false
+    },
+    "blocker.json": {
+      "exists": false
+    },
+    "complete.json": {
+      "exists": false
+    },
+    "finalization_record.json": {
+      "exists": false
+    },
+    "final_agent_summary.md": {
+      "exists": false
+    }
+  },
+  "status": "HEALTHY_RUNNING_NO_RECOVERY_NEEDED",
+  "action": "Left original orchestrator and QA worker untouched; no new launch, inference, source edit, schedule change or final-task trigger.",
+  "remaining": "Group QA 2000 updates with Validation and all750 final generations, QA audit, six frozen heads and six joint fits, lock all12 selections before original178 Testing, secondary83 only for three full joint fits, independent CPU audit and final F1 report.",
+  "check_finished_utc": "2026-11-17T02:00:18.777121+00:00"
+}

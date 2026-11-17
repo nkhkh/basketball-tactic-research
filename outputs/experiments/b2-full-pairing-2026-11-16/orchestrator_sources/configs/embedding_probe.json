@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "encoder": "outputs/checkpoints/encoders/movement-epoch-277-v1/encoder.pt",
+  "partitions": [
+    "Training",
+    "Validation"
+  ],
+  "classes": [
+    "picks",
+    "handoffs"
+  ],
+  "sampling": "Earliest clean event per possession, irrespective of class; no combined or opposite-target-center windows",
+  "input_offsets": [
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30,
+    33,
+    36,
+    39
+  ],
+  "representation": "pooled",
+  "random_encoder_seeds": [
+    42,
+    7,
+    123
+  ],
+  "shuffled_label_seeds": [
+    42,
+    7,
+    123
+  ],
+  "linear_probe": {
+    "optimizer": "LBFGS",
+    "max_iterations": 500,
+    "learning_rate": 1.0,
+    "l2": 0.01,
+    "tolerance_grad": 1e-06,
+    "tolerance_change": 1e-09,
+    "line_search": "strong_wolfe"
+  },
+  "nearest_neighbors": 3,
+  "torch_threads": 4,
+  "testing_evaluated": false
+}

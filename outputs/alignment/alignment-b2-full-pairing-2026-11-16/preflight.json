@@ -1,0 +1,414 @@
+{
+  "passed": true,
+  "optimizer_constructed": false,
+  "optimizer_steps": 0,
+  "projector_unchanged": true,
+  "individual_family_checks": [
+    {
+      "family": "x_direction",
+      "recipient": "114086:52453:h10",
+      "donor": "114234:112661:h10",
+      "donor_answer_plus_eos_tokens": 3,
+      "input_vector_gradient_norms": [
+        1.0420100688934326
+      ],
+      "prefix_identical_to_correct_pairing": true,
+      "prefix_tokens": 124
+    },
+    {
+      "family": "y_direction",
+      "recipient": "114086:33189:h10",
+      "donor": "114099:136661:h10",
+      "donor_answer_plus_eos_tokens": 3,
+      "input_vector_gradient_norms": [
+        1.0078165531158447
+      ],
+      "prefix_identical_to_correct_pairing": true,
+      "prefix_tokens": 118
+    },
+    {
+      "family": "separation",
+      "recipient": "114086:71130:h10",
+      "donor": "114086:115926:h10",
+      "donor_answer_plus_eos_tokens": 3,
+      "input_vector_gradient_norms": [
+        90.48117065429688,
+        0.4416187107563019
+      ],
+      "prefix_identical_to_correct_pairing": true,
+      "prefix_tokens": 129
+    },
+    {
+      "family": "ball_movement",
+      "recipient": "114086:3817:h10",
+      "donor": "114099:90312:h10",
+      "donor_answer_plus_eos_tokens": 3,
+      "input_vector_gradient_norms": [
+        0.0030003779102116823
+      ],
+      "prefix_identical_to_correct_pairing": true,
+      "prefix_tokens": 136
+    },
+    {
+      "family": "player_ball",
+      "recipient": "114169:94687:h10",
+      "donor": "114243:136868:h10",
+      "donor_answer_plus_eos_tokens": 3,
+      "input_vector_gradient_norms": [
+        1.3716048002243042,
+        1.118551254272461
+      ],
+      "prefix_identical_to_correct_pairing": true,
+      "prefix_tokens": 147
+    }
+  ],
+  "group_family_checks": [
+    {
+      "family": "ball_defense_distance",
+      "recipient": "114086:106963:observed51:G2:ball_defense_distance",
+      "donor": "114243:91024:observed51:G2:ball_defense_distance",
+      "donor_answer_plus_eos_tokens": 15,
+      "nine_input_gradient_norms": [
+        0.9775694012641907,
+        0.5675925612449646,
+        0.35442054271698,
+        1.1231706142425537,
+        0.5076044201850891,
+        0.2106456607580185,
+        0.2018856406211853,
+        0.29823192954063416,
+        0.17737829685211182
+      ],
+      "prefix_identical_to_correct_pairing": true
+    },
+    {
+      "family": "ball_defense_sequence",
+      "recipient": "114086:112300:observed51:G3:ball_defense_sequence",
+      "donor": "178442:33415:observed51:G3:ball_defense_sequence",
+      "donor_answer_plus_eos_tokens": 34,
+      "nine_input_gradient_norms": [
+        0.16827580332756042,
+        0.5398181080818176,
+        0.26733070611953735,
+        0.15103092789649963,
+        0.39133647084236145,
+        0.11700918525457382,
+        0.10999658703804016,
+        0.09732894599437714,
+        0.07289537787437439
+      ],
+      "prefix_identical_to_correct_pairing": true
+    },
+    {
+      "family": "ball_motion",
+      "recipient": "114086:102239:observed51:G3:ball_motion",
+      "donor": "114086:65527:observed51:G3:ball_motion",
+      "donor_answer_plus_eos_tokens": 31,
+      "nine_input_gradient_norms": [
+        0.21022522449493408,
+        0.30347663164138794,
+        0.2994137704372406,
+        0.10736508667469025,
+        0.2931961715221405,
+        0.2811855673789978,
+        0.06779887527227402,
+        0.13370545208454132,
+        0.28534525632858276
+      ],
+      "prefix_identical_to_correct_pairing": true
+    },
+    {
+      "family": "ball_offense_distance",
+      "recipient": "114086:104513:observed51:G2:ball_offense_distance",
+      "donor": "114243:112124:observed51:G2:ball_offense_distance",
+      "donor_answer_plus_eos_tokens": 13,
+      "nine_input_gradient_norms": [
+        0.43179288506507874,
+        0.48328036069869995,
+        0.5198682546615601,
+        0.44183090329170227,
+        0.3796718418598175,
+        0.64792400598526,
+        0.7957396507263184,
+        0.5274913311004639,
+        0.42662158608436584
+      ],
+      "prefix_identical_to_correct_pairing": true
+    },
+    {
+      "family": "ball_offense_sequence",
+      "recipient": "114086:101984:observed51:G3:ball_offense_sequence",
+      "donor": "114099:8810:observed51:G3:ball_offense_sequence",
+      "donor_answer_plus_eos_tokens": 34,
+      "nine_input_gradient_norms": [
+        0.23387511074543,
+        1.1237016916275024,
+        0.20392432808876038,
+        0.35892629623413086,
+        0.36575812101364136,
+        0.08675695210695267,
+        0.07840848714113235,
+        0.060984253883361816,
+        0.04878510907292366
+      ],
+      "prefix_identical_to_correct_pairing": true
+    },
+    {
+      "family": "ball_speed",
+      "recipient": "114086:111847:observed51:G2:ball_speed",
+      "donor": "114234:998:observed51:G2:ball_speed",
+      "donor_answer_plus_eos_tokens": 17,
+      "nine_input_gradient_norms": [
+        0.24977855384349823,
+        0.44801485538482666,
+        0.32828372716903687,
+        0.27315613627433777,
+        0.2833983600139618,
+        0.21556343138217926,
+        0.17857623100280762,
+        0.24238577485084534,
+        0.6881487965583801
+      ],
+      "prefix_identical_to_correct_pairing": true
+    },
+    {
+      "family": "ball_x",
+      "recipient": "114086:1022:observed51:G1:ball_x",
+      "donor": "178442:76348:observed51:G1:ball_x",
+      "donor_answer_plus_eos_tokens": 10,
+      "nine_input_gradient_norms": [
+        0.5521625280380249,
+        0.7732259035110474,
+        0.8415558934211731,
+        0.39421555399894714,
+        0.5539575815200806,
+        1.0125627517700195,
+        0.3197145462036133,
+        0.373182088136673,
+        0.4384211599826813
+      ],
+      "prefix_identical_to_correct_pairing": true
+    },
+    {
+      "family": "ball_y",
+      "recipient": "114086:109935:observed51:G1:ball_y",
+      "donor": "114169:32740:observed51:G1:ball_y",
+      "donor_answer_plus_eos_tokens": 10,
+      "nine_input_gradient_norms": [
+        1.1074261665344238,
+        1.343136191368103,
+        0.6735875606536865,
+        0.47017037868499756,
+        0.9312393665313721,
+        0.9634469151496887,
+        0.5305482745170593,
+        0.5545528531074524,
+        0.6997498273849487
+      ],
+      "prefix_identical_to_correct_pairing": true
+    },
+    {
+      "family": "defense_motion_spread",
+      "recipient": "114086:103105:observed51:G3:defense_motion_spread",
+      "donor": "114099:10409:observed51:G3:defense_motion_spread",
+      "donor_answer_plus_eos_tokens": 34,
+      "nine_input_gradient_norms": [
+        0.25386106967926025,
+        0.49162086844444275,
+        0.10790950804948807,
+        0.06911345571279526,
+        0.12487080693244934,
+        0.12287136912345886,
+        0.04257935658097267,
+        0.10933054983615875,
+        0.05688805133104324
+      ],
+      "prefix_identical_to_correct_pairing": true
+    },
+    {
+      "family": "defense_spread",
+      "recipient": "114086:103717:observed51:G2:defense_spread",
+      "donor": "114169:136208:observed51:G2:defense_spread",
+      "donor_answer_plus_eos_tokens": 10,
+      "nine_input_gradient_norms": [
+        0.35603734850883484,
+        0.548145592212677,
+        0.14122672379016876,
+        0.24317003786563873,
+        0.25815922021865845,
+        0.1176697388291359,
+        0.07784060388803482,
+        0.0762128233909607,
+        0.10502167791128159
+      ],
+      "prefix_identical_to_correct_pairing": true
+    },
+    {
+      "family": "defense_x",
+      "recipient": "114086:103156:observed51:G1:defense_x",
+      "donor": "178442:59809:observed51:G1:defense_x",
+      "donor_answer_plus_eos_tokens": 12,
+      "nine_input_gradient_norms": [
+        3.055375099182129,
+        7.135812759399414,
+        3.7190849781036377,
+        1.0416313409805298,
+        0.34309664368629456,
+        1.9996285438537598,
+        0.20982815325260162,
+        0.28538334369659424,
+        0.5416620969772339
+      ],
+      "prefix_identical_to_correct_pairing": true
+    },
+    {
+      "family": "defense_y",
+      "recipient": "114086:104462:observed51:G1:defense_y",
+      "donor": "178442:98930:observed51:G1:defense_y",
+      "donor_answer_plus_eos_tokens": 12,
+      "nine_input_gradient_norms": [
+        0.5445839762687683,
+        0.6217448115348816,
+        0.35904911160469055,
+        0.21466350555419922,
+        0.3228304088115692,
+        0.3748520612716675,
+        0.5229895114898682,
+        0.6427983045578003,
+        0.1425807923078537
+      ],
+      "prefix_identical_to_correct_pairing": true
+    },
+    {
+      "family": "offense_motion_spread",
+      "recipient": "114086:100997:observed51:G3:offense_motion_spread",
+      "donor": "114086:65374:observed51:G3:offense_motion_spread",
+      "donor_answer_plus_eos_tokens": 34,
+      "nine_input_gradient_norms": [
+        0.4894121587276459,
+        2.270908832550049,
+        0.29099419713020325,
+        0.3236265778541565,
+        1.2410777807235718,
+        0.0791938379406929,
+        0.09004902839660645,
+        0.14106227457523346,
+        0.07607495039701462
+      ],
+      "prefix_identical_to_correct_pairing": true
+    },
+    {
+      "family": "offense_spread",
+      "recipient": "114086:10340:observed51:G2:offense_spread",
+      "donor": "114099:38873:observed51:G2:offense_spread",
+      "donor_answer_plus_eos_tokens": 10,
+      "nine_input_gradient_norms": [
+        0.45338889956474304,
+        0.697791337966919,
+        0.49313420057296753,
+        0.5089918971061707,
+        0.8227081894874573,
+        0.37427282333374023,
+        0.19561873376369476,
+        0.6837795376777649,
+        0.08989980071783066
+      ],
+      "prefix_identical_to_correct_pairing": true
+    },
+    {
+      "family": "offense_x",
+      "recipient": "114086:100625:observed51:G1:offense_x",
+      "donor": "114169:104908:observed51:G1:offense_x",
+      "donor_answer_plus_eos_tokens": 12,
+      "nine_input_gradient_norms": [
+        5.05123233795166,
+        0.7784650921821594,
+        0.6472314596176147,
+        0.3401699364185333,
+        0.5294256210327148,
+        0.2256905883550644,
+        0.3501858711242676,
+        0.4106561541557312,
+        0.27075454592704773
+      ],
+      "prefix_identical_to_correct_pairing": true
+    },
+    {
+      "family": "offense_y",
+      "recipient": "114086:101933:observed51:G1:offense_y",
+      "donor": "114099:76364:observed51:G1:offense_y",
+      "donor_answer_plus_eos_tokens": 11,
+      "nine_input_gradient_norms": [
+        0.8468793034553528,
+        2.885150671005249,
+        0.29663988947868347,
+        0.2787548899650574,
+        0.5966824889183044,
+        0.11655914038419724,
+        0.22552256286144257,
+        0.16564038395881653,
+        0.11230221390724182
+      ],
+      "prefix_identical_to_correct_pairing": true
+    },
+    {
+      "family": "team_distance",
+      "recipient": "114086:103411:observed51:G2:team_distance",
+      "donor": "114169:108417:observed51:G2:team_distance",
+      "donor_answer_plus_eos_tokens": 10,
+      "nine_input_gradient_norms": [
+        0.4753350615501404,
+        0.4163394272327423,
+        0.2667919099330902,
+        0.19121460616588593,
+        0.5102048516273499,
+        0.40277299284935,
+        0.1979544460773468,
+        0.13714599609375,
+        0.21498088538646698
+      ],
+      "prefix_identical_to_correct_pairing": true
+    },
+    {
+      "family": "team_distance_sequence",
+      "recipient": "114086:101099:observed51:G3:team_distance_sequence",
+      "donor": "114243:84138:observed51:G3:team_distance_sequence",
+      "donor_answer_plus_eos_tokens": 31,
+      "nine_input_gradient_norms": [
+        0.16531558334827423,
+        0.1996818333864212,
+        0.21787236630916595,
+        0.07915103435516357,
+        0.1482100933790207,
+        0.17741547524929047,
+        0.0575772188603878,
+        0.1631292998790741,
+        0.12641239166259766
+      ],
+      "prefix_identical_to_correct_pairing": true
+    }
+  ],
+  "individual_short_generation_batched_matches_single": true,
+  "group_generation_batched_matches_single": true,
+  "generation_independent_of_donor_target": true,
+  "prefix_and_padding_masked_eos_supervised": true,
+  "donor_token_denominators_verified": true,
+  "all_projector_parameters_finite_nonzero_gradients": true,
+  "option_scoring_batch4_vs_single_max_abs_nll_difference": 0.0001888275146484375,
+  "option_scoring_tolerance_note": "Recorded, not gated: original option scoring used batch 4 and declared no tolerance",
+  "group_stage_check_weights": "original fresh tensors (B2 stage-5 does not exist yet); stage-6 parity rechecked at transition",
+  "frozen_qwen_versions_unchanged": true,
+  "encoder_not_run_cached_features_hash_verified": true,
+  "seconds_individual_forward_backward_median": 0.33261120796669275,
+  "seconds_group_forward_backward_median": 0.464891062467359,
+  "seconds_validation_nll_per_QA_median": 0.15333329149871133,
+  "seconds_individual_generation_per_QA": 0.11467418750544311,
+  "seconds_group_generation_per_QA_max256": 0.41220864575007,
+  "rough_training_hours_excluding_evaluation": 4.986619357213688,
+  "sampled_driver_allocated_bytes": 9948610560,
+  "preparation_sha256": "641b1303a6ce97086987d692d2b48dd6b3858e61909a92a441826f1e74e664ad",
+  "donor_individual_sha256": "67ac93528f9f40caa58e0ff4249fe9377fc7d58cc4a9ec5d35820bdb685223fd",
+  "donor_group_sha256": "5779fba0aa7a7dfb9235f65db178338ca607bc72693f7c6e5d2b1f915470bcf6",
+  "source_lock_sha256": "275630e84b2c5cc733f1e89034c76ba639bb7f04ea828832883b62140d4726cb",
+  "runtime_is_estimate_not_guarantee": true
+}

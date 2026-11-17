@@ -1,0 +1,28 @@
+<section id="b2-accuracy" data-viz-composition>
+  <div data-viz-container></div>
+  <script type="application/json" data-viz-chart>
+  {
+    "id": "b2-accuracy",
+    "title": "B2: ordinary versus balanced accuracy",
+    "description": "Joint training, 565 labels; mean of three classifier seeds on 178 scenes. Higher is better.",
+    "height": 220,
+    "spec": {
+      "type": "horizontalBar",
+      "y": "Metric",
+      "x": ["Correct QA", "B2 mismatched QA"],
+      "xDomain": [0, 100],
+      "xLabel": "Accuracy (%)",
+      "showValues": true,
+      "showLegend": true,
+      "valueFormat": {"style": "decimal", "minimumFractionDigits": 2, "maximumFractionDigits": 2}
+    },
+    "columns": ["Metric", "Correct QA", "B2 mismatched QA"],
+    "rows": [["Ordinary accuracy", 88.76, 93.26], ["Balanced accuracy", 87.99, 85.64]]
+  }
+  </script>
+</section>
+<script type="module">
+  import { mountChart } from "https://persistent.oaistatic.com/plugins/visualize/charts/1.2.3/element.js";
+  const root = document.getElementById("b2-accuracy");
+  mountChart(root.querySelector("[data-viz-container]"), JSON.parse(root.querySelector("[data-viz-chart]").textContent));
+</script>

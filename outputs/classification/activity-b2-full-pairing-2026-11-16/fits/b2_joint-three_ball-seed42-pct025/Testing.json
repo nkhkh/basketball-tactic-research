@@ -1,0 +1,119 @@
+{
+  "status": "complete",
+  "fit_spec": {
+    "fit_id": "b2_joint-three_ball-seed42-pct025",
+    "mode": "joint",
+    "readout": "three_ball",
+    "seed": 42,
+    "pct": 25,
+    "subset_key": "seed42-pct025",
+    "Training_count": 140,
+    "Validation_count": 184,
+    "max_epochs": 30,
+    "reference_study": "activity-three-ball-joint-label-budget-2026-11-01",
+    "reference_fit_id": "three-ball-seed42-pct025",
+    "trainable": [
+      "encoder",
+      "projector",
+      "head"
+    ],
+    "frozen": [
+      "Qwen"
+    ],
+    "start": "original encoder277 + B2 fixed-final stage6 projector",
+    "activity_tuned_start": false
+  },
+  "panel": "primary",
+  "Testing": {
+    "samples": 178,
+    "accuracy": 0.8707865168539326,
+    "balanced_accuracy": 0.6666199158485273,
+    "macro_f1": 0.6830042586140147,
+    "recall": [
+      0.9419354838709677,
+      0.391304347826087
+    ],
+    "precision": [
+      0.9125,
+      0.5
+    ],
+    "f1": [
+      0.926984126984127,
+      0.43902439024390244
+    ],
+    "confusion_matrix": [
+      [
+        146,
+        9
+      ],
+      [
+        14,
+        9
+      ]
+    ],
+    "by_game": {
+      "188630": {
+        "samples": 90,
+        "accuracy": 0.8333333333333334,
+        "balanced_accuracy": 0.6066666666666667,
+        "macro_f1": 0.6261423428413182,
+        "recall": [
+          0.9466666666666667,
+          0.26666666666666666
+        ],
+        "precision": [
+          0.8658536585365854,
+          0.5
+        ],
+        "f1": [
+          0.9044585987261147,
+          0.34782608695652173
+        ],
+        "confusion_matrix": [
+          [
+            71,
+            4
+          ],
+          [
+            11,
+            4
+          ]
+        ]
+      },
+      "191313": {
+        "samples": 88,
+        "accuracy": 0.9090909090909091,
+        "balanced_accuracy": 0.78125,
+        "macro_f1": 0.7524613220815752,
+        "recall": [
+          0.9375,
+          0.625
+        ],
+        "precision": [
+          0.9615384615384616,
+          0.5
+        ],
+        "f1": [
+          0.9493670886075949,
+          0.5555555555555556
+        ],
+        "confusion_matrix": [
+          [
+            75,
+            5
+          ],
+          [
+            3,
+            5
+          ]
+        ]
+      }
+    }
+  },
+  "selected_epoch": 4,
+  "selected_checkpoint_sha256": "ff15000a4155b07ec002575ad19e925eeb160ff50fa88fe94d887bc9d1766140",
+  "selection_lock_sha256": "85a64d70fb98b7b563fb3ed99825a3e82808b13ea43b20dba48136cc605cb56d",
+  "optimizer_steps": 0,
+  "tensor": "outputs/checkpoints/classification/activity-b2-full-pairing-2026-11-16/fits/b2_joint-three_ball-seed42-pct025/Testing.pt",
+  "tensor_sha256": "75f070db25c7fcdf950f7b9e6d3119c6d776e472f00c378f3e3644492bc6ab6c"
+}

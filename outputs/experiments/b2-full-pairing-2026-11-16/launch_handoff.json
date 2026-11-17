@@ -1,0 +1,39 @@
+{
+  "status": "running_with_verified_durable_progress",
+  "recorded_utc": "2026-11-16T21:39:59.559333+00:00",
+  "active_process": "outputs/experiments/b2-full-pairing-2026-11-16/active_process.json",
+  "launch_verification": "outputs/experiments/b2-full-pairing-2026-11-16/launch_verification.json",
+  "latest_live_snapshot": {
+    "status": "training",
+    "stage": 1,
+    "name": "player_x",
+    "epoch": 1,
+    "updates_in_stage": 150,
+    "target_stage_updates": 900,
+    "total_updates": 150,
+    "target_total_updates": 7700,
+    "elapsed_this_process_seconds": 230.0253122909926,
+    "online_training_donor_token_nll": 1.135685545617598
+  },
+  "scheduled_tasks": {
+    "authorized_date_local": "2026-11-16",
+    "suite": "outputs/experiments/b2-full-pairing-2026-11-16",
+    "health": {
+      "scheduledTaskId": "scheduled-task:command:mcp:e7cbf293-deb0-4f4d-b0a2-7a0825da0d45:schedule-task:b2-health-90m-20261116",
+      "title": "B2 90-minute status and safe recovery",
+      "nextRunAt": "2026-11-16T22:57:10.756Z",
+      "everyMs": 5400000
+    },
+    "final": {
+      "scheduledTaskId": "scheduled-task:command:mcp:e7cbf293-deb0-4f4d-b0a2-7a0825da0d45:schedule-task:b2-final-results-20261116",
+      "title": "B2 final audited results recording",
+      "nextRunAt": "2026-11-17T15:27:10.000Z"
+    },
+    "stop_after_final_review": true,
+    "final_review_can_be_triggered_early_by_health_check": true,
+    "estimated_finish_not_a_guarantee": true,
+    "monitoring_does_not_authorize_scope_changes": true
+  },
+  "source_edits_allowed_while_running": false,
+  "no_further_manual_monitoring_promised": true
+}

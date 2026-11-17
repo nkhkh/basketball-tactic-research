@@ -1,0 +1,82 @@
+{
+  "policy_mismatches": [],
+  "fresh_initialization": {
+    "files_byte_identical": false,
+    "tensor_equal": true,
+    "cpu_seed42_rebuild_equal": true,
+    "keys": [
+      "layers.0.bias",
+      "layers.0.weight",
+      "layers.2.bias",
+      "layers.2.weight"
+    ],
+    "optimizer_steps": [
+      0,
+      0
+    ],
+    "learned_weights_loaded": [
+      false,
+      false
+    ],
+    "seed": [
+      42,
+      42
+    ],
+    "llm_revision": [
+      "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+    ]
+  },
+  "individual_cache": {
+    "cache": "outputs/checkpoints/alignment/alignment-v2-cumulative-qwen1.7b-nonthinking-2026-10-28/encoder_features.pt",
+    "sha256": "11c66ae7c19606f8df9765ce796ae067a4c83a9add41715329606f37f666f6ff",
+    "records_equal_selection": true
+  },
+  "recipient_orders_match_saved_original": {
+    "stage1": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "stage2": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "stage3": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "stage4": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "stage5": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "software": {
+    "current": {
+      "torch": "2.14.1",
+      "transformers": "4.57.6"
+    },
+    "recorded_at_qwen_setup": {
+      "torch": "2.14.1",
+      "transformers": "4.57.6"
+    },
+    "identical": true,
+    "note": "Recorded at Qwen setup (2026-10-28), before the reference runs; reference runs did not record versions separately"
+  },
+  "qwen_snapshot_matches_setup_receipt": true
+}

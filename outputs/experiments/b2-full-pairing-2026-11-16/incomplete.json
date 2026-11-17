@@ -1,0 +1,8 @@
+{
+  "status": "incomplete",
+  "time_utc": "2026-11-17T06:55:10.112936+00:00",
+  "error": "CalledProcessError(1, ['/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/.venv/bin/python', '-u', '-m', 'src.evaluation.b2_full_pairing_report', '--audit'])",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/src/training/b2_study.py\", line 292, in run\n    call(root, 'src.evaluation.b2_full_pairing_report', '--audit')\n  File \"/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/src/training/b2_study.py\", line 201, in call\n    subprocess.run(command, cwd=root, env=environment, check=True)\n  File \"/opt/homebrew/Cellar/python@3.11/3.11.15_1/Frameworks/Python.framework/Versions/3.11/lib/python3.11/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/.venv/bin/python', '-u', '-m', 'src.evaluation.b2_full_pairing_report', '--audit']' returned non-zero exit status 1.\n",
+  "resume": ".venv/bin/python -u -m src.training.b2_study --run --resume",
+  "no_scope_changes_or_deadline_reset": true
+}

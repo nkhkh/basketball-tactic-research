@@ -1,0 +1,72 @@
+{
+  "status": "passed",
+  "purpose": "Inference-path check; reference fits are not retrained or rescored",
+  "optimizer_steps": 0,
+  "checks": {
+    "frozen_feature_max_delta": 0.0,
+    "alignment_only-three_ball-seed42-pct025": {
+      "status": "passed",
+      "compared": [
+        "logits"
+      ],
+      "atol": 0.002,
+      "rtol": 0.002,
+      "maximum_logit_delta": 0.0
+    },
+    "alignment_only-three_ball-seed42-pct100": {
+      "status": "passed",
+      "compared": [
+        "logits"
+      ],
+      "atol": 0.002,
+      "rtol": 0.002,
+      "maximum_logit_delta": 0.0
+    },
+    "alignment_only-three_ball-seed7-pct025": {
+      "status": "passed",
+      "compared": [
+        "logits"
+      ],
+      "atol": 0.002,
+      "rtol": 0.002,
+      "maximum_logit_delta": 0.0
+    },
+    "alignment_only-three_ball-seed7-pct100": {
+      "status": "passed",
+      "compared": [
+        "logits"
+      ],
+      "atol": 0.002,
+      "rtol": 0.002,
+      "maximum_logit_delta": 0.0
+    },
+    "alignment_only-three_ball-seed123-pct025": {
+      "status": "passed",
+      "compared": [
+        "logits"
+      ],
+      "atol": 0.002,
+      "rtol": 0.002,
+      "maximum_logit_delta": 0.0
+    },
+    "alignment_only-three_ball-seed123-pct100": {
+      "status": "passed",
+      "compared": [
+        "logits"
+      ],
+      "atol": 0.002,
+      "rtol": 0.002,
+      "maximum_logit_delta": 0.0
+    },
+    "three-ball-seed42-pct100": {
+      "status": "passed",
+      "compared": [
+        "features",
+        "logits"
+      ],
+      "atol": 0.002,
+      "rtol": 0.002,
+      "maximum_logit_delta": 0.0
+    }
+  }
+}

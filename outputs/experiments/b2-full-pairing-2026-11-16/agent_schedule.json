@@ -1,0 +1,23 @@
+{
+  "authorized_date_local": "2026-11-16",
+  "suite": "outputs/experiments/b2-full-pairing-2026-11-16",
+  "health": {
+    "scheduledTaskId": "scheduled-task:command:mcp:e7cbf293-deb0-4f4d-b0a2-7a0825da0d45:schedule-task:b2-health-90m-20261116",
+    "title": "B2 90-minute status and safe recovery",
+    "nextRunAt": null,
+    "everyMs": 5400000,
+    "enabled": false,
+    "reason": "B2 numerical work and independent audit complete"
+  },
+  "final": {
+    "scheduledTaskId": "scheduled-task:command:mcp:e7cbf293-deb0-4f4d-b0a2-7a0825da0d45:schedule-task:b2-final-results-20261116",
+    "title": "B2 final audited results recording",
+    "nextRunAt": "2026-11-17T15:27:10.000Z",
+    "early_review_triggered_utc": "2026-11-17T07:19:16.373930+00:00",
+    "early_review_triggered": true
+  },
+  "stop_after_final_review": true,
+  "final_review_can_be_triggered_early_by_health_check": true,
+  "estimated_finish_not_a_guarantee": true,
+  "monitoring_does_not_authorize_scope_changes": true
+}

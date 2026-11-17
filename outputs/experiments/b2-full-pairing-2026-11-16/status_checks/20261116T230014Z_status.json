@@ -1,0 +1,310 @@
+{
+  "check_started_utc": "2026-11-16T23:00:10.146911+00:00",
+  "check_type": "ONE_STATUS_RECOVERY_CHECK",
+  "no_model_inference": true,
+  "recovery_started": false,
+  "scientific_sources_modified": false,
+  "schedules_changed": false,
+  "processes": [
+    "82666     1 82666 Mon Nov 16 23:35:29 2026        01:24:41   0.0 Ss   /opt/homebrew/Cellar/python@3.11/3.11.15_1/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -u -m src.training.b2_study --run",
+    "82667 82666 82666 Mon Nov 16 23:35:29 2026        01:24:41   0.0 S    caffeinate -i .venv/bin/python -u -m src.training.b2_study --run",
+    "82682 82666 82666 Mon Nov 16 23:35:31 2026        01:24:39   9.6 R    /opt/homebrew/Cellar/python@3.11/3.11.15_1/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -u -m src.training.alignment_b2_full_pairing --train"
+  ],
+  "open_lock_and_log_descriptors": [
+    "Python  82666 nadimkhamis  cwd      DIR               1,18      3296           103070423 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT",
+    "Python  82666 nadimkhamis    0u     CHR                3,2       0t0                 336 /dev/null",
+    "Python  82666 nadimkhamis    1w     REG               1,18      7810           107952723 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/console_20261116T213529Z.log",
+    "Python  82666 nadimkhamis    2w     REG               1,18      7810           107952723 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/console_20261116T213529Z.log",
+    "Python  82666 nadimkhamis    3w     REG               1,18         0           107951566 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/orchestrator.lock",
+    "Python  82682 nadimkhamis  cwd      DIR               1,18      3296           103070423 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT",
+    "Python  82682 nadimkhamis    0u     CHR                3,2       0t0                 336 /dev/null",
+    "Python  82682 nadimkhamis    1w     REG               1,18      7810           107952723 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/console_20261116T213529Z.log",
+    "Python  82682 nadimkhamis    2w     REG               1,18      7810           107952723 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/experiments/b2-full-pairing-2026-11-16/console_20261116T213529Z.log",
+    "Python  82682 nadimkhamis    3w     REG               1,18         0           107951309 /Users/nadimkhamis/Documents/ChatGPT/RESEARCG PROJECT/outputs/alignment/alignment-b2-full-pairing-2026-11-16/process.lock"
+  ],
+  "locks": {
+    "orchestrator": {
+      "exists": true,
+      "held": true
+    },
+    "qa": {
+      "exists": true,
+      "held": true
+    },
+    "activity": {
+      "exists": false,
+      "held": false
+    }
+  },
+  "active_process_record": {
+    "pid": 82666,
+    "command": [
+      "caffeinate",
+      "-i",
+      ".venv/bin/python",
+      "-u",
+      "-m",
+      "src.training.b2_study",
+      "--run"
+    ],
+    "started_utc": "2026-11-16T21:35:29.024837+00:00",
+    "started_local": "2026-11-16T23:35:29.024853+02:00",
+    "log": "outputs/experiments/b2-full-pairing-2026-11-16/console_20261116T213529Z.log",
+    "detached": true,
+    "stdin": "DEVNULL",
+    "status": "running_verified_saved_updates",
+    "offline": {
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1"
+    },
+    "no_new_time_cap": true,
+    "last_verified_utc": "2026-11-16T21:37:45.598062+00:00",
+    "verified_stage": 1,
+    "verified_saved_updates": 25,
+    "launch_verification": "outputs/experiments/b2-full-pairing-2026-11-16/launch_verification.json",
+    "actual_QA_process": [
+      "82682 82666 /opt/homebrew/Cellar/python@3.11/3.11.15_1/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -u -m src.training.alignment_b2_full_pairing --train"
+    ]
+  },
+  "log_metadata": {
+    "exists": true,
+    "size_bytes": 7810,
+    "mtime_utc": "2026-11-16T23:00:02.986015+00:00",
+    "age_seconds": 7.227972507476807
+  },
+  "log_tail": [
+    "B2 stage3 epoch2/4 updates=425/1200 total=2525/7700",
+    "B2 stage3 epoch2/4 updates=450/1200 total=2550/7700",
+    "B2 stage3 epoch2/4 updates=475/1200 total=2575/7700",
+    "B2 stage3 epoch2/4 updates=500/1200 total=2600/7700",
+    "B2 stage3 epoch2/4 updates=525/1200 total=2625/7700",
+    "B2 stage3 epoch2/4 updates=550/1200 total=2650/7700",
+    "B2 stage3 epoch2/4 updates=575/1200 total=2675/7700",
+    "B2 stage3 epoch2/4 updates=600/1200 total=2700/7700",
+    "B2 stage3 epoch2/4 updates=600/1200 total=2700/7700",
+    "B2 stage3 epoch3/4 updates=600/1200 total=2700/7700",
+    "B2 stage3 epoch3/4 updates=625/1200 total=2725/7700",
+    "B2 stage3 epoch3/4 updates=650/1200 total=2750/7700",
+    "B2 stage3 epoch3/4 updates=675/1200 total=2775/7700",
+    "B2 stage3 epoch3/4 updates=700/1200 total=2800/7700"
+  ],
+  "suite_live": {
+    "status": "running",
+    "phase": "src.training.alignment_b2_full_pairing",
+    "arguments": [
+      "--train"
+    ],
+    "started_utc": "2026-11-16T21:35:31.016220+00:00",
+    "parent_pid": 82666
+  },
+  "qa_live": {
+    "status": "training",
+    "stage": 3,
+    "name": "player_relationships",
+    "epoch": 3,
+    "updates_in_stage": 700,
+    "target_stage_updates": 1200,
+    "total_updates": 2800,
+    "target_total_updates": 7700,
+    "elapsed_this_process_seconds": 5059.82367116597,
+    "online_training_donor_token_nll": 0.33248972406868965
+  },
+  "qa_live_metadata": {
+    "exists": true,
+    "size_bytes": 315,
+    "mtime_utc": "2026-11-16T23:00:02.985782+00:00",
+    "age_seconds": 7.228545188903809
+  },
+  "complete_exists": false,
+  "deadline": null,
+  "recovery_amendments_found": [],
+  "integrity": {
+    "status": "PASS",
+    "orchestrator_source_files": 212,
+    "locked_source_data_files": 194,
+    "unchanged_reference_files": 249,
+    "preparation_donor_protocol_hashes": "PASS",
+    "execution_locks": "PASS",
+    "abc_present_in_reference_lock": true
+  },
+  "completed_qa_stages": [
+    {
+      "stage": 1,
+      "updates": 900,
+      "results_sha256": "8a8b65c00adc49147d9e815b1c7c0a7369f8e41f8651702e8b19080c5b72cd91",
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage1/epoch6.pt",
+      "checkpoint_sha256": "2df3625131df2fb81ea955c97e9d0fd493da57bf893dc2ab0497e0ae1e8bf69d",
+      "evaluations_present": [
+        "epoch1_evaluation.json",
+        "epoch2_evaluation.json",
+        "epoch3_evaluation.json",
+        "epoch4_evaluation.json",
+        "epoch5_evaluation.json",
+        "epoch6_evaluation.json"
+      ]
+    },
+    {
+      "stage": 2,
+      "updates": 1200,
+      "results_sha256": "fc7960dc85d3d58ef4d3a33e349d222ba9e74b01778063472606ee4ed7903cee",
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage2/epoch4.pt",
+      "checkpoint_sha256": "df1e1c25118337996866a5079b3738fb93148123df338497fd817ae55ffa62bd",
+      "evaluations_present": [
+        "epoch1_evaluation.json",
+        "epoch2_evaluation.json",
+        "epoch3_evaluation.json",
+        "epoch4_evaluation.json"
+      ]
+    }
+  ],
+  "checkpoint_snapshots": [
+    {
+      "stage": 1,
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage1/last.pt",
+      "sha256": "bf5a4046576dc29e50bc560461d9cc462fcf77114b5ff9215d4bdf7c8a4831c2",
+      "metadata_after_read": {
+        "exists": true,
+        "size_bytes": 13223839,
+        "mtime_utc": "2026-11-16T21:59:06.275706+00:00",
+        "age_seconds": 3667.799690723419
+      },
+      "epoch": 7,
+      "position": 0,
+      "order_length": null,
+      "saved_updates": 900,
+      "adam_step_counters": [
+        900,
+        900,
+        900,
+        900
+      ],
+      "model_and_adam_finite": true,
+      "rng_present_and_cpu_python_shuffle_loadable": true,
+      "mps_rng_present_no_device_restore_attempted": true,
+      "hashes_match_current_locks": true,
+      "state_boundary_valid": true,
+      "saved_evaluated_epochs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source_sha256": "9a15c51dfff123492e543ffe78bfe5b40a80ef150d21b8b0691bdf11c5df4384"
+    },
+    {
+      "stage": 2,
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage2/last.pt",
+      "sha256": "0bbfa9dd40fd1bc6de0f0deb02e39e831fc1b24d7b48d190d39b29abc6ccc718",
+      "metadata_after_read": {
+        "exists": true,
+        "size_bytes": 13223839,
+        "mtime_utc": "2026-11-16T22:30:36.886593+00:00",
+        "age_seconds": 1777.2121534347534
+      },
+      "epoch": 5,
+      "position": 0,
+      "order_length": null,
+      "saved_updates": 1200,
+      "adam_step_counters": [
+        1200,
+        1200,
+        1200,
+        1200
+      ],
+      "model_and_adam_finite": true,
+      "rng_present_and_cpu_python_shuffle_loadable": true,
+      "mps_rng_present_no_device_restore_attempted": true,
+      "hashes_match_current_locks": true,
+      "state_boundary_valid": true,
+      "saved_evaluated_epochs": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "source_sha256": "2df3625131df2fb81ea955c97e9d0fd493da57bf893dc2ab0497e0ae1e8bf69d"
+    },
+    {
+      "stage": 3,
+      "checkpoint": "outputs/checkpoints/alignment/alignment-b2-full-pairing-2026-11-16/stage3/last.pt",
+      "sha256": "90422792b56ba6478e181c9ddf4486fbc544ed69975ac033c442c00e67608ec4",
+      "metadata_after_read": {
+        "exists": true,
+        "size_bytes": 13229023,
+        "mtime_utc": "2026-11-16T23:00:02.765941+00:00",
+        "age_seconds": 11.346647262573242
+      },
+      "epoch": 3,
+      "position": 600,
+      "order_length": 1800,
+      "saved_updates": 700,
+      "adam_step_counters": [
+        700,
+        700,
+        700,
+        700
+      ],
+      "model_and_adam_finite": true,
+      "rng_present_and_cpu_python_shuffle_loadable": true,
+      "mps_rng_present_no_device_restore_attempted": true,
+      "hashes_match_current_locks": true,
+      "state_boundary_valid": true,
+      "saved_evaluated_epochs": [
+        1,
+        2
+      ],
+      "source_sha256": "df1e1c25118337996866a5079b3738fb93148123df338497fd817ae55ffa62bd"
+    }
+  ],
+  "durable_progress": {
+    "stage": 3,
+    "epoch": 3,
+    "stage_saved_updates": 700,
+    "stage_target_updates": 1200,
+    "total_saved_updates": 2800,
+    "target_total_updates": 7700,
+    "latest_completed_evaluated_epochs": [
+      1,
+      2
+    ],
+    "activity_started": false,
+    "activity_completed_fits": 0,
+    "activity_testing_started": false,
+    "qa_audit_exists": false
+  },
+  "suite_state_markers": {
+    "started.json": {
+      "exists": true,
+      "size_bytes": 180,
+      "mtime_utc": "2026-11-16T21:35:31.003330+00:00",
+      "age_seconds": 5083.109355211258
+    },
+    "execution_lock.json": {
+      "exists": true,
+      "size_bytes": 637,
+      "mtime_utc": "2026-11-16T21:34:27.061930+00:00",
+      "age_seconds": 5147.050763607025
+    },
+    "incomplete.json": {
+      "exists": false
+    },
+    "blocker.json": {
+      "exists": false
+    },
+    "complete.json": {
+      "exists": false
+    },
+    "finalization_record.json": {
+      "exists": false
+    },
+    "final_agent_summary.md": {
+      "exists": false
+    }
+  },
+  "status": "HEALTHY_RUNNING_NO_RECOVERY_NEEDED",
+  "action": "Left existing orchestrator and QA worker untouched; no launch, inference, source edit, schedule edit or final-task trigger.",
+  "remaining": "Finish current individual stage 3, individual stages 4 and 5, group stage 6 and QA evaluations/audit; six frozen heads and six joint fits; lock all 12 selections; original178 Testing plus secondary83 only for full joint; independent CPU audit and final F1 report.",
+  "check_finished_utc": "2026-11-16T23:00:14.112728+00:00"
+}

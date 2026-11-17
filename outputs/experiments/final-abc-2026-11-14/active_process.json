@@ -1,5 +1,5 @@
 {
-  "pid": 94490,
+  "pid": 39511,
   "command": [
     "/usr/bin/caffeinate",
     "-i",
@@ -7,20 +7,24 @@
     "-u",
     "-m",
     "src.training.final_abc",
-    "--run"
+    "--run",
+    "--resume"
   ],
-  "started_utc": "2026-11-14T21:28:26.048829+00:00",
-  "started_local": "2026-11-14T23:28:26.048854+02:00",
-  "log": "outputs/experiments/final-abc-2026-11-14/console_20261114T212826Z.log",
+  "started_utc": "2026-11-14T23:42:02.163866+00:00",
+  "started_local": "2026-11-15T01:42:02.163888+02:00",
+  "log": "outputs/experiments/final-abc-2026-11-14/resume_console_20261114T234202Z.log",
   "detached": true,
+  "status": "complete_audit_PASS",
+  "current_stage": "complete",
+  "A_completed_fits": 6,
+  "B_alignment_completed_updates": 2000,
+  "recovery_amendment": "outputs/experiments/final-abc-2026-11-14/recovery/permutation_check_amendment.json",
   "no_new_time_cap": true,
   "network_model_downloads_disabled": true,
-  "authorization": "User explicitly requested overnight run on 2026-11-14",
-  "status": "running_verified_actual_training",
-  "startup_correction": "Archived first pre-optimizer attempt under outputs/experiments/final-abc-startup-attempts/20261114T212646Z; method-specific provenance path fixed; 49 CPU checks passed; same scientific protocol",
-  "launch_verification": "outputs/experiments/final-abc-2026-11-14/launch_verification.json",
-  "current_stage": "B_shuffled_alignment",
-  "A_completed_fits": 6,
-  "B_real_preflight": "passed",
-  "last_verified_utc": "2026-11-14T21:31:41.623229+00:00"
+  "last_verified_utc": "2026-11-15T08:46:28.417262+00:00",
+  "resume_verification": "outputs/experiments/final-abc-2026-11-14/recovery/resume_verification.json",
+  "last_status_check": "outputs/experiments/final-abc-2026-11-14/status_checks/one_time_20261115T014632Z.json",
+  "completed_local": "2026-11-15T04:52:10.645906+02:00",
+  "B_completed_classifier_fits": 6,
+  "final_audit": "outputs/classification/activity-final-abc-2026-11-14/completion_verification.json"
 }
