@@ -2,6 +2,7 @@
 
 Uses Python's standard library. Keeps upstream paths and records checksums.
 """
+import argparse
 import concurrent.futures
 import hashlib
 import json
@@ -44,8 +45,13 @@ def download(url, destination):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--commit", help="Import a specific upstream Git commit instead of main")
+    args = parser.parse_args()
+    if args.commit and (len(args.commit) != 40 or any(char not in "0123456789abcdef" for char in args.commit)):
+        parser.error("--commit must be a full lowercase Git SHA")
     ROOT.mkdir(parents=True, exist_ok=True)
-    commit = get_json(f"https://api.github.com/repos/{REPO}/commits/main")["sha"]
+    commit = args.commit or get_json(f"https://api.github.com/repos/{REPO}/commits/main")["sha"]
     tree = get_json(f"https://api.github.com/repos/{REPO}/git/trees/{commit}?recursive=1")
     if tree.get("truncated"):
         raise RuntimeError("Incomplete repository tree")

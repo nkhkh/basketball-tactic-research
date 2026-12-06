@@ -1,4 +1,7 @@
-data/raw/
+data/raw/*
+!data/raw/skillcorner/
+data/raw/skillcorner/*.part
+data/raw/skillcorner/**/*.part
 data/processed/
 outputs/checkpoints/
 outputs/experiments/final-abc-startup-attempts/*/checkpoints/
