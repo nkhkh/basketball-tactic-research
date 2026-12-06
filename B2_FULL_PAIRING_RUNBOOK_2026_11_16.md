@@ -4,7 +4,7 @@
 
 The user authorized the full B2 design on 16 November 2026: start the run, schedule agent checks 90 minutes apart, and arrange final results recording. This supersedes the historical design's no-launch/no-scheduling status, but changes no scientific condition. The original design/config remain historical records, not rewritten as though authorization existed earlier.
 
-Read `AGENTS.md`, `FINAL_B2_FULL_PAIRING_PLAN_2026_11_15.md`, the original design config, this runbook, and any B2 recovery amendments before acting. Preserve the completed A/B/C experiments byte-for-byte. No new data/models, provider contact, commits, pushes or publication are authorized.
+Read the original design config, this runbook, and any B2 recovery amendments before acting. Preserve the completed A/B/C experiments byte-for-byte. No new data/models, provider contact, commits, pushes or publication are authorized.
 
 Actual execution names use the authorization date:
 
